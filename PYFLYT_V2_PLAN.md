@@ -132,12 +132,35 @@ env = Aviary(drones=[QUADX_CF2X.with_pose(pos=(0, 0, 1)), FixedwingConfig(...)])
 
 ### Checklist
 
-- [ ] `PyFlyt/base/`: `config.py`, `auto_variant.py`, `hashing.py` + round-trip tests
-      (dump → validate → instantiate).
-- [ ] Component configs + instances: `RotorConfig`/`Motors`, `LiftingSurfaceConfig`,
-      `BoosterConfig`, `GimbalConfig`, `BoringBodyConfig`, `CameraConfig`, `PIDConfig`.
-- [ ] `DroneConfig` base + registry; `DroneContext`.
-- [ ] Generic `Multirotor` (replaces `QuadX`; cf2x becomes `QUADX_CF2X` constant).
+- [x] `PyFlyt/base/`: `config.py`, `auto_variant.py`, `hashing.py`, `types.py` + 27
+      kernel tests (registration, dispatch, round-trips, hashing, ABC enforcement).
+      Three improvements over the eluve original: `__variant_family__ = True` hoists the
+      per-domain boilerplate into `ClassConfig`; polymorphic `resolve()` classmethod;
+      `UnitVec3` self-normalizing type. Numeric fields are deliberately lax (int→float
+      coercion) — strictness is for str/bool; see `base/types.py` docstring.
+- [x] Component configs + instances (`PyFlyt/core/components/`): per-item **Spec**
+      (plain pydantic) + plural **Config** (variant family member) + vectorized
+      **Instance**; `DroneContext` carries runtime handles. All five 1.0 components
+      ported (Rotors/Motors, LiftingSurfaces, BoringBodies, Boosters, Gimbals), each
+      verified numerically exact vs 1.0 over 50–60 seeded steps. Camera and PID
+      deliberately deferred to the drone layer: PID is pure math (controller config,
+      not a component); Camera is a sensor with a different protocol — decide there
+      whether it warrants a future `SensorConfig` family.
+- [x] `DroneConfig` family + `DroneInstance` (`PyFlyt/core/vehicles/`): the 1.0
+      five-method driver protocol is kept (it IS the Aviary⇄drone contract), but the
+      base now owns URDF loading, state estimation, component bookkeeping, custom-
+      controller dispatch, and camera capture — all previously copy-pasted per drone.
+      Spawn pose lives on the config (full-experiment hashing). `FlightControllerConfig`
+      family (cascades as data, `PIDGains`); `MixerConfig` family: `SignMixer` (legacy-
+      exact) + `GeometryMixer` (URDF-geometry-derived allocation, rank-checked — the
+      "hexacopter from config alone" feature). `CameraConfig` wraps the 1.0 camera.
+      Still open: `Gimbals`-as-modulator seam — resolve during Fixedwing/Rocket port.
+- [x] Generic `Multirotor` (replaces `QuadX`; cf2x is the `QUADX_CF2X` preset in
+      `vehicles/presets.py`): verified **bit-exact** against 1.0 QuadX across all nine
+      flight modes over 120-step trajectories with motor noise active, incl. mid-flight
+      waypoint changes. GeometryMixer sign-matches the hand-written motor_map on cf2x.
+      Deliberate deviation: z-loop PIDs reset on mode change (1.0 carried a stale
+      z-integrator across `set_mode` — latent bug, not preserved).
 - [ ] Port `Fixedwing`, `Rocket`; delete per-vehicle YAML.
 - [ ] `AviaryConfig` / composition-based `Aviary`.
 - [ ] `Randomizer`: base config + per-field distributions → sampled configs per reset.
