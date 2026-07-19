@@ -5,4 +5,16 @@ from PyFlyt.core.components.base import (
     ComponentInstance,
     DroneContext,
 )
+from PyFlyt.core.components.boosters import Boosters, BoostersConfig, BoosterSpec
+from PyFlyt.core.components.boring_bodies import (
+    BoringBodies,
+    BoringBodiesConfig,
+    BoringBodySpec,
+)
+from PyFlyt.core.components.gimbals import Gimbals, GimbalsConfig, GimbalSpec
+from PyFlyt.core.components.lifting_surfaces import (
+    LiftingSurfaces,
+    LiftingSurfacesConfig,
+    LiftingSurfaceSpec,
+)
 from PyFlyt.core.components.motors import Motors, RotorsConfig, RotorSpec

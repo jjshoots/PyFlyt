@@ -98,8 +98,16 @@ class ComponentInstance(ClassInstance):
         """
         raise NotImplementedError
 
-    def state_update(self) -> None:
-        """Updates cached views of the simulation state; no-op by default."""
+    def state_update(self, *args: Any, **kwargs: Any) -> None:
+        """Updates cached views of the simulation state; no-op by default.
+
+        Components that need simulation state (e.g. the drone's rotation
+        matrix) override this with their specific required arguments.
+
+        Args:
+            *args (Any): component-specific state inputs.
+            **kwargs (Any): component-specific state inputs.
+        """
 
     @abstractmethod
     def physics_update(self, *args: Any, **kwargs: Any) -> None:
