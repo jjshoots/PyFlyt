@@ -94,9 +94,9 @@ class Boosters:
         assert len(reignitable) == self.num_boosters
         assert min_thrust.shape == (self.num_boosters,)
         assert noise_ratio.shape == (self.num_boosters,)
-        assert all(
-            tau >= 0.0 / physics_period
-        ), f"Setting `tau = 1 / physics_period` is equivalent to 0, 0 is not a valid option, got {tau}."
+        assert all(tau >= 0.0 / physics_period), (
+            f"Setting `tau = 1 / physics_period` is equivalent to 0, 0 is not a valid option, got {tau}."
+        )
 
         # check that the thrust_axis is normalized
         if np.linalg.norm(thrust_unit) != 1.0:
@@ -166,18 +166,20 @@ class Boosters:
             rotation (np.ndarray): (num_boosters, 3, 3) rotation matrices to rotate each booster's thrust axis around, this is readily obtained from the `gimbals` component.
 
         """
-        assert np.all(ignition >= 0.0) and np.all(
-            ignition <= 1.0
-        ), f"{ignition=} has values out of bounds of 0.0 and 1.0."
-        assert np.all(pwm >= 0.0) and np.all(
-            pwm <= 1.0
-        ), f"{pwm=} has values out of bounds of 0.0 and 1.0."
+        assert np.all(ignition >= 0.0) and np.all(ignition <= 1.0), (
+            f"{ignition=} has values out of bounds of 0.0 and 1.0."
+        )
+        assert np.all(pwm >= 0.0) and np.all(pwm <= 1.0), (
+            f"{pwm=} has values out of bounds of 0.0 and 1.0."
+        )
         if rotation is not None:
             assert rotation.shape == (
                 self.num_boosters,
                 3,
                 3,
-            ), f"`rotation` should be of shape (num_boosters, 3, 3), got {rotation.shape}"
+            ), (
+                f"`rotation` should be of shape (num_boosters, 3, 3), got {rotation.shape}"
+            )
 
         # compute thrust mass inertia
         (thrust, mass, inertia) = self._compute_thrust_mass_inertia(ignition, pwm)

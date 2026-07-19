@@ -104,7 +104,7 @@ class FixedwingWaypointsEnv(FixedwingBaseEnv):
     def reset(
         self, *, seed: None | int = None, options: None | dict[str, Any] = dict()
     ) -> tuple[dict[Literal["attitude", "target_deltas"], np.ndarray], dict]:
-        """reset.
+        """Reset.
 
         Args:
             seed: seed to pass to the base environment.

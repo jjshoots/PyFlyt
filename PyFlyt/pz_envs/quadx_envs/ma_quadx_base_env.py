@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Any, Sequence
+from collections.abc import Sequence
+from typing import Any
 
 import numpy as np
 import pybullet as p
@@ -53,9 +54,9 @@ class MAQuadXBaseEnv(ParallelEnv):
             )
 
         if render_mode is not None:
-            assert (
-                render_mode in self.metadata["render_modes"]
-            ), f"Invalid render mode {render_mode}, only {self.metadata['render_modes']} allowed."
+            assert render_mode in self.metadata["render_modes"], (
+                f"Invalid render mode {render_mode}, only {self.metadata['render_modes']} allowed."
+            )
         self.render_mode = render_mode is not None
 
         """SPACES"""
@@ -107,15 +108,15 @@ class MAQuadXBaseEnv(ParallelEnv):
 
         """ENVIRONMENT CONSTANTS"""
         # check the start_pos shapes
-        assert (
-            len(start_pos.shape) == 2
-        ), f"Expected `start_pos` to be of shape [num_agents, 3], got {start_pos.shape}."
-        assert (
-            start_pos.shape[-1] == 3
-        ), f"Expected `start_pos` to be of shape [num_agents, 3], got {start_pos.shape}."
-        assert (
-            start_pos.shape == start_orn.shape
-        ), f"Expected `start_pos` to be of shape [num_agents, 3], got {start_pos.shape}."
+        assert len(start_pos.shape) == 2, (
+            f"Expected `start_pos` to be of shape [num_agents, 3], got {start_pos.shape}."
+        )
+        assert start_pos.shape[-1] == 3, (
+            f"Expected `start_pos` to be of shape [num_agents, 3], got {start_pos.shape}."
+        )
+        assert start_pos.shape == start_orn.shape, (
+            f"Expected `start_pos` to be of shape [num_agents, 3], got {start_pos.shape}."
+        )
         self.start_pos = start_pos
         self.start_orn = start_orn
 
@@ -183,7 +184,7 @@ class MAQuadXBaseEnv(ParallelEnv):
     def reset(
         self, seed: None | int = None, options: None | dict[str, Any] = dict()
     ) -> tuple[dict[str, Any], dict[str, Any]]:
-        """reset.
+        """Reset.
 
         Args:
             seed (None | int): seed
@@ -258,7 +259,7 @@ class MAQuadXBaseEnv(ParallelEnv):
     def compute_attitude_by_id(
         self, agent_id: int
     ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-        """state.
+        """State.
 
         This returns the base attitude for the drone.
         - ang_vel (vector of 3 values)
@@ -306,14 +307,16 @@ class MAQuadXBaseEnv(ParallelEnv):
         """
         raise NotImplementedError
 
-    def step(self, actions: dict[str, np.ndarray]) -> tuple[
+    def step(
+        self, actions: dict[str, np.ndarray]
+    ) -> tuple[
         dict[str, Any],
         dict[str, float],
         dict[str, bool],
         dict[str, bool],
         dict[str, dict[str, Any]],
     ]:
-        """step.
+        """Step.
 
         Args:
             actions (dict[str, np.ndarray]): actions

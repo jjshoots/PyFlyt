@@ -43,6 +43,7 @@ class QuadXBaseEnv(gymnasium.Env):
             agent_hz (int): agent_hz
             render_mode (None | Literal["human", "rgb_array"]): render_mode
             render_resolution (tuple[int, int]): render_resolution
+            world_scale (int): scale of the world for the simulation
 
         """
         if 120 % agent_hz != 0:
@@ -137,7 +138,7 @@ class QuadXBaseEnv(gymnasium.Env):
     def reset(
         self, *, seed: None | int = None, options: dict[str, Any] | None = dict()
     ) -> tuple[Any, dict[str, Any]]:
-        """reset.
+        """Reset.
 
         Args:
             seed (None | int): seed
@@ -226,7 +227,7 @@ class QuadXBaseEnv(gymnasium.Env):
     def compute_attitude(
         self,
     ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-        """state.
+        """State.
 
         This returns the base attitude for the drone.
         - ang_vel (vector of 3 values)

@@ -82,7 +82,7 @@ class QuadXPoleBalanceEnv(QuadXBaseEnv):
     def reset(
         self, *, seed: None | int = None, options: None | dict[str, Any] = dict()
     ) -> tuple[np.ndarray, dict[str, Any]]:
-        """reset.
+        """Reset.
 
         Args:
             seed: seed to pass to the base environment.

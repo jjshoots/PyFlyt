@@ -31,7 +31,7 @@ class PoleHandler:
         p: bullet_client.BulletClient,
         start_location: np.ndarray,
     ):
-        """reset.
+        """Reset.
 
         Args:
             p (bullet_client.BulletClient): p

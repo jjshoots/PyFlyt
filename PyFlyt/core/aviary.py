@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import time
+from collections.abc import Callable, Iterable, Sequence
 from itertools import repeat
-from typing import Any, Callable, Sequence
+from typing import Any
 from warnings import warn
 
 import numpy as np
@@ -137,17 +138,13 @@ class Aviary(bullet_client.BulletClient):
             )
 
         # check to ensure drone type has same number as drones if is list/tuple
-        if isinstance(drone_type, (tuple, list)):
-            if len(drone_type) != start_pos.shape[0]:
-                raise AviaryInitException(
-                    f"If multiple `drone_types` are used, must have same number of `drone_types` ({len(drone_type)}) as number of drones ({start_pos.shape[0]})."
-                )
+        if not isinstance(drone_type, str):
             if len(drone_type) != start_pos.shape[0]:
                 raise AviaryInitException(
                     f"If multiple `drone_types` are used, must have same number of `drone_types` ({len(drone_type)}) as number of drones ({start_pos.shape[0]})."
                 )
         # check to ensure drone type has same number as drones if is list/tuple
-        if isinstance(drone_options, (tuple, list)):
+        if isinstance(drone_options, tuple | list):
             if len(drone_options) != start_pos.shape[0]:
                 raise AviaryInitException(
                     f"If multiple `drone_options` ({len(drone_options)}) are used, must have same number of `drone_options` as number of drones ({start_pos.shape[0]})."
@@ -175,22 +172,18 @@ class Aviary(bullet_client.BulletClient):
             }
 
         # store all drone types
-        if isinstance(drone_type, (tuple, list)):
-            if not all(dt in self.drone_type_mappings for dt in drone_type):
+        if isinstance(drone_type, str):
+            if drone_type not in self.drone_type_mappings:
                 raise AviaryInitException(
-                    f"One of types in `drone_type` {drone_type} is not amongst known types {self.drone_type_mappings.keys()}."
+                    f"Can't find `drone_type` {drone_type} amongst known types {self.drone_type_mappings.keys()}."
                 )
+            self.drone_type: Iterable[str] = repeat(drone_type)
+        else:
             if not all(dt in self.drone_type_mappings for dt in drone_type):
                 raise AviaryInitException(
                     f"One of types in `drone_type` {drone_type} is not amongst known types {self.drone_type_mappings.keys()}."
                 )
             self.drone_type = drone_type
-        else:
-            if drone_type not in self.drone_type_mappings:
-                raise AviaryInitException(
-                    f"Can't find `drone_type` {drone_type} amongst known types {self.drone_type_mappings.keys()}."
-                )
-            self.drone_type = repeat(drone_type)
 
         # store the drone options
         if isinstance(drone_options, Sequence):
@@ -293,9 +286,9 @@ class Aviary(bullet_client.BulletClient):
         if len(all_control_hz) > 0:
             all_control_hz.sort()
             all_ratios = np.array(all_control_hz)[1:] / np.array(all_control_hz)[:-1]
-            assert all(
-                r % 1.0 == 0.0 for r in all_ratios
-            ), "Looprates must form common multiples of each other."
+            assert all(r % 1.0 == 0.0 for r in all_ratios), (
+                "Looprates must form common multiples of each other."
+            )
 
         # rtf tracking parameters
         self.now = time.time()
@@ -428,9 +421,9 @@ class Aviary(bullet_client.BulletClient):
 
         """
         if isinstance(settings, list):
-            assert len(settings) == len(
-                self.drones
-            ), f"Expected {len(self.drones)} settings, got {len(settings)}."
+            assert len(settings) == len(self.drones), (
+                f"Expected {len(self.drones)} settings, got {len(settings)}."
+            )
             self.armed_drones = [
                 drone for (drone, arm) in zip(self.drones, settings) if arm
             ]
@@ -448,9 +441,9 @@ class Aviary(bullet_client.BulletClient):
 
         """
         if isinstance(flight_modes, list):
-            assert len(flight_modes) == len(
-                self.drones
-            ), f"Expected {len(self.drones)} flight_modes, got {len(flight_modes)}."
+            assert len(flight_modes) == len(self.drones), (
+                f"Expected {len(self.drones)} flight_modes, got {len(flight_modes)}."
+            )
             for drone, mode in zip(self.drones, flight_modes):
                 drone.set_mode(mode)
         else:

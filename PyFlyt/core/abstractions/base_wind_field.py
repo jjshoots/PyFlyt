@@ -57,13 +57,15 @@ class WindFieldClass(ABC):
     @staticmethod
     def _check_wind_field_validity(wind_field):
         test_velocity = wind_field(0.0, np.array([[0.0, 0.0, 1.0]] * 5))
-        assert isinstance(
-            test_velocity, np.ndarray
-        ), f"Returned wind velocity must be a np.ndarray, got {type(test_velocity)}."
-        assert np.issubdtype(
-            test_velocity.dtype, np.floating
-        ), f"Returned wind velocity must be type float, got {test_velocity.dtype}."
+        assert isinstance(test_velocity, np.ndarray), (
+            f"Returned wind velocity must be a np.ndarray, got {type(test_velocity)}."
+        )
+        assert np.issubdtype(test_velocity.dtype, np.floating), (
+            f"Returned wind velocity must be type float, got {test_velocity.dtype}."
+        )
         assert test_velocity.shape == (
             5,
             3,
-        ), f"Returned wind velocity must be array of shape (n, 3), got (n+({test_velocity.shape[0] - 5}), {test_velocity.shape[1:]})."
+        ), (
+            f"Returned wind velocity must be array of shape (n, 3), got (n+({test_velocity.shape[0] - 5}), {test_velocity.shape[1:]})."
+        )

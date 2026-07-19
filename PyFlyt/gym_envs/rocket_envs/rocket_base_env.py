@@ -266,7 +266,7 @@ class RocketBaseEnv(gymnasium.Env):
         return aux
 
     def compute_attitude(self):
-        """state.
+        """State.
 
         This returns the base attitude for the drone.
         - ang_vel (vector of 3 values)

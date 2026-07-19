@@ -78,9 +78,9 @@ class Motors:
         assert torque_coef.shape == (self.num_motors,)
         assert thrust_unit.shape == (self.num_motors, 3)
         assert noise_ratio.shape == (self.num_motors,)
-        assert all(
-            tau >= 0.0 / physics_period
-        ), f"Setting `tau = 1 / physics_period` is equivalent to 0, 0 is not a valid option, got {tau}."
+        assert all(tau >= 0.0 / physics_period), (
+            f"Setting `tau = 1 / physics_period` is equivalent to 0, 0 is not a valid option, got {tau}."
+        )
 
         # motor constants
         self.tau = tau
@@ -117,9 +117,9 @@ class Motors:
             rotation (np.ndarray): (num_motors, 3, 3) rotation matrices to rotate each booster's thrust axis around, this is readily obtained from the `gimbals` component.
 
         """
-        assert np.all(pwm >= -1.0) and np.all(
-            pwm <= 1.0
-        ), f"`{pwm=} has values out of bounds of -1.0 and 1.0.`"
+        assert np.all(pwm >= -1.0) and np.all(pwm <= 1.0), (
+            f"`{pwm=} has values out of bounds of -1.0 and 1.0.`"
+        )
         if rotation is not None:
             assert rotation.shape == (
                 self.num_motors,

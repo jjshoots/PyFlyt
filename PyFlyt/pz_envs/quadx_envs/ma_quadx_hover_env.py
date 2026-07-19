@@ -99,7 +99,7 @@ class MAQuadXHoverEnv(MAQuadXBaseEnv):
     def reset(
         self, seed=None, options=dict()
     ) -> tuple[dict[str, np.ndarray], dict[str, Any]]:
-        """reset.
+        """Reset.
 
         Args:
             seed: seed to pass to the base environment.

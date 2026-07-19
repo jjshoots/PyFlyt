@@ -219,7 +219,7 @@ class MAFixedwingDogfightEnv(MAFixedwingBaseEnv):
     def reset(
         self, seed: None | int = None, options: None | dict[str, Any] = dict()
     ) -> tuple[dict[str, Any], dict[str, Any]]:
-        """reset.
+        """Reset.
 
         Args:
             seed (None | int): seed
@@ -335,15 +335,15 @@ class MAFixedwingDogfightEnv(MAFixedwingBaseEnv):
     def update_states(self) -> None:
         """Updates all states and rewards after the aviary has stepped.
 
-        Args:
-
         Returns:
             None:
         """
         self._compute_observation()
         self._compute_term_trunc_rew_info()
 
-    def _compute_combat_state(self) -> tuple[
+    def _compute_combat_state(
+        self,
+    ) -> tuple[
         np.ndarray,
         np.ndarray,
         np.ndarray,
@@ -355,8 +355,6 @@ class MAFixedwingDogfightEnv(MAFixedwingBaseEnv):
         np.ndarray,
     ]:
         """compute_combat_state.
-
-        Args:
 
         Returns:
             tuple[
@@ -552,8 +550,6 @@ class MAFixedwingDogfightEnv(MAFixedwingBaseEnv):
     def _compute_engagement_rewards(self) -> np.ndarray:
         """_compute_engagement_rewards.
 
-        Args:
-
         Returns:
             np.ndarray: [n, ] array of rewards for engagement.
 
@@ -625,8 +621,6 @@ class MAFixedwingDogfightEnv(MAFixedwingBaseEnv):
     def _compute_boundary_rewards(self) -> np.ndarray:
         """_compute_boundary_rewards.
 
-        Args:
-
         Returns:
             None:
         """
@@ -654,8 +648,6 @@ class MAFixedwingDogfightEnv(MAFixedwingBaseEnv):
 
     def _compute_term_trunc_rew_info(self) -> None:
         """_compute_term_trunc_rew_info.
-
-        Args:
 
         Returns:
             None:
@@ -771,14 +763,16 @@ class MAFixedwingDogfightEnv(MAFixedwingBaseEnv):
             info,
         )
 
-    def step(self, actions: dict[str, np.ndarray]) -> tuple[
+    def step(
+        self, actions: dict[str, np.ndarray]
+    ) -> tuple[
         dict[str, Any],
         dict[str, float],
         dict[str, bool],
         dict[str, bool],
         dict[str, dict[str, Any]],
     ]:
-        """step.
+        """Step.
 
         Args:
             actions (dict[str, np.ndarray]): actions

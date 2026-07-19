@@ -60,12 +60,12 @@ class LiftingSurfaces:
 
         """
         assert len(cmd.shape) == 1, f"`{cmd=}` must be 1D array."
-        assert cmd.shape[0] == len(
-            self.surfaces
-        ), f"`{cmd=}` must have same number of elements as surfaces ({len(self.surfaces)})."
-        assert np.all(cmd >= -1.0) and np.all(
-            cmd <= 1.0
-        ), f"`{cmd=} has values out of bounds of -1.0 and 1.0.`"
+        assert cmd.shape[0] == len(self.surfaces), (
+            f"`{cmd=}` must have same number of elements as surfaces ({len(self.surfaces)})."
+        )
+        assert np.all(cmd >= -1.0) and np.all(cmd <= 1.0), (
+            f"`{cmd=} has values out of bounds of -1.0 and 1.0.`"
+        )
 
         for surface, actuation in zip(self.surfaces, cmd):
             surface.physics_update(actuation)
@@ -192,9 +192,9 @@ class LiftingSurface:
         # some checks for the lifting and norm vectors
         assert lifting_unit.shape == (3,)
         assert forward_unit.shape == (3,)
-        assert (
-            tau >= 0.0 / physics_period
-        ), f"Setting `tau = 1 / physics_period` is equivalent to 0, 0 is not a valid option, got {tau}."
+        assert tau >= 0.0 / physics_period, (
+            f"Setting `tau = 1 / physics_period` is equivalent to 0, 0 is not a valid option, got {tau}."
+        )
         if np.linalg.norm(lifting_unit) != 1.0:
             warnings.warn(f"Norm of `{lifting_unit=}` is not 1.0, normalizing...")
             lifting_unit /= np.linalg.norm(lifting_unit)

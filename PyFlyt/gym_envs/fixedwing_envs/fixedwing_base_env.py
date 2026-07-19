@@ -106,7 +106,7 @@ class FixedwingBaseEnv(gymnasium.Env):
     def reset(
         self, *, seed: None | int = None, options: None | dict[str, Any] = dict()
     ) -> tuple[Any, dict]:
-        """reset.
+        """Reset.
 
         Args:
             seed: seed to pass to the base environment.
@@ -197,7 +197,7 @@ class FixedwingBaseEnv(gymnasium.Env):
     def compute_attitude(
         self,
     ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-        """state.
+        """State.
 
         This returns the base attitude for the drone.
         - ang_vel (vector of 3 values)

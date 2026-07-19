@@ -36,20 +36,22 @@ Breaking changes from 1.0 are **explicitly acceptable**. There is no compatibili
 
 Everything declarative, nothing by convention or readme-instruction.
 
-- [ ] `uv.lock` committed; dev deps moved to PEP-735 `[dependency-groups]`; workflow is
+- [x] `uv.lock` committed; dev deps moved to PEP-735 `[dependency-groups]`; workflow is
       `uv sync` / `uv run pytest`.
-- [ ] `requires-python = ">=3.10"`; CI matrix 3.10–3.13 via `astral-sh/setup-uv`.
-- [ ] Drop the `numpy < 2.0.0` pin (pybullet ≥ 3.2.6 works with numpy 2 — verify in CI).
-- [ ] pybullet build wrinkle: no manylinux wheels; its sdist build detects numpy at build
+- [x] `requires-python = ">=3.10"`; CI matrix 3.10–3.13 via `astral-sh/setup-uv`.
+- [x] Drop the `numpy < 2.0.0` pin — locked to numpy 2.4.6; local test suite green.
+- [x] pybullet build wrinkle: no manylinux wheels; its sdist build detects numpy at build
       time, and uv's build isolation would hide numpy → silent loss of the fast numpy
-      camera path. Fix: `[tool.uv] no-build-isolation-package = ["pybullet"]` and ensure
-      numpy is present first. This **replaces** the readme's "install numpy and wheel
-      first" hack — delete that from the readme.
-- [ ] Replace black/isort/flake8/pyupgrade/pydocstyle with **ruff** (lint + format,
-      `pydocstyle` google convention via `[tool.ruff.lint.pydocstyle]`). Keep pyright and
-      codespell. Update `.pre-commit-config.yaml` and `pre-commit.yml` accordingly.
-- [ ] CI: `linux-test.yml` uses uv end-to-end; add `uv build` sanity to `build-publish.yml`.
-- [ ] `pydantic >= 2.10, < 3` added as a **core** dependency.
+      camera path. Solved with `[tool.uv.extra-build-dependencies] pybullet = ["numpy"]`
+      (cleaner than disabling isolation, but **experimental in uv 0.8.x** — revisit if uv
+      changes the API). Verified locally: `pybullet.isNumpyEnabled() == 1`. Readme's
+      "install numpy and wheel first" hack replaced with uv instructions.
+- [x] Replace black/isort/flake8/pyupgrade/pydocstyle with **ruff** (lint + format,
+      google-convention pydocstyle). Kept pyright and codespell. Whole repo reformatted;
+      version bumped to `2.0.0.dev0`.
+- [x] CI: `linux-test.yml` uses uv end-to-end; `build-publish.yml` builds with `uv build`;
+      workflows also trigger on the `v2` branch.
+- [x] `pydantic >= 2.10, < 3` added as a **core** dependency (locked: 2.13.4).
 
 ## 3. Part B — Config instance pattern
 
