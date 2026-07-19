@@ -32,7 +32,7 @@ import numpy as np
 from PyFlyt.base import ClassConfig, ClassInstance
 
 if TYPE_CHECKING:
-    from pybullet_utils import bullet_client
+    pass
 
 
 class DroneContext(NamedTuple):
@@ -42,13 +42,15 @@ class DroneContext(NamedTuple):
     config's hash.
 
     Attributes:
-        p (bullet_client.BulletClient): PyBullet physics client.
+        p (Any): the PyBullet physics client, or an object delegating to one
+            (the 2.0 ``Aviary``) that additionally exposes ``wind_field`` and
+            ``elapsed_time``.
         uav_id (int): PyBullet body ID of the drone the component belongs to.
         physics_period (float): seconds per physics step.
         np_random (np.random.Generator): the simulation's random generator.
     """
 
-    p: bullet_client.BulletClient
+    p: Any
     uav_id: int
     physics_period: float
     np_random: np.random.Generator

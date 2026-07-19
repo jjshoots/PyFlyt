@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import os
 from abc import abstractmethod
-from typing import TYPE_CHECKING, NamedTuple
+from typing import Any, NamedTuple
 
 import numpy as np
 
@@ -25,9 +25,6 @@ from PyFlyt.core.components.base import ComponentInstance, DroneContext
 from PyFlyt.core.vehicles.camera import CameraConfig
 from PyFlyt.core.vehicles.controllers.base import ControlClass
 
-if TYPE_CHECKING:
-    from pybullet_utils import bullet_client
-
 
 class AviaryContext(NamedTuple):
     """Runtime handles the aviary provides when instantiating a drone.
@@ -35,12 +32,13 @@ class AviaryContext(NamedTuple):
     Runtime-only state — never serialized, never part of a config's hash.
 
     Attributes:
-        p (bullet_client.BulletClient): PyBullet physics client.
+        p (Any): the PyBullet physics client, or an object delegating to one
+            (the 2.0 ``Aviary``).
         physics_hz (int): physics looprate of the simulation.
         np_random (np.random.Generator): the simulation's random generator.
     """
 
-    p: bullet_client.BulletClient
+    p: Any
     physics_hz: int
     np_random: np.random.Generator
 
