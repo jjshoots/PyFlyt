@@ -16,16 +16,19 @@ from __future__ import annotations
 import math
 from typing import Annotated
 
-from pydantic import (
-    AfterValidator,
-    NonNegativeFloat,
-    NonNegativeInt,
-    PositiveFloat,
-    PositiveInt,
-    StrictBool,
-    StrictInt,
-    StrictStr,
-)
+from annotated_types import Ge, Gt
+from pydantic import AfterValidator, Strict
+
+# defined locally (identically to pydantic's own aliases) rather than
+# re-exported: pyright cannot follow pydantic's lazily-exported aliases
+# across a re-export chain, but resolves locally-defined ones fine.
+PositiveFloat = Annotated[float, Gt(0)]
+NonNegativeFloat = Annotated[float, Ge(0)]
+PositiveInt = Annotated[int, Gt(0)]
+NonNegativeInt = Annotated[int, Ge(0)]
+StrictStr = Annotated[str, Strict()]
+StrictInt = Annotated[int, Strict()]
+StrictBool = Annotated[bool, Strict()]
 
 Vec2 = tuple[float, float]
 Vec3 = tuple[float, float, float]

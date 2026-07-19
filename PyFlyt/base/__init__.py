@@ -1,15 +1,5 @@
 """The config instance pattern kernel underpinning PyFlyt 2.0."""
 
-from pydantic import (
-    NonNegativeFloat,
-    NonNegativeInt,
-    PositiveFloat,
-    PositiveInt,
-    StrictBool,
-    StrictInt,
-    StrictStr,
-)
-
 from PyFlyt.base.auto_variant import (
     AnyVariant,
     ConfigRegistrationError,
@@ -20,6 +10,13 @@ from PyFlyt.base.auto_variant import (
 from PyFlyt.base.config import ClassConfig, ClassInstance
 from PyFlyt.base.hashing import hash_basemodel
 from PyFlyt.base.types import (
+    NonNegativeFloat,
+    NonNegativeInt,
+    PositiveFloat,
+    PositiveInt,
+    StrictBool,
+    StrictInt,
+    StrictStr,
     UnitVec3,
     Vec2,
     Vec3,
