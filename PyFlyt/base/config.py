@@ -138,6 +138,24 @@ class ClassConfig(BaseModel):
         """
         return hash_basemodel(self)
 
+    def model_copy(self, *, update=None, deep: bool = False):
+        """Copies the config, invalidating any cached content hash.
+
+        ``cached_property`` values live in ``__dict__`` and would otherwise be
+        carried into the copy, so a ``model_copy(update=...)`` mutation would
+        report the *original*'s hash. The copy recomputes lazily.
+
+        Args:
+            update (None | dict): field values to change on the copy.
+            deep (bool): whether to deep-copy.
+
+        Returns:
+            ClassConfig: the copied config.
+        """
+        copied = super().model_copy(update=update, deep=deep)
+        copied.__dict__.pop("hash", None)
+        return copied
+
 
 class ClassInstance(ABC):
     """A live object constructed from a :class:`ClassConfig`."""

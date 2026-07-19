@@ -298,6 +298,11 @@ class Multirotor(DroneInstance):
         if mode in self.registered_controllers:
             setpoint = self.instanced_controllers[mode].step(self.state, setpoint)
             mode = self.registered_base_modes[mode]
+            expected = (len(self.config.rotors),) if mode == -1 else (4,)
+            assert setpoint.shape == expected, (
+                f"custom controller outputting wrong shape, expected {expected} "
+                f"but got {setpoint.shape}."
+            )
 
         # mode -1 means raw pwm commands, no mixing, no saturation handling
         if mode == -1:
