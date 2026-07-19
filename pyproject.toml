@@ -4,29 +4,42 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "PyFlyt"
-version = "0.30.0"
+version = "2.0.0.dev0"
 authors = [
   { name="Jet", email="taijunjet@hotmail.com" },
 ]
 description = "UAV Flight Simulator Gymnasium Environments for Reinforcement Learning Research."
 readme = "readme.md"
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 classifiers = [
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
 ]
-dependencies = ["numba", "numpy < 2.0.0", "scipy", "gymnasium", "pettingzoo", "pybullet", "pyyaml"]
+dependencies = [
+    "numba",
+    "numpy",
+    "scipy",
+    "gymnasium",
+    "pettingzoo",
+    "pybullet",
+    "pydantic >= 2.10, < 3",
+    "pyyaml",
+]
 keywords = ["Reinforcement Learning", "UAVs", "drones", "Quadcopter", "AI", "RL", "Gymnasium"]
 license = { file="./LICENSE.txt" }
 
-[project.optional-dependencies]
+[dependency-groups]
 dev = [
   "pytest",
   "pytest-cov",
-  "codecov",
   "pre-commit",
   "matplotlib",
+  "ruff",
 ]
 
 [tool.setuptools]
@@ -46,8 +59,34 @@ Documentation = "https://jjshoots.github.io/PyFlyt/documentation.html"
 "Bug Report" = "https://github.com/jjshoots/PyFlyt/issues"
 
 #######################################################################################
+# uv
+#######################################################################################
+# pybullet ships no manylinux wheels and its sdist build detects numpy at build time to
+# enable the fast numpy camera path; inject numpy into its isolated build environment.
+[tool.uv.extra-build-dependencies]
+pybullet = ["numpy"]
+
+#######################################################################################
 # linters
 #######################################################################################
 [tool.pyright]
 reportMissingImports = "none"
 include = ["PyFlyt", "tests"]
+
+[tool.ruff]
+extend-exclude = ["docs", "docs_source"]
+
+[tool.ruff.lint]
+# E/F: pyflake8+pycodestyle, I: isort, UP: pyupgrade, D: pydocstyle, C90: mccabe
+select = ["E", "F", "I", "UP", "D", "C90"]
+# the old flake8 config allowed lines up to 456 chars; ruff-format handles wrapping
+ignore = ["E501"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 30
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"**/__init__.py" = ["F401"]

@@ -14,12 +14,28 @@ We are also actively looking for users and developers, if this sounds like you, 
 
 ## Installation
 
+Using [uv](https://docs.astral.sh/uv/) (recommended):
+
+```sh
+uv add pyflyt
+```
+
+Or using pip:
+
 ```sh
 pip3 install wheel numpy
 pip3 install pyflyt
 ```
 
-> `numpy` and `wheel` must be installed prior to `pyflyt` such that `pybullet` is built with `numpy` support.
+> With pip, `numpy` and `wheel` must be installed prior to `pyflyt` such that `pybullet` is built with `numpy` support; uv handles this automatically.
+
+For development:
+
+```sh
+git clone https://github.com/jjshoots/PyFlyt && cd PyFlyt
+uv sync
+uv run pytest tests
+```
 
 ## Usage
 
@@ -31,7 +47,7 @@ Usage is similar to any other Gymnasium and PettingZoo environment:
 import gymnasium
 import PyFlyt.gym_envs # noqa
 
-env = gymnasium.make("PyFlyt/QuadX-Hover-v2", render_mode="human")
+env = gymnasium.make("PyFlyt/QuadX-Hover-v4", render_mode="human")
 obs = env.reset()
 
 termination = False
