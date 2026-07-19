@@ -13,6 +13,13 @@ surfaces, boosters, ...). Components follow the config instance pattern:
 
 Instances are constructed with a :class:`DroneContext` carrying the runtime
 handles (physics client, body id, ...) that must never appear in a config.
+
+Most components are *appliers*: their ``physics_update`` pushes forces into
+the simulation. A few are *modulators*: they produce values consumed by other
+components instead (e.g. ``Gimbals`` computes rotation matrices that the
+owning drone feeds into ``Boosters.physics_update``). Modulators participate
+in the reset/state protocol like any component, but their ``physics_update``
+raises — the drone's ``update_physics`` wires their output explicitly.
 """
 
 from __future__ import annotations

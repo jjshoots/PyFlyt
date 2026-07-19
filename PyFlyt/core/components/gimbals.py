@@ -159,13 +159,20 @@ class Gimbals(ComponentInstance):
         )
 
     def physics_update(self) -> None:
-        """Not used for gimbals; call :meth:`compute_rotation` instead.
+        """Gimbals are modulators and apply no forces themselves.
+
+        A gimbal's output is the rotation matrices from
+        :meth:`compute_rotation`, which the owning drone feeds into the
+        consuming component's ``physics_update`` (e.g. boosters or motors).
 
         Raises:
-            NameError: always, mirroring PyFlyt 1.0 behavior.
+            NotImplementedError: always; call :meth:`compute_rotation` and
+                pass its result to the consuming component instead.
         """
-        raise NameError(
-            "`state_update` does not need to be called for gimbals, call `compute_rotation` instead."
+        raise NotImplementedError(
+            "Gimbals is a modulator: it applies no forces. Call "
+            "`compute_rotation` and pass the result to the consuming "
+            "component's `physics_update` (e.g. Boosters or Motors)."
         )
 
     def compute_rotation(self, gimbal_command: np.ndarray) -> np.ndarray:
