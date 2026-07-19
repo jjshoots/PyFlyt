@@ -117,3 +117,10 @@ QUADX_CF2X: MultirotorConfig = MultirotorConfig(
     rotational_drag_coef=1.0e-4,
 )
 """The CrazyFlie 2.x in the quad-X configuration — 2.0 twin of 1.0's ``quadx``."""
+
+# one import point for every bundled preset
+from PyFlyt.core.vehicles.fixedwing import ACROWING as ACROWING  # noqa: E402
+from PyFlyt.core.vehicles.fixedwing import (  # noqa: E402
+    FIXEDWING_DEFAULT as FIXEDWING_DEFAULT,
+)
+from PyFlyt.core.vehicles.rocket import ROCKET_DEFAULT as ROCKET_DEFAULT  # noqa: E402

@@ -148,3 +148,61 @@ def test_wind_field_config() -> None:
 
     calm.disconnect()
     windy.disconnect()
+
+
+def test_heterogeneous_fleet_matches_legacy() -> None:
+    """A mixed quadx/fixedwing/rocket fleet reproduces 1.0 bit-for-bit."""
+    from PyFlyt.core.vehicles.presets import FIXEDWING_DEFAULT, ROCKET_DEFAULT
+
+    start_pos = np.array([[0.0, 0.0, 1.0], [15.0, 0.0, 5.0], [-15.0, 0.0, 1.0]])
+    old = LegacyAviary(
+        start_pos=start_pos,
+        start_orn=np.zeros((3, 3)),
+        drone_type=["quadx", "fixedwing", "rocket"],
+        render=False,
+        np_random=np.random.default_rng(SEED),
+    )
+    new = AviaryConfig(
+        drones=[
+            QUADX_CF2X,
+            FIXEDWING_DEFAULT.with_pose((15.0, 0.0, 5.0)),
+            ROCKET_DEFAULT.with_pose((-15.0, 0.0, 1.0)),
+        ]
+    ).instantiate(np_random=np.random.default_rng(SEED))
+
+    old.set_mode([0, 0, 0])
+    new.set_mode([0, 0, 0])
+    setpoints = [
+        np.array([0.1, -0.1, 0.05, 0.5]),
+        np.array([0.05, -0.05, 0.02, 0.6]),
+        np.array([0.1, -0.1, 0.0, 1.0, 0.6, 0.1, -0.1]),
+    ]
+    for i, sp in enumerate(setpoints):
+        old.set_setpoint(i, sp.copy())
+        new.set_setpoint(i, sp.copy())
+
+    for _ in range(60):
+        old.step()
+        new.step()
+        for i in range(3):
+            np.testing.assert_array_equal(old.state(i), new.state(i))
+            np.testing.assert_array_equal(old.aux_state(i), new.aux_state(i))
+
+    old.disconnect()
+    new.disconnect()
+
+
+def test_fleet_config_serializes_polymorphically() -> None:
+    """A mixed-fleet config round-trips through JSON with variants intact."""
+    from PyFlyt.core.vehicles.fixedwing import FixedwingConfig
+    from PyFlyt.core.vehicles.multirotor import MultirotorConfig
+    from PyFlyt.core.vehicles.presets import FIXEDWING_DEFAULT, ROCKET_DEFAULT
+    from PyFlyt.core.vehicles.rocket import RocketConfig
+
+    config = AviaryConfig(drones=[QUADX_CF2X, FIXEDWING_DEFAULT, ROCKET_DEFAULT])
+    restored = AviaryConfig.model_validate_json(config.model_dump_json())
+    assert restored == config
+    assert isinstance(restored.drones[0], MultirotorConfig)
+    assert isinstance(restored.drones[1], FixedwingConfig)
+    assert isinstance(restored.drones[2], RocketConfig)
+    assert restored.hash == config.hash

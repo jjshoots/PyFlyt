@@ -161,8 +161,19 @@ env = Aviary(drones=[QUADX_CF2X.with_pose(pos=(0, 0, 1)), FixedwingConfig(...)])
       waypoint changes. GeometryMixer sign-matches the hand-written motor_map on cf2x.
       Deliberate deviation: z-loop PIDs reset on mode change (1.0 carried a stale
       z-integrator across `set_mode` — latent bug, not preserved).
-- [ ] Port `Fixedwing`, `Rocket`; delete per-vehicle YAML.
-- [ ] `AviaryConfig` / composition-based `Aviary`.
+- [x] Port `Fixedwing` (+ free `ACROWING` preset — same schema) and `Rocket`; both
+      verified bit-exact vs 1.0 over 120–160-step trajectories with noise active
+      (fixedwing: modes −1/0 + mid-flight setpoint change; rocket: ignition
+      transitions, throttle sweeps, both gimbal axes). Notable: fixedwing's
+      `starting_velocity` becomes config; rocket's custom-controller output drives
+      the 8-elem actuator `cmd` directly (1.0 semantics preserved, documented).
+      YAML files stay until `core/drones` + `core/abstractions` die with the env
+      migration — legacy classes still read them.
+- [x] `AviaryConfig` / composition-based `Aviary` (`core/simulation.py`): one hashable
+      config describes the whole simulation; `Aviary` owns `.client` (delegation as
+      the migration escape hatch); verified bit-exact vs the 1.0 Aviary, including a
+      **heterogeneous quadx+fixedwing+rocket fleet** and polymorphic JSON round-trip
+      of the full tree. `WindFieldConfig` family added (`core/wind/`).
 - [ ] `Randomizer`: base config + per-field distributions → sampled configs per reset.
 - [ ] Custom-UAV example + test rewritten on the new pattern (`rocket_brick`).
 
@@ -182,6 +193,13 @@ Ordered by impact ÷ effort.
   - [ ] Rotor drag / blade flapping (Faessler et al. linear rotor-drag model)
   - [ ] Battery voltage sag
   - [ ] (First-order motor dynamics: already exists, keep)
+  - [ ] **Fix the 1.0 motor-noise bug** (deliberately preserved during the
+        equivalence-locked ports): `np_random.normal(*throttle.shape)` passes the
+        motor count as the *mean* — a single biased scalar shared across motors,
+        not per-motor zero-mean noise. Fix to
+        `np_random.normal(size=throttle.shape)` once envs are on 2.0 and
+        bit-equivalence with 1.0 is no longer the gate. Same bug exists for
+        booster noise — audit all `normal(*x.shape)` call sites.
 
 ### Tier 2 — one new physics primitive each (all three in scope per D1)
 

@@ -5,6 +5,7 @@ registers them in their family registries. It is auto-imported by the variant
 machinery on a registry miss.
 """
 
+from PyFlyt.core.vehicles.fixedwing import FixedwingConfig as FixedwingConfig
 from PyFlyt.core.vehicles.multirotor import (
     GeometryMixerConfig as GeometryMixerConfig,
 )
@@ -14,3 +15,4 @@ from PyFlyt.core.vehicles.multirotor import (
 from PyFlyt.core.vehicles.multirotor import (
     SignMixerConfig as SignMixerConfig,
 )
+from PyFlyt.core.vehicles.rocket import RocketConfig as RocketConfig

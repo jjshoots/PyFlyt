@@ -2,6 +2,7 @@
 
 from PyFlyt.core.vehicles.base import AviaryContext, DroneConfig, DroneInstance
 from PyFlyt.core.vehicles.camera import CameraConfig
+from PyFlyt.core.vehicles.fixedwing import Fixedwing, FixedwingConfig
 from PyFlyt.core.vehicles.multirotor import (
     GeometryMixerConfig,
     Mixer,
@@ -10,3 +11,10 @@ from PyFlyt.core.vehicles.multirotor import (
     MultirotorConfig,
     SignMixerConfig,
 )
+from PyFlyt.core.vehicles.presets import (
+    ACROWING,
+    FIXEDWING_DEFAULT,
+    QUADX_CF2X,
+    ROCKET_DEFAULT,
+)
+from PyFlyt.core.vehicles.rocket import Rocket, RocketConfig
