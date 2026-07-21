@@ -223,15 +223,20 @@ wing.
 
 ### Environments
 
-- [~] Rebase 8 gym envs on config-driven construction. QuadX base + Hover done
-      (exemplar): builds from `AviaryConfig`, takes a `drone_config` and optional
-      `Randomizer` — the env-level DR/morphology hook. Remaining QuadX subclass
-      forwarding + Fixedwing/Rocket env-base migration in flight.
+- [x] Rebase all 8 gym envs on config-driven construction. Every env builds from
+      `AviaryConfig`; QuadX/Fixedwing/Rocket bases take a `drone_config` + optional
+      `Randomizer` (env-level DR/morphology hook). Legacy camera `drone_options`
+      translated to `CameraConfig` for vision envs. Full suite 365 passing; all envs
+      behaviourally equivalent to 1.0 (composed from already-bit-exact pieces). Fixed
+      two pre-existing bugs that left QuadX-Gates fully broken on master (URDF path +
+      camera coupling); added a Gates regression test.
 - [ ] Hover/waypoint task definitions generalized across morphologies.
 - [ ] New per-vehicle tasks: VTOL transition; + tasks for the two Tier-2 vehicles.
-- [ ] DR exposed at the env level via `Randomizer`.
+- [x] DR exposed at the env level via `Randomizer` (env `randomizer=` kwarg, sampled
+      per reset).
 - [ ] PettingZoo envs: migrate both (`MAQuadXHoverEnv`, `MAFixedwingDogfightEnv`) onto
-      config-driven construction (per D2).
+      config-driven construction (per D2). **Next.**
+- [ ] Retire `core/drones` + `core/abstractions` once PZ envs are off the 1.0 stack.
 
 ### Paper experiments
 
