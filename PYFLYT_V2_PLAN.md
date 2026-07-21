@@ -174,8 +174,13 @@ env = Aviary(drones=[QUADX_CF2X.with_pose(pos=(0, 0, 1)), FixedwingConfig(...)])
       the migration escape hatch); verified bit-exact vs the 1.0 Aviary, including a
       **heterogeneous quadx+fixedwing+rocket fleet** and polymorphic JSON round-trip
       of the full tree. `WindFieldConfig` family added (`core/wind/`).
-- [ ] `Randomizer`: base config + per-field distributions → sampled configs per reset.
-- [ ] Custom-UAV example + test rewritten on the new pattern (`rocket_brick`).
+- [x] `Randomizer` (`base/randomize.py`): base config + dotted-path (`*` wildcard)
+      distribution rules → sampled configs; distributions are a variant family
+      (serializable, hashed). DR proven complete-by-construction: a sampled config's
+      live drone carries the sampled physics. Unmatched paths raise at construction.
+      32 tests.
+- [~] Custom-UAV example + test rewritten on the new pattern (`rocket_brick`) — in
+      flight; proves a user defines a new vehicle with zero central registration.
 
 ## 4. Part C — Vehicles, physics, environments
 
@@ -218,7 +223,10 @@ wing.
 
 ### Environments
 
-- [ ] Rebase 8 gym envs on config-driven construction (env takes `AnyDroneConfig`).
+- [~] Rebase 8 gym envs on config-driven construction. QuadX base + Hover done
+      (exemplar): builds from `AviaryConfig`, takes a `drone_config` and optional
+      `Randomizer` — the env-level DR/morphology hook. Remaining QuadX subclass
+      forwarding + Fixedwing/Rocket env-base migration in flight.
 - [ ] Hover/waypoint task definitions generalized across morphologies.
 - [ ] New per-vehicle tasks: VTOL transition; + tasks for the two Tier-2 vehicles.
 - [ ] DR exposed at the env level via `Randomizer`.
