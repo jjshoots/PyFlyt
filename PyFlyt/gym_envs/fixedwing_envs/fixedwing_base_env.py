@@ -9,8 +9,11 @@ import numpy as np
 import pybullet as p
 from gymnasium import spaces
 
-from PyFlyt.core.aviary import Aviary
+from PyFlyt.base import Randomizer
+from PyFlyt.core.simulation import AviaryConfig
 from PyFlyt.core.utils.compile_helpers import check_numpy
+from PyFlyt.core.vehicles import CameraConfig, FixedwingConfig
+from PyFlyt.core.vehicles.presets import FIXEDWING_DEFAULT
 
 
 class FixedwingBaseEnv(gymnasium.Env):
@@ -29,6 +32,8 @@ class FixedwingBaseEnv(gymnasium.Env):
         agent_hz: int = 30,
         render_mode: None | Literal["human", "rgb_array"] = None,
         render_resolution: tuple[int, int] = (480, 480),
+        drone_config: FixedwingConfig = FIXEDWING_DEFAULT,
+        randomizer: None | Randomizer[FixedwingConfig] = None,
     ):
         """__init__.
 
@@ -42,6 +47,10 @@ class FixedwingBaseEnv(gymnasium.Env):
             agent_hz (int): agent_hz
             render_mode (None | Literal["human", "rgb_array"]): render_mode
             render_resolution (tuple[int, int]): render_resolution
+            drone_config (FixedwingConfig): the vehicle config to fly; defaults
+                to the standard plane (`FIXEDWING_DEFAULT`).
+            randomizer (None | Randomizer[FixedwingConfig]): optional domain
+                randomizer; when set, a fresh vehicle is sampled every reset.
 
         """
         if 120 % agent_hz != 0:
@@ -103,6 +112,9 @@ class FixedwingBaseEnv(gymnasium.Env):
         elif angle_representation == "quaternion":
             self.angle_representation = 1
 
+        self.drone_config = drone_config
+        self.randomizer = randomizer
+
     def reset(
         self, *, seed: None | int = None, options: None | dict[str, Any] = dict()
     ) -> tuple[Any, dict]:
@@ -127,7 +139,14 @@ class FixedwingBaseEnv(gymnasium.Env):
         options: None | dict[str, Any] = dict(),
         drone_options: None | dict[str, Any] = dict(),
     ) -> None:
-        """The first half of the reset function."""
+        """The first half of the reset function.
+
+        Args:
+            seed (None | int): seed
+            options (None | dict[str, Any]): options
+            drone_options (None | dict[str, Any]): retained for API
+                compatibility; the vehicle is now described by `drone_config`.
+        """
         super().reset(seed=seed)
 
         # if we already have an env, disconnect from it
@@ -145,27 +164,28 @@ class FixedwingBaseEnv(gymnasium.Env):
         self.info["collision"] = False
         self.info["env_complete"] = False
 
-        # need to handle Nones
-        if options is None:
-            options = dict()
-        if drone_options is None:
-            drone_options = dict()
-
-        # camera handling
-        drone_options["use_camera"] = drone_options.get("use_camera", False) or bool(
-            self.render_mode
+        # sample a fresh vehicle if domain-randomizing, else use the fixed one
+        drone_config = (
+            self.randomizer.sample(self.np_random)
+            if self.randomizer is not None
+            else self.drone_config
         )
-        drone_options["camera_fps"] = int(120 / self.env_step_ratio)
 
-        # init env
-        self.env = Aviary(
-            start_pos=self.start_pos,
-            start_orn=self.start_orn,
-            drone_type="fixedwing",
+        # place the vehicle and attach a camera when rendering / capturing
+        drone_config = drone_config.with_pose(
+            start_pos=tuple(self.start_pos[0]),
+            start_orn_euler=tuple(self.start_orn[0]),
+        )
+        if self.render_mode is not None:
+            drone_config = drone_config.model_copy(
+                update={"camera": CameraConfig(fps=int(120 / self.env_step_ratio))}
+            )
+
+        # init env from the config tree
+        self.env = AviaryConfig(
+            drones=[drone_config],
             render=self.render_mode == "human",
-            drone_options=drone_options,
-            np_random=self.np_random,
-        )
+        ).instantiate(np_random=self.np_random)
 
         if self.render_mode == "human":
             self.camera_parameters = self.env.getDebugVisualizerCamera()

@@ -9,6 +9,9 @@ import numpy as np
 import pybullet as p
 from gymnasium.spaces import Box
 
+from PyFlyt.base import Randomizer
+from PyFlyt.core.vehicles import RocketConfig
+from PyFlyt.core.vehicles.presets import ROCKET_DEFAULT
 from PyFlyt.gym_envs.rocket_envs.rocket_base_env import RocketBaseEnv
 
 
@@ -40,6 +43,8 @@ class RocketLandingEnv(RocketBaseEnv):
         agent_hz: int = 40,
         render_mode: None | Literal["human", "rgb_array"] = None,
         render_resolution: tuple[int, int] = (480, 480),
+        drone_config: RocketConfig = ROCKET_DEFAULT,
+        randomizer: None | Randomizer[RocketConfig] = None,
     ):
         """__init__.
 
@@ -52,6 +57,10 @@ class RocketLandingEnv(RocketBaseEnv):
             agent_hz (int): looprate of the agent to environment interaction.
             render_mode (None | Literal["human", "rgb_array"]): render_mode
             render_resolution (tuple[int, int]): render_resolution.
+            drone_config (RocketConfig): the vehicle to fly; defaults to
+                `ROCKET_DEFAULT`.
+            randomizer (None | Randomizer[RocketConfig]): optional domain
+                randomizer sampled every reset.
 
         """
         super().__init__(
@@ -64,6 +73,8 @@ class RocketLandingEnv(RocketBaseEnv):
             agent_hz=agent_hz,
             render_mode=render_mode,
             render_resolution=render_resolution,
+            drone_config=drone_config,
+            randomizer=randomizer,
         )
 
         """GYMNASIUM STUFF"""

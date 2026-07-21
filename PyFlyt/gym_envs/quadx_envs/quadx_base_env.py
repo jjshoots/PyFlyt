@@ -173,10 +173,16 @@ class QuadXBaseEnv(gymnasium.Env):
         Args:
             seed (None | int): seed
             options (None | dict[str, Any]): options
-            drone_options (None | dict[str, Any]): retained for API
-                compatibility; the vehicle is now described by `drone_config`.
+            drone_options (None | dict[str, Any]): legacy camera options for
+                vision envs (`use_camera`, `use_gimbal`, `camera_resolution`,
+                `camera_angle_degrees`, `camera_FOV_degrees`,
+                `camera_position_offset`); translated into a `CameraConfig` on
+                the drone. The vehicle itself is described by `drone_config`.
         """
         super().reset(seed=seed)
+
+        if drone_options is None:
+            drone_options = dict()
 
         # if we already have an env, disconnect from it
         if hasattr(self, "env"):
@@ -200,14 +206,30 @@ class QuadXBaseEnv(gymnasium.Env):
             else self.drone_config
         )
 
-        # place the vehicle and attach a camera when rendering / capturing
+        # place the vehicle
         drone_config = drone_config.with_pose(
             start_pos=tuple(self.start_pos[0]),
             start_orn_euler=tuple(self.start_orn[0]),
         )
-        if self.render_mode is not None:
+
+        # attach a camera when a vision env requests one (via drone_options) or
+        # when rendering; translate the legacy camera drone_options into config
+        if bool(drone_options.get("use_camera", False)) or self.render_mode is not None:
+            camera_kwargs: dict[str, Any] = {"fps": int(120 / self.env_step_ratio)}
+            if "use_gimbal" in drone_options:
+                camera_kwargs["use_gimbal"] = drone_options["use_gimbal"]
+            if "camera_resolution" in drone_options:
+                camera_kwargs["resolution"] = tuple(drone_options["camera_resolution"])
+            if "camera_angle_degrees" in drone_options:
+                camera_kwargs["angle_degrees"] = drone_options["camera_angle_degrees"]
+            if "camera_FOV_degrees" in drone_options:
+                camera_kwargs["FOV_degrees"] = drone_options["camera_FOV_degrees"]
+            if "camera_position_offset" in drone_options:
+                camera_kwargs["position_offset"] = tuple(
+                    drone_options["camera_position_offset"]
+                )
             drone_config = drone_config.model_copy(
-                update={"camera": CameraConfig(fps=int(120 / self.env_step_ratio))}
+                update={"camera": CameraConfig(**camera_kwargs)}
             )
 
         # init env from the config tree

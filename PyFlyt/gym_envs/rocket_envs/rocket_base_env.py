@@ -9,8 +9,11 @@ import numpy as np
 import pybullet as p
 from gymnasium import spaces
 
-from PyFlyt.core.aviary import Aviary
+from PyFlyt.base import Randomizer
+from PyFlyt.core.simulation import AviaryConfig
 from PyFlyt.core.utils.compile_helpers import check_numpy
+from PyFlyt.core.vehicles import CameraConfig, RocketConfig
+from PyFlyt.core.vehicles.presets import ROCKET_DEFAULT
 
 
 class RocketBaseEnv(gymnasium.Env):
@@ -29,6 +32,8 @@ class RocketBaseEnv(gymnasium.Env):
         agent_hz: int = 30,
         render_mode: None | Literal["human", "rgb_array"] = None,
         render_resolution: tuple[int, int] = (480, 480),
+        drone_config: RocketConfig = ROCKET_DEFAULT,
+        randomizer: None | Randomizer[RocketConfig] = None,
     ):
         """__init__.
 
@@ -44,6 +49,10 @@ class RocketBaseEnv(gymnasium.Env):
             agent_hz (int): agent_hz
             render_mode (None | Literal["human", "rgb_array"]): render_mode
             render_resolution (tuple[int, int]): render_resolution
+            drone_config (RocketConfig): the vehicle config to fly; defaults to
+                the SpaceX-style booster (`ROCKET_DEFAULT`).
+            randomizer (None | Randomizer[RocketConfig]): optional domain
+                randomizer; when set, a fresh vehicle is sampled every reset.
 
         """
         if 120 % agent_hz != 0:
@@ -130,6 +139,9 @@ class RocketBaseEnv(gymnasium.Env):
         elif angle_representation == "quaternion":
             self.angle_representation = 1
 
+        self.drone_config = drone_config
+        self.randomizer = randomizer
+
     def reset(
         self, *, seed: None | int = None, options: None | dict[str, Any] = dict()
     ):
@@ -198,21 +210,35 @@ class RocketBaseEnv(gymnasium.Env):
             # random rotation + make kind of upright
             self.start_orn = self.np_random.uniform(-0.3, 0.3, size=(3,))[None, ...]
 
-        # camera handling
-        drone_options["use_camera"] = drone_options.get("use_camera", False) or bool(
-            self.render_mode
+        # sample a fresh vehicle if domain-randomizing, else use the fixed one
+        drone_config = (
+            self.randomizer.sample(self.np_random)
+            if self.randomizer is not None
+            else self.drone_config
         )
-        drone_options["camera_fps"] = int(120 / self.env_step_ratio)
 
-        # init env
-        self.env = Aviary(
-            start_pos=self.start_pos,
-            start_orn=self.start_orn,
-            drone_type="rocket",
-            render=self.render_mode == "human",
-            drone_options=drone_options,
-            np_random=self.np_random,
+        # the starting fuel ratio was historically set via `drone_options`;
+        # thread it onto the config to preserve that behaviour
+        if "starting_fuel_ratio" in drone_options:
+            drone_config = drone_config.model_copy(
+                update={"starting_fuel_ratio": drone_options["starting_fuel_ratio"]}
+            )
+
+        # place the vehicle and attach a camera when rendering / capturing
+        drone_config = drone_config.with_pose(
+            start_pos=tuple(self.start_pos[0]),
+            start_orn_euler=tuple(self.start_orn[0]),
         )
+        if self.render_mode is not None:
+            drone_config = drone_config.model_copy(
+                update={"camera": CameraConfig(fps=int(120 / self.env_step_ratio))}
+            )
+
+        # init env from the config tree
+        self.env = AviaryConfig(
+            drones=[drone_config],
+            render=self.render_mode == "human",
+        ).instantiate(np_random=self.np_random)
 
         # add the random velocities to our base
         start_ang_vel = np.array([0.0, 0.0, 0.0])

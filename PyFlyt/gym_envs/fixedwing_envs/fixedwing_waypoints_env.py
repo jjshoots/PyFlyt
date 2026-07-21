@@ -7,6 +7,9 @@ from typing import Any, Literal
 import numpy as np
 from gymnasium import spaces
 
+from PyFlyt.base import Randomizer
+from PyFlyt.core.vehicles import FixedwingConfig
+from PyFlyt.core.vehicles.presets import FIXEDWING_DEFAULT
 from PyFlyt.gym_envs.fixedwing_envs.fixedwing_base_env import FixedwingBaseEnv
 from PyFlyt.gym_envs.utils.waypoint_handler import WaypointHandler
 
@@ -43,6 +46,8 @@ class FixedwingWaypointsEnv(FixedwingBaseEnv):
         agent_hz: int = 30,
         render_mode: None | Literal["human", "rgb_array"] = None,
         render_resolution: tuple[int, int] = (480, 480),
+        drone_config: FixedwingConfig = FIXEDWING_DEFAULT,
+        randomizer: None | Randomizer[FixedwingConfig] = None,
     ):
         """__init__.
 
@@ -57,6 +62,10 @@ class FixedwingWaypointsEnv(FixedwingBaseEnv):
             agent_hz (int): looprate of the agent to environment interaction.
             render_mode (None | Literal["human", "rgb_array"]): render_mode
             render_resolution (tuple[int, int]): render_resolution
+            drone_config (FixedwingConfig): the vehicle to fly; defaults to
+                `FIXEDWING_DEFAULT`.
+            randomizer (None | Randomizer[FixedwingConfig]): optional domain
+                randomizer sampled every reset.
 
         """
         super().__init__(
@@ -68,6 +77,8 @@ class FixedwingWaypointsEnv(FixedwingBaseEnv):
             agent_hz=agent_hz,
             render_mode=render_mode,
             render_resolution=render_resolution,
+            drone_config=drone_config,
+            randomizer=randomizer,
         )
 
         # define waypoints

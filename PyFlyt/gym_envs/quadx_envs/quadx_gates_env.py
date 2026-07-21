@@ -11,6 +11,9 @@ import numpy as np
 import pybullet as p
 from gymnasium import spaces
 
+from PyFlyt.base import Randomizer
+from PyFlyt.core.vehicles import MultirotorConfig
+from PyFlyt.core.vehicles.presets import QUADX_CF2X
 from PyFlyt.gym_envs.quadx_envs.quadx_base_env import QuadXBaseEnv
 
 
@@ -55,6 +58,8 @@ class QuadXGatesEnv(QuadXBaseEnv):
         agent_hz: int = 40,
         render_mode: None | Literal["human", "rgb_array"] = None,
         render_resolution: tuple[int, int] = (480, 480),
+        drone_config: MultirotorConfig = QUADX_CF2X,
+        randomizer: None | Randomizer[MultirotorConfig] = None,
     ):
         """__init__.
 
@@ -72,6 +77,10 @@ class QuadXGatesEnv(QuadXBaseEnv):
             agent_hz (int): looprate of the agent to environment interaction.
             render_mode (None | Literal["human", "rgb_array"]): render_mode
             render_resolution (tuple[int, int]): render_resolution
+            drone_config (MultirotorConfig): the vehicle to fly; defaults to
+                `QUADX_CF2X`.
+            randomizer (None | Randomizer[MultirotorConfig]): optional domain
+                randomizer sampled every reset.
 
         """
         super().__init__(
@@ -81,6 +90,8 @@ class QuadXGatesEnv(QuadXBaseEnv):
             agent_hz=agent_hz,
             render_mode=render_mode,
             render_resolution=render_resolution,
+            drone_config=drone_config,
+            randomizer=randomizer,
         )
 
         """GYMNASIUM STUFF"""
@@ -109,7 +120,7 @@ class QuadXGatesEnv(QuadXBaseEnv):
         self.goal_reach_distance = goal_reach_distance
 
         file_dir = os.path.dirname(os.path.realpath(__file__))
-        self.gate_obj_dir = os.path.join(file_dir, "../models/race_gate.urdf")
+        self.gate_obj_dir = os.path.join(file_dir, "../../models/race_gate.urdf")
         self.camera_resolution = camera_resolution
         self.num_targets = num_targets
 
