@@ -9,6 +9,15 @@ from PyFlyt.base.auto_variant import (
 )
 from PyFlyt.base.config import ClassConfig, ClassInstance
 from PyFlyt.base.hashing import hash_basemodel
+from PyFlyt.base.randomize import (
+    ChoiceConfig,
+    DistributionConfig,
+    NormalConfig,
+    Randomizer,
+    ScaledConfig,
+    ShiftedConfig,
+    UniformConfig,
+)
 from PyFlyt.base.types import (
     NonNegativeFloat,
     NonNegativeInt,
