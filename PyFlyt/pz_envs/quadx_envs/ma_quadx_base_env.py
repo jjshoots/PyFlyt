@@ -10,7 +10,10 @@ import pybullet as p
 from gymnasium import Space, spaces
 from pettingzoo import ParallelEnv
 
-from PyFlyt.core import Aviary
+from PyFlyt.base import Randomizer
+from PyFlyt.core.simulation import AviaryConfig
+from PyFlyt.core.vehicles import CameraConfig, MultirotorConfig
+from PyFlyt.core.vehicles.presets import QUADX_CF2X
 
 
 class MAQuadXBaseEnv(ParallelEnv):
@@ -32,6 +35,8 @@ class MAQuadXBaseEnv(ParallelEnv):
         angle_representation: str = "euler",
         agent_hz: int = 40,
         render_mode: None | str = None,
+        drone_config: MultirotorConfig = QUADX_CF2X,
+        randomizer: None | Randomizer[MultirotorConfig] = None,
     ):
         """__init__.
 
@@ -44,6 +49,12 @@ class MAQuadXBaseEnv(ParallelEnv):
             angle_representation (str): angle_representation
             agent_hz (int): agent_hz
             render_mode (None | str): render_mode
+            drone_config (MultirotorConfig): the vehicle config each agent flies;
+                defaults to the CrazyFlie quad-X (`QUADX_CF2X`). Any 4-actuator
+                multirotor works, enabling morphology studies.
+            randomizer (None | Randomizer[MultirotorConfig]): optional domain
+                randomizer; when set, a fresh vehicle is sampled independently
+                for every agent on every reset.
 
         """
         if 120 % agent_hz != 0:
@@ -152,6 +163,10 @@ class MAQuadXBaseEnv(ParallelEnv):
             )
         )
 
+        """VEHICLE CONFIG"""
+        self.drone_config = drone_config
+        self.randomizer = randomizer
+
     def observation_space(self, agent: Any = None) -> Space:
         """observation_space.
 
@@ -207,7 +222,13 @@ class MAQuadXBaseEnv(ParallelEnv):
         Args:
             seed (None | int): seed
             options (None | dict[str, Any]): options
-            drone_options (None | dict[str, Any] | Sequence[dict[str, Any]]): drone_options
+            drone_options (None | dict[str, Any] | Sequence[dict[str, Any]]):
+                legacy per-drone camera options for vision envs (`use_camera`,
+                `use_gimbal`, `camera_resolution`, `camera_angle_degrees`,
+                `camera_FOV_degrees`, `camera_position_offset`); translated into
+                a `CameraConfig` on the requesting drone(s). A single dict
+                applies to every drone; a sequence applies per-drone. The
+                vehicle itself is described by `drone_config`/`randomizer`.
 
         Returns:
             None:
@@ -219,15 +240,70 @@ class MAQuadXBaseEnv(ParallelEnv):
         self.step_count = 0
         self.agents = self.possible_agents[:]
 
-        # rebuild the environment
-        self.aviary = Aviary(
-            start_pos=self.start_pos,
-            start_orn=self.start_orn,
-            drone_type="quadx",
+        # 1.0's Aviary derived its rng from `seed` via default_rng; match that so
+        # the same seed reproduces the same simulation. `None` lets the Aviary
+        # spin up its own fresh generator.
+        np_random = np.random.default_rng(seed) if seed is not None else None
+
+        # normalize drone_options into one dict per drone: a single dict applies
+        # to all agents, a sequence is used per-agent (mirrors 1.0's Aviary)
+        if isinstance(drone_options, Sequence):
+            assert len(drone_options) == self.num_possible_agents, (
+                f"If multiple `drone_options` ({len(drone_options)}) are used, must "
+                f"have same number as agents ({self.num_possible_agents})."
+            )
+            per_drone_options: Sequence[None | dict[str, Any]] = drone_options
+        else:
+            per_drone_options = [drone_options] * self.num_possible_agents
+
+        # build the fleet, one drone config per agent
+        drones: list[MultirotorConfig] = []
+        for i in range(self.num_possible_agents):
+            # sample a fresh vehicle per agent if domain-randomizing (an
+            # independent draw for every agent), else use the fixed one
+            if self.randomizer is not None:
+                # a randomizer needs a generator; make one lazily if unseeded so
+                # sampling and instantiation share the same generator
+                if np_random is None:
+                    np_random = np.random.default_rng()
+                drone_config = self.randomizer.sample(np_random)
+            else:
+                drone_config = self.drone_config
+
+            # place the vehicle
+            drone_config = drone_config.with_pose(
+                start_pos=tuple(self.start_pos[i]),
+                start_orn_euler=tuple(self.start_orn[i]),
+            )
+
+            # attach a camera when this agent requests one via drone_options;
+            # translate the legacy camera keys into a CameraConfig
+            options = per_drone_options[i] or dict()
+            if bool(options.get("use_camera", False)):
+                camera_kwargs: dict[str, Any] = {"fps": int(120 / self.env_step_ratio)}
+                if "use_gimbal" in options:
+                    camera_kwargs["use_gimbal"] = options["use_gimbal"]
+                if "camera_resolution" in options:
+                    camera_kwargs["resolution"] = tuple(options["camera_resolution"])
+                if "camera_angle_degrees" in options:
+                    camera_kwargs["angle_degrees"] = options["camera_angle_degrees"]
+                if "camera_FOV_degrees" in options:
+                    camera_kwargs["FOV_degrees"] = options["camera_FOV_degrees"]
+                if "camera_position_offset" in options:
+                    camera_kwargs["position_offset"] = tuple(
+                        options["camera_position_offset"]
+                    )
+                drone_config = drone_config.model_copy(
+                    update={"camera": CameraConfig(**camera_kwargs)}
+                )
+
+            drones.append(drone_config)
+
+        # rebuild the environment from the config tree
+        self.aviary = AviaryConfig(
+            drones=drones,
             render=bool(self.render_mode),
-            drone_options=drone_options,
-            seed=seed,
-        )
+        ).instantiate(np_random=np_random)
 
     def end_reset(
         self, seed: None | int = None, options: None | dict[str, Any] = dict()

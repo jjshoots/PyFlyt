@@ -7,6 +7,9 @@ from typing import Any, Literal
 import numpy as np
 from gymnasium import spaces
 
+from PyFlyt.base import Randomizer
+from PyFlyt.core.vehicles import MultirotorConfig
+from PyFlyt.core.vehicles.presets import QUADX_CF2X
 from PyFlyt.pz_envs.quadx_envs.ma_quadx_base_env import MAQuadXBaseEnv
 
 
@@ -49,6 +52,8 @@ class MAQuadXHoverEnv(MAQuadXBaseEnv):
         angle_representation: Literal["euler", "quaternion"] = "quaternion",
         agent_hz: int = 40,
         render_mode: None | str = None,
+        drone_config: MultirotorConfig = QUADX_CF2X,
+        randomizer: None | Randomizer[MultirotorConfig] = None,
     ):
         """__init__.
 
@@ -62,6 +67,11 @@ class MAQuadXHoverEnv(MAQuadXBaseEnv):
             angle_representation (Literal["euler", "quaternion"]): can be "euler" or "quaternion".
             agent_hz (int): looprate of the agent to environment interaction.
             render_mode (None | str): can be "human" or None.
+            drone_config (MultirotorConfig): the vehicle config each agent flies;
+                defaults to the CrazyFlie quad-X (`QUADX_CF2X`).
+            randomizer (None | Randomizer[MultirotorConfig]): optional domain
+                randomizer; when set, a fresh vehicle is sampled independently
+                for every agent on every reset.
 
         """
         super().__init__(
@@ -73,6 +83,8 @@ class MAQuadXHoverEnv(MAQuadXBaseEnv):
             angle_representation=angle_representation,
             agent_hz=agent_hz,
             render_mode=render_mode,
+            drone_config=drone_config,
+            randomizer=randomizer,
         )
         self.sparse_reward = sparse_reward
 

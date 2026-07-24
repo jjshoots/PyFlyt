@@ -7,6 +7,9 @@ from typing import Any, Literal
 import numpy as np
 from gymnasium import spaces
 
+from PyFlyt.base import Randomizer
+from PyFlyt.core.vehicles import FixedwingConfig
+from PyFlyt.core.vehicles.presets import ACROWING
 from PyFlyt.pz_envs.fixedwing_envs.ma_fixedwing_base_env import MAFixedwingBaseEnv
 
 
@@ -58,6 +61,8 @@ class MAFixedwingDogfightEnv(MAFixedwingBaseEnv):
         max_duration_seconds: float = 60.0,
         agent_hz: int = 30,
         render_mode: None | str = None,
+        drone_config: FixedwingConfig = ACROWING,
+        randomizer: None | Randomizer[FixedwingConfig] = None,
     ):
         """__init__.
 
@@ -80,6 +85,11 @@ class MAFixedwingDogfightEnv(MAFixedwingBaseEnv):
             max_duration_seconds (float): maximum simulation time of the environment.
             agent_hz (int): looprate of the agent to environment interaction.
             render_mode (None | str): can be "human" or None
+            drone_config (FixedwingConfig): the vehicle every plane flies;
+                defaults to the aerobatic `ACROWING`.
+            randomizer (None | Randomizer[FixedwingConfig]): optional domain
+                randomizer; when set, a fresh vehicle is sampled per drone every
+                reset.
 
         """
         # placeholder starting positions
@@ -92,6 +102,8 @@ class MAFixedwingDogfightEnv(MAFixedwingBaseEnv):
             agent_hz=agent_hz,
             assisted_flight=assisted_flight,
             render_mode=render_mode,
+            drone_config=drone_config,
+            randomizer=randomizer,
         )
 
         # some environment constants

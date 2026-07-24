@@ -9,8 +9,11 @@ import numpy as np
 from gymnasium import Space, spaces
 from pettingzoo import ParallelEnv
 
-from PyFlyt.core import Aviary
+from PyFlyt.base import Randomizer
+from PyFlyt.core.simulation import AviaryConfig
 from PyFlyt.core.utils.compile_helpers import jitter
+from PyFlyt.core.vehicles import CameraConfig, FixedwingConfig
+from PyFlyt.core.vehicles.presets import ACROWING
 
 
 class MAFixedwingBaseEnv(ParallelEnv):
@@ -28,6 +31,8 @@ class MAFixedwingBaseEnv(ParallelEnv):
         angle_representation: Literal["euler", "quaternion"] = "euler",
         agent_hz: int = 30,
         render_mode: None | str = None,
+        drone_config: FixedwingConfig = ACROWING,
+        randomizer: None | Randomizer[FixedwingConfig] = None,
     ):
         """__init__.
 
@@ -40,6 +45,12 @@ class MAFixedwingBaseEnv(ParallelEnv):
             angle_representation (str): angle_representation
             agent_hz (int): agent_hz
             render_mode (None | str): render_mode
+            drone_config (FixedwingConfig): the vehicle config every plane flies;
+                defaults to the aerobatic `ACROWING` (1.0 forced
+                `drone_model="acrowing"` for the dogfight). Any fixed-wing works.
+            randomizer (None | Randomizer[FixedwingConfig]): optional domain
+                randomizer; when set, a fresh vehicle is sampled per drone every
+                reset (independent draw per agent).
 
         """
         if 120 % agent_hz != 0:
@@ -98,6 +109,9 @@ class MAFixedwingBaseEnv(ParallelEnv):
         )
         self.start_pos = start_pos
         self.start_orn = start_orn
+
+        self.drone_config = drone_config
+        self.randomizer = randomizer
 
         self.flight_dome_size = flight_dome_size
         self.max_steps = int(agent_hz * max_duration_seconds)
@@ -176,7 +190,17 @@ class MAFixedwingBaseEnv(ParallelEnv):
         options: None | dict[str, Any] = dict(),
         drone_options: None | dict[str, Any] | Sequence[dict[str, Any]] = dict(),
     ) -> None:
-        """The first half of the reset function."""
+        """The first half of the reset function.
+
+        Args:
+            seed (None | int): seed
+            options (None | dict[str, Any]): options
+            drone_options (None | dict | Sequence[dict]): per-drone runtime
+                overrides; the recognized key is `starting_velocity` (a
+                world-frame Vec3 imparted at reset), translated onto each
+                drone's config. The vehicle itself is described by
+                `drone_config`/`randomizer`.
+        """
         # if we already have an env, disconnect from it
         if hasattr(self, "aviary"):
             self.aviary.disconnect()
@@ -189,27 +213,53 @@ class MAFixedwingBaseEnv(ParallelEnv):
         elif isinstance(drone_options, dict):
             drone_options = [drone_options for _ in range(self.num_possible_agents)]
 
-        # set the model name
-        for i in range(len(drone_options)):
-            drone_options[i]["drone_model"] = (
-                drone_options[i].get("drone_model") or "acrowing"
+        # one generator for both config sampling and instantiation; matches 1.0's
+        # `Aviary(seed=seed)` -> `np.random.default_rng(seed)`
+        np_random = np.random.default_rng(seed) if seed is not None else None
+        if self.randomizer is not None and np_random is None:
+            np_random = np.random.default_rng()
+
+        # build the fleet, one config per drone
+        drones: list[FixedwingConfig] = []
+        for i in range(self.num_possible_agents):
+            # sample a fresh vehicle per drone if domain-randomizing, else the
+            # fixed one; independent draw per agent from the shared generator
+            drone_config = (
+                self.randomizer.sample(np_random)
+                if self.randomizer is not None
+                else self.drone_config
             )
 
-        # if render, use onboard camera for the first aircraft
-        if self.render_mode:
-            drone_options[0]["use_camera"] = True
-            drone_options[0]["camera_fps"] = int(120 / self.env_step_ratio)
+            # place the vehicle
+            drone_config = drone_config.with_pose(
+                start_pos=tuple(self.start_pos[i]),
+                start_orn_euler=tuple(self.start_orn[i]),
+            )
 
-        # rebuild the environment
-        self.aviary = Aviary(
-            start_pos=self.start_pos,
-            start_orn=self.start_orn,
-            drone_type="fixedwing",
+            # per-drone starting velocity override (1.0 drone_options passthrough)
+            if "starting_velocity" in drone_options[i]:
+                drone_config = drone_config.model_copy(
+                    update={
+                        "starting_velocity": tuple(
+                            drone_options[i]["starting_velocity"]
+                        )
+                    }
+                )
+
+            drones.append(drone_config)
+
+        # if render, use onboard camera for the first aircraft only
+        if self.render_mode:
+            drones[0] = drones[0].model_copy(
+                update={"camera": CameraConfig(fps=int(120 / self.env_step_ratio))}
+            )
+
+        # rebuild the environment from the config tree
+        self.aviary = AviaryConfig(
+            drones=drones,
             render=bool(self.render_mode),
-            drone_options=drone_options,
-            seed=seed,
             world_scale=5.0,
-        )
+        ).instantiate(np_random=np_random)
 
         # reset the camera position to a sane place
         self.aviary.resetDebugVisualizerCamera(
