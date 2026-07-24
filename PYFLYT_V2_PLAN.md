@@ -234,9 +234,19 @@ wing.
 - [ ] New per-vehicle tasks: VTOL transition; + tasks for the two Tier-2 vehicles.
 - [x] DR exposed at the env level via `Randomizer` (env `randomizer=` kwarg, sampled
       per reset).
-- [ ] PettingZoo envs: migrate both (`MAQuadXHoverEnv`, `MAFixedwingDogfightEnv`) onto
-      config-driven construction (per D2). **Next.**
-- [ ] Retire `core/drones` + `core/abstractions` once PZ envs are off the 1.0 stack.
+- [x] PettingZoo envs: both (`MAQuadXHoverEnv`, `MAFixedwingDogfightEnv`) migrated onto
+      config-driven fleet construction (per D2). Bit-exact vs 1.0 fleets (max diff 0.0);
+      per-agent independent DR draws; 84 PZ tests pass. Dogfight keeps ACROWING,
+      world_scale 5.0, the downing hook, and the 20 m/s launch velocity.
+- [ ] Retire `core/drones` + `core/aviary.py` + superseded `core/abstractions/*` — **no
+      env consumes the 1.0 stack anymore.** Delicate: relocate shared primitives still
+      used by 2.0 (`PID`, `ControlClass`, `Camera`, `WindFieldClass`, `compile_helpers`,
+      `load_objs`) out of legacy; rewrite `test_core.py` (231 tests, the equivalence
+      oracle) against the 2.0 stack; update examples/docs. Sequencing TBD vs Part C.
+
+> **MILESTONE (2026-07-25): the whole 2.0 stack is load-bearing.** kernel → components →
+> vehicles → composed Aviary → all 8 gym + 2 PZ envs → DR → custom-UAV path, every layer
+> verified bit-exact against 1.0. The 1.0 code is now dead weight with no consumers.
 
 ### Paper experiments
 
