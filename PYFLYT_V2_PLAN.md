@@ -247,10 +247,12 @@ wing.
       `ControlClass`→controllers/base, `WindFieldClass`→wind/base); (C) legacy deleted,
       `core/__init__` now exports the 2.0 `Aviary`/`AviaryConfig`, `test_camera` ported.
       Suite 356 green, pyright 0/0. **The codebase is now a single config-driven stack.**
-- [~] Rewrite the 10 `examples/core/` on the 2.0 API + drop the 1.0 `rocket_brick.py` —
-      in flight.
-- [ ] Docs (`docs_source/`) still reference the 1.0 API/classes — regenerate after
-      examples land (manual Sphinx build per workflow).
+- [x] Rewrote all 10 `examples/core/` on the 2.0 API; dropped the 1.0 `rocket_brick.py`.
+      Each runs clean headless. 08 showcases a heterogeneous fleet in one line; 07 the
+      register-free custom UAV.
+- [ ] Docs (`docs_source/`) still reference the 1.0 API/classes — regenerate (manual
+      Sphinx build per workflow). Last 1.0-era reference in the repo. Deferred; not a
+      blocker for Part C.
 
 > **MILESTONE (2026-07-25): the whole 2.0 stack is load-bearing.** kernel → components →
 > vehicles → composed Aviary → all 8 gym + 2 PZ envs → DR → custom-UAV path, every layer
