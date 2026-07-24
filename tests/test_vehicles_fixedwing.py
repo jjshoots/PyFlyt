@@ -5,19 +5,14 @@ Covers:
 - config round-trips (``model_dump`` -> ``resolve``), stable content hashing,
   and the auto-derived ``"fixedwing"`` variant for :data:`FIXEDWING_DEFAULT`
   and :data:`ACROWING`;
-- full-trajectory bitwise equivalence against PyFlyt 1.0's ``Fixedwing``: two
-  headless :class:`~PyFlyt.core.Aviary` instances seeded identically, one on the
-  built-in 1.0 ``fixedwing`` drone and one driving the new
-  :class:`~PyFlyt.core.vehicles.fixedwing.Fixedwing` through a drone-type
-  adapter, stepped through modes -1 and 0 (including a mid-flight setpoint
-  change) and compared state-for-state and aux-state-for-aux-state;
-- the 1.0-compatible custom-controller escape hatch.
-
-The only stochastic term is motor noise, whose draw
-(``np_random.normal(*throttle.shape)``, one scalar per physics step for the
-single motor) is byte-identical between the 1.0 and 2.0 ``Motors``, so both
-aviaries consume the simulation RNG identically and equivalence is required to
-be *exact*, not merely close.
+- full-trajectory regression against captured GOLDEN fixtures: the new
+  :class:`~PyFlyt.core.vehicles.fixedwing.Fixedwing` is driven through modes -1
+  and 0 (including a mid-flight setpoint change) via a seeded 2.0
+  :class:`~PyFlyt.core.simulation.AviaryConfig` and compared state-for-state and
+  aux-state-for-aux-state against ``.npz`` fixtures captured from the current 2.0
+  stack (proven bit-exact to PyFlyt 1.0 in git history). The rollout logic is
+  shared verbatim with the capture script in :mod:`golden.rollouts`;
+- the custom-controller escape hatch.
 """
 
 from __future__ import annotations
@@ -26,66 +21,31 @@ from typing import Any
 
 import numpy as np
 import pytest
+from golden import assert_matches_golden
+from golden.rollouts import (
+    rollout_fixedwing_mode,
+    rollout_fixedwing_setpoint_change,
+)
 
-from PyFlyt.core import Aviary
-from PyFlyt.core.abstractions.base_controller import ControlClass
-from PyFlyt.core.vehicles.base import AviaryContext, DroneConfig
+from PyFlyt.core.simulation import Aviary, AviaryConfig
+from PyFlyt.core.vehicles.base import DroneConfig
+from PyFlyt.core.vehicles.controllers.base import ControlClass
 from PyFlyt.core.vehicles.fixedwing import ACROWING, FIXEDWING_DEFAULT, FixedwingConfig
 
 SEED = 42
-START_POS = np.array([[0.0, 0.0, 10.0]])
-START_ORN = np.zeros((1, 3))
-
-# nonzero setpoints exercising every actuator.
-#   mode -1: raw [LeftAil, RightAil, HorTail, VertTail, MainWing, Motor]
-#   mode 0 : compact [roll, pitch, yaw, thrust]
-_SETPOINTS: dict[int, np.ndarray] = {
-    -1: np.array([0.1, -0.1, 0.05, -0.05, 0.02, 0.5]),
-    0: np.array([0.1, 0.2, -0.15, 0.6]),
-}
 
 
-def _adapter(config: FixedwingConfig):
-    """Builds an Aviary drone-type constructor that spawns ``config``.
-
-    The returned callable matches the signature the 1.0 :class:`Aviary` uses to
-    construct drones (``(p, start_pos, start_orn, physics_hz, np_random, **kw)``),
-    letting the old Aviary drive the new config-instance
-    :class:`~PyFlyt.core.vehicles.fixedwing.Fixedwing`.
+def _make_env(config: FixedwingConfig = FIXEDWING_DEFAULT) -> Aviary:
+    """Spawns a headless single-drone 2.0 Aviary seeded deterministically.
 
     Args:
-        config (FixedwingConfig): the vehicle config to instantiate per spawn.
+        config (FixedwingConfig): the vehicle config to spawn.
 
     Returns:
-        Callable: an Aviary-compatible drone constructor.
+        Aviary: the running 2.0 simulation.
     """
-
-    def _construct(p, start_pos, start_orn, physics_hz, np_random, **kwargs):  # noqa: ANN001, ANN003
-        posed = config.with_pose(tuple(start_pos), tuple(start_orn))
-        return posed.instantiate(
-            AviaryContext(p=p, physics_hz=physics_hz, np_random=np_random)
-        )
-
-    return _construct
-
-
-def _make_aviary(mappings: dict[str, Any] | None = None) -> Aviary:
-    """Spawns a headless single-drone Aviary seeded deterministically.
-
-    Args:
-        mappings (dict[str, Any] | None): optional ``drone_type_mappings``; when
-            given, ``"fixedwing"`` is redirected to the mapped constructor.
-
-    Returns:
-        Aviary: the running simulation.
-    """
-    return Aviary(
-        start_pos=START_POS,
-        start_orn=START_ORN,
-        drone_type="fixedwing",
-        render=False,
-        np_random=np.random.default_rng(SEED),
-        drone_type_mappings=mappings,
+    return AviaryConfig(drones=[config.with_pose((0.0, 0.0, 10.0))]).instantiate(
+        np_random=np.random.default_rng(SEED)
     )
 
 
@@ -140,80 +100,40 @@ def test_actuation_map_length_validated():
 
 
 # ===========================================================================
-# 2. full-trajectory equivalence vs PyFlyt 1.0
+# 2. full-trajectory regression vs captured golden fixtures
 # ===========================================================================
 
 
 @pytest.mark.parametrize("mode", [-1, 0])
-def test_full_trajectory_matches_1p0(mode):
-    """The new Fixedwing bit-matches 1.0's Fixedwing over a full trajectory.
+def test_full_trajectory_matches_golden(mode):
+    """The new Fixedwing bit-matches its captured golden trajectory per mode.
 
-    Two identically seeded aviaries — one on the built-in 1.0 ``fixedwing``
-    drone, one on :data:`FIXEDWING_DEFAULT` via the adapter — are reset, put in
-    ``mode`` with the same setpoint, and stepped 120 physics loops. Every
-    ``state`` and ``aux_state`` array is required to be exactly equal at every
-    step.
+    :data:`FIXEDWING_DEFAULT` is driven in ``mode`` through a seeded 2.0
+    ``AviaryConfig`` and every ``state`` / ``aux_state`` array is required to be
+    exactly equal to the ``.npz`` fixture captured from the current 2.0 stack
+    (bit-exact to 1.0 in git history), via the shared
+    :func:`rollout_fixedwing_mode`.
 
     Args:
         mode (int): the flight mode under test.
     """
-    old_env = _make_aviary()
-    new_env = _make_aviary(mappings={"fixedwing": _adapter(FIXEDWING_DEFAULT)})
-    try:
-        old_env.reset()
-        new_env.reset()
-        old_env.set_mode(mode)
-        new_env.set_mode(mode)
-
-        setpoint = _SETPOINTS[mode]
-        old_env.set_setpoint(0, setpoint.copy())
-        new_env.set_setpoint(0, setpoint.copy())
-
-        for _ in range(120):
-            old_env.step()
-            new_env.step()
-            np.testing.assert_array_equal(old_env.state(0), new_env.state(0))
-            np.testing.assert_array_equal(old_env.aux_state(0), new_env.aux_state(0))
-    finally:
-        old_env.disconnect()
-        new_env.disconnect()
+    assert_matches_golden(f"fixedwing_mode_{mode}", rollout_fixedwing_mode(mode))
 
 
-def test_setpoint_change_midflight_matches_1p0():
-    """A mid-flight setpoint change (mode 0) stays bit-exact against 1.0.
+def test_setpoint_change_midflight_matches_golden():
+    """A mid-flight setpoint change (mode 0) stays bit-exact against the golden.
 
-    The compact command is changed partway through the run; both drones must
-    still agree exactly on state and aux_state, exercising the first-order
-    actuation ramps of the surfaces and motor across a command discontinuity.
+    The compact command is changed partway through the run, exercising the
+    first-order actuation ramps of the surfaces and motor across a command
+    discontinuity, compared against the captured golden trajectory.
     """
-    old_env = _make_aviary()
-    new_env = _make_aviary(mappings={"fixedwing": _adapter(FIXEDWING_DEFAULT)})
-    try:
-        old_env.reset()
-        new_env.reset()
-        old_env.set_mode(0)
-        new_env.set_mode(0)
-
-        first = np.array([0.15, 0.1, -0.1, 0.7])
-        second = np.array([-0.2, -0.15, 0.2, 0.3])
-
-        old_env.set_setpoint(0, first.copy())
-        new_env.set_setpoint(0, first.copy())
-        for step in range(160):
-            if step == 80:
-                old_env.set_setpoint(0, second.copy())
-                new_env.set_setpoint(0, second.copy())
-            old_env.step()
-            new_env.step()
-            np.testing.assert_array_equal(old_env.state(0), new_env.state(0))
-            np.testing.assert_array_equal(old_env.aux_state(0), new_env.aux_state(0))
-    finally:
-        old_env.disconnect()
-        new_env.disconnect()
+    assert_matches_golden(
+        "fixedwing_setpoint_change", rollout_fixedwing_setpoint_change()
+    )
 
 
 # ===========================================================================
-# 3. custom-controller escape hatch (1.0-compatible)
+# 3. custom-controller escape hatch
 # ===========================================================================
 
 
@@ -241,11 +161,10 @@ class _Passthrough(ControlClass):
 def test_custom_controller_escape_hatch():
     """A custom controller at id 5 over base mode -1 drives the actuators.
 
-    Mirrors 1.0 semantics: a registered controller runs first, and with base
-    mode -1 its (6,) output becomes the raw per-actuator command with no
-    remapping.
+    A registered controller runs first, and with base mode -1 its (6,) output
+    becomes the raw per-actuator command with no remapping.
     """
-    env = _make_aviary(mappings={"fixedwing": _adapter(FIXEDWING_DEFAULT)})
+    env = _make_env()
     try:
         drone: Any = env.drones[0]
         drone.register_controller(

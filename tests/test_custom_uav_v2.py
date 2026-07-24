@@ -15,9 +15,11 @@ defined *entirely* in the 2.0 pattern, with NO central registration:
 - config round-trip via ``DroneConfig.resolve`` and confirmation that the
   ``"rocket_brick"`` variant auto-registered on import.
 
-The only stochastic term is booster throttle noise, whose RNG draw is
-byte-identical between the 1.0 and 2.0 ``Boosters`` (one scalar per physics step,
-in the same order), so equivalence is required to be *exact*.
+The full-trajectory equivalence check is a GOLDEN regression: the 2.0
+``ROCKET_BRICK`` is driven through an ignited rollout and compared bit-for-bit
+against a ``.npz`` fixture captured from the current 2.0 stack (proven bit-exact
+to PyFlyt 1.0's ``RocketBrick`` in git history). The rollout logic is shared
+verbatim with the capture script in :mod:`golden.rollouts`.
 """
 
 from __future__ import annotations
@@ -26,9 +28,9 @@ import os
 import sys
 
 import numpy as np
-from custom_uavs.rocket_brick import RocketBrick
+from golden import assert_matches_golden, load_golden
+from golden.rollouts import rollout_rocket_brick
 
-from PyFlyt.core import Aviary
 from PyFlyt.core.simulation import AviaryConfig
 from PyFlyt.core.vehicles.base import DroneConfig
 
@@ -94,117 +96,46 @@ def test_register_free_flight():
 
 
 # ===========================================================================
-# 2. full-trajectory equivalence vs the PyFlyt 1.0 RocketBrick
+# 2. full-trajectory regression vs a captured golden fixture
 # ===========================================================================
 
 
-def _make_old_env() -> Aviary:
-    """Spawns the 1.0 RocketBrick in a seeded 1.0 Aviary via drone_type_mappings.
+def test_full_trajectory_matches_golden():
+    """The 2.0 RocketBrick bit-matches its captured golden ignited trajectory.
 
-    Returns:
-        Aviary: the running 1.0 simulation.
+    :data:`ROCKET_BRICK` is put in mode 0, ignited at full throttle, and driven
+    with booster noise active. This is a toy vehicle whose booster fuel tank *is*
+    the brick body, so once the fuel burns out the body mass collapses and the
+    pose diverges to non-finite; only the finite prefix (and its length) is
+    captured. Every ``state`` and ``aux_state`` value in that prefix must be
+    bitwise equal to the golden, and the finite-prefix length must match exactly,
+    via the shared :func:`rollout_rocket_brick`.
     """
-    return Aviary(
-        start_pos=np.array([START_POS]),
-        start_orn=np.zeros((1, 3)),
-        drone_type="rocket_brick",
-        drone_type_mappings={"rocket_brick": RocketBrick},
-        render=False,
-        np_random=np.random.default_rng(SEED),
-    )
+    result = rollout_rocket_brick()
+    assert_matches_golden("rocket_brick", result)
+
+    # the comparison actually exercised a real, finite, ignited trajectory
+    golden = load_golden("rocket_brick")
+    assert int(golden["n_finite"]) > 60
+    assert int(result["n_finite"]) == int(golden["n_finite"])
 
 
-def _make_new_env() -> Aviary:
-    """Spawns ROCKET_BRICK in a seeded 2.0 AviaryConfig-driven Aviary.
-
-    Returns:
-        Aviary: the running 2.0 simulation.
-    """
-    return AviaryConfig(drones=[ROCKET_BRICK.with_pose(START_POS)]).instantiate(
-        np_random=np.random.default_rng(SEED)
-    )
-
-
-def test_full_trajectory_matches_1p0():
-    """The 2.0 RocketBrick bit-matches the 1.0 RocketBrick over a full trajectory.
-
-    Two identically seeded aviaries — the 1.0 ``Aviary`` on the 1.0
-    ``DroneClass`` and the 2.0 ``AviaryConfig`` on :data:`ROCKET_BRICK` — are put
-    in mode 0, held unignited, then ignited at full throttle at step 50 (an
-    ignition transition). Every ``state`` and ``aux_state`` array is required to
-    be exactly equal at every step, with booster noise active.
-
-    This is a toy vehicle whose booster fuel tank *is* the brick body, so once
-    the fuel burns out the body mass collapses and the pose eventually diverges
-    to non-finite. We compare rigorously across that boundary: the finiteness
-    *pattern* must match exactly (both diverge at the same step, in the same
-    places) and all finite values must be bitwise equal — never leaning on
-    ``NaN == NaN`` to pass.
-    """
-    old_env = _make_old_env()
-    new_env = _make_new_env()
-    try:
-        old_env.set_mode(0)
-        new_env.set_mode(0)
-        old_env.set_all_setpoints(np.array([[0.0, 0.0]]))
-        new_env.set_all_setpoints(np.array([[0.0, 0.0]]))
-
-        saw_finite_ignited_step = False
-        for step in range(200):
-            if step == 50:
-                old_env.set_all_setpoints(np.array([[1.0, 1.0]]))
-                new_env.set_all_setpoints(np.array([[1.0, 1.0]]))
-            old_env.step()
-            new_env.step()
-
-            for old, new in (
-                (old_env.state(0), new_env.state(0)),
-                (old_env.aux_state(0), new_env.aux_state(0)),
-            ):
-                old_finite = np.isfinite(old)
-                new_finite = np.isfinite(new)
-                # exact lockstep even into divergence: same finiteness pattern
-                np.testing.assert_array_equal(old_finite, new_finite)
-                # and bitwise-equal wherever finite
-                np.testing.assert_array_equal(old[old_finite], new[new_finite])
-
-            if step > 60 and np.all(np.isfinite(new_env.state(0))):
-                saw_finite_ignited_step = True
-
-        # the comparison actually exercised a real, finite, ignited trajectory
-        assert saw_finite_ignited_step
-    finally:
-        old_env.disconnect()
-        new_env.disconnect()
-
-
-def test_aux_state_layout_matches_1p0():
-    """The 2.0 aux_state has 1.0's 3-element booster layout and matches exactly.
+def test_aux_state_layout_matches_golden():
+    """The 2.0 aux_state keeps the 3-element booster layout and matches the golden.
 
     The brick contributes no aux state; only the booster does — ignition, fuel
-    ratio, throttle — for three values total. Both drones must agree exactly
-    after a few ignited steps.
+    ratio, throttle — for three values total. The captured trajectory must match
+    the golden and, after a few ignited steps, show the booster lit (ignition
+    ``== 1``) and burning fuel (fuel ratio ``< 1``).
     """
-    old_env = _make_old_env()
-    new_env = _make_new_env()
-    try:
-        old_env.set_mode(0)
-        new_env.set_mode(0)
-        old_env.set_all_setpoints(np.array([[1.0, 1.0]]))
-        new_env.set_all_setpoints(np.array([[1.0, 1.0]]))
+    result = rollout_rocket_brick()
+    assert_matches_golden("rocket_brick", result)
 
-        for _ in range(10):
-            old_env.step()
-            new_env.step()
-
-        assert new_env.aux_state(0).shape == (3,)
-        np.testing.assert_array_equal(old_env.aux_state(0), new_env.aux_state(0))
-        # the booster is lit and has burned some fuel below the 1.0 start ratio
-        assert new_env.aux_state(0)[0] == 1.0
-        assert new_env.aux_state(0)[1] < 1.0
-    finally:
-        old_env.disconnect()
-        new_env.disconnect()
+    golden = load_golden("rocket_brick")
+    assert golden["aux_state"].shape[1] == 3
+    # after ~10 ignited steps: booster lit and fuel burned below the start ratio
+    assert golden["aux_state"][9][0] == 1.0
+    assert golden["aux_state"][9][1] < 1.0
 
 
 # ===========================================================================

@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
+from golden import assert_matches_golden
+from golden.rollouts import rollout_fleet, rollout_quadx_mode
 
-from PyFlyt.core.aviary import Aviary as LegacyAviary
 from PyFlyt.core.simulation import AviaryConfig
 from PyFlyt.core.vehicles.presets import QUADX_CF2X
 from PyFlyt.core.wind.base import WindField, WindFieldConfig
@@ -13,55 +14,18 @@ from PyFlyt.core.wind.base import WindField, WindFieldConfig
 SEED = 42
 
 
-def _legacy_quadx() -> LegacyAviary:
-    """Builds the 1.0 aviary with the 1.0 QuadX drone.
-
-    Returns:
-        LegacyAviary: the legacy simulation.
-    """
-    return LegacyAviary(
-        start_pos=np.array([[0.0, 0.0, 1.0]]),
-        start_orn=np.zeros((1, 3)),
-        drone_type="quadx",
-        render=False,
-        np_random=np.random.default_rng(SEED),
-    )
-
-
 @pytest.mark.parametrize("mode", [-1, 0, 7])
-def test_new_aviary_matches_legacy(mode: int) -> None:
-    """The 2.0 Aviary reproduces 1.0 trajectories bit-for-bit.
+def test_new_aviary_matches_golden(mode: int) -> None:
+    """The 2.0 Aviary reproduces the captured golden QuadX trajectory bit-for-bit.
+
+    The golden fixtures were captured from the current 2.0 stack, which is proven
+    bit-exact to PyFlyt 1.0 in git history; asserting against them freezes the
+    1.0-equivalent behaviour without importing any 1.0 code.
 
     Args:
         mode (int): the flight mode driven during the trajectory.
     """
-    old = _legacy_quadx()
-    new = AviaryConfig(drones=[QUADX_CF2X]).instantiate(
-        np_random=np.random.default_rng(SEED)
-    )
-
-    old.set_mode(mode)
-    new.set_mode(mode)
-    setpoint = (
-        np.array([[0.4, 0.5, 0.3, 0.6]])
-        if mode == -1
-        else np.array([[0.5, -0.5, 0.2, 1.5]])
-    )
-    old.set_all_setpoints(setpoint)
-    new.set_all_setpoints(setpoint)
-
-    for _ in range(100):
-        old.step()
-        new.step()
-        np.testing.assert_array_equal(old.state(0), new.state(0))
-        np.testing.assert_array_equal(old.aux_state(0), new.aux_state(0))
-
-    assert old.elapsed_time == new.elapsed_time
-    assert old.physics_steps == new.physics_steps
-    assert old.contact_array.shape == new.contact_array.shape
-
-    old.disconnect()
-    new.disconnect()
+    assert_matches_golden(f"quadx_mode_{mode}", rollout_quadx_mode(mode))
 
 
 def test_aviary_config_round_trip() -> None:
@@ -150,46 +114,14 @@ def test_wind_field_config() -> None:
     windy.disconnect()
 
 
-def test_heterogeneous_fleet_matches_legacy() -> None:
-    """A mixed quadx/fixedwing/rocket fleet reproduces 1.0 bit-for-bit."""
-    from PyFlyt.core.vehicles.presets import FIXEDWING_DEFAULT, ROCKET_DEFAULT
+def test_heterogeneous_fleet_matches_golden() -> None:
+    """A mixed quadx/fixedwing/rocket fleet reproduces its golden rollout bit-for-bit.
 
-    start_pos = np.array([[0.0, 0.0, 1.0], [15.0, 0.0, 5.0], [-15.0, 0.0, 1.0]])
-    old = LegacyAviary(
-        start_pos=start_pos,
-        start_orn=np.zeros((3, 3)),
-        drone_type=["quadx", "fixedwing", "rocket"],
-        render=False,
-        np_random=np.random.default_rng(SEED),
-    )
-    new = AviaryConfig(
-        drones=[
-            QUADX_CF2X,
-            FIXEDWING_DEFAULT.with_pose((15.0, 0.0, 5.0)),
-            ROCKET_DEFAULT.with_pose((-15.0, 0.0, 1.0)),
-        ]
-    ).instantiate(np_random=np.random.default_rng(SEED))
-
-    old.set_mode([0, 0, 0])
-    new.set_mode([0, 0, 0])
-    setpoints = [
-        np.array([0.1, -0.1, 0.05, 0.5]),
-        np.array([0.05, -0.05, 0.02, 0.6]),
-        np.array([0.1, -0.1, 0.0, 1.0, 0.6, 0.1, -0.1]),
-    ]
-    for i, sp in enumerate(setpoints):
-        old.set_setpoint(i, sp.copy())
-        new.set_setpoint(i, sp.copy())
-
-    for _ in range(60):
-        old.step()
-        new.step()
-        for i in range(3):
-            np.testing.assert_array_equal(old.state(i), new.state(i))
-            np.testing.assert_array_equal(old.aux_state(i), new.aux_state(i))
-
-    old.disconnect()
-    new.disconnect()
+    The golden fleet trajectory was captured from the current 2.0 stack (proven
+    bit-exact to PyFlyt 1.0 in git history), covering per-drone state and
+    aux_state over a mode-0 rollout of all three vehicle types at once.
+    """
+    assert_matches_golden("fleet", rollout_fleet())
 
 
 def test_fleet_config_serializes_polymorphically() -> None:

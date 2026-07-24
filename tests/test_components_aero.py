@@ -8,32 +8,30 @@ Covers motors, lifting surfaces, and boring bodies:
   warnings (positive ``tau``, orthogonal lift/forward units, silent
   :data:`~PyFlyt.base.UnitVec3` normalization, nonempty spec lists,
   nonnegative drag terms);
-- bitwise numerical equivalence against the live PyFlyt 1.0 components: a
-  headless :class:`~PyFlyt.core.Aviary` is spun up, its 1.0 components mirrored
-  into 2.0 configs by reading the live objects' attributes, and both are driven
-  with identical seeded command sequences while their applied forces/torques
-  and states are compared.
-
-The 2.0 component configs are not exported from the package root, so they are
-imported by module path.
+- bitwise numerical regression against captured GOLDEN fixtures: each live 2.0
+  component (from its bundled vehicle preset) is driven with a fixed seeded
+  command sequence and its applied forces/torques and states are compared
+  against ``.npz`` fixtures captured from the current 2.0 stack (proven
+  bit-exact to PyFlyt 1.0 in git history). The drive logic is shared verbatim
+  with the capture script in :mod:`golden.rollouts`.
 """
 
 from __future__ import annotations
 
-from typing import Any
-
 import numpy as np
 import pytest
-
-from PyFlyt.core import Aviary
-from PyFlyt.core.components.base import ComponentConfig, DroneContext
-from PyFlyt.core.components.boring_bodies import (
-    BoringBodies,
-    BoringBodiesConfig,
-    BoringBodySpec,
+from golden import assert_matches_golden
+from golden.rollouts import (
+    rollout_boring_bodies,
+    rollout_boring_bodies_state_update,
+    rollout_lifting_surfaces,
+    rollout_lifting_surfaces_state_update,
+    rollout_motors,
 )
+
+from PyFlyt.core.components.base import ComponentConfig, DroneContext
+from PyFlyt.core.components.boring_bodies import BoringBodiesConfig, BoringBodySpec
 from PyFlyt.core.components.lifting_surfaces import (
-    LiftingSurfaces,
     LiftingSurfacesConfig,
     LiftingSurfaceSpec,
 )
@@ -71,51 +69,6 @@ def _valid_surface_spec(**overrides) -> LiftingSurfaceSpec:
     )
     params.update(overrides)
     return LiftingSurfaceSpec(**params)
-
-
-def _record_forces(env: Aviary) -> list[tuple[str, int, np.ndarray]]:
-    """Monkeypatches force/torque application on `env` to record calls.
-
-    Both the 1.0 and 2.0 components apply forces through the same physics
-    client, so patching it lets each component's applied forces be captured
-    without perturbing the simulation.
-
-    Args:
-        env (Aviary): the physics client to patch.
-
-    Returns:
-        list[tuple[str, int, np.ndarray]]: the mutable record list, filled with
-            ``("F"|"T", link_id, vector)`` entries as forces are applied.
-    """
-    records: list[tuple[str, int, np.ndarray]] = []
-
-    def _force(uav_id, link, force, position, frame):  # noqa: ANN001
-        records.append(("F", int(link), np.asarray(force, dtype=float).copy()))
-
-    def _torque(uav_id, link, torque, frame):  # noqa: ANN001
-        records.append(("T", int(link), np.asarray(torque, dtype=float).copy()))
-
-    env.applyExternalForce = _force  # pyright: ignore[reportAttributeAccessIssue]
-    env.applyExternalTorque = _torque  # pyright: ignore[reportAttributeAccessIssue]
-    return records
-
-
-def _make_ctx(env: Aviary, drone) -> DroneContext:  # noqa: ANN001
-    """Builds a DroneContext bound to a drone in a live Aviary.
-
-    Args:
-        env (Aviary): the running simulation / physics client.
-        drone: the 1.0 drone whose body the new component attaches to.
-
-    Returns:
-        DroneContext: the runtime context for the mirrored 2.0 component.
-    """
-    return DroneContext(
-        p=env,
-        uav_id=drone.Id,
-        physics_period=drone.physics_period,
-        np_random=np.random.default_rng(0),
-    )
 
 
 # ===========================================================================
@@ -231,297 +184,68 @@ def test_boring_body_rejects_negative_terms(field):
 
 
 # ===========================================================================
-# 3. numerical equivalence vs PyFlyt 1.0
+# 3. numerical regression vs captured golden fixtures
 # ===========================================================================
 
 
-def test_lifting_surfaces_match_1p0():
-    """2.0 lifting surfaces bit-match the 1.0 fixedwing surfaces.
+def test_lifting_surfaces_match_golden():
+    """2.0 lifting surfaces bit-match their captured golden forces and states.
 
-    Mirrors every live 1.0 surface into a 2.0 spec (converting the in-place
-    radian angle attributes back to degrees), then drives both with identical
-    seeded local velocities and actuation commands and asserts the applied
-    forces/torques and actuation states are exactly equal.
+    The fixed-wing lifting surfaces are driven with a fixed seeded sequence of
+    local velocities and actuation commands; their applied forces/torques (kind,
+    link, vector) and actuation states must exactly equal the captured golden,
+    via the shared :func:`rollout_lifting_surfaces`.
     """
-    env = Aviary(
-        start_pos=np.array([[0.0, 0.0, 1.0]]),
-        start_orn=np.zeros((1, 3)),
-        drone_type="fixedwing",
-        render=False,
+    assert_matches_golden("comp_lifting_surfaces", rollout_lifting_surfaces())
+
+
+def test_lifting_surfaces_state_update_match_golden():
+    """The 2.0 state_update reproduces the captured golden surface velocities."""
+    assert_matches_golden(
+        "comp_lifting_surfaces_state", rollout_lifting_surfaces_state_update()
     )
-    try:
-        drone: Any = env.drones[0]
-        old = drone.lifting_surfaces
-
-        specs = [
-            LiftingSurfaceSpec(
-                link_id=int(s.surface_id),
-                lifting_unit=tuple(float(x) for x in s.lift_unit),
-                forward_unit=tuple(float(x) for x in s.drag_unit),
-                Cl_alpha_2D=float(s.Cl_alpha_2D),
-                chord=float(s.chord),
-                span=float(s.span),
-                flap_to_chord=float(s.flap_to_chord),
-                eta=float(s.eta),
-                alpha_0_base=float(np.rad2deg(s.alpha_0_base)),
-                alpha_stall_P_base=float(np.rad2deg(s.alpha_stall_P_base)),
-                alpha_stall_N_base=float(np.rad2deg(s.alpha_stall_N_base)),
-                Cd_0=float(s.Cd_0),
-                deflection_limit=float(s.deflection_limit),
-                tau=float(s.cmd_tau),
-            )
-            for s in old.surfaces
-        ]
-        cfg = LiftingSurfacesConfig(surfaces=specs)
-        new = cfg.instantiate(_make_ctx(env, drone))
-        assert isinstance(new, LiftingSurfaces)
-
-        old.reset()
-        new.reset()
-
-        rng = np.random.default_rng(123)
-        n = len(old.surfaces)
-        records = _record_forces(env)
-
-        for _ in range(60):
-            vel = rng.uniform(-30.0, 30.0, size=(n, 3))
-            for os, v in zip(old.surfaces, vel):
-                os.local_surface_velocity = v
-            for ns, v in zip(new.surfaces, vel):
-                ns.local_surface_velocity = v
-
-            cmd = rng.uniform(-1.0, 1.0, size=(n,))
-
-            records.clear()
-            old.physics_update(cmd)
-            old_rec = list(records)
-
-            records.clear()
-            new.physics_update(cmd)
-            new_rec = list(records)
-
-            assert len(old_rec) == len(new_rec) == 2 * n
-            for (o_kind, o_link, o_vec), (n_kind, n_link, n_vec) in zip(
-                old_rec, new_rec
-            ):
-                assert o_kind == n_kind
-                assert o_link == n_link
-                np.testing.assert_array_equal(o_vec, n_vec)
-
-            np.testing.assert_array_equal(old.get_states(), new.get_states())
-    finally:
-        env.disconnect()
 
 
-def test_lifting_surfaces_state_update_match_1p0():
-    """The 2.0 state_update reproduces the 1.0 local surface velocities."""
-    env = Aviary(
-        start_pos=np.array([[0.0, 0.0, 1.0]]),
-        start_orn=np.zeros((1, 3)),
-        drone_type="fixedwing",
-        render=False,
-    )
-    try:
-        drone: Any = env.drones[0]
-        old = drone.lifting_surfaces
-        specs = [
-            LiftingSurfaceSpec(
-                link_id=int(s.surface_id),
-                lifting_unit=tuple(float(x) for x in s.lift_unit),
-                forward_unit=tuple(float(x) for x in s.drag_unit),
-                Cl_alpha_2D=float(s.Cl_alpha_2D),
-                chord=float(s.chord),
-                span=float(s.span),
-                flap_to_chord=float(s.flap_to_chord),
-                eta=float(s.eta),
-                alpha_0_base=float(np.rad2deg(s.alpha_0_base)),
-                alpha_stall_P_base=float(np.rad2deg(s.alpha_stall_P_base)),
-                alpha_stall_N_base=float(np.rad2deg(s.alpha_stall_N_base)),
-                Cd_0=float(s.Cd_0),
-                deflection_limit=float(s.deflection_limit),
-                tau=float(s.cmd_tau),
-            )
-            for s in old.surfaces
-        ]
-        new = LiftingSurfacesConfig(surfaces=specs).instantiate(_make_ctx(env, drone))
-
-        # give the body a velocity so the surfaces see a nonzero freestream
-        env.resetBaseVelocity(drone.Id, [12.0, 3.0, -4.0], [0.2, -0.1, 0.05])
-
-        orn = env.getBasePositionAndOrientation(drone.Id)[1]
-        rotation = np.array(env.getMatrixFromQuaternion(orn)).reshape(3, 3).T
-
-        old.state_update(rotation)
-        new.state_update(rotation)
-
-        for os, ns in zip(old.surfaces, new.surfaces):
-            np.testing.assert_array_equal(
-                os.local_surface_velocity, ns.local_surface_velocity
-            )
-    finally:
-        env.disconnect()
+def test_boring_bodies_match_golden():
+    """2.0 boring bodies bit-match their captured golden quadx drag forces."""
+    assert_matches_golden("comp_boring_bodies", rollout_boring_bodies())
 
 
-def test_boring_bodies_match_1p0():
-    """2.0 boring bodies bit-match the 1.0 quadx body drag forces."""
-    env = Aviary(
-        start_pos=np.array([[0.0, 0.0, 1.0]]),
-        start_orn=np.zeros((1, 3)),
-        drone_type="quadx",
-        render=False,
-    )
-    try:
-        drone: Any = env.drones[0]
-        old = drone.body
+def test_boring_bodies_expose_no_actuation_state():
+    """Boring bodies have no actuation state: ``get_states`` is an empty array.
 
-        # 1.0 keeps only drag_consts = 0.5 * 1.225 * drag_coefs * normal_areas;
-        # recover a coef/area split (area == 1) that reproduces it exactly.
-        half_rho = 0.5 * 1.225
-        specs = [
-            BoringBodySpec(
-                link_id=int(link_id),
-                drag_coefs=tuple(float(c / half_rho) for c in old.drag_consts[i]),
-                normal_areas=(1.0, 1.0, 1.0),
-            )
-            for i, link_id in enumerate(old.body_ids)
-        ]
-        cfg = BoringBodiesConfig(bodies=specs)
-        new = cfg.instantiate(_make_ctx(env, drone))
-        assert isinstance(new, BoringBodies)
-        np.testing.assert_array_equal(new.drag_consts, old.drag_consts)
-
-        old.reset()
-        new.reset()
-
-        rng = np.random.default_rng(7)
-        n = len(old.body_ids)
-        records = _record_forces(env)
-
-        for _ in range(60):
-            vel = rng.uniform(-20.0, 20.0, size=(n, 3))
-            old.local_body_velocities = vel.copy()
-            new.local_body_velocities = vel.copy()
-
-            records.clear()
-            old.physics_update()
-            old_rec = list(records)
-
-            records.clear()
-            new.physics_update()
-            new_rec = list(records)
-
-            assert len(old_rec) == len(new_rec) == n
-            for (o_kind, o_link, o_vec), (n_kind, n_link, n_vec) in zip(
-                old_rec, new_rec
-            ):
-                assert o_kind == n_kind == "F"
-                assert o_link == n_link
-                np.testing.assert_array_equal(o_vec, n_vec)
-
-        # 1.0 raised on get_states; 2.0 returns an empty array instead.
-        with pytest.raises(NotImplementedError):
-            old.get_states()
-        assert new.get_states().shape == (0,)
-    finally:
-        env.disconnect()
-
-
-def test_boring_bodies_state_update_match_1p0():
-    """The 2.0 state_update reproduces the 1.0 local body velocities."""
-    env = Aviary(
-        start_pos=np.array([[0.0, 0.0, 1.0]]),
-        start_orn=np.zeros((1, 3)),
-        drone_type="quadx",
-        render=False,
-    )
-    try:
-        drone: Any = env.drones[0]
-        old = drone.body
-        half_rho = 0.5 * 1.225
-        specs = [
-            BoringBodySpec(
-                link_id=int(link_id),
-                drag_coefs=tuple(float(c / half_rho) for c in old.drag_consts[i]),
-                normal_areas=(1.0, 1.0, 1.0),
-            )
-            for i, link_id in enumerate(old.body_ids)
-        ]
-        new = BoringBodiesConfig(bodies=specs).instantiate(_make_ctx(env, drone))
-
-        env.resetBaseVelocity(drone.Id, [6.0, -2.0, 1.5], [0.1, 0.2, -0.3])
-        orn = env.getBasePositionAndOrientation(drone.Id)[1]
-        rotation = np.array(env.getMatrixFromQuaternion(orn)).reshape(3, 3).T
-
-        old.state_update(rotation)
-        new.state_update(rotation)
-
-        np.testing.assert_array_equal(
-            old.local_body_velocities, new.local_body_velocities
-        )
-    finally:
-        env.disconnect()
-
-
-def test_motors_match_1p0():
-    """2.0 motors bit-match the 1.0 quadx motors with noise zeroed.
-
-    Motor noise is the only stochastic term; zeroing it on both components (as
-    already agreed for the once-verified motor port) makes the comparison
-    deterministic and exact regardless of RNG interleaving.
+    PyFlyt 1.0 raised ``NotImplementedError`` here; 2.0 instead returns ``(0,)``
+    for a uniform component protocol.
     """
-    env = Aviary(
-        start_pos=np.array([[0.0, 0.0, 1.0]]),
-        start_orn=np.zeros((1, 3)),
-        drone_type="quadx",
-        render=False,
+    ctx = DroneContext(
+        p=None,
+        uav_id=0,
+        physics_period=1.0 / 240.0,
+        np_random=np.random.default_rng(0),
     )
-    try:
-        drone: Any = env.drones[0]
-        old = drone.motors
-
-        # zero the noise on the 1.0 motors so the comparison is deterministic
-        old.noise_ratio = np.zeros_like(old.noise_ratio)
-
-        specs = [
-            RotorSpec(
-                link_id=int(old.motor_ids[i]),
-                thrust_coef=float(old.thrust_coef[i, 0]),
-                torque_coef=float(old.torque_coef[i, 0]),
-                max_rpm=float(old.max_rpm[i]),
-                tau=float(old.tau[i]),
-                noise_ratio=0.0,
-                thrust_unit=tuple(float(x) for x in old.thrust_unit[i, :, 0]),
+    bodies = BoringBodiesConfig(
+        bodies=[
+            BoringBodySpec(
+                link_id=4, drag_coefs=(3.0, 3.0, 3.0), normal_areas=(4e-4, 4e-4, 4e-4)
             )
-            for i in range(old.num_motors)
         ]
-        new = RotorsConfig(rotors=specs).instantiate(_make_ctx(env, drone))
+    ).instantiate(ctx)
+    assert bodies.get_states().shape == (0,)
 
-        old.reset()
-        new.reset()
 
-        rng = np.random.default_rng(99)
-        n = old.num_motors
-        records = _record_forces(env)
+def test_boring_bodies_state_update_match_golden():
+    """The 2.0 state_update reproduces the captured golden body velocities."""
+    assert_matches_golden(
+        "comp_boring_bodies_state", rollout_boring_bodies_state_update()
+    )
 
-        for _ in range(60):
-            pwm = rng.uniform(0.05, 1.0, size=(n,))
 
-            records.clear()
-            old.physics_update(pwm.copy())
-            old_rec = list(records)
+def test_motors_match_golden():
+    """2.0 motors (noise zeroed) bit-match their captured golden forces/states.
 
-            records.clear()
-            new.physics_update(pwm.copy())
-            new_rec = list(records)
-
-            assert len(old_rec) == len(new_rec) == 2 * n
-            for (o_kind, o_link, o_vec), (n_kind, n_link, n_vec) in zip(
-                old_rec, new_rec
-            ):
-                assert o_kind == n_kind
-                assert o_link == n_link
-                np.testing.assert_array_equal(o_vec, n_vec)
-
-            np.testing.assert_array_equal(old.get_states(), new.get_states())
-    finally:
-        env.disconnect()
+    Motor noise is zeroed so the comparison is deterministic and exact; the quadx
+    motors are driven with a fixed seeded pwm sequence and their applied
+    forces/torques and throttle states must equal the captured golden, via the
+    shared :func:`rollout_motors`.
+    """
+    assert_matches_golden("comp_motors", rollout_motors())
