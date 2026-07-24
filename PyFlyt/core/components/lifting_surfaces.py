@@ -1,7 +1,6 @@
 """An array of aerodynamic lifting surfaces attached to arbitrary drone links.
 
-Ported verbatim from PyFlyt 1.0's
-:mod:`PyFlyt.core.abstractions.lifting_surfaces`. The aerodynamic model follows
+Ported verbatim from PyFlyt 1.0. The aerodynamic model follows
 "Real-time modeling of agile fixed-wing UAV aerodynamics, Khan et. al.". The
 per-surface physics is untouched; only construction-time validation moved into
 the pydantic spec, and the 1.0 warn-and-normalize / warn-on-non-orthogonal

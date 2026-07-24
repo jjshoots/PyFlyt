@@ -1,4 +1,4 @@
-"""Onboard camera as a config, wrapping the 1.0 camera implementation."""
+"""Onboard camera as a config, wrapping the PyBullet camera implementation."""
 
 from __future__ import annotations
 
@@ -9,11 +9,8 @@ from PyFlyt.base import (
     StrictInt,
     Vec3,
 )
-
-# the camera implementation is unchanged from 1.0; the class physically moves
-# here when `core.abstractions` is retired
-from PyFlyt.core.abstractions.camera import Camera as Camera
 from PyFlyt.core.components.base import DroneContext
+from PyFlyt.core.vehicles._camera_impl import Camera as Camera
 
 
 class CameraConfig(ClassConfig):

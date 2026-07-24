@@ -1,4 +1,4 @@
-"""Class implementations for creating custom UAVs in the PyBullet simulation environment."""
+"""PyFlyt core: the config-driven simulation and the primitives to build UAVs."""
 
-from .aviary import Aviary
-from .utils.load_objs import loadOBJ, obj_collision, obj_visual
+from PyFlyt.core.simulation import Aviary, AviaryConfig
+from PyFlyt.core.utils.load_objs import loadOBJ, obj_collision, obj_visual

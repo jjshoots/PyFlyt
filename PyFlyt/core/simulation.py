@@ -30,9 +30,8 @@ from PyFlyt.base import (
     PositiveInt,
     StrictBool,
 )
-from PyFlyt.core.abstractions.base_wind_field import WindFieldClass
 from PyFlyt.core.vehicles.base import AviaryContext, DroneConfig, DroneInstance
-from PyFlyt.core.wind.base import WindField, WindFieldConfig
+from PyFlyt.core.wind.base import WindField, WindFieldClass, WindFieldConfig
 
 if TYPE_CHECKING:
     AnyDroneConfig = DroneConfig

@@ -1,7 +1,6 @@
 """An array of plain bodies experiencing quadratic aerodynamic drag.
 
-Ported verbatim from PyFlyt 1.0's
-:mod:`PyFlyt.core.abstractions.boring_bodies`. A "boring body" is a plain link
+Ported verbatim from PyFlyt 1.0. A "boring body" is a plain link
 that only feels drag as it moves through the air. The vectorized physics is
 untouched; only construction-time validation moved into the pydantic spec.
 """

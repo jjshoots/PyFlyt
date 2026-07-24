@@ -11,15 +11,36 @@ user-registered custom controllers (``DroneInstance.register_controller``).
 
 from __future__ import annotations
 
-from abc import abstractmethod
+from abc import ABC, abstractmethod
 from collections.abc import Sequence
 
 import numpy as np
 
 from PyFlyt.base import ClassConfig, ClassInstance
 
-# re-exported: the ABC for user-registered custom controllers
-from PyFlyt.core.abstractions.base_controller import ControlClass as ControlClass
+
+class ControlClass(ABC):
+    """Basic controller class to implement custom controllers.
+
+    Subclass this and register instances via
+    ``DroneInstance.register_controller`` to add custom flight modes.
+    """
+
+    @abstractmethod
+    def reset(self) -> None:
+        """Resets the internal state of the controller."""
+
+    @abstractmethod
+    def step(self, state: np.ndarray, setpoint: np.ndarray) -> np.ndarray:
+        """Steps the controller.
+
+        Args:
+            state (np.ndarray): the current state.
+            setpoint (np.ndarray): the current setpoint.
+
+        Returns:
+            np.ndarray: the controller's output command.
+        """
 
 
 class FlightControllerConfig(ClassConfig):

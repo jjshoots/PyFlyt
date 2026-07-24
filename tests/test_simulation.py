@@ -138,3 +138,21 @@ def test_fleet_config_serializes_polymorphically() -> None:
     assert isinstance(restored.drones[1], FixedwingConfig)
     assert isinstance(restored.drones[2], RocketConfig)
     assert restored.hash == config.hash
+
+
+def test_camera_capture() -> None:
+    """A drone with a CameraConfig captures rgba/depth/seg images each step."""
+    from PyFlyt.core.vehicles.camera import CameraConfig
+
+    drone = QUADX_CF2X.model_copy(update={"camera": CameraConfig()})
+    env = AviaryConfig(drones=[drone]).instantiate(
+        np_random=np.random.default_rng(SEED)
+    )
+    env.set_mode(6)
+    for _ in range(20):
+        env.step()
+        d = env.drones[0]
+        assert isinstance(d.rgbaImg, np.ndarray) and d.rgbaImg.shape[-1] == 4
+        assert isinstance(d.depthImg, np.ndarray) and d.depthImg.shape[-1] == 1
+        assert isinstance(d.segImg, np.ndarray) and d.segImg.shape[-1] == 1
+    env.disconnect()

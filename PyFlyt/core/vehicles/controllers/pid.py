@@ -5,8 +5,7 @@ from __future__ import annotations
 import numpy as np
 from pydantic import BaseModel
 
-# re-exported: the jitted PID math is unchanged from 1.0
-from PyFlyt.core.abstractions.pid import PID as PID
+from PyFlyt.core.vehicles.controllers._pid_impl import PID as PID
 
 
 class PIDGains(BaseModel):
