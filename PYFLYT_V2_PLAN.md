@@ -238,11 +238,19 @@ wing.
       config-driven fleet construction (per D2). Bit-exact vs 1.0 fleets (max diff 0.0);
       per-agent independent DR draws; 84 PZ tests pass. Dogfight keeps ACROWING,
       world_scale 5.0, the downing hook, and the 20 m/s launch velocity.
-- [ ] Retire `core/drones` + `core/aviary.py` + superseded `core/abstractions/*` — **no
-      env consumes the 1.0 stack anymore.** Delicate: relocate shared primitives still
-      used by 2.0 (`PID`, `ControlClass`, `Camera`, `WindFieldClass`, `compile_helpers`,
-      `load_objs`) out of legacy; rewrite `test_core.py` (231 tests, the equivalence
-      oracle) against the 2.0 stack; update examples/docs. Sequencing TBD vs Part C.
+- [x] Retire the entire 1.0 stack (`core/aviary.py`, `core/drones/`, superseded
+      `core/abstractions/*`, `test_core.py`, `tests/custom_uavs/`). Done in 3 phases:
+      (B) 2.0 tests re-anchored on **golden fixtures** captured from the 2.0 stack
+      (`tests/golden/`, byte-deterministic, shared rollout helpers) — the equivalence
+      proof stays in git history; (A) the 4 genuinely-reused primitives relocated to 2.0
+      homes (`PID`→controllers/_pid_impl, `Camera`→vehicles/_camera_impl,
+      `ControlClass`→controllers/base, `WindFieldClass`→wind/base); (C) legacy deleted,
+      `core/__init__` now exports the 2.0 `Aviary`/`AviaryConfig`, `test_camera` ported.
+      Suite 356 green, pyright 0/0. **The codebase is now a single config-driven stack.**
+- [~] Rewrite the 10 `examples/core/` on the 2.0 API + drop the 1.0 `rocket_brick.py` —
+      in flight.
+- [ ] Docs (`docs_source/`) still reference the 1.0 API/classes — regenerate after
+      examples land (manual Sphinx build per workflow).
 
 > **MILESTONE (2026-07-25): the whole 2.0 stack is load-bearing.** kernel → components →
 > vehicles → composed Aviary → all 8 gym + 2 PZ envs → DR → custom-UAV path, every layer
