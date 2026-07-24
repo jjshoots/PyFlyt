@@ -1,17 +1,21 @@
-"""Implement a controller that only wants the drone to be at x=1, y=1, z=1, while constantly spinning at yawrate=0.5, building off mode 6."""
+"""Register a custom controller that holds x=1, y=1, z=1 while spinning.
+
+The custom-controller escape hatch is unchanged from 1.0: subclass
+``ControlClass``, then ``register_controller`` it onto a drone under a fresh mode
+id, cascading into a built-in base mode. Here the controller emits a mode-6
+command ``[vx, vy, yaw-rate, vz]`` that drives the drone toward (1, 1, 1) while
+constantly yawing at 0.5 rad/s.
+"""
 
 import numpy as np
 
-from PyFlyt.core import Aviary
-from PyFlyt.core.abstractions import ControlClass
+from PyFlyt.core import AviaryConfig
+from PyFlyt.core.vehicles import QUADX_CF2X
+from PyFlyt.core.vehicles.controllers import ControlClass
 
 
 class CustomController(ControlClass):
-    """A custom controller that inherits from the ControlClass."""
-
-    def __init__(self):
-        """Initialize the controller here."""
-        pass
+    """A custom controller that inherits from ControlClass."""
 
     def reset(self):
         """Reset the internal state of the controller here."""
@@ -25,28 +29,27 @@ class CustomController(ControlClass):
             setpoint (np.ndarray): Desired setpoint
 
         """
-        # outputs a command to base flight mode 6 that makes the drone stay at x=1, y=1, z=1, yawrate=0.5
+        # a command to base flight mode 6 keeping the drone at x=1, y=1, z=1, yawrate=0.5
         target_velocity = np.array([1.0, 1.0, 1.0]) - state[-1]
         target_yaw_rate = 0.5
-        output = np.array([*target_velocity[:2], target_yaw_rate, target_velocity[-1]])
-        return output
+        return np.array([*target_velocity[:2], target_yaw_rate, target_velocity[-1]])
 
-
-# the starting position and orientations
-start_pos = np.array([[0.0, 0.0, 1.0]])
-start_orn = np.array([[0.0, 0.0, 0.0]])
 
 # environment setup
-env = Aviary(start_pos=start_pos, start_orn=start_orn, render=True, drone_type="quadx")
+env = AviaryConfig(drones=[QUADX_CF2X], render=False).instantiate()
 
-# register our custom controller for the first drone, this controller is id 8, and is based off 6
+# register our custom controller on the first drone as mode id 8, based off mode 6
 env.drones[0].register_controller(
     controller_constructor=CustomController, controller_id=8, base_mode=6
 )
 
-# set to our new custom controller
+# switch to our new custom controller
 env.set_mode(8)
 
 # run the sim
 for i in range(1000):
     env.step()
+
+print("Final linear position:", env.state(0)[-1])
+
+env.disconnect()

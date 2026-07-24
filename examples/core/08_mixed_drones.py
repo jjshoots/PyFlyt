@@ -1,32 +1,31 @@
-"""Spawns three different types of drones, then gets all their states."""
+"""Spawn three different types of drones at once, then read all their states.
 
-import numpy as np
+A fleet config can mix vehicle variants freely: a quadx, a fixedwing, and a
+rocket in one ``drones`` list. Each type keeps its own flight modes, so
+``set_mode`` takes one mode per drone. ``all_states`` / ``all_aux_states``
+return every vehicle's state regardless of type.
+"""
 
-from PyFlyt.core import Aviary
+from PyFlyt.core import AviaryConfig
+from PyFlyt.core.vehicles import FIXEDWING_DEFAULT, QUADX_CF2X, ROCKET_DEFAULT
 
-# the starting position and orientations
-start_pos = np.array([[0.0, 5.0, 5.0], [3.0, 3.0, 1.0], [5.0, 0.0, 1.0]])
-start_orn = np.zeros_like(start_pos)
-
-# individual spawn options for each drone
-rocket_options = dict()
-quadx_options = dict(use_camera=True, drone_model="primitive_drone")
-fixedwing_options = dict(starting_velocity=np.array([0.0, 0.0, 0.0]))
+# a heterogeneous fleet, each vehicle at its own spawn pose
+drones = [
+    QUADX_CF2X.with_pose(start_pos=(0.0, 5.0, 5.0)),
+    FIXEDWING_DEFAULT.with_pose(start_pos=(3.0, 3.0, 1.0)),
+    ROCKET_DEFAULT.with_pose(start_pos=(5.0, 0.0, 1.0)),
+]
 
 # environment setup
-env = Aviary(
-    start_pos=start_pos,
-    start_orn=start_orn,
-    render=True,
-    drone_type=["rocket", "quadx", "fixedwing"],
-    drone_options=[rocket_options, quadx_options, fixedwing_options],
-)
+env = AviaryConfig(drones=drones, render=False).instantiate()
 
-# set quadx to position control and fixedwing as nothing
-env.set_mode([0, 7, 0])
+# quadx to position control (mode 7); fixedwing and rocket left in their mode 0
+env.set_mode([7, 0, 0])
 
 # simulate for 1000 steps (1000/120 ~= 8 seconds)
 for i in range(1000):
     states = env.all_states
     aux_states = env.all_aux_states
     env.step()
+
+env.disconnect()

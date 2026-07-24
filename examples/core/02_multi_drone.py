@@ -1,31 +1,35 @@
-"""Spawns three drones, then sets all drones to have different control looprates."""
+"""Spawns three drones at different positions and different control looprates.
 
-import numpy as np
+Every drone's spawn pose lives on its own config, so a fleet is just a list of
+configs. ``QUADX_CF2X.with_pose(...)`` returns a copy at a new position, and
+``model_copy`` lets each copy run its own ``control_hz`` — the aviary checks that
+all looprates form common multiples of each other.
+"""
 
-from PyFlyt.core import Aviary
+from PyFlyt.core import AviaryConfig
+from PyFlyt.core.vehicles import QUADX_CF2X
 
-# the starting position and orientations
-start_pos = np.array([[-1.0, 0.0, 1.0], [0.0, 0.0, 1.0], [1.0, 0.0, 1.0]])
-start_orn = np.zeros_like(start_pos)
-
-# modify the control hz of the individual drones
-drone_options = []
-drone_options.append(dict(control_hz=60))
-drone_options.append(dict(control_hz=120))
-drone_options.append(dict(control_hz=240))
+# three drones, side by side, each with its own control looprate
+drones = [
+    QUADX_CF2X.with_pose(start_pos=(-1.0, 0.0, 1.0)).model_copy(
+        update={"control_hz": 60}
+    ),
+    QUADX_CF2X.with_pose(start_pos=(0.0, 0.0, 1.0)).model_copy(
+        update={"control_hz": 120}
+    ),
+    QUADX_CF2X.with_pose(start_pos=(1.0, 0.0, 1.0)).model_copy(
+        update={"control_hz": 240}
+    ),
+]
 
 # environment setup
-env = Aviary(
-    start_pos=start_pos,
-    start_orn=start_orn,
-    render=True,
-    drone_type="quadx",
-    drone_options=drone_options,
-)
+env = AviaryConfig(drones=drones, render=False).instantiate()
 
-# set to position control
+# set every drone to position control (mode 7)
 env.set_mode(7)
 
 # simulate for 1000 steps (1000/120 ~= 8 seconds)
 for i in range(1000):
     env.step()
+
+env.disconnect()
