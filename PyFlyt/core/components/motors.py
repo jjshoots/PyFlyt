@@ -133,9 +133,9 @@ class Motors(ComponentInstance):
         # model the motor using first order ODE, y' = T/tau * (setpoint - y)
         self.throttle += (self.ctx.physics_period / self.tau) * (pwm - self.throttle)
 
-        # noise in the motor
+        # noise in the motor: per-element zero-mean Gaussian, scaled by throttle
         self.throttle += (
-            self.ctx.np_random.normal(*self.throttle.shape)
+            self.ctx.np_random.normal(size=self.throttle.shape)
             * self.throttle
             * self.noise_ratio
         )

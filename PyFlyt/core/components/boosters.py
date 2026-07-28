@@ -282,9 +282,9 @@ class Boosters(ComponentInstance):
             target_throttle - self.throttle
         )
 
-        # noise in the motor
+        # noise in the booster: per-element zero-mean Gaussian, scaled by throttle
         self.throttle += (
-            self.ctx.np_random.normal(*self.throttle.shape)
+            self.ctx.np_random.normal(size=self.throttle.shape)
             * self.throttle
             * self.noise_ratio
         )
