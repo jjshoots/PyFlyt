@@ -11,7 +11,7 @@
 
 ## 0. Current state — resume here
 
-- **Branch:** `v2` (24 commits ahead of `master`). `master` stays 1.0/releasable until the
+- **Branch:** `v2` (26 commits ahead of `master`). `master` stays 1.0/releasable until the
   2.0 release. Version `2.0.0.dev0`.
 - **What works today:** the **entire codebase is a single config-driven 2.0 stack.** The
   1.0 stack is fully deleted. Kernel → components → vehicles → composed `Aviary` → all 8
@@ -190,12 +190,13 @@ The config architecture makes most of Tier 1 "just data."
 - [ ] **Opt-in fidelity components** (each small, each a citable model — the paper's
       fidelity section): ground effect (Cheeseman–Bennett); rotor drag / blade flapping
       (Faessler linear rotor-drag); battery voltage sag.
-- [ ] **Fix the deferred 1.0 noise bug** (preserved during the equivalence-locked ports;
-      now safe since bit-equivalence is no longer the gate): `np_random.normal(*x.shape)`
-      passes the element count as the *mean* — a single biased scalar, not per-element
-      zero-mean noise. Fix to `normal(size=x.shape)`. **Audit all `normal(*x.shape)` sites**
-      (at least `components/motors.py` and `components/boosters.py`). This will change
-      golden fixtures — recapture after.
+- [x] **Fix the deferred 1.0 noise bug** — DONE (`b3197d9`). `np_random.normal(*x.shape)`
+      passed the element count as the *mean* (a single biased scalar draw), not per-element
+      zero-mean noise; fixed both sites (`components/motors.py`, `components/boosters.py`) to
+      `normal(size=x.shape)`. Audited the whole tree — those were the only two buggy sites
+      (`base/randomize.py` already used `normal(mean, std)` correctly). Recaptured the 16
+      affected fixtures (every preset with active noise: quadx/fixedwing `noise_ratio=0.02`,
+      rocket/rocket_brick `0.01`). 356 passed.
 
 ### 6.2 Tier 2 — one new physics primitive each (all three in scope, per D1)
 
