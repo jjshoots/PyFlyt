@@ -11,12 +11,12 @@
 
 ## 0. Current state — resume here
 
-- **Branch:** `v2` (26 commits ahead of `master`). `master` stays 1.0/releasable until the
+- **Branch:** `v2` (27 commits ahead of `master`). `master` stays 1.0/releasable until the
   2.0 release. Version `2.0.0.dev0`.
 - **What works today:** the **entire codebase is a single config-driven 2.0 stack.** The
   1.0 stack is fully deleted. Kernel → components → vehicles → composed `Aviary` → all 8
   gym + 2 PettingZoo envs → domain randomization → custom-UAV path → all 10 examples.
-- **Tests:** **356 passing**, pyright **0 errors / 0 warnings**, ruff clean.
+- **Tests:** **377 passing**, pyright **0 errors / 0 warnings**, ruff clean.
   `uv sync && uv run pytest tests` (headless CI form:
   `xvfb-run -a uv run pytest tests`). Numerical regression is anchored by **golden
   fixtures** in `tests/golden/` (see [§5](#5-testing--the-golden-fixtures)).
@@ -182,9 +182,17 @@ The config architecture makes most of Tier 1 "just data."
 
 ### 6.1 Tier 1 — falls out of the redesign
 
-- [ ] **Multirotor variant presets**: hexa/octo/tri/coax from `RotorSpec` lists +
-      `GeometryMixerConfig` (the class + rank check already exist and are tested; this is
-      authoring presets + URDFs + validation, not new physics).
+- [x] **Multirotor variant presets** — DONE (`00dc707`). `HEX_X`, `OCT_X`, `COAX_X8`, `Y6`
+      in `presets.py`, each a `MultirotorConfig` with a `GeometryMixerConfig` (allocation
+      derived from URDF geometry, not hand-written). URDFs are emitted by
+      `tools/generate_multirotor_frames.py` (geometry-as-code source of truth). All four fly
+      on the *unmodified* cf2x cascade gains. Flying them for the first time exposed and
+      fixed a real `GeometryMixer` bug: a single global max-abs normalization crushed the
+      collective-thrust column ~40× (every geometry-mixed multirotor sank, cf2x included);
+      now each command-axis column is normalized independently, and a geometry-mixed cf2x
+      lands identically to the hand-tuned sign-mixed cf2x. Headline test: a flat 3-rotor
+      tricopter is *rejected at instantiation* (rank < 4) from config geometry alone.
+      +21 tests, 377 passing.
 - [ ] **Tiltrotor / quadplane VTOL**: compose `Gimbals` + rotors + `LiftingSurfaces`; the
       unused `quadplane` URDF already exists in `models/`. Transition-flight task.
 - [ ] **Opt-in fidelity components** (each small, each a citable model — the paper's
