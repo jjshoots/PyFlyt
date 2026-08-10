@@ -15,7 +15,11 @@ from PyFlyt.core.components.boring_bodies import BoringBodiesConfig, BoringBodyS
 from PyFlyt.core.components.motors import RotorSpec
 from PyFlyt.core.vehicles.controllers.pid import PIDGains
 from PyFlyt.core.vehicles.controllers.quadx_cascade import QuadXCascadeConfig
-from PyFlyt.core.vehicles.multirotor import MultirotorConfig, SignMixerConfig
+from PyFlyt.core.vehicles.multirotor import (
+    GeometryMixerConfig,
+    MultirotorConfig,
+    SignMixerConfig,
+)
 
 # motor constants from models/vehicles/cf2x/cf2x.yaml (motor_params)
 _TOTAL_THRUST = 2.0
@@ -117,6 +121,97 @@ QUADX_CF2X: MultirotorConfig = MultirotorConfig(
     rotational_drag_coef=1.0e-4,
 )
 """The CrazyFlie 2.x in the quad-X configuration — 2.0 twin of 1.0's ``quadx``."""
+
+
+# ===========================================================================
+# generic multirotor frames — the mixer is *derived* from URDF geometry
+# ===========================================================================
+# One vehicle class, four airframes. Each shares the cf2x rotor model (~0.5 N
+# peak thrust per rotor) and the same cascaded-PID gains as a stabilising
+# starting point; what differs is only geometry (the URDF) and rotor
+# count/spin. Every frame uses a GeometryMixerConfig, so its control allocation
+# is *derived* from the rotor link positions in the URDF rather than
+# hand-written — the config is the airframe. A hexrotor is not new code, it is
+# new data. The spin patterns below match the ordering emitted by
+# ``tools/generate_multirotor_frames.py``, the source of truth for the geometry.
+
+# the shared cascade gains, deep-copied per frame so each owns (and can later
+# retune) its own controller
+_CASCADE = QUADX_CF2X.controller
+assert _CASCADE is not None
+
+
+def _frame_rotors(spins: tuple[int, ...]) -> list[RotorSpec]:
+    """Builds a uniform rotor list from a per-rotor spin (torque-sign) pattern.
+
+    Every rotor shares the cf2x rotor model and points thrust up ``+z``; only
+    the reaction-torque sign (spin direction) varies, per ``spins``. The list
+    index is the URDF ``prop{i}_link`` id, so order must match the generator.
+
+    Args:
+        spins (tuple[int, ...]): per-rotor spin sign (+1 / -1); its length is
+            the rotor count.
+
+    Returns:
+        list[RotorSpec]: the rotors, in URDF link order.
+    """
+    return [
+        RotorSpec(
+            link_id=i,
+            thrust_coef=_THRUST_COEF,
+            torque_coef=spin * _TORQUE_COEF,
+            max_rpm=_MAX_RPM,
+            tau=0.01,
+            noise_ratio=0.02,
+            thrust_unit=(0.0, 0.0, 1.0),
+        )
+        for i, spin in enumerate(spins)
+    ]
+
+
+def _frame_config(name: str, spins: tuple[int, ...]) -> MultirotorConfig:
+    """Builds a geometry-mixed multirotor preset for a bundled frame URDF.
+
+    Args:
+        name (str): frame name; selects ``vehicles/<name>/<name>.urdf``.
+        spins (tuple[int, ...]): per-rotor spin pattern, in URDF link order.
+
+    Returns:
+        MultirotorConfig: the ready-to-fly preset.
+    """
+    return MultirotorConfig(
+        urdf_path=f"vehicles/{name}/{name}.urdf",
+        control_hz=120,
+        rotors=_frame_rotors(spins),
+        # the control allocation is derived from the URDF's rotor geometry
+        mixer=GeometryMixerConfig(),
+        controller=_CASCADE.model_copy(deep=True),
+        # light main-body drag on the frame's drag_body link (index == rotor count)
+        body=BoringBodiesConfig(
+            bodies=[
+                BoringBodySpec(
+                    link_id=len(spins),
+                    drag_coefs=(3.0, 3.0, 3.0),
+                    normal_areas=(1.0e-3, 1.0e-3, 1.0e-3),
+                )
+            ]
+        ),
+        rotational_drag_coef=1.0e-4,
+    )
+
+
+HEX_X: MultirotorConfig = _frame_config("hex_x", (1, -1, 1, -1, 1, -1))
+"""Hexrotor in the X layout — 6 coplanar rotors, alternating spin."""
+
+OCT_X: MultirotorConfig = _frame_config("oct_x", (1, -1, 1, -1, 1, -1, 1, -1))
+"""Octorotor in the X layout — 8 coplanar rotors, alternating spin."""
+
+COAX_X8: MultirotorConfig = _frame_config("coax_x8", (1, -1, -1, 1, 1, -1, -1, 1))
+"""Coaxial X8 — 4 quad-X arms, each a counter-rotating coaxial rotor pair."""
+
+Y6: MultirotorConfig = _frame_config("y6", (1, -1, -1, 1, 1, -1))
+"""Y6 tricopter — 3 arms (one forward), each a counter-rotating coaxial pair."""
+
 
 # one import point for every bundled preset
 from PyFlyt.core.vehicles.fixedwing import ACROWING as ACROWING  # noqa: E402

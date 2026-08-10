@@ -26,9 +26,13 @@ from PyFlyt.core.components.motors import RotorsConfig
 from PyFlyt.core.simulation import Aviary, AviaryConfig
 from PyFlyt.core.vehicles.base import DroneContext
 from PyFlyt.core.vehicles.presets import (
+    COAX_X8,
     FIXEDWING_DEFAULT,
+    HEX_X,
+    OCT_X,
     QUADX_CF2X,
     ROCKET_DEFAULT,
+    Y6,
 )
 
 # the global simulation seed; all rollouts are deterministic under it
@@ -38,11 +42,13 @@ SEED = 42
 _QUADX_POSE = (0.0, 0.0, 1.0)
 _FIXEDWING_POSE = (0.0, 0.0, 10.0)
 _ROCKET_POSE = (0.0, 0.0, 20.0)
+_FRAME_POSE = (0.0, 0.0, 1.0)
 
 # rollout lengths (kept compact but long enough to exercise the dynamics)
 QUADX_STEPS = 60
 FIXEDWING_STEPS = 60
 ROCKET_STEPS = 60
+FRAME_STEPS = 60
 FLEET_STEPS = 40
 BRICK_MAX_STEPS = 200
 COMPONENT_STEPS = 60
@@ -241,6 +247,33 @@ def rollout_quadx_waypoint() -> dict[str, np.ndarray]:
         for step in range(QUADX_STEPS):
             if step == _QUADX_WP_CHANGE:
                 env.set_setpoint(0, _QUADX_WP_SECOND.copy())
+            env.step()
+            states.append(env.state(0).copy())
+            aux.append(env.aux_state(0).copy())
+        return {"state": _f64(states), "aux_state": _f64(aux)}
+    finally:
+        env.disconnect()
+
+
+def _rollout_frame(config):
+    """Rolls out a geometry-mixed multirotor frame in mode 6, holding a gentle command.
+
+    Args:
+        config (MultirotorConfig): the frame preset to fly.
+
+    Returns:
+        dict[str, np.ndarray]: ``state`` (n, 4, 3) and ``aux_state`` (n, k).
+    """
+    env = AviaryConfig(drones=[config.with_pose(_FRAME_POSE)]).instantiate(
+        np_random=np.random.default_rng(SEED)
+    )
+    try:
+        env.set_mode(6)
+        # mode 6 = vx, vy, vr, vz: gentle forward + yaw while holding height
+        env.set_setpoint(0, np.array([0.02, 0.0, 0.02, 0.0]))
+
+        states, aux = [], []
+        for _ in range(FRAME_STEPS):
             env.step()
             states.append(env.state(0).copy())
             aux.append(env.aux_state(0).copy())
@@ -699,6 +732,10 @@ MANIFEST: dict[str, Callable[[], dict[str, np.ndarray]]] = {
         for mode in QUADX_MODES
     },
     "quadx_waypoint": rollout_quadx_waypoint,
+    "frame_hex_x": (lambda: _rollout_frame(HEX_X)),
+    "frame_oct_x": (lambda: _rollout_frame(OCT_X)),
+    "frame_coax_x8": (lambda: _rollout_frame(COAX_X8)),
+    "frame_y6": (lambda: _rollout_frame(Y6)),
     **{
         f"fixedwing_mode_{mode}": (lambda m=mode: rollout_fixedwing_mode(m))
         for mode in FIXEDWING_MODES

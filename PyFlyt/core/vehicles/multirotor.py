@@ -114,8 +114,12 @@ class GeometryMixerConfig(MixerConfig):
     per-rotor normalized thrust to normalized [roll, pitch, yaw, thrust]:
     roll/pitch from ``r x u`` moment arms weighted by ``thrust_coef``, yaw
     from ``torque_coef`` (sign = spin direction), collective thrust from the
-    vertical thrust component. The mixing matrix is its pseudo-inverse, scaled
-    so the largest magnitude entry is 1.
+    vertical thrust component. The mixing matrix is its pseudo-inverse, with
+    each command-axis column normalized independently so a unit command on any
+    axis drives its most-affected rotor to full authority — the generalization
+    of the hand-written sign mixer's ``+/-1`` columns to arbitrary geometry.
+    (A single global normalization would scale the small-moment-arm roll/pitch
+    columns and the collective column by the same factor, starving thrust.)
 
     Controllability is a hard requirement: if the allocation matrix has rank
     < 4, the vehicle cannot track all four command axes and instantiation
@@ -163,7 +167,12 @@ class GeometryMixerConfig(MixerConfig):
             )
 
         matrix = np.linalg.pinv(allocation)
-        matrix = matrix / np.abs(matrix).max()
+        # normalize each command axis (column) independently, matching the sign
+        # mixer's per-axis unit authority; rank 4 guarantees no zero column, but
+        # guard the division anyway
+        col_max = np.abs(matrix).max(axis=0)
+        col_max = np.where(col_max > 0.0, col_max, 1.0)
+        matrix = matrix / col_max
         return Mixer(self, matrix)
 
 
