@@ -22,7 +22,7 @@ from typing import Any
 import numpy as np
 
 from PyFlyt.core.components.lifting_surfaces import LiftingSurfacesConfig
-from PyFlyt.core.components.motors import RotorsConfig
+from PyFlyt.core.components.motors import BatterySpec, RotorsConfig
 from PyFlyt.core.simulation import Aviary, AviaryConfig
 from PyFlyt.core.vehicles.base import DroneContext
 from PyFlyt.core.vehicles.presets import (
@@ -52,6 +52,13 @@ FRAME_STEPS = 60
 FLEET_STEPS = 40
 BRICK_MAX_STEPS = 200
 COMPONENT_STEPS = 60
+FIDELITY_STEPS = 60
+
+# every fidelity rollout hovers the same quadx in mode 6 (vx, vy, vr, vz) with a
+# zero setpoint, so the recorded trajectory isolates the opt-in rotor effect
+_FIDELITY_SETPOINT = np.array([0.0, 0.0, 0.0, 0.0])
+# the drag rollout kicks the airframe sideways so the in-plane rotor drag bites
+_FIDELITY_DRAG_VELOCITY = [5.0, 0.0, 0.0]
 
 # ===========================================================================
 # per-mode / per-phase setpoints
@@ -723,6 +730,120 @@ def rollout_rocket_components() -> dict[str, np.ndarray]:
 
 
 # ===========================================================================
+# opt-in rotor fidelity rollouts
+# ===========================================================================
+# The three fidelity effects (ground effect, rotor drag, battery sag) are opt-in
+# fields on the rotor model, threaded through ``MultirotorConfig``, so a preset
+# enables them by config alone. Each rollout flies a ``QUADX_CF2X`` variant with
+# one effect on, in mode 6 with a zero setpoint. Motor noise is zeroed so the
+# trajectory is deterministic and exact.
+
+
+def _quadx_fidelity_rotors() -> list:
+    """Builds the quadx rotor specs with radius set and noise zeroed.
+
+    The radius is needed by ground effect and is harmless to the other effects;
+    zeroing ``noise_ratio`` makes every fidelity rollout deterministic and exact.
+
+    Returns:
+        list: the ``RotorSpec`` list, one per quadx rotor.
+    """
+    return [
+        r.model_copy(update={"radius": 0.05, "noise_ratio": 0.0})
+        for r in QUADX_CF2X.rotors
+    ]
+
+
+def _rollout_fidelity(
+    config: Any,
+    pose: tuple[float, float, float],
+    base_velocity: None | list[float] = None,
+) -> dict[str, np.ndarray]:
+    """Flies a fidelity-enabled quadx config in mode 6 with a zero setpoint.
+
+    Args:
+        config (Any): the ``MultirotorConfig`` with a fidelity effect enabled.
+        pose (tuple[float, float, float]): the spawn position.
+        base_velocity (None | list[float]): optional initial base linear
+            velocity applied before the loop; ``None`` leaves the drone at rest.
+
+    Returns:
+        dict[str, np.ndarray]: ``state`` (n, 4, 3) and ``aux_state`` (n, k).
+    """
+    env = AviaryConfig(drones=[config.with_pose(pose)]).instantiate(
+        np_random=np.random.default_rng(SEED)
+    )
+    try:
+        drone: Any = env.drones[0]
+        if base_velocity is not None:
+            env.resetBaseVelocity(drone.Id, base_velocity, [0.0, 0.0, 0.0])
+
+        env.set_mode(6)
+        env.set_setpoint(0, _FIDELITY_SETPOINT.copy())
+
+        states, aux = [], []
+        for _ in range(FIDELITY_STEPS):
+            env.step()
+            states.append(env.state(0).copy())
+            aux.append(env.aux_state(0).copy())
+        return {"state": _f64(states), "aux_state": _f64(aux)}
+    finally:
+        env.disconnect()
+
+
+def rollout_fidelity_ground_effect() -> dict[str, np.ndarray]:
+    """Flies a low-spawned quadx with Cheeseman-Bennett ground effect enabled.
+
+    Spawning low keeps the rotors close enough to the ground for the thrust
+    augmentation to be active throughout the rollout.
+
+    Returns:
+        dict[str, np.ndarray]: ``state`` (n, 4, 3) and ``aux_state`` (n, k).
+    """
+    config = QUADX_CF2X.model_copy(
+        update={"rotors": _quadx_fidelity_rotors(), "ground_effect": True}
+    )
+    return _rollout_fidelity(config, (0.0, 0.0, 0.25))
+
+
+def rollout_fidelity_rotor_drag() -> dict[str, np.ndarray]:
+    """Flies a quadx given a lateral kick with Faessler linear rotor drag on.
+
+    The initial sideways base velocity gives the in-plane rotor drag a hub
+    velocity to oppose, so the effect is exercised from the first step.
+
+    Returns:
+        dict[str, np.ndarray]: ``state`` (n, 4, 3) and ``aux_state`` (n, k).
+    """
+    config = QUADX_CF2X.model_copy(
+        update={"rotors": _quadx_fidelity_rotors(), "rotor_drag_coef": 0.2}
+    )
+    return _rollout_fidelity(
+        config, _QUADX_POSE, base_velocity=_FIDELITY_DRAG_VELOCITY
+    )
+
+
+def rollout_fidelity_battery_sag() -> dict[str, np.ndarray]:
+    """Flies a quadx on a sagging, depleting shared battery bus.
+
+    The battery droops the effective max RPM under load and as its state of
+    charge falls, so the achievable thrust drifts over the rollout.
+
+    Returns:
+        dict[str, np.ndarray]: ``state`` (n, 4, 3) and ``aux_state`` (n, k).
+    """
+    config = QUADX_CF2X.model_copy(
+        update={
+            "rotors": _quadx_fidelity_rotors(),
+            "battery": BatterySpec(
+                internal_resistance=0.2, discharge_rate=0.1, min_voltage_ratio=0.4
+            ),
+        }
+    )
+    return _rollout_fidelity(config, _QUADX_POSE)
+
+
+# ===========================================================================
 # manifest: fixture name -> zero-arg rollout producing its arrays
 # ===========================================================================
 
@@ -750,4 +871,7 @@ MANIFEST: dict[str, Callable[[], dict[str, np.ndarray]]] = {
     "comp_boring_bodies_state": rollout_boring_bodies_state_update,
     "comp_motors": rollout_motors,
     "comp_rocket": rollout_rocket_components,
+    "fidelity_ground_effect": rollout_fidelity_ground_effect,
+    "fidelity_rotor_drag": rollout_fidelity_rotor_drag,
+    "fidelity_battery_sag": rollout_fidelity_battery_sag,
 }

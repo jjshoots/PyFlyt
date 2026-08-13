@@ -20,10 +20,16 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from PyFlyt.base import AnyVariant, ClassConfig, ClassInstance, NonNegativeFloat
+from PyFlyt.base import (
+    AnyVariant,
+    ClassConfig,
+    ClassInstance,
+    NonNegativeFloat,
+    PositiveFloat,
+)
 from PyFlyt.core.components.base import DroneContext
 from PyFlyt.core.components.boring_bodies import BoringBodiesConfig
-from PyFlyt.core.components.motors import Motors, RotorsConfig, RotorSpec
+from PyFlyt.core.components.motors import BatterySpec, Motors, RotorsConfig, RotorSpec
 from PyFlyt.core.vehicles.base import AviaryContext, DroneConfig, DroneInstance
 from PyFlyt.core.vehicles.controllers.base import FlightControllerConfig
 
@@ -196,6 +202,13 @@ class MultirotorConfig(DroneConfig):
             body-frame rotational damping.
         pwm_floor (NonNegativeFloat): lower pwm saturation bound (idle
             throttle) applied after mixing in controlled modes.
+        ground_effect (bool): enable Cheeseman-Bennett rotor ground effect;
+            requires every rotor to set ``radius``.
+        ground_effect_cap (PositiveFloat): upper clamp on the ground-effect
+            thrust multiplier.
+        rotor_drag_coef (NonNegativeFloat): Faessler linear rotor-drag
+            coefficient; ``0`` disables it.
+        battery (None | BatterySpec): optional battery bus modeling voltage sag.
     """
 
     rotors: list[RotorSpec]
@@ -204,6 +217,11 @@ class MultirotorConfig(DroneConfig):
     body: None | BoringBodiesConfig = None
     rotational_drag_coef: NonNegativeFloat = 0.0
     pwm_floor: NonNegativeFloat = 0.05
+    # opt-in higher-fidelity rotor effects, threaded into the internal RotorsConfig
+    ground_effect: bool = False
+    ground_effect_cap: PositiveFloat = 2.0
+    rotor_drag_coef: NonNegativeFloat = 0.0
+    battery: None | BatterySpec = None
 
     def instantiate(self, ctx: AviaryContext) -> Multirotor:
         """Instantiates the live multirotor.
@@ -233,9 +251,13 @@ class Multirotor(DroneInstance):
         self.body = (
             config.body.instantiate(self.drone_ctx) if config.body is not None else None
         )
-        self.motors: Motors = RotorsConfig(rotors=config.rotors).instantiate(
-            self.drone_ctx
-        )
+        self.motors: Motors = RotorsConfig(
+            rotors=config.rotors,
+            ground_effect=config.ground_effect,
+            ground_effect_cap=config.ground_effect_cap,
+            rotor_drag_coef=config.rotor_drag_coef,
+            battery=config.battery,
+        ).instantiate(self.drone_ctx)
         self.mixer = config.mixer.instantiate(self.drone_ctx, config.rotors)
         self.controller = (
             config.controller.instantiate(self.control_period)

@@ -163,6 +163,51 @@ def test_geometry_mixer_rejects_degenerate_layout():
 
 
 # ===========================================================================
+# 3b. opt-in fidelity effects thread from the vehicle config to the motors
+# ===========================================================================
+
+
+def test_multirotor_config_threads_fidelity_to_motors():
+    """MultirotorConfig fidelity fields reach the live Motors array.
+
+    The three opt-in rotor effects live on the internal ``RotorsConfig``; the
+    vehicle config must forward them so a preset can enable them by config alone
+    (``QUADX_CF2X.model_copy(update=...)``). A default config leaves every effect
+    off; an enabled config surfaces on ``drone.motors``.
+    """
+    from PyFlyt.core.components.motors import BatterySpec
+
+    # default: all effects off
+    env = _make_env(QUADX_CF2X)
+    try:
+        motors: Any = env.drones[0].motors
+        assert motors.ground_effect is False
+        assert motors.rotor_drag_coef == 0.0
+        assert motors.battery is None
+    finally:
+        env.disconnect()
+
+    # enabled via config: threaded through to the live motors
+    rotors = [r.model_copy(update={"radius": 0.05}) for r in QUADX_CF2X.rotors]
+    enabled = QUADX_CF2X.model_copy(
+        update={
+            "rotors": rotors,
+            "ground_effect": True,
+            "rotor_drag_coef": 0.15,
+            "battery": BatterySpec(internal_resistance=0.2),
+        }
+    )
+    env = _make_env(enabled)
+    try:
+        motors = env.drones[0].motors
+        assert motors.ground_effect is True
+        assert motors.rotor_drag_coef == 0.15
+        assert motors.battery is not None
+    finally:
+        env.disconnect()
+
+
+# ===========================================================================
 # 4. custom-controller escape hatch (1.0-compatible)
 # ===========================================================================
 

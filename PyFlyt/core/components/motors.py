@@ -1,9 +1,29 @@
-"""An array of brushless-motor-driven propellers at arbitrary drone links."""
+"""An array of brushless-motor-driven propellers at arbitrary drone links.
+
+Beyond the base first-order-lag thrust model (ported verbatim from PyFlyt 1.0),
+the array carries three *opt-in* higher-fidelity effects, each off by default so
+a default rotor array is bit-identical to 1.0:
+
+- **ground effect** (Cheeseman & Bennett, 1955): thrust augmentation as a rotor
+  nears the ground, ``T_ige / T_oge = 1 / (1 - (R / 4z)^2)``;
+- **rotor drag** (Faessler et al., 2018, "Differential Flatness of Quadrotor
+  Dynamics Subject to Rotor Drag"): a linear in-plane drag force opposing the
+  rotor hub's velocity, proportional to rotor speed;
+- **battery voltage sag**: a shared bus whose terminal voltage droops under
+  current load and as state-of-charge depletes, scaling every rotor's effective
+  maximum RPM.
+"""
 
 from __future__ import annotations
 
 import numpy as np
-from pydantic import BaseModel, Field, NonNegativeFloat, PositiveFloat
+from pydantic import (
+    BaseModel,
+    Field,
+    NonNegativeFloat,
+    PositiveFloat,
+    model_validator,
+)
 
 from PyFlyt.base import UnitVec3
 from PyFlyt.core.components.base import (
@@ -33,6 +53,8 @@ class RotorSpec(BaseModel):
         noise_ratio (NonNegativeFloat): ratio of noise fluctuation in throttle.
         thrust_unit (UnitVec3): unit vector along which thrust acts, in the
             link frame.
+        radius (None | PositiveFloat): rotor disc radius, meters; required only
+            when the owning array enables ``ground_effect``.
     """
 
     link_id: int
@@ -42,6 +64,47 @@ class RotorSpec(BaseModel):
     tau: PositiveFloat = 0.01
     noise_ratio: NonNegativeFloat = 0.0
     thrust_unit: UnitVec3 = (0.0, 0.0, 1.0)
+    radius: None | PositiveFloat = None
+
+
+class BatterySpec(BaseModel):
+    """A shared battery bus whose voltage sags under load and with depletion.
+
+    The bus terminal-voltage *ratio* (relative to nominal, fully-charged) is
+    ``v = clip(soc - internal_resistance * load, min_voltage_ratio, 1)``, where
+    ``load`` is the mean rotor throttle (a normalized current proxy) and ``soc``
+    is the state of charge. It multiplies every rotor's effective maximum RPM,
+    so a heavily-loaded or nearly-empty pack cannot reach full thrust. State of
+    charge depletes as ``soc -= discharge_rate * load * dt``.
+
+    Attributes:
+        internal_resistance (NonNegativeFloat): voltage-ratio droop per unit
+            normalized load (dimensionless); the ``I R`` sag term.
+        discharge_rate (NonNegativeFloat): state-of-charge lost per unit load
+            per second; ``0`` models an ideal, non-depleting pack.
+        min_voltage_ratio (PositiveFloat): floor on the voltage ratio, so a
+            sagging pack still turns the rotors; must be in ``(0, 1]``.
+    """
+
+    internal_resistance: NonNegativeFloat = 0.0
+    discharge_rate: NonNegativeFloat = 0.0
+    min_voltage_ratio: PositiveFloat = 0.5
+
+    @model_validator(mode="after")
+    def _check_floor(self) -> BatterySpec:
+        """Rejects a voltage-ratio floor above the fully-charged nominal.
+
+        Returns:
+            BatterySpec: the validated spec.
+
+        Raises:
+            ValueError: if ``min_voltage_ratio > 1``.
+        """
+        if self.min_voltage_ratio > 1.0:
+            raise ValueError(
+                f"`min_voltage_ratio` must be in (0, 1], got {self.min_voltage_ratio}."
+            )
+        return self
 
 
 class RotorsConfig(ComponentConfig):
@@ -50,9 +113,39 @@ class RotorsConfig(ComponentConfig):
     Attributes:
         rotors (list[RotorSpec]): one spec per rotor; order defines the
             command (pwm) ordering.
+        ground_effect (bool): enable Cheeseman-Bennett ground-effect thrust
+            augmentation; requires every rotor to set ``radius``.
+        ground_effect_cap (PositiveFloat): upper clamp on the ground-effect
+            thrust multiplier, guarding the singularity at ``z -> 0``.
+        rotor_drag_coef (NonNegativeFloat): Faessler linear rotor-drag
+            coefficient; ``0`` disables the in-plane drag force.
+        battery (None | BatterySpec): optional shared battery bus modeling
+            voltage sag; ``None`` is an ideal, stiff supply.
     """
 
     rotors: list[RotorSpec] = Field(min_length=1)
+    ground_effect: bool = False
+    ground_effect_cap: PositiveFloat = 2.0
+    rotor_drag_coef: NonNegativeFloat = 0.0
+    battery: None | BatterySpec = None
+
+    @model_validator(mode="after")
+    def _check_ground_effect_radii(self) -> RotorsConfig:
+        """Requires a rotor radius on every rotor when ground effect is on.
+
+        Returns:
+            RotorsConfig: the validated config.
+
+        Raises:
+            ValueError: if ``ground_effect`` is set but some rotor omits
+                ``radius``.
+        """
+        if self.ground_effect and any(r.radius is None for r in self.rotors):
+            raise ValueError(
+                "`ground_effect` requires every rotor to set `radius`, but at "
+                "least one rotor left it unset."
+            )
+        return self
 
     def instantiate(self, ctx: DroneContext) -> Motors:
         """Instantiates the vectorized motor array.
@@ -95,9 +188,23 @@ class Motors(ComponentInstance):
         self.thrust_unit = np.array([r.thrust_unit for r in rotors])[..., None]
         self.noise_ratio = np.array([r.noise_ratio for r in rotors])
 
+        # opt-in fidelity effects (all no-ops unless enabled in the config)
+        self.ground_effect = config.ground_effect
+        self.ground_effect_cap = config.ground_effect_cap
+        self.rotor_drag_coef = config.rotor_drag_coef
+        self.battery = config.battery
+        # rotor radius array is only meaningful (and validated present) under
+        # ground effect; radius**2 is what the Cheeseman-Bennett factor needs
+        if self.ground_effect:
+            self.radius_sq = np.array([r.radius for r in rotors]) ** 2
+        # unit thrust axis in the flat (num_motors, 3) shape rotor drag needs
+        self.thrust_axis = self.thrust_unit[..., 0]
+
     def reset(self) -> None:
-        """Reset the motors."""
+        """Reset the motors (and, if present, the battery to full charge)."""
         self.throttle = np.zeros((self.num_motors,))
+        self.state_of_charge = 1.0
+        self.voltage_ratio = 1.0
 
     def get_states(self) -> np.ndarray:
         """Gets the current state of the components.
@@ -140,15 +247,22 @@ class Motors(ComponentInstance):
             * self.noise_ratio
         )
 
+        # battery voltage sag scales the effective max rpm the rotors can reach
+        max_rpm = self.max_rpm if self.battery is None else self._sagged_max_rpm()
+
         # compute thrust and torque in jitted manner
         (thrust, torque) = self._jitted_compute_thrust_torque(
             rotation,
             self.throttle,
-            self.max_rpm,
+            max_rpm,
             self.thrust_unit,
             self.thrust_coef,
             self.torque_coef,
         )
+
+        # ground effect augments each rotor's thrust as it nears the ground
+        if self.ground_effect:
+            thrust = thrust * self._ground_effect_factors()[..., None]
 
         # apply the forces
         for idx, thr, tor in zip(self.motor_ids, thrust, torque):
@@ -158,6 +272,88 @@ class Motors(ComponentInstance):
             self.ctx.p.applyExternalTorque(
                 self.ctx.uav_id, idx, tor, self.ctx.p.LINK_FRAME
             )
+
+        # Faessler linear rotor drag: an in-plane force opposing hub motion
+        if self.rotor_drag_coef > 0.0:
+            drag = self._rotor_drag_forces()
+            for idx, force in zip(self.motor_ids, drag):
+                self.ctx.p.applyExternalForce(
+                    self.ctx.uav_id, idx, force, [0.0, 0.0, 0.0], self.ctx.p.LINK_FRAME
+                )
+
+    def _sagged_max_rpm(self) -> np.ndarray:
+        """Effective per-rotor max RPM after battery voltage sag.
+
+        Advances the state of charge and computes the terminal-voltage ratio
+        under the current mean-throttle load, then scales the nominal max RPM.
+
+        Returns:
+            np.ndarray: (num_motors,) effective maximum RPM this step.
+        """
+        assert self.battery is not None
+        load = float(np.mean(self.throttle))
+        self.voltage_ratio = float(
+            np.clip(
+                self.state_of_charge - self.battery.internal_resistance * load,
+                self.battery.min_voltage_ratio,
+                1.0,
+            )
+        )
+        self.state_of_charge = max(
+            0.0,
+            self.state_of_charge
+            - self.battery.discharge_rate * load * self.ctx.physics_period,
+        )
+        return self.max_rpm * self.voltage_ratio
+
+    def _ground_effect_factors(self) -> np.ndarray:
+        """Per-rotor Cheeseman-Bennett thrust multipliers from rotor heights.
+
+        Reads each rotor link's world height ``z`` and returns
+        ``1 / (1 - (R / 4z)^2)`` clamped to ``[1, ground_effect_cap]``; well
+        above the ground the factor tends to 1 (no effect).
+
+        Returns:
+            np.ndarray: (num_motors,) thrust multipliers, all >= 1.
+        """
+        link_states = self.ctx.p.getLinkStates(self.ctx.uav_id, self.motor_ids)
+        heights = np.array([state[0][2] for state in link_states])
+        # ratio (R / 4z)^2; guard z -> 0 by flooring it, the cap handles the rest
+        ratio_sq = self.radius_sq / (4.0 * np.maximum(heights, 1e-6)) ** 2
+        factors = np.where(ratio_sq < 1.0, 1.0 / (1.0 - ratio_sq), self.ground_effect_cap)
+        return np.clip(factors, 1.0, self.ground_effect_cap)
+
+    def _rotor_drag_forces(self) -> np.ndarray:
+        """Per-rotor Faessler linear rotor-drag forces, in each link's frame.
+
+        The drag opposes the in-plane (perpendicular to the thrust axis)
+        component of the rotor hub's velocity and scales with rotor speed
+        (throttle): ``F = -k * throttle * v_in_plane``. Wind is included when the
+        aviary provides a wind field.
+
+        Returns:
+            np.ndarray: (num_motors, 3) drag forces in the link frame.
+        """
+        link_states = self.ctx.p.getLinkStates(
+            self.ctx.uav_id, self.motor_ids, computeLinkVelocity=True
+        )
+        world_vel = np.array([state[-2] for state in link_states])
+        if self.ctx.p.wind_field is not None:
+            world_pos = np.array([state[0] for state in link_states])
+            world_vel = world_vel - self.ctx.p.wind_field(
+                self.ctx.p.elapsed_time, world_pos
+            )
+
+        # rotate each hub velocity into its link frame
+        local_vel = np.empty_like(world_vel)
+        for i, state in enumerate(link_states):
+            rot = np.array(self.ctx.p.getMatrixFromQuaternion(state[1])).reshape(3, 3)
+            local_vel[i] = rot.T @ world_vel[i]
+
+        # keep only the component in the rotor plane (drop the thrust-axis part)
+        axial = np.sum(local_vel * self.thrust_axis, axis=1, keepdims=True)
+        in_plane = local_vel - axial * self.thrust_axis
+        return -self.rotor_drag_coef * self.throttle[..., None] * in_plane
 
     @staticmethod
     @jitter
