@@ -11,20 +11,22 @@
 
 ## 0. Current state — resume here
 
-- **Branch:** `v2` (27 commits ahead of `master`). `master` stays 1.0/releasable until the
+- **Branch:** `v2` (31 commits ahead of `master`). `master` stays 1.0/releasable until the
   2.0 release. Version `2.0.0.dev0`.
 - **What works today:** the **entire codebase is a single config-driven 2.0 stack.** The
   1.0 stack is fully deleted. Kernel → components → vehicles → composed `Aviary` → all 8
   gym + 2 PettingZoo envs → domain randomization → custom-UAV path → all 10 examples.
-- **Tests:** **377 passing**, pyright **0 errors / 0 warnings**, ruff clean.
+- **Tests:** **402 passing**, pyright **0 errors / 0 warnings**, ruff clean.
   `uv sync && uv run pytest tests` (headless CI form:
   `xvfb-run -a uv run pytest tests`). Numerical regression is anchored by **golden
   fixtures** in `tests/golden/` (see [§5](#5-testing--the-golden-fixtures)).
 - **Every layer was verified bit-exact against 1.0 before 1.0 was deleted** (that proof
   lives in git history; golden fixtures now guard against drift).
-- **Immediate next work:** Part C — the paper novelty (new vehicles + fidelity physics).
-  See [§6](#6-part-c--the-remaining-work-paper-novelty). One cleanup item outstanding: the
-  Sphinx docs still describe the 1.0 API ([§6.4](#64-cleanup)).
+- **Immediate next work:** Part C **Tier 1 is complete** (noise bug, hexa/octo/coax/Y6
+  frames, opt-in fidelity physics, quadplane VTOL — all landed). Next is **Tier 2** (airship,
+  rotor-failure quad, glider) and the experiments/benchmark. See
+  [§6](#6-part-c--the-remaining-work-paper-novelty). One cleanup item outstanding: the Sphinx
+  docs still describe the 1.0 API ([§6.4](#64-cleanup)).
 
 ---
 
@@ -193,11 +195,23 @@ The config architecture makes most of Tier 1 "just data."
       lands identically to the hand-tuned sign-mixed cf2x. Headline test: a flat 3-rotor
       tricopter is *rejected at instantiation* (rank < 4) from config geometry alone.
       +21 tests, 377 passing.
-- [ ] **Tiltrotor / quadplane VTOL**: compose `Gimbals` + rotors + `LiftingSurfaces`; the
-      unused `quadplane` URDF already exists in `models/`. Transition-flight task.
-- [ ] **Opt-in fidelity components** (each small, each a citable model — the paper's
-      fidelity section): ground effect (Cheeseman–Bennett); rotor drag / blade flapping
-      (Faessler linear rotor-drag); battery voltage sag.
+- [x] **Quadplane VTOL** — DONE (`52c38f1`). `QuadplaneConfig`/`Quadplane` +
+      `QUADPLANE_DEFAULT` on the bundled quadplane URDF: the honest hybrid composing 4 lift
+      rotors (hover via the multirotor cascade + geometry mixer) + 1 cruise pusher + a fixed
+      wing, one config. Hover modes 0..7; mode -1 raw `[lift×4, cruise×1, surfaces×5]` for
+      transition/cruise (left to the RL benchmark). Hovers stably and transitions to ~16 m/s
+      wing-borne flight (`examples/core/11_vtol_transition.py`). Building it exposed and fixed
+      a real `GeometryMixer` bug: it mixed about the URDF root, not the whole-body CoM, so a
+      mass-offset vehicle read pure collective as roll/pitch and fought itself. Now mixes
+      about the CoM — symmetric multirotors (cf2x, the frames) have CoM==root and are
+      byte-identical. (Chose the non-tilting quadplane over a tiltrotor: it reuses the
+      existing URDF and needs no new gimbal-fed-rotor plumbing; a tiltrotor via `Gimbals`
+      feeding `Motors.physics_update(rotation=…)` remains a clean future addition.)
+- [x] **Opt-in fidelity components** — DONE (`2c8b051`). Three opt-in rotor effects, all
+      off by default (existing fixtures byte-identical), each a citable model: ground effect
+      (Cheeseman–Bennett), rotor drag (Faessler linear), battery voltage sag. Implemented as
+      fields on `RotorsConfig` applied in `Motors.physics_update` and threaded through
+      `MultirotorConfig` so a preset enables them by config alone. +18 tests.
 - [x] **Fix the deferred 1.0 noise bug** — DONE (`b3197d9`). `np_random.normal(*x.shape)`
       passed the element count as the *mean* (a single biased scalar draw), not per-element
       zero-mean noise; fixed both sites (`components/motors.py`, `components/boosters.py`) to
