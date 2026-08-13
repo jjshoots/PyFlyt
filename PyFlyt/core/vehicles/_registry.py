@@ -15,4 +15,5 @@ from PyFlyt.core.vehicles.multirotor import (
 from PyFlyt.core.vehicles.multirotor import (
     SignMixerConfig as SignMixerConfig,
 )
+from PyFlyt.core.vehicles.quadplane import QuadplaneConfig as QuadplaneConfig
 from PyFlyt.core.vehicles.rocket import RocketConfig as RocketConfig

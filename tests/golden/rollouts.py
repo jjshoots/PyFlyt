@@ -30,6 +30,7 @@ from PyFlyt.core.vehicles.presets import (
     FIXEDWING_DEFAULT,
     HEX_X,
     OCT_X,
+    QUADPLANE_DEFAULT,
     QUADX_CF2X,
     ROCKET_DEFAULT,
     Y6,
@@ -43,9 +44,12 @@ _QUADX_POSE = (0.0, 0.0, 1.0)
 _FIXEDWING_POSE = (0.0, 0.0, 10.0)
 _ROCKET_POSE = (0.0, 0.0, 20.0)
 _FRAME_POSE = (0.0, 0.0, 1.0)
+_QUADPLANE_HOVER_POSE = (0.0, 0.0, 5.0)
+_QUADPLANE_TRANSITION_POSE = (0.0, 0.0, 20.0)
 
 # rollout lengths (kept compact but long enough to exercise the dynamics)
 QUADX_STEPS = 60
+QUADPLANE_STEPS = 60
 FIXEDWING_STEPS = 60
 ROCKET_STEPS = 60
 FRAME_STEPS = 60
@@ -83,6 +87,31 @@ QUADX_MODES = (-1, 0, 1, 2, 3, 4, 5, 6, 7)
 _QUADX_WP_FIRST = np.array([0.2, 0.2, 0.3, 1.2])
 _QUADX_WP_SECOND = np.array([-0.3, 0.1, -0.2, 0.8])
 _QUADX_WP_CHANGE = 30
+
+# quadplane rollouts fly the preset with rotor noise zeroed so the trajectory is
+# deterministic and exact; the preset's lift/cruise rotors carry noise_ratio=0.02
+_QUADPLANE_QUIET = QUADPLANE_DEFAULT.model_copy(
+    update={
+        "lift_rotors": [
+            r.model_copy(update={"noise_ratio": 0.0})
+            for r in QUADPLANE_DEFAULT.lift_rotors
+        ],
+        "cruise_rotors": [
+            r.model_copy(update={"noise_ratio": 0.0})
+            for r in QUADPLANE_DEFAULT.cruise_rotors
+        ],
+    }
+)
+
+# hover: mode 3 (level attitude, hold z); transition: mode 3 then a raw command
+# that spins the lift rotors down to a hover-ish idle while the cruise pusher
+# runs full and the surfaces stay neutral.
+_QUADPLANE_HOVER_SETPOINT = np.array([0.0, 0.0, 0.0, 5.0])
+_QUADPLANE_TRANSITION_HOVER_SETPOINT = np.array([0.0, 0.0, 0.0, 20.0])
+_QUADPLANE_TRANSITION_RAW = np.concatenate(
+    [np.full(4, 0.55), np.full(1, 1.0), np.zeros(5)]
+)
+_QUADPLANE_TRANSITION_SWITCH = 30
 
 # fixed-wing setpoints:
 #   mode -1: raw [LeftAil, RightAil, HorTail, VertTail, MainWing, Motor]
@@ -254,6 +283,63 @@ def rollout_quadx_waypoint() -> dict[str, np.ndarray]:
         for step in range(QUADX_STEPS):
             if step == _QUADX_WP_CHANGE:
                 env.set_setpoint(0, _QUADX_WP_SECOND.copy())
+            env.step()
+            states.append(env.state(0).copy())
+            aux.append(env.aux_state(0).copy())
+        return {"state": _f64(states), "aux_state": _f64(aux)}
+    finally:
+        env.disconnect()
+
+
+def rollout_quadplane_hover() -> dict[str, np.ndarray]:
+    """Rolls out the quadplane holding a hover in mode 3, recording state/aux_state.
+
+    The noise-zeroed preset is spawned at 5 m and commanded to hold a level
+    attitude at z = 5 m on the lift-rotor hover autopilot.
+
+    Returns:
+        dict[str, np.ndarray]: ``state`` (n, 4, 3) and ``aux_state`` (n, k).
+    """
+    env = AviaryConfig(
+        drones=[_QUADPLANE_QUIET.with_pose(_QUADPLANE_HOVER_POSE)]
+    ).instantiate(np_random=np.random.default_rng(SEED))
+    try:
+        env.set_mode(3)
+        env.set_setpoint(0, _QUADPLANE_HOVER_SETPOINT.copy())
+
+        states, aux = [], []
+        for _ in range(QUADPLANE_STEPS):
+            env.step()
+            states.append(env.state(0).copy())
+            aux.append(env.aux_state(0).copy())
+        return {"state": _f64(states), "aux_state": _f64(aux)}
+    finally:
+        env.disconnect()
+
+
+def rollout_quadplane_transition() -> dict[str, np.ndarray]:
+    """Rolls out the quadplane hovering, then transitioning on the raw interface.
+
+    The noise-zeroed preset is spawned at 20 m and hovers in mode 3 (hold
+    z = 20 m) for the first 30 steps, then switches to mode -1 with a raw command
+    that runs the cruise pusher full while the lift rotors idle and the surfaces
+    stay neutral, so the airframe accelerates into wing-borne forward flight.
+
+    Returns:
+        dict[str, np.ndarray]: ``state`` (n, 4, 3) and ``aux_state`` (n, k).
+    """
+    env = AviaryConfig(
+        drones=[_QUADPLANE_QUIET.with_pose(_QUADPLANE_TRANSITION_POSE)]
+    ).instantiate(np_random=np.random.default_rng(SEED))
+    try:
+        env.set_mode(3)
+        env.set_setpoint(0, _QUADPLANE_TRANSITION_HOVER_SETPOINT.copy())
+
+        states, aux = [], []
+        for step in range(QUADPLANE_STEPS):
+            if step == _QUADPLANE_TRANSITION_SWITCH:
+                env.set_mode(-1)
+                env.set_setpoint(0, _QUADPLANE_TRANSITION_RAW.copy())
             env.step()
             states.append(env.state(0).copy())
             aux.append(env.aux_state(0).copy())
@@ -853,6 +939,8 @@ MANIFEST: dict[str, Callable[[], dict[str, np.ndarray]]] = {
         for mode in QUADX_MODES
     },
     "quadx_waypoint": rollout_quadx_waypoint,
+    "quadplane_hover": rollout_quadplane_hover,
+    "quadplane_transition": rollout_quadplane_transition,
     "frame_hex_x": (lambda: _rollout_frame(HEX_X)),
     "frame_oct_x": (lambda: _rollout_frame(OCT_X)),
     "frame_coax_x8": (lambda: _rollout_frame(COAX_X8)),

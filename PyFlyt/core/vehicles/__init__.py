@@ -14,7 +14,9 @@ from PyFlyt.core.vehicles.multirotor import (
 from PyFlyt.core.vehicles.presets import (
     ACROWING,
     FIXEDWING_DEFAULT,
+    QUADPLANE_DEFAULT,
     QUADX_CF2X,
     ROCKET_DEFAULT,
 )
+from PyFlyt.core.vehicles.quadplane import Quadplane, QuadplaneConfig
 from PyFlyt.core.vehicles.rocket import Rocket, RocketConfig

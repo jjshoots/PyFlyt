@@ -145,11 +145,19 @@ class GeometryMixerConfig(MixerConfig):
         base_pos, base_orn = ctx.p.getBasePositionAndOrientation(ctx.uav_id)
         rot = np.array(ctx.p.getMatrixFromQuaternion(base_orn)).reshape(3, 3)
 
-        # rotor positions relative to the base, expressed in the base frame
+        # moments must be taken about the *whole-body* center of mass, not the
+        # URDF root: for a vehicle whose mass is offset from its root (e.g. a
+        # quadplane's wing and fuselage) the two differ, and mixing about the
+        # root makes pure collective look like a roll/pitch command. For a
+        # symmetric multirotor (mass at the root) the CoM is the root, so this
+        # leaves those vehicles unchanged.
+        com = self._center_of_mass(ctx, base_pos, base_orn)
+
+        # rotor positions relative to the CoM, expressed in the base frame
         positions = []
         for r in rotors:
             link_state = ctx.p.getLinkState(ctx.uav_id, r.link_id)
-            positions.append(rot.T @ (np.array(link_state[0]) - np.array(base_pos)))
+            positions.append(rot.T @ (np.array(link_state[0]) - com))
 
         # allocation matrix: per-unit-thrust contribution to [roll, pitch, yaw, T]
         allocation = np.zeros((4, len(rotors)))
@@ -180,6 +188,33 @@ class GeometryMixerConfig(MixerConfig):
         col_max = np.where(col_max > 0.0, col_max, 1.0)
         matrix = matrix / col_max
         return Mixer(self, matrix)
+
+    @staticmethod
+    def _center_of_mass(ctx: DroneContext, base_pos: tuple, base_orn: tuple) -> np.ndarray:
+        """Whole-body center of mass in the world frame.
+
+        ``getBasePositionAndOrientation`` already reports the base link's own
+        center of mass; each child link adds its mass at its world CoM
+        (``getLinkState(...)[0]``). Massless marker links (rotors, drag bodies)
+        contribute nothing.
+
+        Args:
+            ctx (DroneContext): runtime handles for the owning drone.
+            base_pos (tuple): the base link's world center-of-mass position.
+            base_orn (tuple): the base link's world orientation quaternion.
+
+        Returns:
+            np.ndarray: the (3,) whole-body center of mass, world frame.
+        """
+        total_mass = ctx.p.getDynamicsInfo(ctx.uav_id, -1)[0]
+        weighted = total_mass * np.array(base_pos, dtype=float)
+        for i in range(ctx.p.getNumJoints(ctx.uav_id)):
+            mass = ctx.p.getDynamicsInfo(ctx.uav_id, i)[0]
+            if mass == 0.0:
+                continue
+            weighted += mass * np.array(ctx.p.getLinkState(ctx.uav_id, i)[0])
+            total_mass += mass
+        return weighted / total_mass
 
 
 if TYPE_CHECKING:

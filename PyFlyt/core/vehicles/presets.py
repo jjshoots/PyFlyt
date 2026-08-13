@@ -12,6 +12,7 @@ from __future__ import annotations
 import math
 
 from PyFlyt.core.components.boring_bodies import BoringBodiesConfig, BoringBodySpec
+from PyFlyt.core.components.lifting_surfaces import LiftingSurfaceSpec
 from PyFlyt.core.components.motors import RotorSpec
 from PyFlyt.core.vehicles.controllers.pid import PIDGains
 from PyFlyt.core.vehicles.controllers.quadx_cascade import QuadXCascadeConfig
@@ -20,6 +21,7 @@ from PyFlyt.core.vehicles.multirotor import (
     MultirotorConfig,
     SignMixerConfig,
 )
+from PyFlyt.core.vehicles.quadplane import QuadplaneConfig
 
 # motor constants from models/vehicles/cf2x/cf2x.yaml (motor_params)
 _TOTAL_THRUST = 2.0
@@ -211,6 +213,110 @@ COAX_X8: MultirotorConfig = _frame_config("coax_x8", (1, -1, -1, 1, 1, -1, -1, 1
 
 Y6: MultirotorConfig = _frame_config("y6", (1, -1, -1, 1, 1, -1))
 """Y6 tricopter — 3 arms (one forward), each a counter-rotating coaxial pair."""
+
+
+# ===========================================================================
+# quadplane VTOL — a lift-rotor multirotor fused with a fixed wing
+# ===========================================================================
+# Built on the bundled quadplane URDF (link map: cruise motor link 0; surfaces
+# horizontal tail 1, vertical tail 2, left aileron 3, right aileron 4, main wing
+# 5; lift rotors 7-10). The four lift rotors carry a bigger rotor than the cf2x
+# (~12 N peak each, ~2:1 thrust-to-weight over the ~2.35 kg airframe) and are
+# flown in hover by the same cascade + geometry mixer as any multirotor; the
+# cruise rotor (thrust forward, +y) and the aerodynamic surfaces provide
+# wing-borne flight, driven through mode -1.
+
+_QP_LIFT_THRUST_COEF = 8.3e-8
+_QP_CRUISE_THRUST_COEF = 1.0e-7
+_QP_TORQUE_COEF = 2.5e-9
+_QP_MAX_RPM = 12000.0
+
+# lift rotors: links 7-10 in diagonal co-rotating pairs ({7,8}=+, {9,10}=-),
+# thrust up; the geometry mixer derives the hover allocation from their layout
+_QP_LIFT_SPINS = ((7, 1), (8, 1), (9, -1), (10, -1))
+
+
+def _quadplane_lift_rotors() -> list[RotorSpec]:
+    """Builds the four vertical lift rotors for the quadplane.
+
+    Returns:
+        list[RotorSpec]: the lift rotors, one per URDF prop link.
+    """
+    return [
+        RotorSpec(
+            link_id=link_id,
+            thrust_coef=_QP_LIFT_THRUST_COEF,
+            torque_coef=spin * _QP_TORQUE_COEF,
+            max_rpm=_QP_MAX_RPM,
+            tau=0.01,
+            noise_ratio=0.02,
+            thrust_unit=(0.0, 0.0, 1.0),
+        )
+        for link_id, spin in _QP_LIFT_SPINS
+    ]
+
+
+def _quadplane_surface(link_id: int, lifting_unit, chord, span, deflection_limit):
+    """Builds one quadplane lifting surface, travelling along +y (nose forward).
+
+    Args:
+        link_id (int): URDF link the surface's forces act on.
+        lifting_unit (tuple): unit vector along which lift acts, link frame.
+        chord (float): chord length, meters.
+        span (float): span length, meters.
+        deflection_limit (float): maximum flap deflection, degrees.
+
+    Returns:
+        LiftingSurfaceSpec: the surface spec.
+    """
+    return LiftingSurfaceSpec(
+        link_id=link_id,
+        lifting_unit=lifting_unit,
+        forward_unit=(0.0, 1.0, 0.0),
+        Cl_alpha_2D=6.283,
+        chord=chord,
+        span=span,
+        flap_to_chord=0.3,
+        eta=0.65,
+        alpha_0_base=0.0,
+        alpha_stall_P_base=12.0,
+        alpha_stall_N_base=-12.0,
+        Cd_0=0.01,
+        deflection_limit=deflection_limit,
+        tau=0.05,
+    )
+
+
+QUADPLANE_DEFAULT: QuadplaneConfig = QuadplaneConfig(
+    urdf_path="vehicles/quadplane/quadplane.urdf",
+    control_hz=120,
+    lift_rotors=_quadplane_lift_rotors(),
+    # single forward pusher on link 0, thrust along +y (nose direction)
+    cruise_rotors=[
+        RotorSpec(
+            link_id=0,
+            thrust_coef=_QP_CRUISE_THRUST_COEF,
+            torque_coef=_QP_TORQUE_COEF,
+            max_rpm=_QP_MAX_RPM,
+            tau=0.01,
+            noise_ratio=0.02,
+            thrust_unit=(0.0, 1.0, 0.0),
+        )
+    ],
+    # main wing + horizontal/vertical tails + ailerons; lift up (+z) except the
+    # vertical tail which lifts sideways (+x), all travelling forward along +y
+    surfaces=[
+        _quadplane_surface(5, (0.0, 0.0, 1.0), chord=0.3, span=1.8, deflection_limit=0.0),
+        _quadplane_surface(1, (0.0, 0.0, 1.0), chord=0.3, span=0.6, deflection_limit=20.0),
+        _quadplane_surface(2, (1.0, 0.0, 0.0), chord=0.3, span=0.3, deflection_limit=20.0),
+        _quadplane_surface(3, (0.0, 0.0, 1.0), chord=0.3, span=0.3, deflection_limit=30.0),
+        _quadplane_surface(4, (0.0, 0.0, 1.0), chord=0.3, span=0.3, deflection_limit=30.0),
+    ],
+    # the hover allocation is derived from the lift-rotor geometry
+    hover_mixer=GeometryMixerConfig(),
+    hover_controller=_CASCADE.model_copy(deep=True),
+)
+"""A quadplane VTOL: 4 lift rotors + 1 cruise pusher + a fixed wing, one config."""
 
 
 # one import point for every bundled preset
