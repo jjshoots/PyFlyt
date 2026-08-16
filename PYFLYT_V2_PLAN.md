@@ -16,15 +16,17 @@
 - **What works today:** the **entire codebase is a single config-driven 2.0 stack.** The
   1.0 stack is fully deleted. Kernel → components → vehicles → composed `Aviary` → all 8
   gym + 2 PettingZoo envs → domain randomization → custom-UAV path → all 10 examples.
-- **Tests:** **402 passing**, pyright **0 errors / 0 warnings**, ruff clean.
+- **Tests:** **419 passing**, pyright **0 errors / 0 warnings**, ruff clean.
   `uv sync && uv run pytest tests` (headless CI form:
   `xvfb-run -a uv run pytest tests`). Numerical regression is anchored by **golden
   fixtures** in `tests/golden/` (see [§5](#5-testing--the-golden-fixtures)).
 - **Every layer was verified bit-exact against 1.0 before 1.0 was deleted** (that proof
   lives in git history; golden fixtures now guard against drift).
-- **Immediate next work:** Part C **Tier 1 is complete** (noise bug, hexa/octo/coax/Y6
-  frames, opt-in fidelity physics, quadplane VTOL — all landed). Next is **Tier 2** (airship,
-  rotor-failure quad, glider) and the experiments/benchmark. See
+- **Immediate next work:** Part C **Tier 1 complete**; **Tier 2 in progress** — the
+  **airship** landed (new `Buoyancy` component; `AIRSHIP_DEFAULT`). Next Tier-2 items:
+  **rotor-failure quad** (design call: *runtime* fault injection driven by config, not
+  static DR — a fault schedule as data, the strongest thesis demo) and **glider** (needs a
+  built-in thermal wind-field model; first scope-cut). Then the experiments/benchmark. See
   [§6](#6-part-c--the-remaining-work-paper-novelty). One cleanup item outstanding: the Sphinx
   docs still describe the 1.0 API ([§6.4](#64-cleanup)).
 
@@ -60,10 +62,10 @@ Real modules and the key public names, so this doc doubles as a wayfinding refer
 | --- | --- | --- |
 | **Config kernel** | `PyFlyt/base/` | `ClassConfig` (`.instantiate()`, `.hash`, `resolve()`, dispatching `__new__`), `ClassInstance`, `AnyVariant`, `register_auto_variant`/`derive_variant`, `hash_basemodel`; types `Vec2/3/4`, `UnitVec3` (self-normalizing), strict/positive aliases |
 | **Domain randomization** | `PyFlyt/base/randomize.py` | `Randomizer[T]` (dotted-path `*`-wildcard rules → sampled config), distribution family `DistributionConfig` → `UniformConfig`/`NormalConfig`/`ScaledConfig`/`ShiftedConfig`/`ChoiceConfig` |
-| **Components** (physics elements) | `PyFlyt/core/components/` | `DroneContext`, `ComponentConfig`/`ComponentInstance`; per-item **Spec** + plural **Config** + vectorized **Instance**: `RotorSpec`/`RotorsConfig`/`Motors` (+ opt-in fidelity: `ground_effect`/`rotor_drag_coef`/`battery` on `RotorsConfig`, `radius` on `RotorSpec`, `BatterySpec`; all default-off), `LiftingSurfaceSpec`/…/`LiftingSurfaces`, `BoringBodySpec`/…/`BoringBodies`, `BoosterSpec`/…/`Boosters`, `GimbalSpec`/…/`Gimbals` (a *modulator*) |
-| **Vehicles** | `PyFlyt/core/vehicles/` | `DroneConfig`/`DroneInstance` + `AviaryContext` (`base.py`); `MultirotorConfig`/`Multirotor` + mixer family `MixerConfig`→`SignMixerConfig`/`GeometryMixerConfig` (`multirotor.py`; geometry mixer normalizes per command-axis column and mixes about the **whole-body CoM**); `FixedwingConfig`/`Fixedwing`; `RocketConfig`/`Rocket`; `QuadplaneConfig`/`Quadplane` VTOL (`quadplane.py`: lift rotors + cruise pusher + wing); `CameraConfig` (+ `Camera` impl in `_camera_impl.py`) |
+| **Components** (physics elements) | `PyFlyt/core/components/` | `DroneContext`, `ComponentConfig`/`ComponentInstance`; per-item **Spec** + plural **Config** + vectorized **Instance**: `RotorSpec`/`RotorsConfig`/`Motors` (+ opt-in fidelity: `ground_effect`/`rotor_drag_coef`/`battery` on `RotorsConfig`, `radius` on `RotorSpec`, `BatterySpec`; all default-off), `LiftingSurfaceSpec`/…/`LiftingSurfaces`, `BoringBodySpec`/…/`BoringBodies`, `BoosterSpec`/…/`Boosters`, `GimbalSpec`/…/`Gimbals` (a *modulator*), `BuoyancySpec`/`BuoyancyConfig`/`Buoyancy` (constant world-vertical lift `rho*V*g`) |
+| **Vehicles** | `PyFlyt/core/vehicles/` | `DroneConfig`/`DroneInstance` + `AviaryContext` (`base.py`); `MultirotorConfig`/`Multirotor` + mixer family `MixerConfig`→`SignMixerConfig`/`GeometryMixerConfig` (`multirotor.py`; geometry mixer normalizes per command-axis column and mixes about the **whole-body CoM**); `FixedwingConfig`/`Fixedwing`; `RocketConfig`/`Rocket`; `QuadplaneConfig`/`Quadplane` VTOL (`quadplane.py`: lift rotors + cruise pusher + wing); `AirshipConfig`/`Airship` (`airship.py`: buoyant envelope + fore/aft drag + gimballed thrusters); `CameraConfig` (+ `Camera` impl in `_camera_impl.py`) |
 | **Controllers** | `PyFlyt/core/vehicles/controllers/` | `FlightControllerConfig`/`FlightController`, `ControlClass` (custom-controller ABC), `PIDGains`/`PID` (jitclass in `_pid_impl.py`), `QuadXCascadeConfig`/`QuadXCascade` (the 1.0 mode −1..7 cascade as data; geometry-agnostic — reused by every multirotor frame and the quadplane hover) |
-| **Presets** | `PyFlyt/core/vehicles/presets.py` | `QUADX_CF2X`, `FIXEDWING_DEFAULT`, `ACROWING`, `ROCKET_DEFAULT` (1.0 bit-for-bit); `HEX_X`/`OCT_X`/`COAX_X8`/`Y6` geometry-mixed frames; `QUADPLANE_DEFAULT` VTOL. Frame URDFs generated by `tools/generate_multirotor_frames.py` (geometry-as-code) |
+| **Presets** | `PyFlyt/core/vehicles/presets.py` | `QUADX_CF2X`, `FIXEDWING_DEFAULT`, `ACROWING`, `ROCKET_DEFAULT` (1.0 bit-for-bit); `HEX_X`/`OCT_X`/`COAX_X8`/`Y6` geometry-mixed frames; `QUADPLANE_DEFAULT` VTOL; `AIRSHIP_DEFAULT` blimp. Frame/airship URDFs generated by `tools/generate_multirotor_frames.py` and `tools/generate_airship.py` (geometry-as-code) |
 | **Simulation** | `PyFlyt/core/simulation.py` | `AviaryConfig` (top of the tree), `Aviary` (**owns** `.client`, delegates raw pybullet via `__getattr__`) |
 | **Wind** | `PyFlyt/core/wind/` | `WindFieldConfig`/`WindField` (variant family) + `WindFieldClass` (custom-model ABC) |
 | **Gym envs** | `PyFlyt/gym_envs/` | 8 envs; bases take `drone_config` + optional `Randomizer` |
@@ -222,8 +224,19 @@ The config architecture makes most of Tier 1 "just data."
 
 ### 6.2 Tier 2 — one new physics primitive each (all three in scope, per D1)
 
-- [ ] **Airship/blimp**: a `Buoyancy` component (constant force + drag + gimballed
-      thrusters). Cheap, visually distinctive.
+- [x] **Airship/blimp** — DONE. `Buoyancy` component (the one new primitive: a
+      constant world-vertical lift `rho*V*g` applied at the envelope, well above the
+      CoM, so the craft is passively pendulum-stable) + reused `BoringBodies` drag +
+      `Motors` vectored by `Gimbals`. `AirshipConfig`/`Airship` (`vehicles/airship.py`),
+      `AIRSHIP_DEFAULT` preset, URDF from `tools/generate_airship.py`. Near-neutral
+      buoyancy; modes -1 (raw) and 0 (`[forward, yaw, climb]`): common thrust cruises
+      (~6 m/s), differential thrust banks into a coordinated turn, tilting the thrusters
+      vectors thrust up to climb (`examples/core/12_airship.py`). +23 tests, 2 golden
+      fixtures. Two design refinements surfaced by flying it: thrusters at the CoM height
+      (no thrust-pitch coupling) and drag split fore/aft (a single central drag body sits
+      on the rotation axis and can't damp yaw/pitch — the long body must). Building it
+      also exposed a real `Motors` bug (see decision log: the gimballed-motor path never
+      ran under numba).
 - [ ] **Rotor-failure quadcopter**: fault injection via DR over `RotorSpec`; best demo of
       the thesis.
 - [ ] **Glider/soaring** via the wind-field API (thermals) — exercises `WindFieldConfig`
@@ -302,6 +315,16 @@ thesis):
 - **2026-08-13 — VTOL is a non-tilting quadplane**, not a tiltrotor: reuses the existing
   URDF, no new gimbal-fed-rotor plumbing. Tiltrotor (`Gimbals` → `Motors.physics_update(
   rotation=…)`, already supported) is a clean future add. (Claude, chief-architect call)
+- **2026-08-16 — `Motors` gimballed-thrust path was dead code, fixed while building the
+  airship.** `Motors.physics_update(rotation=…)` resolved the vectored thrust axis with a
+  batched `(n,3,3)@(n,3,1)` matmul *inside* the numba-jitted kernel, which numba can't
+  compile — but no vehicle had ever passed a rotation to `Motors` (the rocket vectors its
+  *boosters*, not motors), so it never ran. The airship is the first gimballed-motor
+  vehicle. Fix: resolve the axis in numpy before the jitted call (exactly how `Boosters`
+  already did it); byte-identical for the no-rotation path, so all 31 existing golden
+  fixtures are unchanged. Same lesson as the mixer, now a pattern: **a code path with no
+  closed-loop flight test can harbour silent bugs — each new vehicle is the first real
+  test of the machinery it exercises.**
 - **`GeometryMixer` fixed twice, both surfaced by *flying* it for the first time** (it had
   only ever been rank/sign-tested): (1) global max-abs normalization crushed the collective
   column ~40× → now **per-column** normalization; (2) allocation was about the URDF root →
