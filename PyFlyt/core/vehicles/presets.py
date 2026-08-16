@@ -12,8 +12,11 @@ from __future__ import annotations
 import math
 
 from PyFlyt.core.components.boring_bodies import BoringBodiesConfig, BoringBodySpec
+from PyFlyt.core.components.buoyancy import BuoyancyConfig, BuoyancySpec
+from PyFlyt.core.components.gimbals import GimbalsConfig, GimbalSpec
 from PyFlyt.core.components.lifting_surfaces import LiftingSurfaceSpec
-from PyFlyt.core.components.motors import RotorSpec
+from PyFlyt.core.components.motors import RotorsConfig, RotorSpec
+from PyFlyt.core.vehicles.airship import AirshipConfig
 from PyFlyt.core.vehicles.controllers.pid import PIDGains
 from PyFlyt.core.vehicles.controllers.quadx_cascade import QuadXCascadeConfig
 from PyFlyt.core.vehicles.multirotor import (
@@ -138,9 +141,11 @@ QUADX_CF2X: MultirotorConfig = MultirotorConfig(
 # ``tools/generate_multirotor_frames.py``, the source of truth for the geometry.
 
 # the shared cascade gains, deep-copied per frame so each owns (and can later
-# retune) its own controller
+# retune) its own controller. The assert narrows the attribute access *before*
+# binding, so `_CASCADE` is non-optional even when read inside a function body
+# (a module-level assert on the name alone would not narrow across that scope).
+assert QUADX_CF2X.controller is not None
 _CASCADE = QUADX_CF2X.controller
-assert _CASCADE is not None
 
 
 def _frame_rotors(spins: tuple[int, ...]) -> list[RotorSpec]:
@@ -317,6 +322,96 @@ QUADPLANE_DEFAULT: QuadplaneConfig = QuadplaneConfig(
     hover_controller=_CASCADE.model_copy(deep=True),
 )
 """A quadplane VTOL: 4 lift rotors + 1 cruise pusher + a fixed wing, one config."""
+
+
+# ===========================================================================
+# airship: a lighter-than-air, thrust-vectored blimp
+# ===========================================================================
+
+# envelope geometry from tools/generate_airship.py (the URDF source of truth):
+# a cylinder R=0.5, L=2.4 along +x -> volume 1.885 m^3. Links: envelope=0,
+# nose=1, tail=2 (fore/aft drag stations), thrusterL=3 (+y), thrusterR=4 (-y).
+# Near-neutral buoyancy (net +0.09 N).
+_AIRSHIP_VOLUME = 1.885
+_AIRSHIP_THRUST_COEF = 1.0e-6
+# a thruster's reaction torque is negligible for an airship; keep it small so
+# differential-thrust yaw does not couple into roll when the two thruster
+# throttles differ (their opposite spins only cancel at equal throttle)
+_AIRSHIP_TORQUE_COEF = 1.0e-9
+_AIRSHIP_MAX_THRUST = 5.0  # newtons per thruster at full pwm
+_AIRSHIP_MAX_RPM = math.sqrt(_AIRSHIP_MAX_THRUST / _AIRSHIP_THRUST_COEF)
+
+
+def _airship_thruster(link_id: int, spin: int) -> RotorSpec:
+    """A forward-facing gimballed thruster on the gondola.
+
+    Args:
+        link_id (int): URDF link the thruster is mounted on.
+        spin (int): reaction-torque sign; the two thrusters spin oppositely so
+            their (tiny) roll reaction torques cancel.
+
+    Returns:
+        RotorSpec: the thruster spec.
+    """
+    return RotorSpec(
+        link_id=link_id,
+        thrust_coef=_AIRSHIP_THRUST_COEF,
+        torque_coef=spin * _AIRSHIP_TORQUE_COEF,
+        max_rpm=_AIRSHIP_MAX_RPM,
+        tau=0.1,  # airship thrusters spool slowly
+        noise_ratio=0.0,
+        thrust_unit=(1.0, 0.0, 0.0),
+    )
+
+
+def _airship_gimbal() -> GimbalSpec:
+    """A single-axis thrust-vectoring gimbal (tilt forward thrust toward +z).
+
+    Returns:
+        GimbalSpec: the gimbal spec; axis 1 tilts +x thrust up (for climb),
+            axis 2 is orthogonal but unused (zero range).
+    """
+    return GimbalSpec(
+        gimbal_unit_1=(0.0, -1.0, 0.0),  # +cmd rotates +x thrust toward +z
+        gimbal_unit_2=(0.0, 0.0, 1.0),  # orthogonal, held fixed
+        gimbal_tau=0.05,
+        gimbal_range_degrees=(60.0, 0.0),
+    )
+
+
+AIRSHIP_DEFAULT: AirshipConfig = AirshipConfig(
+    urdf_path="vehicles/airship/airship.urdf",
+    control_hz=120,
+    start_pos=(0.0, 0.0, 5.0),
+    # the buoyant envelope (link 0): static lift from displaced sea-level air
+    envelope=BuoyancyConfig(
+        bodies=[BuoyancySpec(link_id=0, volume=_AIRSHIP_VOLUME)],
+        fluid_density=1.225,
+        gravity=9.81,
+    ),
+    # aerodynamic drag split fore/aft (links 1, 2) so the long body damps pitch
+    # and yaw; each station carries half the envelope's areas. Streamlined along
+    # +x, bluff broadside.
+    bodies=BoringBodiesConfig(
+        bodies=[
+            BoringBodySpec(
+                link_id=1,
+                drag_coefs=(0.1, 0.5, 0.5),
+                normal_areas=(0.3927, 1.2, 1.2),
+            ),
+            BoringBodySpec(
+                link_id=2,
+                drag_coefs=(0.1, 0.5, 0.5),
+                normal_areas=(0.3927, 1.2, 1.2),
+            ),
+        ]
+    ),
+    # two gondola thrusters (links 3, 4), counter-spinning to cancel reaction
+    thrusters=RotorsConfig(rotors=[_airship_thruster(3, +1), _airship_thruster(4, -1)]),
+    # one vectoring gimbal per thruster
+    gimbal=GimbalsConfig(gimbals=[_airship_gimbal(), _airship_gimbal()]),
+)
+"""A near-neutrally-buoyant, thrust-vectored airship, one config."""
 
 
 # one import point for every bundled preset

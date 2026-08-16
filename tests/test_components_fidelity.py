@@ -25,7 +25,7 @@ from golden.rollouts import (
 )
 
 from PyFlyt.core.components.base import DroneContext
-from PyFlyt.core.components.motors import BatterySpec, RotorsConfig, RotorSpec
+from PyFlyt.core.components.motors import BatterySpec, Motors, RotorsConfig, RotorSpec
 from PyFlyt.core.simulation import AviaryConfig
 from PyFlyt.core.vehicles.presets import QUADX_CF2X
 
@@ -196,7 +196,7 @@ def test_rotor_drag_scales_linearly_with_coefficient():
 # ===========================================================================
 
 
-def _battery_motors(env: AviaryConfig, **battery_kwargs) -> object:
+def _battery_motors(env: AviaryConfig, **battery_kwargs) -> Motors:
     """Instantiates a reset, battery-backed quadx motor array on ``env``.
 
     Args:

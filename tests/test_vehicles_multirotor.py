@@ -180,7 +180,8 @@ def test_multirotor_config_threads_fidelity_to_motors():
     # default: all effects off
     env = _make_env(QUADX_CF2X)
     try:
-        motors: Any = env.drones[0].motors
+        drone: Any = env.drones[0]
+        motors = drone.motors
         assert motors.ground_effect is False
         assert motors.rotor_drag_coef == 0.0
         assert motors.battery is None
@@ -199,7 +200,8 @@ def test_multirotor_config_threads_fidelity_to_motors():
     )
     env = _make_env(enabled)
     try:
-        motors = env.drones[0].motors
+        drone = env.drones[0]
+        motors = drone.motors
         assert motors.ground_effect is True
         assert motors.rotor_drag_coef == 0.15
         assert motors.battery is not None

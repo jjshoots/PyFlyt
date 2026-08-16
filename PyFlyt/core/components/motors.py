@@ -250,12 +250,19 @@ class Motors(ComponentInstance):
         # battery voltage sag scales the effective max rpm the rotors can reach
         max_rpm = self.max_rpm if self.battery is None else self._sagged_max_rpm()
 
+        # resolve the (possibly gimbal-vectored) thrust axis in numpy: numba
+        # cannot do the batched (n, 3, 3) @ (n, 3, 1) matmul, and Boosters
+        # vector their thrust axis the same way.
+        if rotation is None:
+            thrust_axis = self.thrust_axis
+        else:
+            thrust_axis = (rotation @ self.thrust_unit)[..., 0]
+
         # compute thrust and torque in jitted manner
         (thrust, torque) = self._jitted_compute_thrust_torque(
-            rotation,
             self.throttle,
             max_rpm,
-            self.thrust_unit,
+            thrust_axis,
             self.thrust_coef,
             self.torque_coef,
         )
@@ -358,20 +365,19 @@ class Motors(ComponentInstance):
     @staticmethod
     @jitter
     def _jitted_compute_thrust_torque(
-        rotation: None | np.ndarray,
         throttle: np.ndarray,
         max_rpm: np.ndarray,
-        thrust_unit: np.ndarray,
+        thrust_axis: np.ndarray,
         thrust_coef: np.ndarray,
         torque_coef: np.ndarray,
     ) -> tuple[np.ndarray, np.ndarray]:
         """Computes the thrusts and torques for the array of motors.
 
         Args:
-            rotation (None | np.ndarray): rotation
             throttle (np.ndarray): throttle from self
             max_rpm (np.ndarray): max_rpm from self
-            thrust_unit (np.ndarray): thrust_unit from self
+            thrust_axis (np.ndarray): (num_motors, 3) resolved thrust axis, with
+                any gimbal rotation already applied by the caller
             thrust_coef (np.ndarray): thrust_coef from self
             torque_coef (np.ndarray): torque_coef from self
 
@@ -381,14 +387,8 @@ class Motors(ComponentInstance):
         # throttle to rpm
         rpm = (throttle * max_rpm)[..., None]
 
-        # handle rotation, `[..., 0]` is basically squeeze but numba friendly
-        if rotation is not None:
-            thrust_unit = (rotation @ thrust_unit)[..., 0]
-        else:
-            thrust_unit = thrust_unit[..., 0]
-
         # rpm to thrust and torque
-        rpm_const = (rpm**2) * np.sign(rpm) * thrust_unit
+        rpm_const = (rpm**2) * np.sign(rpm) * thrust_axis
         thrust = rpm_const * thrust_coef
         torque = rpm_const * torque_coef
 

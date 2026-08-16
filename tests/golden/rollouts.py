@@ -26,6 +26,7 @@ from PyFlyt.core.components.motors import BatterySpec, RotorsConfig
 from PyFlyt.core.simulation import Aviary, AviaryConfig
 from PyFlyt.core.vehicles.base import DroneContext
 from PyFlyt.core.vehicles.presets import (
+    AIRSHIP_DEFAULT,
     COAX_X8,
     FIXEDWING_DEFAULT,
     HEX_X,
@@ -46,6 +47,7 @@ _ROCKET_POSE = (0.0, 0.0, 20.0)
 _FRAME_POSE = (0.0, 0.0, 1.0)
 _QUADPLANE_HOVER_POSE = (0.0, 0.0, 5.0)
 _QUADPLANE_TRANSITION_POSE = (0.0, 0.0, 20.0)
+_AIRSHIP_POSE = (0.0, 0.0, 15.0)
 
 # rollout lengths (kept compact but long enough to exercise the dynamics)
 QUADX_STEPS = 60
@@ -53,6 +55,7 @@ QUADPLANE_STEPS = 60
 FIXEDWING_STEPS = 60
 ROCKET_STEPS = 60
 FRAME_STEPS = 60
+AIRSHIP_STEPS = 90
 FLEET_STEPS = 40
 BRICK_MAX_STEPS = 200
 COMPONENT_STEPS = 60
@@ -930,6 +933,75 @@ def rollout_fidelity_battery_sag() -> dict[str, np.ndarray]:
 
 
 # ===========================================================================
+# airship rollouts
+# ===========================================================================
+# The airship adds one new physics primitive: static buoyancy. Its thrusters
+# carry no noise (noise_ratio=0), so these rollouts are deterministic and exact
+# with no noise-zeroing. Mode 0 takes the compact [forward, yaw, climb] command.
+
+# maneuver: cruise straight, then simultaneously bank into a turn and vector
+# thrust upward to climb, exercising buoyancy + drag + thrust + gimbal together.
+_AIRSHIP_CRUISE = np.array([0.6, 0.0, 0.0])
+_AIRSHIP_TURN_CLIMB = np.array([0.5, 0.25, 0.4])
+_AIRSHIP_MANEUVER_SWITCH = 45
+
+
+def rollout_airship_float() -> dict[str, np.ndarray]:
+    """Rolls out the airship floating on buoyancy alone (zero command, mode 0).
+
+    With a near-neutrally-buoyant envelope and no thrust, the craft simply hangs
+    in the air; the rollout anchors the buoyancy force and passive stability.
+
+    Returns:
+        dict[str, np.ndarray]: ``state`` (n, 4, 3) and ``aux_state`` (n, k).
+    """
+    env = AviaryConfig(drones=[AIRSHIP_DEFAULT.with_pose(_AIRSHIP_POSE)]).instantiate(
+        np_random=np.random.default_rng(SEED)
+    )
+    try:
+        env.set_mode(0)
+        env.set_setpoint(0, np.zeros(3))
+
+        states, aux = [], []
+        for _ in range(AIRSHIP_STEPS):
+            env.step()
+            states.append(env.state(0).copy())
+            aux.append(env.aux_state(0).copy())
+        return {"state": _f64(states), "aux_state": _f64(aux)}
+    finally:
+        env.disconnect()
+
+
+def rollout_airship_maneuver() -> dict[str, np.ndarray]:
+    """Rolls out the airship cruising, then banking into a climbing turn.
+
+    Cruises straight on common thrust for the first phase, then switches to a
+    combined differential-thrust turn and thrust-vectored climb, so buoyancy,
+    fore/aft drag, thrust, and the gimbals are all exercised together.
+
+    Returns:
+        dict[str, np.ndarray]: ``state`` (n, 4, 3) and ``aux_state`` (n, k).
+    """
+    env = AviaryConfig(drones=[AIRSHIP_DEFAULT.with_pose(_AIRSHIP_POSE)]).instantiate(
+        np_random=np.random.default_rng(SEED)
+    )
+    try:
+        env.set_mode(0)
+        env.set_setpoint(0, _AIRSHIP_CRUISE.copy())
+
+        states, aux = [], []
+        for step in range(AIRSHIP_STEPS):
+            if step == _AIRSHIP_MANEUVER_SWITCH:
+                env.set_setpoint(0, _AIRSHIP_TURN_CLIMB.copy())
+            env.step()
+            states.append(env.state(0).copy())
+            aux.append(env.aux_state(0).copy())
+        return {"state": _f64(states), "aux_state": _f64(aux)}
+    finally:
+        env.disconnect()
+
+
+# ===========================================================================
 # manifest: fixture name -> zero-arg rollout producing its arrays
 # ===========================================================================
 
@@ -945,6 +1017,8 @@ MANIFEST: dict[str, Callable[[], dict[str, np.ndarray]]] = {
     "frame_oct_x": (lambda: _rollout_frame(OCT_X)),
     "frame_coax_x8": (lambda: _rollout_frame(COAX_X8)),
     "frame_y6": (lambda: _rollout_frame(Y6)),
+    "airship_float": rollout_airship_float,
+    "airship_maneuver": rollout_airship_maneuver,
     **{
         f"fixedwing_mode_{mode}": (lambda m=mode: rollout_fixedwing_mode(m))
         for mode in FIXEDWING_MODES

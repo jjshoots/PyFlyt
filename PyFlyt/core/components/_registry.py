@@ -10,6 +10,7 @@ from PyFlyt.core.components.boosters import BoostersConfig as BoostersConfig
 from PyFlyt.core.components.boring_bodies import (
     BoringBodiesConfig as BoringBodiesConfig,
 )
+from PyFlyt.core.components.buoyancy import BuoyancyConfig as BuoyancyConfig
 from PyFlyt.core.components.gimbals import GimbalsConfig as GimbalsConfig
 from PyFlyt.core.components.lifting_surfaces import (
     LiftingSurfacesConfig as LiftingSurfacesConfig,
