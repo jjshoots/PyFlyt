@@ -20,25 +20,24 @@ jobs:
   linux-test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        python-version: ["3.9", "3.10", "3.11", "3.12"]
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
     steps:
-      - uses: actions/checkout@v3
-      - uses: jurplel/install-qt-action@v3
+      - uses: actions/checkout@v7
+      - uses: jurplel/install-qt-action@v4
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v3
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install dependencies
         run: |
           sudo apt-get install python3-opengl xvfb
-          pip install numpy wheel
-          pip install .
           pip install .[dev]
       - name: Release Test
         run: |
           xvfb-run -s "-screen 0 1024x768x24" pytest --cov tests/*.py -vvv
       - name: Upload coverage reports to Codecov
-        uses: codecov/codecov-action@v4.0.1
+        uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}

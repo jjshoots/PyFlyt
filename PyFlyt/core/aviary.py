@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import time
+from collections.abc import Callable, Sequence
 from itertools import repeat
-from typing import Any, Callable, Sequence
+from typing import Any
 from warnings import warn
 
 import numpy as np
