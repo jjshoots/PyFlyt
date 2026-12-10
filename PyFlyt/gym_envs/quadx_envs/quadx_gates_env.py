@@ -139,7 +139,7 @@ class QuadXGatesEnv(QuadXBaseEnv):
 
         super().end_reset(seed, options)
 
-        return self.state, self.info
+        return self.state, self.info.copy()
 
     def generate_gates(self) -> None:
         """Generates the gates."""

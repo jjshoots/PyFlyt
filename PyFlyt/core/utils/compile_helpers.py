@@ -1,7 +1,7 @@
 """Common checks."""
 
 import warnings
-from typing import Callable
+from collections.abc import Callable
 
 import numba as nb
 import pybullet as p

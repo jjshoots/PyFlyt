@@ -56,6 +56,7 @@ class QuadX(DroneClass):
             camera_position_offset (np.ndarray): offset position of the camera
             camera_resolution (tuple[int, int]): camera_resolution
             camera_fps (None | int): camera_fps
+            camera_link_id (int): id of the urdf link to attach the camera to
 
         """
         super().__init__(

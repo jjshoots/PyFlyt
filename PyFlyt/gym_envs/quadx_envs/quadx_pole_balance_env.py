@@ -100,7 +100,7 @@ class QuadXPoleBalanceEnv(QuadXBaseEnv):
         self.pole.reset(p=self.env, start_location=np.array([0.0, 0.0, 1.55]))
         super().end_reset(seed, options)
 
-        return self.state, self.info
+        return self.state, self.info.copy()
 
     def compute_state(self) -> None:
         """Computes the state of the current timestep.

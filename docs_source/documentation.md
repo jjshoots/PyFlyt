@@ -23,6 +23,8 @@ Installation on _Linux_ and _MacOS_ is simple:
 pip3 install wheel numpy
 pip3 install pyflyt
 ```
+
+PyFlyt requires Python 3.11 or newer.
 > `numpy` and `wheel` must be installed prior to `pyflyt` such that `pybullet` is built with `numpy` support.
 
 ### Windows

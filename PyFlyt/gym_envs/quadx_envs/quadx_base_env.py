@@ -43,6 +43,7 @@ class QuadXBaseEnv(gymnasium.Env):
             agent_hz (int): agent_hz
             render_mode (None | Literal["human", "rgb_array"]): render_mode
             render_resolution (tuple[int, int]): render_resolution
+            world_scale (int): how big to spawn the floor
 
         """
         if 120 % agent_hz != 0:
@@ -302,7 +303,13 @@ class QuadXBaseEnv(gymnasium.Env):
         # increment step count
         self.step_count += 1
 
-        return self.state, self.reward, self.termination, self.truncation, self.info
+        return (
+            self.state,
+            self.reward,
+            self.termination,
+            self.truncation,
+            self.info.copy(),
+        )
 
     def render(self) -> np.ndarray:
         """Render."""
