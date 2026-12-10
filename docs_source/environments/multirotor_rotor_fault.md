@@ -149,7 +149,7 @@ If `sparse_reward=True`, the environment adds no term.
 | --- | --- | --- |
 | A body touches the floor. | Termination and failure. The reward of the agent step is `-100`. | `collision` |
 | The vehicle is more than `flight_dome_size` from the origin. | Termination and failure. The reward of the agent step is `-100`. | `out_of_bounds` |
-| The count of agent steps is more than `max_duration_seconds * agent_hz`. | Truncation. | none |
+| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation. | none |
 | The onset of a rotor fault is in the past. | The episode continues. The fault flag of that rotor becomes 1. | `fault_active`. `num_faults_active` counts the rotor faults. |
 
 ## Info keys

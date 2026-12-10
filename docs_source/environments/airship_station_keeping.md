@@ -109,7 +109,7 @@ After each control step, the environment adds the terms below.
 | --- | --- | --- |
 | A body touches the airship. The floor is a body. | Termination and failure. The reward of the agent step is `-100`. | `collision` |
 | The airship is more than `max_station_distance` from `station_pos`. | Termination and failure. The reward of the agent step is `-100`. | `out_of_bounds` |
-| The count of agent steps is more than `max_duration_seconds * agent_hz`. | Truncation. | none |
+| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation. | none |
 
 ## Info keys
 

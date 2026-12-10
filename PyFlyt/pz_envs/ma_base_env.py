@@ -581,10 +581,13 @@ class MAPyFlytBaseEnv(
     def step_limit_reached(self) -> bool:
         """Whether the episode has run for its maximum duration.
 
+        ``step`` counts the agent step in progress before it simulates, so the
+        `max_steps`-th call to ``step`` truncates every live agent.
+
         Returns:
-            bool: ``True`` once the step count exceeds the maximum.
+            bool: ``True`` once the step count reaches the maximum.
         """
-        return self.step_count > self.max_steps
+        return self.step_count >= self.max_steps
 
     def actions_to_setpoints(
         self, actions: FloatArray
@@ -683,6 +686,9 @@ class MAPyFlytBaseEnv(
                 self.current_actions[agent_id, : self.action_dims[agent_id]] = action
         self.aviary.set_all_setpoints(self.actions_to_setpoints(self.current_actions))
 
+        # count this agent step before simulating it, for the step limit
+        self.step_count += 1
+
         # step enough times for one RL step
         self.clear_results()
         for _ in range(self.env_step_ratio):
@@ -704,8 +710,7 @@ class MAPyFlytBaseEnv(
         truncations = {agent: bool(self.truncations[i]) for agent, i in agent_ids}
         infos = self.dump_infos()
 
-        # increment step count and cull dead agents for the next round
-        self.step_count += 1
+        # cull dead agents for the next round
         self.agents = [
             agent
             for agent in self.agents

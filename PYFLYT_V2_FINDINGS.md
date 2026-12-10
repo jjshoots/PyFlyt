@@ -155,6 +155,23 @@ step, so a contact in an earlier control step was missed (probe: an injected con
 
 Bug fixed during integration: fixed-wing flight mode -1 had the wrong action width.
 
+Follow-up on 2026-12-11 (owner: fix the three "Your call" items). `make test` 1714
+passed, 1 xfailed; `make format` 16 hooks pass.
+
+- **Truncation.** Measured with `max_duration_seconds=0.2` (`max_steps` 8), zero actions:
+  `QuadXHoverEnv` and `MAQuadXHoverEnv` truncated on step 10 before and on step 8 after.
+  Cause: `step_count > max_steps` was checked against the previous step's count. Test:
+  `test_episode_truncates_on_the_max_steps_th_step` (16 Gymnasium and 6 PettingZoo envs).
+  Env ids were not bumped (ruling 7). The golden fixtures replay the core simulator and do
+  not use the step limit.
+- **Config split (PettingZoo).** Of 22 env configs: 17 identical in fields, hash and
+  JSON; pursuit-evasion lost `start_pos` / `start_orn`; relay-scout, MA hover, formation
+  and slung-load keep fields and hash but their JSON key order changed. Seeded rollouts
+  bit-identical before and after for QuadX waypoints, multirotor waypoints,
+  pursuit-evasion and relay-scout.
+- **Not done:** the Gymnasium site (`MultirotorWaypointsEnvConfig`); see the plan, Open
+  decisions 1.
+
 ### 1.9 CI on GitHub
 
 | Push | Commit | Result |
@@ -222,3 +239,6 @@ Rulings the main session made that the owner has **not** confirmed are in the pl
 16. **Standing permission to commit and push on `v2`** (owner, 2026-12-10: "free reign to
     commit and push as you see fit"). It does not cover force-pushes, `master`, releases
     or repository settings (architect's reading).
+17. **R18: an env config does not inherit a field it forbids** (owner, 2026-12-11).
+    Applied to the PettingZoo configs; one Gymnasium site remains and needs a ruling.
+18. **Truncation is fixed now, with no env version bump** (owner, 2026-12-11).

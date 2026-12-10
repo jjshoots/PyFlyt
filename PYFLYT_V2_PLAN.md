@@ -33,15 +33,15 @@ marked unverified.
   `97c373c` (2.0 migration), `ec5eef6` (finite QuadX bounds, failure rule), `0c7d3e3`
   (CI: pybullet build flag), `8616ae0` (twelve envs and shared primitives), then the
   drift-review fixes and the golden-comparison change (see `git log`).
-- Gates on the last commit, run locally: `make format` 16 hooks pass; `make test` 1692
-  passed, 1 xfailed; `make test-fast` 1381 passed in 8.5 s.
+- Gates on the last commit, run locally: `make format` 16 hooks pass; `make test` 1714
+  passed, 1 xfailed; `make test-fast` 1387 passed in 10 s.
 - In flight: nothing. The briefs, rulings and integration notes that drove the build are
   in `/private/tmp/claude-501/s/325235656535/scratchpad/` (`briefs/`, `integration/`,
   `gardener/`); a reboot deletes them and nothing in the repo depends on them.
 - CI at `a6b6208`: every Linux job passes (lint, docs, build, fast tier, full suite on
   Python 3.10-3.13). The macOS job has never run: GitHub assigned no runner (findings 1.9).
-- Immediate next action: the owner rules on the seven `promote` findings of the drift
-  review (Open decisions below). No code waits on anything else.
+- Immediate next action: the owner rules on the drift findings that remain (Open
+  decisions below). No code waits on anything else.
 
 ### Reproduction map
 
@@ -111,38 +111,38 @@ extremely complex work; always set the model explicitly. `pre-commit run --all-f
 
 ### Open decisions — waiting on the owner
 
-Drift review, `promote` findings (a new shape that the pattern library does not cover;
-each is in the code now, and each needs a yes or a change):
+Drift review, findings that still need a ruling (each is in the code now):
 
-1. **`ObstacleSpec` on `AviaryConfig.obstacles`** — a config-driven static body spawned in
-   `reset`. Recommendation: accept; add a row to patterns 4.7.
-2. **`UnitInterval` in `PyFlyt/base/types.py`** (hoisted from the dogfight env).
-   Recommendation: accept; patterns row 1.7 is stale.
-3. **A task config on a task config** (`RocketLandingWindEnvConfig` on
-   `RocketLandingEnvConfig`, to change one default and register an id). Recommendation:
-   accept for defaults-only variants, as a stated exception.
-4. **Hooks that also write task state** (`sample_drone_config` / `scene_obstacles` set
-   `fault_onsets`, `info.frame_index`, the goal, in three envs). Recommendation: accept
-   only if a task has no cleaner place; otherwise move the writes to `reset_task`.
-5. **Three ways to declare an env-config `Randomizer` default** (public builder plus
-   constant, private builder, inline literal). Recommendation: rule for the public
-   builder plus constant, as for vehicle presets.
-6. **Inherited config fields that the env forbids** (`MultirotorWaypointsEnvConfig`
-   forbids `drone_config` and `randomizer`; `MAQuadXPursuitEvasionEnvConfig` keeps dead
-   `start_pos` fields; the relay-scout config copies four members). They are still in the
-   hash. Recommendation: split the config bases so a task inherits only what it uses.
-7. **Third copy of the waypoint `compute_state` / `reset_task`**
-   (`multirotor_waypoints_env.py`). The fix edits the tier-3 exemplar
-   (`quadx_waypoints_env.py`): a private generic waypoint-task base. Recommendation: do it.
+1. **`MultirotorWaypointsEnvConfig` inherits `drone_config` and `randomizer` and forbids
+   them** (it uses a pool, `frames`). It is the one site left under ruling R18 ("an env
+   config does not inherit a field it forbids"). With single inheritance no base split
+   removes the two fields here and keeps them everywhere else. Options: (a) allow a config
+   to inherit from two pydantic bases; (b) a vehicle-pool slot on the root config, which
+   also settles Open 11 of `patterns.md` (`drone_config` beside `randomizer`) but changes
+   every env config's fields; (c) keep it as the recorded exception. Recommendation: (b).
+2. **A task config on a task config** (`RocketLandingWindEnvConfig`). Undrift: delete the
+   subclass and register the id with a `RocketLandingEnvConfig` that sets the wind
+   default; no registration passes a config today, so that is a small new registration
+   shape. Recommendation: do it, or accept defaults-only variants as a stated exception.
+3. **Hooks that also write task state** (`sample_drone_config` / `scene_obstacles` set
+   `fault_onsets`, `info.frame_index`, the goal). Undrift: move the writes to
+   `reset_task`; the obstacle-avoidance goal draw then changes seeded episodes.
+   Recommendation: do it.
+4. **Three ways to declare an env-config `Randomizer` default.** Undrift: move the
+   vehicle pool (`MORPHOLOGY_FRAMES`) to `presets.py`; a private builder for the other
+   two; hashes stay the same. Recommendation: do it.
+5. **`ObstacleSpec` on `AviaryConfig.obstacles`** and **`UnitInterval` in
+   `base/types.py`**: not drift; the pattern library needs a row each (4.7, 1.7).
+
+Settled on 2026-12-11 (owner: "the three Your-call items"): the PettingZoo config split
+(`MAQuadXFleetEnvConfig`), the waypoint-task base (`QuadXWaypointsTaskEnv`), and the
+truncation step (an episode now truncates on exactly the `max_steps`-th step).
 
 Other:
 
 - **Golden comparison.** The architect changed it to `rtol=atol=1e-11` on every platform
   (findings 1.2). Alternative: recapture the fixtures on the CI runner and keep bitwise
   there. Recommendation: keep the tolerance.
-- **Truncation is two agent steps late** (`compute_step_limit` uses `>`): an episode runs
-  `max_steps + 2` agent steps. Pre-existing, in every env. Recommendation: fix it with the
-  next env version bump, not before.
 - **Rename `PyFlyt/gym_envs`** to match Gymnasium. It is a user-visible import path.
   Recommendation: leave it.
 - **Trusted publishing on PyPI** needs owner-side settings. Steps: add a PyPI trusted

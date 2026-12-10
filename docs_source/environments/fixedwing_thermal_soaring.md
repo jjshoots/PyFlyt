@@ -119,7 +119,7 @@ This environment has no sparse reward mode.
 | A body touches a different body. | Termination and failure. The reward of the agent step is `-100`. | `collision` |
 | The glider is more than `flight_dome_size` from the origin. | Termination and failure. The reward of the agent step is `-100`. | `out_of_bounds` |
 | The altitude of the glider is less than `floor_height`. | Termination and failure. The reward of the agent step is `-100`. | `ground_strike` |
-| The count of agent steps is more than `max_duration_seconds * agent_hz`. | Truncation. | `env_complete`, if `altitude_gain` is `0` or more |
+| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation. | `env_complete`, if `altitude_gain` is `0` or more |
 
 ## Info keys
 

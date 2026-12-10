@@ -396,8 +396,12 @@ class PyFlytBaseEnv(
         self.termination = True
 
     def compute_step_limit(self) -> None:
-        """Truncates the episode once it has run for its maximum duration."""
-        if self.step_count > self.max_steps:
+        """Truncates the episode once it has run for its maximum duration.
+
+        ``step`` counts the agent step in progress before it simulates, so the
+        `max_steps`-th call to ``step`` returns ``truncated=True``.
+        """
+        if self.step_count >= self.max_steps:
             self.truncation |= True
 
     def action_to_setpoint(self, action: FloatArray) -> FloatArray:
@@ -428,6 +432,9 @@ class PyFlytBaseEnv(
         """
         self.action = action.copy()
 
+        # count this agent step before simulating it, for the step limit
+        self.step_count += 1
+
         # reset the reward and set the action
         self.reward = self.step_reward
         self.aviary.set_setpoint(0, self.action_to_setpoint(action))
@@ -448,8 +455,6 @@ class PyFlytBaseEnv(
         if self.failure:
             self.reward = self.failure_penalty
 
-        # increment step count
-        self.step_count += 1
         self.post_step()
 
         return (

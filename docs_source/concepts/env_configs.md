@@ -60,7 +60,8 @@ The layers of the environments. The Gymnasium bases and the PettingZoo bases hav
 | `QuadplaneEnvConfig` | Gymnasium | `flight_dome_size` |
 | `AirshipEnvConfig` | Gymnasium | `flight_mode` |
 | `MAEnvConfig` | PettingZoo, many vehicles | `flight_dome_size` |
-| `MAQuadXEnvConfig` | PettingZoo | `start_pos`, `start_orn`, `flight_mode` |
+| `MAQuadXFleetEnvConfig` | PettingZoo | `flight_mode`, `max_setpoint_velocity` |
+| `MAQuadXEnvConfig` | PettingZoo, fixed spawn poses | `start_pos`, `start_orn` |
 | `MAFixedwingEnvConfig` | PettingZoo | `assisted_flight` |
 
 Each task Config derives from one of these classes.

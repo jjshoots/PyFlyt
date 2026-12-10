@@ -174,7 +174,7 @@ The table below gives the conditions of a complete landing.
 | The rocket is more than `max_displacement` from the vertical axis of the origin. | Termination and failure. The reward of the agent step is `-100`. | `out_of_bounds` |
 | The rocket is above `ceiling`. | Termination and failure. The reward of the agent step is `-100`. | `out_of_bounds` |
 | The rocket touches the pad at less than 0.02 rad/s and 0.02 m/s. Its tilt is less than 0.1 rad. | Truncation. The environment adds `3` to the reward. | `env_complete` |
-| The count of agent steps is more than `max_duration_seconds * agent_hz`. | Truncation. | none |
+| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation. | none |
 
 The velocities at the pad are the norms of the angular velocity and the linear velocity.
 The environment reads them from the control step before the contact.

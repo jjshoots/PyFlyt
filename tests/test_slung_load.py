@@ -644,10 +644,9 @@ def test_scripted_carry_reaches_goal(seed: int) -> None:
 
 
 def test_truncation_after_max_duration() -> None:
-    """With a 1 s limit and a far goal, every agent is truncated at step 42.
+    """With a 1 s limit and a far goal, every agent is truncated at step 40.
 
-    The base truncates once the step count before the step exceeds
-    `max_steps` (40), which is the 42nd step.
+    The base truncates on the `max_steps`-th step: 1 s at 40 Hz.
     """
     env = _make_env(MAQuadXSlungLoadEnvConfig(max_duration_seconds=1.0))
     try:
@@ -658,7 +657,7 @@ def test_truncation_after_max_duration() -> None:
             _, _, terminations, truncations, _ = env.step(_carry_actions(env))
             steps += 1
             assert not any(terminations.values())
-        assert steps == 42
+        assert steps == env.max_steps == 40
         assert all(truncations.values())
     finally:
         env.close()

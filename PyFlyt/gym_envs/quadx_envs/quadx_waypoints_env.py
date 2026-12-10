@@ -4,7 +4,12 @@ from __future__ import annotations
 
 from PyFlyt.base.types import PositiveFloat, StrictBool
 from PyFlyt.gym_envs.env_config import RenderMode, checked_env_config
-from PyFlyt.gym_envs.quadx_envs.quadx_base_env import QuadXBaseEnv, QuadXEnvConfig
+from PyFlyt.gym_envs.quadx_envs.quadx_base_env import (
+    QuadXBaseEnv,
+    QuadXConfigT,
+    QuadXEnvConfig,
+    QuadXInfoT,
+)
 from PyFlyt.gym_envs.utils.waypoint_handler import (
     WaypointContext,
     WaypointEnvInfo,
@@ -40,36 +45,34 @@ class QuadXWaypointsEnvConfig(QuadXEnvConfig):
         return QuadXWaypointsEnv(self, render_mode)
 
 
-class QuadXWaypointsEnv(
-    QuadXBaseEnv[WaypointObs, QuadXWaypointsEnvConfig, WaypointEnvInfo]
-):
-    """QuadX Waypoints Environment.
+class QuadXWaypointsTaskEnv(QuadXBaseEnv[WaypointObs, QuadXConfigT, QuadXInfoT]):
+    """The task base of the QuadX waypoints envs, for any multirotor.
 
-    Actions are vp, vq, vr, T, ie: angular rates and thrust.
-    The target is a set of `[x, y, z, (optional) yaw]` waypoints in space.
+    It builds the waypoints, samples them on reset and observes them.
+    ``QuadXWaypointsEnv`` and ``MultirotorWaypointsEnv`` subclass it; each
+    keeps its own config, info model and reward.
     """
 
     def __init__(
         self,
-        config: None | QuadXWaypointsEnvConfig = None,
-        render_mode: None | RenderMode = None,
+        config: QuadXConfigT,
+        render_mode: None | RenderMode,
+        info_type: type[QuadXInfoT],
+        waypoints: WaypointHandlerConfig,
     ) -> None:
-        """Builds the env from its config.
+        """Builds the QuadX env and its waypoints.
 
         Args:
-            config (None | QuadXWaypointsEnvConfig): the config describing
-                this env; ``None`` is the default config.
+            config (QuadXConfigT): the config describing this env.
             render_mode (None | RenderMode): how to render, or ``None`` to
                 not render.
+            info_type (type[QuadXInfoT]): the info model this env reports.
+            waypoints (WaypointHandlerConfig): the waypoints to reach.
         """
-        super().__init__(
-            config=checked_env_config(config, QuadXWaypointsEnvConfig),
-            render_mode=render_mode,
-            info_type=WaypointEnvInfo,
-        )
+        super().__init__(config=config, render_mode=render_mode, info_type=info_type)
 
         # define waypoints
-        self.waypoints = self.config.waypoints.instantiate(
+        self.waypoints = waypoints.instantiate(
             WaypointContext(
                 flight_dome_size=self.config.flight_dome_size,
                 enable_render=self.render_mode is not None,
@@ -91,7 +94,7 @@ class QuadXWaypointsEnv(
         ----- lin_vel (vector of 3 values)
         ----- lin_pos (vector of 3 values)
         ----- previous_action (vector of 4 values)
-        ----- auxiliary information (vector of 4 values)
+        ----- auxiliary information (vector of `auxiliary_dim` values)
         - "target_deltas" (Sequence)
         ----- list of body_frame distances to target (vector of 3/4 values)
         """
@@ -105,6 +108,37 @@ class QuadXWaypointsEnv(
             ang_pos=ang_pos,
             lin_pos=lin_pos,
             quaternion=quaternion,
+        )
+
+
+class QuadXWaypointsEnv(
+    QuadXWaypointsTaskEnv[QuadXWaypointsEnvConfig, WaypointEnvInfo]
+):
+    """QuadX Waypoints Environment.
+
+    Actions are vp, vq, vr, T, ie: angular rates and thrust.
+    The target is a set of `[x, y, z, (optional) yaw]` waypoints in space.
+    """
+
+    def __init__(
+        self,
+        config: None | QuadXWaypointsEnvConfig = None,
+        render_mode: None | RenderMode = None,
+    ) -> None:
+        """Builds the env from its config.
+
+        Args:
+            config (None | QuadXWaypointsEnvConfig): the config describing
+                this env; ``None`` is the default config.
+            render_mode (None | RenderMode): how to render, or ``None`` to
+                not render.
+        """
+        config = checked_env_config(config, QuadXWaypointsEnvConfig)
+        super().__init__(
+            config=config,
+            render_mode=render_mode,
+            info_type=WaypointEnvInfo,
+            waypoints=config.waypoints,
         )
 
     def compute_term_trunc_reward(self) -> None:

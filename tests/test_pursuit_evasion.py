@@ -275,7 +275,9 @@ def test_config_rejects_bad_fields() -> None:
     with pytest.raises(pydantic.ValidationError, match="flight_dome_size"):
         MAQuadXPursuitEvasionEnvConfig(pursuer_spawn_radius=5.5)
     with pytest.raises(pydantic.ValidationError, match="start_pos"):
-        MAQuadXPursuitEvasionEnvConfig(start_pos=((0.0, 0.0, 1.0),) * 4)
+        MAQuadXPursuitEvasionEnvConfig.model_validate(
+            {"start_pos": ((0.0, 0.0, 1.0),) * 4}
+        )
     with pytest.raises(pydantic.ValidationError, match="not_a_field"):
         MAQuadXPursuitEvasionEnvConfig.model_validate({"not_a_field": 1})
     with pytest.raises(pydantic.ValidationError, match="sparse_reward"):
@@ -424,8 +426,8 @@ def test_truncation_at_the_step_limit() -> None:
             _, _, terminations, truncations, _ = env.step(_zero_actions(env))
             steps += 1
             assert not any(terminations.values())
-        # the base truncates once the step count before the step exceeds `max_steps`
-        assert steps == env.max_steps + 2
+        # the `max_steps`-th step is the last
+        assert steps == env.max_steps
         assert all(truncations.values())
         assert len(truncations) == 3
     finally:

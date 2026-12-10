@@ -814,6 +814,34 @@ def test_failure_step_reward_is_the_failure_penalty(
         env.close()
 
 
+@pytest.mark.parametrize("env_index", slow_except(_ENV_INDICES, {0, 1}))
+def test_episode_truncates_on_the_max_steps_th_step(env_index: int) -> None:
+    """An episode that does not end earlier truncates on step `max_steps` exactly.
+
+    The episode lasts `max_duration_seconds` times `agent_hz` agent steps: the
+    `max_steps`-th call to ``step`` is the first that truncates, and it
+    truncates every agent.
+    """
+    config = _ENVS[env_index][0]
+    env = config.replace({"max_duration_seconds": 3.5 / config.agent_hz}).instantiate()
+    try:
+        assert env.max_steps == 3
+        env.reset(seed=SEED)
+        agents = list(env.agents)
+        for step in range(1, env.max_steps + 1):
+            actions = {
+                agent: np.zeros(env.action_space(agent).shape) for agent in env.agents
+            }
+            _, _, terminations, truncations, _ = env.step(actions)
+            assert list(truncations) == agents
+            assert not any(terminations.values())
+            assert all(truncations.values()) == (step == env.max_steps)
+            assert any(truncations.values()) == (step == env.max_steps)
+        assert not env.agents
+    finally:
+        env.close()
+
+
 def test_dogfight_first_step_carries_no_reward_from_the_reset() -> None:
     """Nothing is accumulated for an agent before its first step."""
     env = MAFixedwingDogfightEnvConfig().instantiate()

@@ -122,7 +122,7 @@ This environment has no dense reward and no `sparse_reward` field.
 | The vehicle is more than `flight_dome_size` from the origin. The default is `inf`, thus this event does not occur. | Termination and failure. The reward of the agent step is `-100`. | `out_of_bounds` |
 | The distance to the next gate is more than `2 * max_gate_distance`. | Termination and failure. The reward of the agent step is `-100`. | `out_of_bounds` |
 | The vehicle reaches the last gate. | Termination. The environment adds `+100` to the reward. | `env_complete` |
-| The count of agent steps is more than `max_duration_seconds * agent_hz`. | Truncation. | none |
+| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation. | none |
 
 ## Info keys
 

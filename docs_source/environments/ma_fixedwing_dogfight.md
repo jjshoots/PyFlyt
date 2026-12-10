@@ -152,7 +152,7 @@ It replaces each other term of that agent step, also the `+300` of a win.
 | The plane touches a body. | Termination and failure of that agent. Its reward for the agent step is `-1000`. Its health becomes `0`. | `collision` |
 | The plane is more than `flight_dome_size` from the origin. | Termination and failure of that agent. Its reward for the agent step is `-1000`. Its health becomes `0`. | `out_of_bounds` |
 | The agent gets the winner mark. | Termination of that agent. Its reward becomes `300`, if the agent step has no failure of that agent. | `team_win` |
-| The count of agent steps is more than `max_duration_seconds * agent_hz`. | Truncation of each agent. | none |
+| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation of each agent. | none |
 
 Each agent of a team gets the winner mark when all the opponents have no health.
 At least one plane of the team of the agent must have health.

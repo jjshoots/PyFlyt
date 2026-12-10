@@ -124,7 +124,7 @@ If the ball touches the vehicle, the environment examines these cases in this or
 | --- | --- | --- |
 | A body touches the floor. | Termination and failure. The reward of the agent step is `-100`. | `collision` |
 | The vehicle is more than `flight_dome_size` from the origin. | Termination and failure. The reward of the agent step is `-100`. | `out_of_bounds` |
-| The count of agent steps is more than `max_duration_seconds * agent_hz`. | Truncation. | none |
+| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation. | none |
 | The ball touches the vehicle from below. | Termination and failure. The reward of the agent step is `-100`. | `self_collision` |
 | The ball touches the vehicle from above, and the two errors are less than their limits. | Truncation. The environment adds `+1000` to the reward. | `env_complete` |
 

@@ -63,9 +63,10 @@ It breaks the 1.0 API throughout and ships no compatibility layer.
 - `PyFlyt/Rocket-Landing-Wind-v0` (unverified): rocket landing in a power-law shear wind that is drawn again for each episode.
 - `PyFlyt/Airship-Station-Keeping-v0` (unverified): hold a thrust-vectored airship at a point in a seeded gusty wind. New airship env family (`AirshipEnvConfig`).
 - `MAQuadXFormationEnv` (`ma_quadx_formation_v0`, PettingZoo, unverified): N quadrotors keep the shape of their spawn positions while the formation centre flies through seeded waypoints; shared progress and waypoint terms, a per-agent slot-error term.
-- `MAQuadXPursuitEvasionEnv` (`ma_quadx_pursuit_evasion_v0`, PettingZoo, unverified): pursuer quadrotors try to come within a capture radius of one evader quadrotor inside the flight dome.
+- `MAQuadXPursuitEvasionEnv` (`ma_quadx_pursuit_evasion_v0`, PettingZoo, unverified): pursuer quadrotors try to come within a capture radius of one evader quadrotor inside the flight dome. Its config has no `start_pos` / `start_orn`: the env samples the spawn poses.
 - `MAQuadXSlungLoadEnv` (`ma_quadx_slung_load_v0`, PettingZoo, unverified): a team of quadrotors carries one payload on rope tethers to a goal; `TetherHandlerConfig`, a rope tether between two bodies, in `PyFlyt.gym_envs`.
 - `MARelayScoutEnv` (`ma_relay_scout_v0`, PettingZoo, unverified): an airship relay and quadrotor scouts score targets only inside the relay's link range.
+- `MAQuadXFleetEnvConfig` and `MAQuadXFleetEnv`: the multi-agent QuadX base without spawn poses (vehicle, flight mode, action bounds). `MAQuadXEnvConfig` / `MAQuadXBaseEnv` derive from them and add the fixed `start_pos` / `start_orn`; the pursuit-evasion and relay-scout configs derive from `MAQuadXFleetEnvConfig`.
 
 ### Changed
 
@@ -125,6 +126,7 @@ It breaks the 1.0 API throughout and ships no compatibility layer.
 - The height PID loops of the quadrotor kept their integrators across `set_mode`; they are now reset.
 - The Gymnasium fixed-wing environments gave flight mode -1 the 4-value action of mode 0, which the vehicle rejected; mode -1 now takes one command per actuator (each surface, then each rotor, with each rotor command mapped from [-1, 1] to [0, 1]).
 - The dogfight environment drew the spawn height from the spawn radius bounds, so `spawn_min_height` and `spawn_max_height` had no effect.
+- Every Gymnasium and PettingZoo environment truncated an episode 2 agent steps late, on the `max_steps + 2`-th call to `step`; an episode now lasts exactly `max_duration_seconds * agent_hz` agent steps, and the last of them returns the truncation.
 - The PettingZoo environments did not zero their action buffers on `reset`, so the first observation of an episode could carry the last action of the previous one.
 - In the rocket environments a `reset` with `randomize_drop` overwrote the stored spawn pose, which leaked into later resets without it.
 - A config with an infinite or NaN float (the default `flight_dome_size` of the QuadX environments) was written to JSON as `null` and did not load back; such values are now written as `Infinity`, `-Infinity` and `NaN`, and the content hash is unchanged.

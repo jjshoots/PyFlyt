@@ -111,7 +111,7 @@ The plane reaches a waypoint when the distance to the waypoint is less than `goa
 | A body touches a different body. | Termination and failure. The reward of the agent step is `-100`. | `collision` |
 | The plane is more than `flight_dome_size` from the origin. | Termination and failure. The reward of the agent step is `-100`. | `out_of_bounds` |
 | The plane reaches the last waypoint. | Truncation. The reward of the control step becomes `100`. | `env_complete` |
-| The count of agent steps is more than `max_duration_seconds * agent_hz`. | Truncation. | none |
+| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation. | none |
 
 ## Info keys
 

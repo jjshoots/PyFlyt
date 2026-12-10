@@ -30,14 +30,12 @@ from PyFlyt.gym_envs.env_config import RenderMode, checked_env_config
 from PyFlyt.gym_envs.env_payloads import ResetOptions, parse_reset_options
 from PyFlyt.gym_envs.quadx_envs.quadx_base_env import (
     QUADX_SETPOINT_KINDS,
-    QuadXBaseEnv,
     QuadXEnvConfig,
 )
+from PyFlyt.gym_envs.quadx_envs.quadx_waypoints_env import QuadXWaypointsTaskEnv
 from PyFlyt.gym_envs.utils.waypoint_handler import (
-    WaypointContext,
     WaypointEnvInfo,
     WaypointHandlerConfig,
-    WaypointObs,
 )
 
 
@@ -261,7 +259,7 @@ class MultirotorWaypointsEnvConfig(QuadXEnvConfig):
 
 
 class MultirotorWaypointsEnv(
-    QuadXBaseEnv[WaypointObs, MultirotorWaypointsEnvConfig, MultirotorWaypointsEnvInfo]
+    QuadXWaypointsTaskEnv[MultirotorWaypointsEnvConfig, MultirotorWaypointsEnvInfo]
 ):
     """Multirotor Waypoints Environment.
 
@@ -288,22 +286,15 @@ class MultirotorWaypointsEnv(
             render_mode (None | RenderMode): how to render, or ``None`` to
                 not render.
         """
+        config = checked_env_config(config, MultirotorWaypointsEnvConfig)
         super().__init__(
-            config=checked_env_config(config, MultirotorWaypointsEnvConfig),
+            config=config,
             render_mode=render_mode,
             info_type=MultirotorWaypointsEnvInfo,
+            waypoints=config.waypoints,
         )
         self.auxiliary_dim: int = self.config.auxiliary_dim
         self.reset_options: MultirotorWaypointsResetOptions = self.default_reset_options
-
-        # define waypoints
-        self.waypoints = self.config.waypoints.instantiate(
-            WaypointContext(
-                flight_dome_size=self.config.flight_dome_size,
-                enable_render=self.render_mode is not None,
-            )
-        )
-        self.observation_space = self.waypoints.observation_space(self.combined_space)
 
     def parse_reset_options(self, options: None | Mapping[str, object]) -> None:
         """Parses the options given to ``reset``.
@@ -353,36 +344,6 @@ class MultirotorWaypointsEnv(
         padded = np.zeros((self.auxiliary_dim,))
         padded[: aux_state.shape[0]] = aux_state
         return padded
-
-    def reset_task(self) -> None:
-        """Samples the waypoints of the new episode."""
-        self.waypoints.reset(self.aviary, self.np_random)
-
-    def compute_state(self) -> None:
-        """Computes the state of the current timestep.
-
-        This returns the observation as well as the distances to target.
-        - "attitude" (Box)
-        ----- ang_vel (vector of 3 values)
-        ----- ang_pos (vector of 3/4 values)
-        ----- lin_vel (vector of 3 values)
-        ----- lin_pos (vector of 3 values)
-        ----- previous_action (vector of 4 values)
-        ----- rotor throttles, zero-padded (vector of `auxiliary_dim` values)
-        - "target_deltas" (Sequence)
-        ----- list of body_frame distances to target (vector of 3/4 values)
-        """
-        ang_vel, ang_pos, lin_vel, lin_pos, quaternion = self.compute_attitude()
-        aux_state = self.compute_auxiliary()
-
-        self.state = self.waypoints.observation(
-            attitude=self.attitude_observation(
-                ang_vel, ang_pos, lin_vel, lin_pos, quaternion, aux_state
-            ),
-            ang_pos=ang_pos,
-            lin_pos=lin_pos,
-            quaternion=quaternion,
-        )
 
     def compute_term_trunc_reward(self) -> None:
         """Computes the termination, truncation, and reward of the current timestep."""

@@ -132,7 +132,9 @@ aec_env.close()
 ## Write a multi-agent task
 
 `MAPyFlytBaseEnv` supplies `reset` and `step`, as `PyFlytBaseEnv` does for Gymnasium.
-`MAQuadXBaseEnv` and `MAFixedwingBaseEnv` add the action space of one vehicle type.
+`MAQuadXFleetEnv` and `MAFixedwingBaseEnv` add the action space of one vehicle type.
+`MAQuadXBaseEnv` adds the spawn poses of `MAQuadXEnvConfig` to `MAQuadXFleetEnv`.
+A QuadX task that samples its own spawn poses derives from `MAQuadXFleetEnv` and `MAQuadXFleetEnvConfig`.
 Implement these hooks in your environment class:
 
 | Hook | Your task |

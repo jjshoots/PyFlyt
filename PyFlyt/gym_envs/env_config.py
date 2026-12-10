@@ -260,7 +260,7 @@ class BaseEnvConfig(ClassConfig, Generic[DroneT]):
 
     @property
     def max_steps(self) -> int:
-        """Number of agent steps after which an episode is truncated.
+        """Number of agent steps in an episode; the last of them truncates it.
 
         Returns:
             int: `agent_hz` times `max_duration_seconds`, rounded down.

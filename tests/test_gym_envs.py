@@ -1175,6 +1175,31 @@ def test_failure_step_reward_is_the_failure_penalty(env_id: str) -> None:
         env.close()
 
 
+@pytest.mark.parametrize("env_id", _ENV_ID_PARAMS)
+def test_episode_truncates_on_the_max_steps_th_step(env_id: str) -> None:
+    """An episode that does not end earlier truncates on step `max_steps` exactly.
+
+    The episode lasts `max_duration_seconds` times `agent_hz` agent steps: the
+    `max_steps`-th call to ``step`` is the first that returns ``truncated``.
+    """
+    config = _ENVS[env_id][0]
+    updates: dict[str, object] = {"max_duration_seconds": 3.5 / config.agent_hz}
+    if isinstance(config, MultirotorRotorFaultEnvConfig):
+        # the fault onset must fall inside the episode
+        updates["faults"] = config.faults.replace({"onset_range": (0.0, 0.05)})
+    env = config.replace(updates).instantiate()
+    try:
+        assert env.max_steps == 3
+        env.reset(seed=SEED)
+        assert isinstance(env.action_space, spaces.Box)
+        action = np.zeros(env.action_space.shape)
+        truncations = [env.step(action)[3] for _ in range(env.max_steps)]
+        assert truncations == [False] * (env.max_steps - 1) + [True]
+        assert not env.termination
+    finally:
+        env.close()
+
+
 def test_rgb_array_render_is_rgb() -> None:
     """An `rgb_array` frame is a (height, width, 3) uint8 RGB image."""
     env = QuadXHoverEnvConfig(render_resolution=(32, 48)).instantiate(

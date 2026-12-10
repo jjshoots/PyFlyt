@@ -126,7 +126,7 @@ After each control step, the environment adds the terms below.
 | The height of the vehicle is more than `ceiling_height`. | Termination and failure. The reward of the agent step is `-100`. | `out_of_bounds` |
 | The vehicle is more than `flight_dome_size` from the origin. | Termination and failure. The reward of the agent step is `-100`. | `out_of_bounds` |
 | The distance to the goal is less than `goal_reach_distance`. | Termination. The environment adds `+100` to the reward. | `env_complete` |
-| The count of agent steps is more than `max_duration_seconds * agent_hz`. | Truncation. | none |
+| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation. | none |
 
 ## Info keys
 

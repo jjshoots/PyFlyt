@@ -129,7 +129,7 @@ The landing is complete when the vehicle rests on the platform for `settle_durat
 | The vehicle is more than `flight_dome_size` from the origin. | Termination and failure. The reward of the agent step is `-100`. | `out_of_bounds` |
 | The vehicle starts to touch the platform at a relative speed more than `max_touchdown_speed`. | Termination and failure. The reward of the agent step is `-100`. | `hard_landing` |
 | The landing is complete. | Termination. The environment adds `landing_bonus` to the reward. | `env_complete` |
-| The count of agent steps is more than `max_duration_seconds * agent_hz`. | Truncation. | none |
+| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation. | none |
 
 The environment reads the relative speed of a touchdown from the control step before the contact.
 

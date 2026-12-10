@@ -31,18 +31,18 @@ from PyFlyt.gym_envs.quadx_envs.quadx_base_env import (
 from PyFlyt.pz_envs.ma_base_env import MAEnvConfig, MAPyFlytBaseEnv, MARenderMode, ObsT
 
 
-class MAQuadXEnvConfig(MAEnvConfig[MultirotorConfig]):
-    """What every multi-agent QuadX env is built from.
+class MAQuadXFleetEnvConfig(MAEnvConfig[MultirotorConfig]):
+    """What every multi-agent env with a QuadX action space is built from.
+
+    It holds the vehicle, the flight mode and the action bounds, and no spawn
+    poses: a task that places its vehicles itself builds on this class, a
+    task with fixed spawn poses on :class:`MAQuadXEnvConfig`.
 
     Attributes:
         drone_config (MultirotorConfig): the vehicle every agent flies;
             defaults to the CrazyFlie quad-X (`QUADX_CF2X`). Any multirotor
             works: the auxiliary state and a flight mode -1 action have one
             value per rotor.
-        start_pos (FrozenSequence[Vec3]): spawn position of every agent; its length is
-            the number of agents.
-        start_orn (FrozenSequence[Vec3]): spawn orientation of every agent, in Euler
-            angles (radians); one per entry of `start_pos`.
         flight_mode (StrictInt): the flight mode of all UAVs.
         flight_dome_size (PositiveFloat): radius of the allowable flying area
             around the origin, m. A flight mode that commands a position
@@ -57,19 +57,6 @@ class MAQuadXEnvConfig(MAEnvConfig[MultirotorConfig]):
     """
 
     drone_config: MultirotorConfig = QUADX_CF2X
-    start_pos: FrozenSequence[Vec3] = Field(
-        default=(
-            (-1.0, -1.0, 1.0),
-            (1.0, -1.0, 1.0),
-            (-1.0, 1.0, 1.0),
-            (1.0, 1.0, 1.0),
-        ),
-        min_length=1,
-        validate_default=True,
-    )
-    start_orn: FrozenSequence[Vec3] = Field(
-        default=((0.0, 0.0, 0.0),) * 4, validate_default=True
-    )
     flight_mode: StrictInt = 0
     flight_dome_size: PositiveFloat = 10.0
     max_setpoint_velocity: PositiveFloat = math.pi
@@ -133,6 +120,46 @@ class MAQuadXEnvConfig(MAEnvConfig[MultirotorConfig]):
         """
         return self.num_rotors
 
+
+class MAQuadXEnvConfig(MAQuadXFleetEnvConfig):
+    """What every multi-agent QuadX env with fixed spawn poses is built from.
+
+    Attributes:
+        drone_config (MultirotorConfig): the vehicle every agent flies;
+            defaults to the CrazyFlie quad-X (`QUADX_CF2X`). Any multirotor
+            works: the auxiliary state and a flight mode -1 action have one
+            value per rotor.
+        start_pos (FrozenSequence[Vec3]): spawn position of every agent; its length is
+            the number of agents.
+        start_orn (FrozenSequence[Vec3]): spawn orientation of every agent, in Euler
+            angles (radians); one per entry of `start_pos`.
+        flight_mode (StrictInt): the flight mode of all UAVs.
+        flight_dome_size (PositiveFloat): radius of the allowable flying area
+            around the origin, m. A flight mode that commands a position
+            needs it finite: it bounds that action.
+        max_setpoint_velocity (PositiveFloat): the bound of a linear-velocity
+            action, m/s; the action is in [-`max_setpoint_velocity`,
+            `max_setpoint_velocity`].
+        angle_representation (AngleRepresentation): whether the observation
+            carries the orientation as Euler angles or as a quaternion.
+        agent_hz (PositiveInt): looprate of the agent to environment
+            interaction.
+    """
+
+    start_pos: FrozenSequence[Vec3] = Field(
+        default=(
+            (-1.0, -1.0, 1.0),
+            (1.0, -1.0, 1.0),
+            (-1.0, 1.0, 1.0),
+            (1.0, 1.0, 1.0),
+        ),
+        min_length=1,
+        validate_default=True,
+    )
+    start_orn: FrozenSequence[Vec3] = Field(
+        default=((0.0, 0.0, 0.0),) * 4, validate_default=True
+    )
+
     @model_validator(mode="after")
     def _check_one_start_orn_per_start_pos(self) -> Self:
         """Rejects spawn orientations that do not pair with the spawn positions.
@@ -158,27 +185,28 @@ class MAQuadXEnvConfig(MAEnvConfig[MultirotorConfig]):
         return len(self.start_pos)
 
 
+MAQuadXFleetConfigT = TypeVar("MAQuadXFleetConfigT", bound=MAQuadXFleetEnvConfig)
 MAQuadXConfigT = TypeVar("MAQuadXConfigT", bound=MAQuadXEnvConfig)
 MAQuadXInfoT = TypeVar("MAQuadXInfoT", bound=AircraftEnvInfo)
 
 
-class MAQuadXBaseEnv(MAPyFlytBaseEnv[ObsT, MAQuadXConfigT, MAQuadXInfoT]):
-    """Base PyFlyt Environment for a fleet of QuadX models using the PettingZoo API."""
+class MAQuadXFleetEnv(MAPyFlytBaseEnv[ObsT, MAQuadXFleetConfigT, MAQuadXInfoT]):
+    """Base PettingZoo env for a fleet of QuadX models that the task places.
 
-    # TODO: make it so results don't have to be computed every aviary step;
-    # moving to compute-once changes the summed rewards (patterns.md, Open 2)
-    results_per_substep = True
+    It builds the QuadX action space of every agent; the task implements
+    `spawn_poses`.
+    """
 
     def __init__(
         self,
-        config: MAQuadXConfigT,
+        config: MAQuadXFleetConfigT,
         render_mode: None | MARenderMode,
         info_type: type[MAQuadXInfoT],
     ) -> None:
         """Builds the QuadX action space for the configured flight mode.
 
         Args:
-            config (MAQuadXConfigT): the config describing this env.
+            config (MAQuadXFleetConfigT): the config describing this env.
             render_mode (None | MARenderMode): how to render, or ``None`` to
                 not render.
             info_type (type[MAQuadXInfoT]): the info model this env reports
@@ -193,6 +221,17 @@ class MAQuadXBaseEnv(MAPyFlytBaseEnv[ObsT, MAQuadXConfigT, MAQuadXInfoT]):
             auxiliary_dims=[config.auxiliary_dim] * config.num_agents,
             flight_modes=[config.flight_mode] * config.num_agents,
         )
+
+
+class MAQuadXBaseEnv(MAQuadXFleetEnv[ObsT, MAQuadXConfigT, MAQuadXInfoT]):
+    """Base PyFlyt Environment for a fleet of QuadX models using the PettingZoo API.
+
+    The vehicles spawn at the `start_pos` / `start_orn` of the config.
+    """
+
+    # TODO: make it so results don't have to be computed every aviary step;
+    # moving to compute-once changes the summed rewards (patterns.md, Open 2)
+    results_per_substep = True
 
     def spawn_poses(self) -> tuple[FloatArray, FloatArray]:
         """Where every vehicle spawns this episode.

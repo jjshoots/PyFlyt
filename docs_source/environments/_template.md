@@ -144,7 +144,7 @@ The reward of an agent step is the sum of the terms below.
 | Event | Effect | Key of `info` that becomes `True` |
 | --- | --- | --- |
 | A body touches the floor. | Termination and failure. The reward of the agent step is `-100`. | `collision` |
-| The count of agent steps is more than `max_duration_seconds * agent_hz`. | Truncation. | none |
+| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation. | none |
 
 ## Info keys
 

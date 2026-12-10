@@ -104,7 +104,7 @@ The reward of an agent step is the sum of the terms below.
 | The payload touches the floor in the agent step. | Termination and failure of each agent. The reward of the agent step is `-100`. | `payload_collision` |
 | A vehicle is more than `flight_dome_size` from the origin in the agent step. | Termination and failure of each agent. The reward of the agent step is `-100`. | `out_of_bounds` |
 | The payload is less than `goal_reach_distance` from the goal and slower than `goal_reach_speed`, with no failure. | Termination of each agent. The environment adds `+100`. | `env_complete` |
-| The count of agent steps is more than `max_duration_seconds * agent_hz`. | Truncation of each agent. | none |
+| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation of each agent. | none |
 
 ## Info keys
 

@@ -19,7 +19,10 @@ from PyFlyt.pz_envs.mixed_envs.ma_relay_scout_env import (
     MARelayScoutEnvConfig,
     RelayScoutEnvInfo,
 )
-from PyFlyt.pz_envs.quadx_envs.ma_quadx_base_env import MAQuadXEnvConfig
+from PyFlyt.pz_envs.quadx_envs.ma_quadx_base_env import (
+    MAQuadXEnvConfig,
+    MAQuadXFleetEnvConfig,
+)
 from PyFlyt.pz_envs.quadx_envs.ma_quadx_formation_env import (
     FormationEnvInfo,
     MAQuadXFormationEnv,
@@ -50,6 +53,7 @@ __all__ = [
     "MAFixedwingDogfightEnvConfig",
     "MAFixedwingEnvConfig",
     "MAQuadXEnvConfig",
+    "MAQuadXFleetEnvConfig",
     "MAQuadXFormationEnv",
     "MAQuadXFormationEnvConfig",
     "MAQuadXHoverEnv",

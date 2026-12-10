@@ -136,7 +136,7 @@ If the top is below the bottom, the lean is `1.0`.
 | --- | --- | --- |
 | A body touches the floor. The pole is also a body. | Termination and failure. The reward of the agent step is `-100`. | `collision` |
 | The vehicle is more than `flight_dome_size` from the origin. | Termination and failure. The reward of the agent step is `-100`. | `out_of_bounds` |
-| The count of agent steps is more than `max_duration_seconds * agent_hz`. | Truncation. | none |
+| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation. | none |
 | The vehicle reaches the last waypoint. | Truncation. The reward of the control step becomes `300`. | `env_complete` |
 
 ## Info keys

@@ -138,7 +138,7 @@ If the agent step ends in a failure of an agent, the reward of that agent is exa
 | The relay has a failure. | Termination of each live scout. No penalty. | `team_lost` |
 | Each live scout has a failure. | Termination of the relay. No penalty. | `team_lost` |
 | The team scores each target. | Termination of each live agent. | `env_complete` |
-| The count of agent steps is more than `max_duration_seconds * agent_hz`. | Truncation of each live agent. | none |
+| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation of each live agent. | none |
 
 The environment checks contacts, the flight dome and the links after each control step.
 

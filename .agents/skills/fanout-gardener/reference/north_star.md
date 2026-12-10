@@ -27,7 +27,7 @@ Exemplars re-picked on 2026-12-10:
 | 0 kernel | `PyFlyt/base/randomize.py` | unchanged | its two old blemishes are gone (`model_post_init` is now a `_check_*` validator; `sample` takes `object`, not `Any`) |
 | 1 component | `PyFlyt/core/components/boosters.py` | unchanged | still the only module with the full triple, a cross-field validator and resettable state |
 | 2 vehicle | `PyFlyt/core/vehicles/airship.py` | unchanged | every vehicle nests now; the airship is still the smallest complete one, with no census line |
-| 3 Gymnasium env | `PyFlyt/gym_envs/quadx_envs/quadx_waypoints_env.py` | unchanged, now with `gym_envs/base_env.py`, `env_config.py` and `env_payloads.py` | the task shows config, handler, hooks and typed info in 131 lines; the three shared modules carry the rest of the shape |
+| 3 Gymnasium env | `PyFlyt/gym_envs/quadx_envs/quadx_waypoints_env.py` | unchanged, now with `gym_envs/base_env.py`, `env_config.py` and `env_payloads.py` | the task shows config, handler, hooks and typed info in 162 lines (since 2026-12-11 with the task base `QuadXWaypointsTaskEnv` that `MultirotorWaypointsEnv` shares); the three shared modules carry the rest of the shape |
 | 4 PettingZoo | `PyFlyt/pz_envs/fixedwing_envs/ma_fixedwing_base_env.py` | `PyFlyt/pz_envs/ma_base_env.py`, with the task `PyFlyt/pz_envs/quadx_envs/ma_quadx_hover_env.py` | `reset` and `step` moved into the common base `MAPyFlytBaseEnv`; the fixedwing base is now a thin action-space layer |
 | 5 test file | `tests/test_vehicles_quadplane.py` | unchanged, with `tests/test_serialization.py` for config-tree tests | one blemish left; the serialization suite is the model for discovered, parametrized cases |
 
@@ -275,19 +275,25 @@ class QuadXWaypointsEnvConfig(QuadXEnvConfig):
         return QuadXWaypointsEnv(self, render_mode)
 
 
-class QuadXWaypointsEnv(QuadXBaseEnv[WaypointObs, QuadXWaypointsEnvConfig, WaypointEnvInfo]):
-    def __init__(self, config: None | QuadXWaypointsEnvConfig = None,
-                 render_mode: None | RenderMode = None) -> None:
-        super().__init__(
-            config=config if config is not None else QuadXWaypointsEnvConfig(),
-            render_mode=render_mode,
-            info_type=WaypointEnvInfo,
-        )
-        self.waypoints = self.config.waypoints.instantiate(WaypointContext(...))
+class QuadXWaypointsTaskEnv(QuadXBaseEnv[WaypointObs, QuadXConfigT, QuadXInfoT]):
+    def __init__(self, config: QuadXConfigT, render_mode: None | RenderMode,
+                 info_type: type[QuadXInfoT], waypoints: WaypointHandlerConfig) -> None:
+        super().__init__(config=config, render_mode=render_mode, info_type=info_type)
+        self.waypoints = waypoints.instantiate(WaypointContext(...))
         self.observation_space = self.waypoints.observation_space(self.combined_space)
 
     def reset_task(self) -> None:
         self.waypoints.reset(self.aviary, self.np_random)
+
+    def compute_state(self) -> None: ...
+
+
+class QuadXWaypointsEnv(QuadXWaypointsTaskEnv[QuadXWaypointsEnvConfig, WaypointEnvInfo]):
+    def __init__(self, config: None | QuadXWaypointsEnvConfig = None,
+                 render_mode: None | RenderMode = None) -> None:
+        config = checked_env_config(config, QuadXWaypointsEnvConfig)
+        super().__init__(config=config, render_mode=render_mode,
+                         info_type=WaypointEnvInfo, waypoints=config.waypoints)
 
     def compute_term_trunc_reward(self) -> None:
         self.compute_base_term_trunc_reward()
@@ -299,19 +305,25 @@ class QuadXWaypointsEnv(QuadXBaseEnv[WaypointObs, QuadXWaypointsEnvConfig, Waypo
 
 Why it is the exemplar:
 
-- One config per env on the `EnvConfig` tree (`quadx_waypoints_env.py:16-40`,
+- One config per env on the `EnvConfig` tree (`quadx_waypoints_env.py:21-45`,
   `env_config.py:33,148`); the env takes the config and the render mode and
-  nothing else, and `None` builds the default config
-  (`quadx_waypoints_env.py:52-69`).
-- The task overrides hooks only: `reset_task` (`quadx_waypoints_env.py:80`),
-  `compute_state` (`quadx_waypoints_env.py:84`), `compute_term_trunc_reward`
+  nothing else, and `checked_env_config` turns `None` into the default config
+  and rejects any other type (`quadx_waypoints_env.py:120-139`).
+- The task overrides hooks only: `reset_task` (`quadx_waypoints_env.py:82`),
+  `compute_state` (`quadx_waypoints_env.py:86`), `compute_term_trunc_reward`
   calling the base first and gating dense shaping on `sparse_reward`
-  (`quadx_waypoints_env.py:110-131`). `reset` and `step` belong to
+  (`quadx_waypoints_env.py:141-162`). `reset` and `step` belong to
   `PyFlytBaseEnv` (`base_env.py:145,364`).
+- A task shared by sibling envs lives once, on a public generic task base
+  (`QuadXWaypointsTaskEnv`, `quadx_waypoints_env.py:48`): it holds the shared
+  `__init__` block, `reset_task` and `compute_state`; each env keeps its own
+  `__init__(config, render_mode)`, `checked_env_config`, info type and
+  `compute_term_trunc_reward` (`MultirotorWaypointsEnv` is the other user).
+  The two configs stay separate, so neither env accepts the other's config.
 - A reusable task feature is a handler with its own config and context
-  (`WaypointHandlerConfig`, `quadx_waypoints_env.py:72-78`).
+  (`WaypointHandlerConfig`, `quadx_waypoints_env.py:73-80`).
 - Info is a typed model set through attributes (`self.info.env_complete`,
-  `quadx_waypoints_env.py:130`) and dumped once, at the API boundary
+  `quadx_waypoints_env.py:161`) and dumped once, at the API boundary
   (`EnvInfo.to_info`, `env_payloads.py:44`).
 - All sampling goes through gymnasium's seeded `self.np_random`.
 - The base builds the simulator from the config tree each episode:
@@ -323,9 +335,9 @@ Blemishes (do not copy):
 
 | site | shape | ruling |
 |---|---|---|
-| `self.truncation \|= self.waypoints.all_targets_reached` (`quadx_waypoints_env.py:129`) | success signalled through truncation | open, `patterns.md` Open 1 |
+| `self.truncation \|= self.waypoints.all_targets_reached` (`quadx_waypoints_env.py:160`) | success signalled through truncation | open, `patterns.md` Open 1 |
 | `EnvInfo(BaseModel)` (`env_payloads.py:27`) | a model that is not frozen | established exception, below |
-| `compute_state` (`quadx_waypoints_env.py:84-108`) | a near-copy of the fixedwing waypoints method (the census prints it as `DUP`) | counted |
+| `QuadXWaypointsTaskEnv.compute_state` (`quadx_waypoints_env.py:86-110`) | a near-copy of the fixedwing waypoints method (the census prints it as `DUP`) | counted |
 
 ## Tier 4 — the PettingZoo base: `PyFlyt/pz_envs/ma_base_env.py`
 
@@ -373,7 +385,11 @@ Why it is the exemplar:
   (`ma_base_env.py:288-319`); a per-agent change derives a new config with
   `.replace({...})` in `configure_drone`.
 - The config is `MAEnvConfig[DroneT]` on the shared root `BaseEnvConfig`
-  (`ma_base_env.py:45`), with an abstract `num_agents`.
+  (`ma_base_env.py:45`), with an abstract `num_agents`. The QuadX family
+  splits in two (R18): `MAQuadXFleetEnvConfig` / `MAQuadXFleetEnv` hold the
+  vehicle, the flight mode and the action space; `MAQuadXEnvConfig` /
+  `MAQuadXBaseEnv` add the fixed spawn poses (`ma_quadx_base_env.py:34,124,
+  193,226`). A task that samples its spawn poses builds on the first.
 - The task env is config, spaces and two per-agent hooks
   (`ma_quadx_hover_env.py:16-42,56-92,94,130`).
 

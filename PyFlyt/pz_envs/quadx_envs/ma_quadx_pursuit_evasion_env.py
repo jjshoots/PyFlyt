@@ -31,8 +31,8 @@ from PyFlyt.gym_envs.env_config import checked_env_config
 from PyFlyt.gym_envs.env_payloads import AircraftEnvInfo
 from PyFlyt.pz_envs.ma_base_env import MARenderMode
 from PyFlyt.pz_envs.quadx_envs.ma_quadx_base_env import (
-    MAQuadXBaseEnv,
-    MAQuadXEnvConfig,
+    MAQuadXFleetEnv,
+    MAQuadXFleetEnvConfig,
 )
 
 EVADER_ID = 0
@@ -65,7 +65,7 @@ class PursuitEvasionEnvInfo(AircraftEnvInfo):
     evader_distance: NonNegativeFloat = 0.0
 
 
-class MAQuadXPursuitEvasionEnvConfig(MAQuadXEnvConfig):
+class MAQuadXPursuitEvasionEnvConfig(MAQuadXFleetEnvConfig):
     """Config of the multi-agent QuadX pursuit-evasion game.
 
     Attributes:
@@ -92,10 +92,6 @@ class MAQuadXPursuitEvasionEnvConfig(MAQuadXEnvConfig):
             action, m/s.
         max_duration_seconds (PositiveFloat): simulated time after which every
             live agent is truncated.
-        start_pos (FrozenSequence[Vec3]): inherited and unused: must stay at
-            its default, the env samples the spawn poses.
-        start_orn (FrozenSequence[Vec3]): inherited and unused: must stay at
-            its default, the env samples the spawn poses.
     """
 
     num_pursuers: PositiveInt = 2
@@ -158,24 +154,6 @@ class MAQuadXPursuitEvasionEnvConfig(MAQuadXEnvConfig):
             )
         return self
 
-    @model_validator(mode="after")
-    def _check_start_pose_unset(self) -> Self:
-        """Rejects a `start_pos` or `start_orn`, which the env does not use.
-
-        Returns:
-            Self: the validated config.
-        """
-        fields = type(self).model_fields
-        for name in ("start_pos", "start_orn"):
-            if getattr(self, name) != fields[name].default:
-                raise ValueError(
-                    f"`{name}` must be left at its default: the pursuit-evasion "
-                    f"env samples the spawn poses; set `pursuer_spawn_radius`, "
-                    f"`evader_spawn_radius`, `spawn_min_height` or "
-                    f"`spawn_max_height` instead."
-                )
-        return self
-
     @property
     def num_agents(self) -> int:
         """Number of agents, and of vehicles, in the env.
@@ -201,7 +179,7 @@ class MAQuadXPursuitEvasionEnvConfig(MAQuadXEnvConfig):
 
 
 class MAQuadXPursuitEvasionEnv(
-    MAQuadXBaseEnv[FloatArray, MAQuadXPursuitEvasionEnvConfig, PursuitEvasionEnvInfo]
+    MAQuadXFleetEnv[FloatArray, MAQuadXPursuitEvasionEnvConfig, PursuitEvasionEnvInfo]
 ):
     """Pursuer quadrotors try to come near one evader quadrotor.
 
@@ -210,9 +188,6 @@ class MAQuadXPursuitEvasionEnv(
     """
 
     metadata = {"render_modes": ["human"], "name": "ma_quadx_pursuit_evasion_v0"}
-
-    # compute results once per agent step (R9); the family base sets True (Open 2)
-    results_per_substep = False
 
     def __init__(
         self,

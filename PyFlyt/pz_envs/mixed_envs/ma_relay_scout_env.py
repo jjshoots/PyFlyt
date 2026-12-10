@@ -27,22 +27,19 @@ from PyFlyt.base.types import (
 from PyFlyt.core.vehicles import (
     AirshipConfig,
     DroneConfig,
-    MultirotorConfig,
-    SetpointBounds,
 )
-from PyFlyt.core.vehicles.presets import AIRSHIP_DEFAULT, QUADX_CF2X
+from PyFlyt.core.vehicles.presets import AIRSHIP_DEFAULT
 from PyFlyt.gym_envs.airship_envs.airship_base_env import airship_action_bounds
 from PyFlyt.gym_envs.env_config import (
     AngleRepresentation,
-    check_flight_mode_supported,
     checked_env_config,
 )
 from PyFlyt.gym_envs.env_payloads import AircraftEnvInfo
 from PyFlyt.gym_envs.quadx_envs.quadx_base_env import (
-    quadx_action_bounds,
     quadx_action_space,
 )
-from PyFlyt.pz_envs.ma_base_env import MAEnvConfig, MAPyFlytBaseEnv, MARenderMode
+from PyFlyt.pz_envs.ma_base_env import MAPyFlytBaseEnv, MARenderMode
+from PyFlyt.pz_envs.quadx_envs.ma_quadx_base_env import MAQuadXFleetEnvConfig
 
 RELAY_ID: int = 0
 """Agent id of the relay; the scouts are ids 1 .. num_scouts."""
@@ -72,7 +69,7 @@ class RelayScoutEnvInfo(AircraftEnvInfo):
     num_linked_scouts: NonNegativeInt = 0
 
 
-class MARelayScoutEnvConfig(MAEnvConfig[MultirotorConfig]):
+class MARelayScoutEnvConfig(MAQuadXFleetEnvConfig):
     """Config of the multi-agent relay-scout task.
 
     Agent ``uav_0`` flies the airship relay; agents ``uav_1`` to
@@ -125,7 +122,6 @@ class MARelayScoutEnvConfig(MAEnvConfig[MultirotorConfig]):
         scout_spawn_height (PositiveFloat): start height of the scouts, m.
     """
 
-    drone_config: MultirotorConfig = QUADX_CF2X
     relay_config: AirshipConfig = AIRSHIP_DEFAULT
     num_scouts: PositiveInt = 2
     flight_mode: StrictInt = 4
@@ -144,26 +140,6 @@ class MARelayScoutEnvConfig(MAEnvConfig[MultirotorConfig]):
     relay_spawn_height: PositiveFloat = 4.0
     scout_spawn_radius: PositiveFloat = 1.5
     scout_spawn_height: PositiveFloat = 1.5
-
-    @model_validator(mode="after")
-    def _check_flight_mode_supported(self) -> Self:
-        """Rejects a scout `flight_mode` that the scout vehicle does not implement.
-
-        Returns:
-            Self: the validated config.
-        """
-        check_flight_mode_supported(self.vehicle, self.flight_mode)
-        return self
-
-    @model_validator(mode="after")
-    def _check_action_bounds_finite(self) -> Self:
-        """Rejects a config whose scout action space would have an infinite bound.
-
-        Returns:
-            Self: the validated config.
-        """
-        _ = self.action_bounds
-        return self
 
     @model_validator(mode="after")
     def _check_relay_pose_unset(self) -> Self:
@@ -280,15 +256,6 @@ class MARelayScoutEnvConfig(MAEnvConfig[MultirotorConfig]):
         return 1 + self.num_scouts
 
     @property
-    def num_rotors(self) -> int:
-        """Number of rotors of the scout vehicle.
-
-        Returns:
-            int: the length of `vehicle.rotors.rotors`.
-        """
-        return len(self.vehicle.rotors.rotors)
-
-    @property
     def relay_auxiliary_dim(self) -> int:
         """Size of the relay's auxiliary state in the observation.
 
@@ -297,22 +264,6 @@ class MARelayScoutEnvConfig(MAEnvConfig[MultirotorConfig]):
         """
         return len(self.relay_config.thrusters.rotors) + 2 * len(
             self.relay_config.gimbal.gimbals
-        )
-
-    @property
-    def action_bounds(self) -> SetpointBounds:
-        """The bounds of a scout action in the configured flight mode.
-
-        Returns:
-            SetpointBounds: see
-                :func:`~PyFlyt.gym_envs.quadx_envs.quadx_base_env.quadx_action_bounds`.
-        """
-        return quadx_action_bounds(
-            self.flight_mode,
-            self.flight_dome_size,
-            self.max_setpoint_velocity,
-            self.vehicle.mode_controllers,
-            self.num_rotors,
         )
 
     def instantiate(self, render_mode: None | MARenderMode = None) -> MARelayScoutEnv:

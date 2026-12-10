@@ -123,7 +123,7 @@ The environment checks each event after each control step of the agent step.
 | The quadrotor of the agent is more than `flight_dome_size` from the origin. | Termination and failure of that agent. Its reward for the agent step is `-100`. | `out_of_bounds` |
 | The evader has a failure, in this agent step or before. | Termination of each live pursuer. The pursuers get no bonus. | `opponents_down` |
 | Each pursuer has a failure. | Termination of the evader. The evader gets no bonus. | `opponents_down` |
-| The count of agent steps is more than `max_duration_seconds * agent_hz`. | Truncation of each live agent. | none |
+| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation of each live agent. | none |
 
 ## Info keys
 
@@ -137,7 +137,7 @@ The `evader_distance` of the evader is the distance to the nearest pursuer in th
 ## Notes
 
 - The agent `uav_0` is the evader. The agents `uav_1`, `uav_2`, and so on, are the pursuers.
-- The environment samples the spawn poses. Keep `start_pos` and `start_orn` at their defaults. Use `pursuer_spawn_radius`, `evader_spawn_radius`, `spawn_min_height` and `spawn_max_height`.
+- The environment samples the spawn poses. The Config has no `start_pos` or `start_orn` field. Use `pursuer_spawn_radius`, `evader_spawn_radius`, `spawn_min_height` and `spawn_max_height`.
 - The pursuers start at equal intervals on a horizontal circle. The evader starts in a horizontal disc at the center.
 - An agent is in the game if it is in `env.agents` and it has no failure.
 - After a failure, the vehicle of the agent stays in the simulation. It gets a zero action. In `flight_mode=6`, a zero action holds the horizontal position, but the vehicle sinks slowly.
