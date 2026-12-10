@@ -20,7 +20,6 @@ from __future__ import annotations
 
 import warnings
 
-import gymnasium
 import numpy as np
 import pytest
 from gymnasium.error import Error

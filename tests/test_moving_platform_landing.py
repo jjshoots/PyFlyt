@@ -43,7 +43,6 @@ from PyFlyt.gym_envs.quadx_envs.quadx_platform_landing_env import (
     QuadXPlatformLandingEnvConfig,
 )
 from PyFlyt.gym_envs.utils.moving_platform_handler import (
-    MovingPlatformContext,
     MovingPlatformHandler,
     MovingPlatformHandlerConfig,
     PlatformOscillationSpec,
@@ -101,9 +100,8 @@ def _make_platform(
     Returns:
         MovingPlatformHandler: the live platform.
     """
-    platform = config.instantiate(
-        MovingPlatformContext(aviary=aviary, np_random=np.random.default_rng(seed))
-    )
+    platform = config.instantiate()
+    platform.reset(aviary, np.random.default_rng(seed))
     aviary.register_all_new_bodies()
     return platform
 
@@ -511,11 +509,11 @@ def test_reset_rejects_an_unknown_option() -> None:
 
 
 def test_platform_before_reset_raises() -> None:
-    """The live platform does not exist before the first reset."""
+    """The platform has no simulation before the first reset."""
     env = _make_env()
     try:
         with pytest.raises(RuntimeError, match="reset"):
-            _ = env.platform
+            env.platform.track()
     finally:
         env.close()
 

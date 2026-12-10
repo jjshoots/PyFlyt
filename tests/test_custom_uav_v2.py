@@ -6,7 +6,7 @@ defined *entirely* in the 2.0 pattern, with NO central registration:
 - register-free flight: :data:`ROCKET_BRICK` is dropped straight into an
   :class:`~PyFlyt.core.simulation.AviaryConfig`'s ``drones`` list and flown, with
   no ``drone_type_mappings`` and no edit to any PyFlyt module;
-- full-trajectory bitwise equivalence against the PyFlyt 1.0 ``RocketBrick``
+- full-trajectory equivalence against the PyFlyt 1.0 ``RocketBrick``
   custom UAV: two identically seeded aviaries — the 1.0 ``Aviary`` driving the
   1.0 ``DroneClass`` via ``drone_type_mappings``, and the new config-instance
   ``AviaryConfig`` driving :data:`ROCKET_BRICK` — stepped through a mode-0
@@ -16,9 +16,9 @@ defined *entirely* in the 2.0 pattern, with NO central registration:
   ``"rocket_brick"`` variant auto-registered on import.
 
 The full-trajectory equivalence check is a GOLDEN regression: the 2.0
-``ROCKET_BRICK`` is driven through an ignited rollout and compared bit-for-bit
-against a ``.npz`` fixture captured from the current 2.0 stack (proven bit-exact
-to PyFlyt 1.0's ``RocketBrick`` in git history). The rollout logic is shared
+``ROCKET_BRICK`` is driven through an ignited rollout and compared within the
+golden float tolerance against a ``.npz`` fixture captured from the current 2.0
+stack (proven bit-exact to PyFlyt 1.0's ``RocketBrick`` in git history). The rollout logic is shared
 verbatim with the capture script in :mod:`golden.rollouts`.
 """
 
@@ -101,15 +101,15 @@ def test_register_free_flight():
 
 
 def test_full_trajectory_matches_golden():
-    """The 2.0 RocketBrick bit-matches its captured golden ignited trajectory.
+    """The 2.0 RocketBrick matches its captured golden ignited trajectory.
 
     :data:`ROCKET_BRICK` is put in mode 0, ignited at full throttle, and driven
     with booster noise active. This is a toy vehicle whose booster fuel tank *is*
     the brick body, so once the fuel burns out the body mass collapses and the
     pose diverges to non-finite; only the finite prefix (and its length) is
-    captured. Every ``state`` and ``aux_state`` value in that prefix must be
-    bitwise equal to the golden, and the finite-prefix length must match exactly,
-    via the shared :func:`rollout_rocket_brick`.
+    captured. Every ``state`` and ``aux_state`` value in that prefix must
+    equal the golden within its float tolerance, and the finite-prefix length
+    must match exactly, via the shared :func:`rollout_rocket_brick`.
     """
     result = rollout_rocket_brick()
     assert_matches_golden("rocket_brick", result)

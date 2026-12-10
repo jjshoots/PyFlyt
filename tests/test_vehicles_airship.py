@@ -264,7 +264,7 @@ def test_airship_rejects_gimbal_thruster_mismatch():
 
 
 def test_airship_float_matches_golden():
-    """The float rollout bit-matches its captured golden trajectory.
+    """The float rollout matches its captured golden trajectory.
 
     The vehicle is driven through the shared :func:`rollout_airship_float` — the
     exact function the fixture was captured with — and every ``state`` /
@@ -276,7 +276,7 @@ def test_airship_float_matches_golden():
 
 
 def test_airship_maneuver_matches_golden():
-    """The maneuver rollout bit-matches its captured golden trajectory.
+    """The maneuver rollout matches its captured golden trajectory.
 
     The vehicle is driven through the shared :func:`rollout_airship_maneuver` —
     the exact function the fixture was captured with — and every ``state`` /

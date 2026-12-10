@@ -650,10 +650,6 @@ def acrowing() -> FixedwingConfig:
     )
 
 
-FIXEDWING_DEFAULT: FixedwingConfig = fixedwing_default()
-"""The default fixed-wing plane — 2.0 twin of 1.0's ``fixedwing``."""
-
-
 def glider() -> FixedwingConfig:
     """Builds an unpowered glider: the default airframe with its motor removed.
 
@@ -672,6 +668,9 @@ def glider() -> FixedwingConfig:
         }
     )
 
+
+FIXEDWING_DEFAULT: FixedwingConfig = fixedwing_default()
+"""The default fixed-wing plane — 2.0 twin of 1.0's ``fixedwing``."""
 
 ACROWING: FixedwingConfig = acrowing()
 """The aerobatic ``acrowing`` plane — same class and layout, different params."""

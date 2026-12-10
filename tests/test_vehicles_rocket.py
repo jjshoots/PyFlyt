@@ -116,7 +116,7 @@ def test_rocket_actuator_counts_validated_on_config():
 
 
 def test_full_trajectory_matches_golden():
-    """The new Rocket bit-matches its captured golden mode-0 trajectory.
+    """The new Rocket matches its captured golden mode-0 trajectory.
 
     :data:`ROCKET_DEFAULT` is driven in mode 0 through three setpoint phases
     exercising every channel (finlets, an ignition on->off transition, a throttle

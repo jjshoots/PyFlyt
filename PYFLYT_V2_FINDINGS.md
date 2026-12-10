@@ -14,6 +14,7 @@ Python 3.12.11, uv 0.13.10, pybullet 3.2.7 built with `CFLAGS="-Dfdopen=fdopen"`
 | Result | Value | Date | Commit | Command |
 |---|---|---|---|---|
 | Full suite | 998 passed, 1 xfailed, 38 s wall (xdist) | 2026-12-10 | `ec5eef6` | `make test` |
+| Full suite, with the twelve new envs | 1692 passed, 1 xfailed, 37 s wall | 2026-12-10 | commit after `8616ae0` | `make test` |
 | Fast tier | 702 passed, 7.5 s wall (xdist) | 2026-12-10 | tree before `97c373c` | `make test-fast` |
 | Lint gate | 16 hooks pass | 2026-12-10 | `ec5eef6` | `make format` |
 | Full suite, serial, headless, before any refactor | 60.6 s; 304 passed, 87 failed, 28 deselected | 2026-12-10 | `6518f58` + headless guard | `uv run pytest -q --durations=0` |
@@ -31,11 +32,16 @@ then ignored). The owner left it as is on 2026-12-10.
 - On macOS arm64, 35 of the golden tests differ from the fixtures. Max abs diff
   2.3e-13 (`comp_lifting_surfaces`); most are near 1e-15. Measured 2026-12-10 at
   `6518f58`. Reproduce: `PYFLYT_GOLDEN_EXACT=1 make test-fast` (35 fail).
-- Policy now in `tests/golden/__init__.py`: bitwise on Linux x86-64; `rtol = atol = 1e-11`
-  elsewhere (3 of 3 `make test` runs pass at 1e-11); `PYFLYT_GOLDEN_EXACT=1` forces
-  bitwise.
-- **Not measured:** the bitwise comparison on Linux after this work. CI will be the first
-  run.
+- On the GitHub `ubuntu-latest` runner (Linux x86-64, pybullet 3.2.7 compiled from source
+  by GCC 14), 31 golden tests differ from the fixtures. Max abs diff 9.99e-14, smallest
+  1.1e-16. Measured 2026-12-10 at `8616ae0`, CI run 48581348944 (fast tier). This was the
+  first time the golden tests ran on CI.
+- Conclusion: the fixtures match bitwise only on the toolchain that captured them. The
+  earlier policy "bitwise on Linux x86-64, CI enforces it" (2026-12-10 morning) is
+  superseded.
+- Policy now in `tests/golden/__init__.py`: `rtol = atol = 1e-11` on every platform;
+  `PYFLYT_GOLDEN_EXACT=1` forces bitwise (on macOS: 35 fail, 3 pass). No fixture was
+  recaptured. Architect's choice, 2026-12-10; the owner can overrule it.
 
 ### 1.3 Type checking
 
@@ -108,15 +114,67 @@ actions); one agent step is 6 to 8 Python physics iterations.
   tab; see `tools/docs_overflow_check.py`.
 - Old site assets: three GIFs of 36 to 55 MB; the new clips are 43 to 361 KB each.
 
+### 1.8 The twelve unverified environments
+
+Built 2026-12-10 in `8616ae0` (plus drift fixes in the next commit). Suite after the
+build: `make test` 1692 passed, 1 xfailed; `make test-fast` 1381 passed in 8.5 s; `make
+format` 16 hooks pass; Sphinx `-W` build succeeds; `tools/docs_unverified_check.py`: 12
+unverified environments, 0 errors.
+
+"Scripted" is a hand-written controller, run by the env's builder on the final env with
+the default config. It is not a trained policy; no environment has one. Each env's own
+test file re-runs a small sample of these (`tests/test_<key>.py`).
+
+| Environment | Scripted result | Baseline |
+|---|---|---|
+| `PyFlyt/Quadplane-Transition-v0` | full mission 2/10; wing-borne 10/10; both waypoints 6/10 | untuned controller |
+| `PyFlyt/Multirotor-Waypoints-v0` | 27/30 (6 seeds x 5 frames) | random: 0 waypoints, 20/20 fail |
+| `PyFlyt/Airship-Station-Keeping-v0` | 10/10 full length, 48-58 s of 60 on station | zero and random actions fail 10/10 |
+| `PyFlyt/Rocket-Landing-Wind-v0` | 0/10 in the default wind (7-46 m off the pad); 10/10 in still air | no scripted solution exists |
+| `PyFlyt/Multirotor-Rotor-Fault-v0` | 20/20 survive with the fault flags | fault-blind 0/20; stock controller 0/20 |
+| `PyFlyt/Fixedwing-Thermal-Soaring-v0` | naive circle 7/100; +76 m in 120 s over a known thermal | straight glide 0/100 |
+| `PyFlyt/QuadX-Platform-Landing-v0` | 100/100 | random 0/100 |
+| `PyFlyt/QuadX-Obstacle-Avoidance-v0` | 100/100 (reads pillar positions, not the depth image) | no avoidance 49/100 |
+| `ma_quadx_formation_v0` | 5/5, slot error <= 0.03 m | random return -132 to -141 |
+| `ma_quadx_slung_load_v0` | 100/100 | random 1/100 |
+| `ma_quadx_pursuit_evasion_v0` | hovering evader caught 20/20; circling evader vs 2 pursuers: caught 5, escapes 8, failure 7 | - |
+| `ma_relay_scout_v0` | 18/20 complete, 0 failures | random scores 0 targets |
+
+Drift review (`/fanout-gardener`, 6 Opus reviewers, 4 refuters, base `ec5eef6`): 14
+findings, 1 refuted, 13 survived (6 revert, 7 promote). Five reverts applied (rotor-fault
+helper in `motors.py`; preset order in `presets.py`; platform handler built once;
+relay-scout auxiliary size derived; formation contact latch). One revert not applied (the
+waypoint `compute_state` duplicate: its fix edits the exemplar). The seven promotes are in
+`PYFLYT_V2_PLAN.md`, Open decisions. Lens ledger: hack 0 findings; foreign 1 (survived);
+structure 13 (12 survived).
+
+Bug found by the review and fixed: `ma_quadx_formation_v0` read contacts once per agent
+step, so a contact in an earlier control step was missed (probe: an injected contact gave
+`collision False`, reward -0.004). Regression test:
+`test_contact_in_an_early_control_step_is_a_failure`.
+
+Bug fixed during integration: fixed-wing flight mode -1 had the wrong action width.
+
+### 1.9 CI on GitHub
+
+| Push | Commit | Result |
+|---|---|---|
+| 1 | `ec5eef6` | all 4 workflows failed at the pybullet 3.2.7 source build (GCC 14, `incompatible-pointer-types`) |
+| 2 | `8616ae0` | build-publish pass; docs pass; lint fail (2 ruff errors in new test files that were untracked when the local gate ran); tests fail (31 golden mismatches, 1.2; 1349 passed) |
+
+Later pushes: read `gh run list --branch v2`. The full test matrix (Python 3.10-3.13) and
+the macOS job run only after the fast tier passes; they had not run as of push 2.
+
 ## 2. Hypotheses
 
 | Hypothesis | Verdict | Evidence |
 |---|---|---|
 | The test suite is slow on this machine | REFUTED | 60.6 s serial once headless. The delay was pybullet GUI windows. |
 | The golden failure on macOS is a regression | REFUTED | Float noise, max 2.3e-13 (1.2). |
-| The refactor changed simulation behaviour | REFUTED for macOS | 1.5. OPEN for Linux bitwise: the first CI run decides it. |
+| The refactor changed simulation behaviour | REFUTED for macOS | 1.5. On Linux CI the fixtures differ by at most 9.99e-14 (1.2), which is toolchain noise of the same size as macOS, not a logic change. Not proved bitwise on the capture machine. |
 | `PyFlyt/core` can be pyright-strict cheaply | REFUTED | 85 errors; about 11 ignores plus about 45 rewrites (1.3). |
-| CI workflows work on GitHub | OPEN | Never run. Push `v2` and read the Actions tab. |
+| CI workflows work on GitHub | See 1.9 | First run failed at the pybullet build; fixed in `0c7d3e3`. |
+| The fixtures are bitwise on any Linux x86-64 | REFUTED | 31 tests differ on the CI runner (1.2). |
 
 ## 3. Owner rulings (2026-12-10)
 
@@ -154,3 +212,6 @@ Rulings the main session made that the owner has **not** confirmed are in the pl
 15. **`CameraConfig.resolution` stays (height, width)** (owner delegated the choice to the
     architect, 2026-12-10). Reason: it is the shape of the image array that the camera
     returns, and a flip would change rendering for every user with no gain.
+16. **Standing permission to commit and push on `v2`** (owner, 2026-12-10: "free reign to
+    commit and push as you see fit"). It does not cover force-pushes, `master`, releases
+    or repository settings (architect's reading).

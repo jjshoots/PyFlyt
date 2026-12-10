@@ -8,7 +8,7 @@ Covers motors, lifting surfaces, and boring bodies:
   warnings (positive ``tau``, orthogonal lift/forward units, silent
   :data:`~PyFlyt.base.UnitVec3` normalization, nonempty spec lists,
   nonnegative drag terms);
-- bitwise numerical regression against captured GOLDEN fixtures: each live 2.0
+- numerical regression against captured GOLDEN fixtures: each live 2.0
   component (from its bundled vehicle preset) is driven with a fixed seeded
   command sequence and its applied forces/torques and states are compared
   against ``.npz`` fixtures captured from the current 2.0 stack (proven
@@ -193,11 +193,11 @@ def test_boring_body_rejects_negative_terms(field):
 
 
 def test_lifting_surfaces_match_golden():
-    """2.0 lifting surfaces bit-match their captured golden forces and states.
+    """2.0 lifting surfaces match their captured golden forces and states.
 
     The fixed-wing lifting surfaces are driven with a fixed seeded sequence of
     local velocities and actuation commands; their applied forces/torques (kind,
-    link, vector) and actuation states must exactly equal the captured golden,
+    link, vector) and actuation states must equal the captured golden,
     via the shared :func:`rollout_lifting_surfaces`.
     """
     assert_matches_golden("comp_lifting_surfaces", rollout_lifting_surfaces())
@@ -211,7 +211,7 @@ def test_lifting_surfaces_state_update_match_golden():
 
 
 def test_boring_bodies_match_golden():
-    """2.0 boring bodies bit-match their captured golden quadx drag forces."""
+    """2.0 boring bodies match their captured golden quadx drag forces."""
     assert_matches_golden("comp_boring_bodies", rollout_boring_bodies())
 
 
@@ -253,9 +253,9 @@ def test_boring_bodies_state_update_match_golden():
 
 
 def test_motors_match_golden():
-    """2.0 motors (noise zeroed) bit-match their captured golden forces/states.
+    """2.0 motors (noise zeroed) match their captured golden forces/states.
 
-    Motor noise is zeroed so the comparison is deterministic and exact; the quadx
+    Motor noise is zeroed so the comparison is deterministic; the quadx
     motors are driven with a fixed seeded pwm sequence and their applied
     forces/torques and throttle states must equal the captured golden, via the
     shared :func:`rollout_motors`.

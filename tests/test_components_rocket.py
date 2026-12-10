@@ -6,7 +6,7 @@ Covers, for both boosters and gimbals:
   content hashing, and auto-derived variant strings;
 - construction-time validation moved into pydantic;
 - elementwise ignition latching over an array of two boosters;
-- exact numerical regression against a captured GOLDEN fixture: the live 2.0
+- numerical regression against a captured GOLDEN fixture: the live 2.0
   boosters and gimbal (from :data:`ROCKET_DEFAULT`) are driven in lockstep with
   a fixed seeded ignition/throttle/gimbal sequence and their rotations, states,
   fuel, and ignition are compared against a ``.npz`` fixture captured from the
@@ -294,13 +294,13 @@ def test_two_boosters_thrust_matches_one_booster_of_twice_the_thrust():
 
 
 def test_numerical_regression_against_golden_rocket():
-    """New boosters/gimbals exactly match their captured golden drive.
+    """New boosters/gimbals match their captured golden drive.
 
     The live 2.0 boosters and gimbal (from :data:`ROCKET_DEFAULT`, booster noise
     zeroed) are driven in lockstep from a low fuel load through an
     ignition-on/off/reignite sequence, a sinusoidal throttle, and a two-axis
     gimbal sweep. Their per-step rotation matrices, gimbal states, booster states,
-    remaining fuel, and ignition state must exactly equal the captured golden,
+    remaining fuel, and ignition state must equal the captured golden,
     via the shared :func:`rollout_rocket_components`.
     """
     assert_matches_golden("comp_rocket", rollout_rocket_components())

@@ -14,25 +14,21 @@ drift: a test literally re-runs the same function the fixture was captured with.
 from __future__ import annotations
 
 import os
-import platform
-import sys
 
 import numpy as np
 
-CAPTURE_PLATFORM = ("linux", "x86_64")  # (sys.platform, platform.machine())
-FLOAT_RTOL = FLOAT_ATOL = 1e-11  # off-capture-platform float tolerance
+FLOAT_RTOL = FLOAT_ATOL = 1e-11  # default float tolerance, on every platform
 
 _DATA_DIR = os.path.join(os.path.dirname(os.path.realpath(__file__)), "data")
 
 
 def _exact_required() -> bool:
-    """Returns whether golden comparison must be bitwise exact here.
+    """Returns whether golden float comparison must be bitwise exact.
 
     Returns:
-        bool: True on the capture platform or when ``PYFLYT_GOLDEN_EXACT=1``.
+        bool: True only when ``PYFLYT_GOLDEN_EXACT=1`` is set.
     """
-    on_capture = (sys.platform, platform.machine()) == CAPTURE_PLATFORM
-    return on_capture or os.environ.get("PYFLYT_GOLDEN_EXACT") == "1"
+    return os.environ.get("PYFLYT_GOLDEN_EXACT") == "1"
 
 
 def data_dir() -> str:
@@ -100,12 +96,15 @@ def load_golden(name: str, base_dir: None | str = None) -> dict[str, np.ndarray]
 def assert_matches_golden(name: str, result: dict[str, np.ndarray]) -> None:
     """Asserts a freshly computed rollout matches its stored golden fixture.
 
-    Floating-point results are not bit-reproducible across platforms (libm and
-    BLAS differ), and the fixtures were captured on Linux x86-64 (``CAPTURE_PLATFORM``).
-    There the comparison is bitwise exact, and CI enforces it. Anywhere else, float
-    arrays are compared with ``assert_allclose`` at ``FLOAT_RTOL``/``FLOAT_ATOL``;
-    integer and bool arrays, shapes, dtypes and keys must still match exactly.
-    Set ``PYFLYT_GOLDEN_EXACT=1`` to force the bitwise comparison on any platform.
+    Floating-point results are bit-reproducible only on the toolchain that
+    captured the fixtures (one Linux x86_64 machine), not across compilers, libm
+    or CPU architectures. Measured: pybullet built by GCC 14 on GitHub's
+    ``ubuntu-latest`` differs by at most 9.99e-14, macOS arm64 by at most
+    2.3e-13. So on every platform float arrays are compared with
+    ``assert_allclose`` at ``FLOAT_RTOL``/``FLOAT_ATOL`` (1e-11), with NaN
+    positions matching exactly; integer and bool arrays, shapes, dtypes and keys
+    always match exactly. Set ``PYFLYT_GOLDEN_EXACT=1`` to compare floats bitwise,
+    which holds only on the capture machine.
 
     Args:
         name (str): the fixture base name, without extension.

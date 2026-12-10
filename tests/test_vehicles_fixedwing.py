@@ -109,7 +109,7 @@ def test_actuation_map_length_validated():
 
 @pytest.mark.parametrize("mode", [-1, 0])
 def test_full_trajectory_matches_golden(mode):
-    """The new Fixedwing bit-matches its captured golden trajectory per mode.
+    """The new Fixedwing matches its captured golden trajectory per mode.
 
     :data:`FIXEDWING_DEFAULT` is driven in ``mode`` through a seeded 2.0
     ``AviaryConfig`` and every ``state`` / ``aux_state`` array is required to be

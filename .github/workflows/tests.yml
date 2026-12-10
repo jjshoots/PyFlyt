@@ -68,8 +68,8 @@ jobs:
         run: uv sync --locked
       - name: Full suite
         # `make test` wraps pytest in xvfb-run; --gui also runs the GUI-window tests.
-        # PYFLYT_GOLDEN_EXACT is left unset on purpose: this runner is Linux x86_64,
-        # the capture platform, so the golden fixtures are compared bitwise.
+        # PYFLYT_GOLDEN_EXACT is left unset on purpose: bitwise float equality holds
+        # only on the capture machine, so the golden floats use rtol = atol = 1e-11.
         run: make test PYTEST_ARGS="--gui --cov=PyFlyt --cov-report=xml --cov-report=term"
       - name: Upload coverage reports to Codecov
         uses: codecov/codecov-action@v7
@@ -101,6 +101,6 @@ jobs:
         run: uv sync --locked
       - name: Full suite
         # No Xvfb and no --gui here: PyBullet's macOS GUI is Cocoa, so `gui` tests
-        # stay deselected. Off the capture platform the golden fixtures are
-        # compared with a tolerance (rtol = atol = 1e-9).
+        # stay deselected. The golden fixtures are compared with
+        # a float tolerance (rtol = atol = 1e-11), as on every platform.
         run: make test

@@ -9,7 +9,7 @@ by default, and is verified here on two levels:
   aviary and checked against hand-verified ground-truth values, together with
   the pydantic validation that guards their configuration;
 - **regression level**: three seeded drone-level rollouts (mode 6, noise zeroed)
-  are compared bit-for-bit against captured golden fixtures via the shared
+  are compared against captured golden fixtures via the shared
   :mod:`golden.rollouts` functions, so the recorded trajectories can never drift.
 """
 
@@ -304,15 +304,15 @@ def test_fidelity_effects_are_off_by_default():
 
 
 def test_fidelity_ground_effect_matches_golden():
-    """A ground-effect quadx flight bit-matches its captured golden trajectory."""
+    """A ground-effect quadx flight matches its captured golden trajectory."""
     assert_matches_golden("fidelity_ground_effect", rollout_fidelity_ground_effect())
 
 
 def test_fidelity_rotor_drag_matches_golden():
-    """A rotor-drag quadx flight bit-matches its captured golden trajectory."""
+    """A rotor-drag quadx flight matches its captured golden trajectory."""
     assert_matches_golden("fidelity_rotor_drag", rollout_fidelity_rotor_drag())
 
 
 def test_fidelity_battery_sag_matches_golden():
-    """A battery-sag quadx flight bit-matches its captured golden trajectory."""
+    """A battery-sag quadx flight matches its captured golden trajectory."""
     assert_matches_golden("fidelity_battery_sag", rollout_fidelity_battery_sag())

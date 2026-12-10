@@ -10,4 +10,4 @@
 - [ ] New behaviour has tests; tests slower than about one second are marked `slow`.
 - [ ] `CHANGELOG` is updated for any user-visible change.
 - [ ] If `.ruler/` changed: `make ruler` was run and the generated files are committed.
-- [ ] If golden fixtures were recaptured: the reason is stated above, and they were captured on Linux x86_64.
+- [ ] If golden fixtures were recaptured: the reason is stated above, and the commit names the one machine that captured them.

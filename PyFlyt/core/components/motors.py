@@ -302,11 +302,7 @@ class Motors(ComponentInstance):
         # active, and an active fault scales the rotor's output below
         fault_scale: None | FloatArray = None
         if self.has_faults:
-            fault_active = self.ctx.p.elapsed_time >= self.fault_onset
-            pwm = np.where(fault_active & self.fault_stuck, self.fault_stuck_pwm, pwm)
-            fault_scale = np.where(fault_active, self.fault_effectiveness, 1.0)[
-                ..., None
-            ]
+            pwm, fault_scale = self._fault_pwm_and_scale(pwm)
 
         # model the motor using first order ODE, y' = T/tau * (setpoint - y)
         self.throttle += (self.ctx.physics_period / self.tau) * (pwm - self.throttle)
@@ -364,6 +360,25 @@ class Motors(ComponentInstance):
                 self.ctx.p.applyExternalForce(
                     self.ctx.uav_id, idx, force, [0.0, 0.0, 0.0], self.ctx.p.LINK_FRAME
                 )
+
+    def _fault_pwm_and_scale(self, pwm: FloatArray) -> tuple[FloatArray, FloatArray]:
+        """Applies the active rotor faults to the commanded pwm.
+
+        A rotor whose fault is active and stuck ignores its command and holds
+        its stuck pwm; every active fault scales that rotor's output by its
+        effectiveness.
+
+        Args:
+            pwm (FloatArray): (num_motors,) commanded pwm values.
+
+        Returns:
+            tuple[FloatArray, FloatArray]: the (num_motors,) pwm after stuck
+                overrides, and the (num_motors, 1) output scale.
+        """
+        fault_active = self.ctx.p.elapsed_time >= self.fault_onset
+        pwm = np.where(fault_active & self.fault_stuck, self.fault_stuck_pwm, pwm)
+        fault_scale = np.where(fault_active, self.fault_effectiveness, 1.0)[..., None]
+        return pwm, fault_scale
 
     def _sagged_max_rpm(self) -> FloatArray:
         """Effective per-rotor max RPM after battery voltage sag.

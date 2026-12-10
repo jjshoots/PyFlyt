@@ -211,7 +211,7 @@ def test_quadplane_hover_mixer_row_count_validated_on_config():
 
 
 def test_quadplane_hover_matches_golden():
-    """The hover rollout bit-matches its captured golden trajectory.
+    """The hover rollout matches its captured golden trajectory.
 
     The vehicle is driven through the shared :func:`rollout_quadplane_hover` —
     the exact function the fixture was captured with — and every ``state`` /
@@ -223,7 +223,7 @@ def test_quadplane_hover_matches_golden():
 
 
 def test_quadplane_transition_matches_golden():
-    """The transition rollout bit-matches its captured golden trajectory.
+    """The transition rollout matches its captured golden trajectory.
 
     The vehicle is driven through the shared
     :func:`rollout_quadplane_transition` — the exact function the fixture was

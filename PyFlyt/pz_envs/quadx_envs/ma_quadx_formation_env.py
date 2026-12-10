@@ -14,6 +14,7 @@ from pydantic import model_validator
 from typing_extensions import Self
 
 from PyFlyt.base.types import (
+    BoolArray,
     FloatArray,
     NonNegativeFloat,
     PositiveFloat,
@@ -265,6 +266,7 @@ class MAQuadXFormationEnv(
         self.centre_distance: float = 0.0
         self.previous_centre_distance: float = 0.0
         self.target_reached: bool = False
+        self.collided: BoolArray = np.zeros((n,), dtype=bool)
 
     def observation_space(self, agent: str) -> spaces.Box:
         """The observation space of an agent; every agent has the same.
@@ -282,13 +284,22 @@ class MAQuadXFormationEnv(
         self.waypoints.reset(self.aviary, self.np_random)
 
     def update_states(self) -> None:
-        """Measures the fleet after each simulation step."""
+        """Measures the fleet after each control step.
+
+        `Aviary.step` clears `contact_array` on every control step, so the
+        collisions are latched here: one in an early control step of the
+        agent step is not lost.
+        """
         self._measure_fleet()
+        self.collided |= self.aviary.contact_array[
+            [drone.Id for drone in self.aviary.drones]
+        ].any(axis=-1)
 
     def end_reset(self) -> None:
         """Settles the simulation, then anchors the progress term."""
         super().end_reset()
         self.previous_centre_distance = self.centre_distance
+        self.collided[:] = False
 
     def _measure_fleet(self) -> None:
         """Positions, velocities, centre, slot errors and next-waypoint distance.
@@ -395,7 +406,7 @@ class MAQuadXFormationEnv(
         info = self.infos[agent_id]
 
         # collision
-        if np.any(self.aviary.contact_array[self.aviary.drones[agent_id].Id]):
+        if self.collided[agent_id]:
             info.collision = True
             self.mark_failure(agent_id)
 
@@ -432,8 +443,10 @@ class MAQuadXFormationEnv(
 
         Then re-measures the fleet over the agents still live and re-anchors
         the progress term, so neither a reached waypoint nor a culled agent
-        gives a spurious progress reward on the next step.
+        gives a spurious progress reward on the next step. Clears the
+        collision latch of the step.
         """
+        self.collided[:] = False
         if self.target_reached:
             self.waypoints.advance_targets()
         if self.agents and not self.waypoints.all_targets_reached:

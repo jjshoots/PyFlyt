@@ -48,7 +48,6 @@ RELAY_ID: int = 0
 """Agent id of the relay; the scouts are ids 1 .. num_scouts."""
 
 _RELAY_FLIGHT_MODE: int = 0  # the airship's [forward, yaw, climb] mode
-_RELAY_AUXILIARY_DIM: int = 6  # 2 thruster throttles + 2 gimbals x 2 axes
 _MIN_SCOUT_SPACING: float = 0.5  # m between neighbouring scouts at spawn
 
 
@@ -290,6 +289,17 @@ class MARelayScoutEnvConfig(MAEnvConfig[MultirotorConfig]):
         return len(self.vehicle.rotors.rotors)
 
     @property
+    def relay_auxiliary_dim(self) -> int:
+        """Size of the relay's auxiliary state in the observation.
+
+        Returns:
+            int: one throttle per thruster, then 2 axis states per gimbal.
+        """
+        return len(self.relay_config.thrusters.rotors) + 2 * len(
+            self.relay_config.gimbal.gimbals
+        )
+
+    @property
     def action_bounds(self) -> SetpointBounds:
         """The bounds of a scout action in the configured flight mode.
 
@@ -364,7 +374,8 @@ class MARelayScoutEnv(
                 )
             ]
             + [quadx_action_space(config.action_bounds)] * num_scouts,
-            auxiliary_dims=[_RELAY_AUXILIARY_DIM] + [config.num_rotors] * num_scouts,
+            auxiliary_dims=[config.relay_auxiliary_dim]
+            + [config.num_rotors] * num_scouts,
             flight_modes=[_RELAY_FLIGHT_MODE] + [config.flight_mode] * num_scouts,
         )
         self.scout_ids: list[int] = list(range(1, 1 + num_scouts))

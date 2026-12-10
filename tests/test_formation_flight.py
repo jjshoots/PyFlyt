@@ -338,6 +338,42 @@ def test_leaving_the_dome_is_a_failure() -> None:
         env.close()
 
 
+def test_contact_in_an_early_control_step_is_a_failure(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A contact gone before the last control step of the agent step still fails.
+
+    `Aviary.step` clears `contact_array` on every control step, so the env
+    latches it; the contact is written only after the first control step.
+    """
+    env = _make_env(MAQuadXFormationEnvConfig())
+    try:
+        env.reset(seed=SEED)
+        assert env.env_step_ratio > 1
+        aviary = env.aviary
+        original_step = aviary.step
+        calls = [0]
+
+        def step_with_transient_contact() -> None:
+            original_step()
+            calls[0] += 1
+            if calls[0] == 1:
+                drone_id = aviary.drones[0].Id
+                aviary.contact_array[drone_id, aviary.planeId] = True
+                aviary.contact_array[aviary.planeId, drone_id] = True
+
+        monkeypatch.setattr(aviary, "step", step_with_transient_contact)
+        _, rewards, terminations, _, infos = env.step(_zero_actions(env))
+        assert calls[0] == env.env_step_ratio
+        assert infos["uav_0"]["collision"]
+        assert terminations["uav_0"]
+        assert rewards["uav_0"] == FAILURE_PENALTY
+        for agent in env.agents:
+            assert not infos[agent]["collision"]
+    finally:
+        env.close()
+
+
 # ===================================================================== #
 # 4. waypoints
 # ===================================================================== #

@@ -26,32 +26,21 @@ and macOS, a published 2.0 docs site, and new envs that are built from config wi
 new core machinery beyond one small primitive each. Failure is a new env that needs to
 break the pattern library to exist.
 
-**Status, 2026-12-10.** Phase: migration complete, committed and pushed; new-environment
-phase at step 3 (shared prerequisites).
-- Done: `v2` is pushed (2026-12-10) and level with `origin/v2` — `97c373c` (the 2.0 migration, tooling,
-  docs rewrite, env bug fixes, env version bumps) and `ec5eef6` (finite QuadX action
-  bounds; single failure-reward rule). CI ran for the first time on that push; see `PYFLYT_V2_FINDINGS.md` for its result.
-- Gates at `ec5eef6`: `make format` 16 hooks pass; `make test` 998 passed, 1 xfailed.
-- In flight (2026-12-10): forward-plan step 1 is done — the twelve briefs and my rulings
-  on shared parts are in `/private/tmp/claude-501/s/325235656535/scratchpad/briefs/`
-  (`RULINGS.md` overrides the briefs; a reboot deletes this directory, and then step 1
-  must run again). Step 3 (shared prerequisites) is running as two background Opus
-  agents: core (rotor fault, obstacles, glider, airship preset pose) and docs (the
-  `pyflyt-unverified` directive, `UNVERIFIED_ENV_IDS` / `UNVERIFIED_ENVS`, the env page
-  template). Next: one agent for the env-layer bases (wind fields and hook, any-rotor
-  QuadX bases, `scene_obstacles()` hook, fixed-wing bases sized from the vehicle,
-  per-agent spaces in `MAPyFlytBaseEnv`), then the twelve implementers. Check: `git
-  status --short` shows their edits; no agent commits.
-- CI: the first push failed in all four workflows at the pybullet source build (GCC 14,
-  `incompatible-pointer-types`). A fix (`CFLAGS` in the four workflow files) is in the
-  working tree, untested until the next push.
-- Uncommitted: this file and `PYFLYT_V2_FINDINGS.md` (the handoff documents). Ready to
-  commit; the owner decides.
-- Immediate next action: when the two prerequisite agents report, start the env-layer
-  bases agent; then step 4 of the forward plan (the twelve implementers).
-
-Measured results and owner rulings are in
-[`PYFLYT_V2_FINDINGS.md`](PYFLYT_V2_FINDINGS.md). This document points; that one holds.
+**Status, 2026-12-10 (evening).** Phase: migration complete; the twelve new environments
+(owner ruling 12) are built, integrated, reviewed for drift and pushed. All twelve are
+marked unverified.
+- Done: `v2` is pushed and level with `origin/v2`. Commits after `origin/v2@6518f58`:
+  `97c373c` (2.0 migration), `ec5eef6` (finite QuadX bounds, failure rule), `0c7d3e3`
+  (CI: pybullet build flag), `8616ae0` (twelve envs and shared primitives), then the
+  drift-review fixes and the golden-comparison change (see `git log`).
+- Gates on the last commit, run locally: `make format` 16 hooks pass; `make test` 1692
+  passed, 1 xfailed; `make test-fast` 1381 passed in 8.5 s.
+- In flight: nothing. The briefs, rulings and integration notes that drove the build are
+  in `/private/tmp/claude-501/s/325235656535/scratchpad/` (`briefs/`, `integration/`,
+  `gardener/`); a reboot deletes them and nothing in the repo depends on them.
+- CI: see `PYFLYT_V2_FINDINGS.md` section 1.9 for the result of each push.
+- Immediate next action: the owner rules on the seven `promote` findings of the drift
+  review (Open decisions below). No code waits on anything else.
 
 ### Reproduction map
 
@@ -94,65 +83,65 @@ Paths safe to change freely: anything under the session scratchpad; `build/`,
 1. Read this section, then `PYFLYT_V2_FINDINGS.md` section 3 (owner rulings), then
    `.ruler/skills/fanout-gardener/reference/patterns.md` (the design contract and its
    Open list) and `AGENTS.md`.
-2. `git status -sb` — expect `## v2...origin/v2 [ahead 2]` (or `[ahead 0]` if pushed) and
-   a clean tree. `git log --oneline -2` — expect `ec5eef6` then `97c373c`.
-3. `make test-fast` — expect about 700 passed in under 15 s and no window on screen. If
+2. `git status -sb` — expect `## v2...origin/v2` and a clean tree.
+3. `make test-fast` — expect about 1380 passed in under 15 s and no window on screen. If
    the environment is missing, build it first (reproduction map, row 1).
 4. `make format` — expect every hook to pass and no file to change.
 5. Go to the immediate next action in the status line above.
 
-### Forward plan — twelve new environments (owner ruling 12)
+### Forward plan
 
-The owner asked for all twelve, one agent each, architect then implement then
-`/fanout-gardener`. They ship as **unverified** environments: no trained policy confirms
-the task is learnable. Each has a docs page that carries an "unverified" tag.
+The twelve-environment protocol is complete (superseded 2026-12-10 by the results in
+`PYFLYT_V2_FINDINGS.md` section 1.8). What a next session can do, in order of value:
 
-The twelve:
-
-| # | Environment | New primitive it needs |
-|---|---|---|
-| 1 | Quadplane VTOL transition (hover → cruise → waypoints → land) | none |
-| 2 | Morphology-general waypoints (any multirotor frame, randomized) | none |
-| 3 | Airship station-keeping in gusts | none |
-| 4 | Rocket landing in wind | none |
-| 5 | Rotor failure (hexa/octo loses a rotor mid-episode) | fault schedule as config |
-| 6 | Thermal soaring glider | thermal wind config; unpowered fixed-wing preset |
-| 7 | Moving-platform landing | scripted moving body in the Aviary |
-| 8 | Depth-camera obstacle avoidance | static obstacles (check whether `master`'s obstacle support is on `v2`) |
-| 9 | Multi-agent formation flight | none beyond the PettingZoo base |
-| 10 | Cooperative slung load | tether constraint helper (ball-in-cup has a starting point) |
-| 11 | Quadrotor pursuit–evasion | none beyond the PettingZoo base |
-| 12 | Heterogeneous team (airship relay with quadrotor scouts) | mixed-family PettingZoo base |
-
-Protocol:
-
-1. **Architect, in parallel, read-only.** One Opus agent per environment runs
-   `/jet-skills:architect` and writes a build brief. It edits no repository file. Each
-   brief names: the env id and version, the config class and its fields, observation,
-   action, reward, termination, the new primitive (if any) with its config shape, every
-   file it will create, and every shared file it needs a line in.
-2. **Main session reads the twelve briefs** and rules on: shared primitives (who builds
-   which, once), the "unverified" mechanism (one shared way to mark an env in its
-   registration metadata and on its docs page), naming, and conflicts between briefs.
-3. **Shared prerequisites first**, by one or two Opus agents: the unverified tag, and the
-   primitives more than one env needs. Gate: `make format`, `make test`.
-4. **Implement, in parallel.** One Opus agent per environment runs
-   `/jet-skills:implement` on its brief. Each agent owns only its new files (env module,
-   config, tests, docs page, example). It does not edit shared files; it returns the
-   exact lines for them.
-5. **Integrate.** One agent applies every shared-file line (package `__init__` exports,
-   Gymnasium registration, `tests/tiers.py`, docs toctrees and the environments index,
-   `CHANGELOG.md`, the clip renderer). Gate: `make format`, `make test`, the three docs
-   checks.
-6. **`/fanout-gardener`** over the new code, then fix what it confirms and refresh the
-   pattern library.
-7. **Main session re-runs the gates** and reports. Commit only when the owner asks.
+1. Take the owner's rulings on the Open decisions below; apply each as a pattern-library
+   row (`.ruler/skills/fanout-gardener/reference/patterns.md`, then `make ruler`) and a
+   code change where the ruling asks for one.
+2. Train a policy on each unverified environment. An environment leaves
+   `UNVERIFIED_ENV_IDS` / `UNVERIFIED_ENVS` (and its page drops `pyflyt-unverified`) when
+   a trained policy solves it. Start with the ones a scripted controller already solves
+   (findings 1.8); `Rocket-Landing-Wind-v0` has no scripted solution and is the most
+   likely to need a task change.
+3. Rebuild `docs/` (the committed HTML is still the 1.0 site) at release time.
 
 Model rule for every agent: Opus by default, Sonnet for mechanical work, Fable only for
-extremely complex work; always set the model explicitly.
+extremely complex work; always set the model explicitly. `pre-commit run --all-files`
+(`make format`) checks tracked files only: `git add -N` new files before the gate.
 
 ### Open decisions — waiting on the owner
 
+Drift review, `promote` findings (a new shape that the pattern library does not cover;
+each is in the code now, and each needs a yes or a change):
+
+1. **`ObstacleSpec` on `AviaryConfig.obstacles`** — a config-driven static body spawned in
+   `reset`. Recommendation: accept; add a row to patterns 4.7.
+2. **`UnitInterval` in `PyFlyt/base/types.py`** (hoisted from the dogfight env).
+   Recommendation: accept; patterns row 1.7 is stale.
+3. **A task config on a task config** (`RocketLandingWindEnvConfig` on
+   `RocketLandingEnvConfig`, to change one default and register an id). Recommendation:
+   accept for defaults-only variants, as a stated exception.
+4. **Hooks that also write task state** (`sample_drone_config` / `scene_obstacles` set
+   `fault_onsets`, `info.frame_index`, the goal, in three envs). Recommendation: accept
+   only if a task has no cleaner place; otherwise move the writes to `reset_task`.
+5. **Three ways to declare an env-config `Randomizer` default** (public builder plus
+   constant, private builder, inline literal). Recommendation: rule for the public
+   builder plus constant, as for vehicle presets.
+6. **Inherited config fields that the env forbids** (`MultirotorWaypointsEnvConfig`
+   forbids `drone_config` and `randomizer`; `MAQuadXPursuitEvasionEnvConfig` keeps dead
+   `start_pos` fields; the relay-scout config copies four members). They are still in the
+   hash. Recommendation: split the config bases so a task inherits only what it uses.
+7. **Third copy of the waypoint `compute_state` / `reset_task`**
+   (`multirotor_waypoints_env.py`). The fix edits the tier-3 exemplar
+   (`quadx_waypoints_env.py`): a private generic waypoint-task base. Recommendation: do it.
+
+Other:
+
+- **Golden comparison.** The architect changed it to `rtol=atol=1e-11` on every platform
+  (findings 1.2). Alternative: recapture the fixtures on the CI runner and keep bitwise
+  there. Recommendation: keep the tolerance.
+- **Truncation is two agent steps late** (`compute_step_limit` uses `>`): an episode runs
+  `max_steps + 2` agent steps. Pre-existing, in every env. Recommendation: fix it with the
+  next env version bump, not before.
 - **Rename `PyFlyt/gym_envs`** to match Gymnasium. It is a user-visible import path.
   Recommendation: leave it.
 - **Trusted publishing on PyPI** needs owner-side settings. Steps: add a PyPI trusted
@@ -162,10 +151,6 @@ extremely complex work; always set the model explicitly.
 - **Docs deploy from CI** needs owner-side settings. Steps: set the Pages source to
   "GitHub Actions"; add `upload-pages-artifact` and `deploy-pages` to `docs.yml`; stop
   committing `docs/`. Until then `docs.yml` only builds.
-- **Published docs.** `docs/` is still the 1.0 build. Recommendation: rebuild at release.
-- Items still on the pattern library's Open list (success by truncation, QuadX PettingZoo
-  per-substep results, `Randomizer.rules` mutability, `drone_config` beside `randomizer`,
-  and others) — see `patterns.md`.
 
 ### Deliberately skipped
 

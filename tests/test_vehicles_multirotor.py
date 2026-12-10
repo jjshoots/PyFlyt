@@ -116,11 +116,11 @@ def test_pid_gains_length_mismatch_rejected():
 
 @pytest.mark.parametrize("mode", [-1, 0, 1, 2, 3, 4, 5, 6, 7])
 def test_full_trajectory_matches_golden(mode):
-    """The new Multirotor bit-matches its captured golden trajectory per mode.
+    """The new Multirotor matches its captured golden trajectory per mode.
 
     :data:`QUADX_CF2X` is driven in ``mode`` through a seeded 2.0 ``AviaryConfig``
-    and every ``state`` / ``aux_state`` array is required to be exactly equal to
-    the ``.npz`` fixture captured from the current 2.0 stack (bit-exact to 1.0 in
+    and every ``state`` / ``aux_state`` array is required to equal (floats within the
+    golden tolerance) the ``.npz`` fixture captured from the current 2.0 stack (bit-exact to 1.0 in
     git history). The rollout is the shared :func:`rollout_quadx_mode`.
 
     Args:

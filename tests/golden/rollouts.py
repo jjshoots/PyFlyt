@@ -3,9 +3,10 @@
 Every function here drives *only* the PyFlyt 2.0 stack (``AviaryConfig`` /
 ``Aviary`` and the config-instance vehicles/components) with fixed seeds and
 returns a dict of plain arrays. :mod:`golden.capture_golden` saves these dicts as
-``.npz`` fixtures; the tests re-run the identical function and assert bitwise
-equality against the loaded fixture. Because both paths call the *same* function,
-the captured and asserted rollouts can never drift.
+``.npz`` fixtures; the tests re-run the identical function and assert equality
+against the loaded fixture (floats within ``FLOAT_RTOL``/``FLOAT_ATOL``). Because
+both paths call the *same* function, the captured and asserted rollouts can never
+drift.
 
 The numbers themselves are meaningful regression anchors: the current 2.0 stack
 is proven bit-exact to PyFlyt 1.0 (that proof lives in git history), so freezing

@@ -29,7 +29,6 @@ from PyFlyt.gym_envs.env_config import RenderMode, checked_env_config
 from PyFlyt.gym_envs.env_payloads import AircraftEnvInfo
 from PyFlyt.gym_envs.quadx_envs.quadx_base_env import QuadXBaseEnv, QuadXEnvConfig
 from PyFlyt.gym_envs.utils.moving_platform_handler import (
-    MovingPlatformContext,
     MovingPlatformHandler,
     MovingPlatformHandlerConfig,
 )
@@ -201,8 +200,10 @@ class QuadXPlatformLandingEnv(
         high[-1] = 1.0
         self.observation_space = spaces.Box(low=low, high=high, dtype=np.float64)
 
+        # the platform; its body is spawned in `reset`
+        self.platform: MovingPlatformHandler = self.config.platform.instantiate()
+
         # per-episode state, created in `reset`
-        self.live_platform: None | MovingPlatformHandler = None
         self.rel_pos: FloatArray = np.zeros(3)
         self.rel_vel: FloatArray = np.zeros(3)
         self.previous_rel_vel: FloatArray = np.zeros(3)
@@ -213,20 +214,6 @@ class QuadXPlatformLandingEnv(
         self.tilt: float = 0.0
         self.platform_frame_pos: FloatArray = np.zeros(3)
         self.settle_time: float = 0.0
-
-    @property
-    def platform(self) -> MovingPlatformHandler:
-        """The platform of the current episode.
-
-        Returns:
-            MovingPlatformHandler: the live platform.
-
-        Raises:
-            RuntimeError: if the env has not been reset yet.
-        """
-        if self.live_platform is None:
-            raise RuntimeError("The env has no platform yet, call `reset()` first.")
-        return self.live_platform
 
     def spawn_pose(self) -> tuple[Vec3, Vec3]:
         """A uniform draw in the spawn box, level.
@@ -242,9 +229,7 @@ class QuadXPlatformLandingEnv(
 
     def reset_task(self) -> None:
         """Spawns the platform of the new episode and clears the landing state."""
-        self.live_platform = self.config.platform.instantiate(
-            MovingPlatformContext(aviary=self.aviary, np_random=self.np_random)
-        )
+        self.platform.reset(self.aviary, self.np_random)
         self.rel_pos = np.zeros(3)
         self.rel_vel = np.zeros(3)
         self.previous_rel_vel = np.zeros(3)

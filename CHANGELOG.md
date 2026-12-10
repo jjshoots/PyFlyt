@@ -153,5 +153,6 @@ It breaks the 1.0 API throughout and ships no compatibility layer.
 - The ball-in-cup success check compared `goal_reach_distance` and `goal_reach_velocity` with squared norms; it now compares distances. The dense reward is unchanged.
 - The first step of a dogfight episode reported the rewards of the reset's settling steps.
 - `render()` in `rgb_array` mode returned an RGBA frame.
+- The golden regression tests compared floats bitwise on every Linux x86_64 host, so a different compiler (GCC 14 on GitHub CI, max difference 9.99e-14) failed them; they now compare floats with `rtol = atol = 1e-11` on every platform, and `PYFLYT_GOLDEN_EXACT=1` opts in to bitwise on the capture machine.
 
 [2.0.0]: https://github.com/jjshoots/PyFlyt/compare/master...v2

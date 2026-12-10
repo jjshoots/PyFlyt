@@ -3,8 +3,10 @@
 Runs every rollout in :data:`golden.rollouts.MANIFEST` (using ONLY the PyFlyt
 2.0 stack) and writes each as a compact, deterministic ``.npz`` fixture under
 ``tests/golden/data/``. The tests then re-run the identical rollout functions and
-assert bitwise equality against these fixtures — so this script and the tests can
-never disagree. Fixtures must be captured on Linux x86_64.
+assert equality against these fixtures (floats within ``rtol=atol=1e-11``; bitwise
+only with ``PYFLYT_GOLDEN_EXACT=1``, which holds on the capture machine alone) — so
+this script and the tests can never disagree. Recapture only for an intended
+output change, on one machine, and name that machine in the commit message.
 
 The capture is fully seeded and re-runnable to identical bytes. Run it headless::
 

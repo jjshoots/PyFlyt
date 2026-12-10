@@ -13,7 +13,7 @@ from __future__ import annotations
 import math
 from collections.abc import Mapping
 from types import MappingProxyType
-from typing import Literal, NamedTuple
+from typing import Literal
 
 import numpy as np
 import pybullet
@@ -71,18 +71,6 @@ _DEFAULT_OSCILLATIONS: tuple[PlatformOscillationSpec, ...] = (
     PlatformOscillationSpec(axis="roll", amplitude=0.05, period=6.0),
     PlatformOscillationSpec(axis="pitch", amplitude=0.1, period=5.0),
 )
-
-
-class MovingPlatformContext(NamedTuple):
-    """What a moving platform takes from the env that owns it, per episode.
-
-    Attributes:
-        aviary (Aviary): the simulation of the episode; the platform spawns in it.
-        np_random (np.random.Generator): the env's generator; draws the phases.
-    """
-
-    aviary: Aviary
-    np_random: np.random.Generator
 
 
 class MovingPlatformHandlerConfig(ClassConfig):
@@ -198,36 +186,31 @@ class MovingPlatformHandlerConfig(ClassConfig):
             + self.half_diagonal
         )
 
-    def instantiate(self, ctx: MovingPlatformContext) -> MovingPlatformHandler:
-        """Instantiates the platform and spawns its body.
+    def instantiate(self) -> MovingPlatformHandler:
+        """Instantiates the handler.
 
-        Args:
-            ctx (MovingPlatformContext): the episode's simulation and generator.
+        The handler needs no runtime handle at construction: the simulation
+        and the generator of each episode are given to
+        :meth:`MovingPlatformHandler.reset`, which spawns the body.
 
         Returns:
-            MovingPlatformHandler: the live platform.
+            MovingPlatformHandler: the handler.
         """
-        return MovingPlatformHandler(self, ctx)
+        return MovingPlatformHandler(self)
 
 
 class MovingPlatformHandler(ClassInstance):
     """A live platform: spawns the body and keeps it on its scripted trajectory."""
 
-    def __init__(
-        self, config: MovingPlatformHandlerConfig, ctx: MovingPlatformContext
-    ) -> None:
-        """Draws the phases, spawns the body and puts it at its pose for now.
-
-        The caller registers the new body with the simulation
-        (`Aviary.register_all_new_bodies`).
+    def __init__(self, config: MovingPlatformHandlerConfig) -> None:
+        """Stacks the motions; the per-episode state is created in ``reset``.
 
         Args:
             config (MovingPlatformHandlerConfig): the platform and its motion.
-            ctx (MovingPlatformContext): the episode's simulation and generator.
         """
         super().__init__(config)
         self.config: MovingPlatformHandlerConfig = config
-        self.ctx = ctx
+        self.live_aviary: None | Aviary = None
 
         # the motions, stacked once
         specs = config.oscillations
@@ -240,18 +223,43 @@ class MovingPlatformHandler(ClassInstance):
         self.omegas: FloatArray = (
             2.0 * np.pi / np.array([s.period for s in specs], dtype=np.float64)
         )
-        self.phases: FloatArray = (
-            ctx.np_random.uniform(0.0, 2.0 * np.pi, size=len(specs))
-            if config.randomize_phase
-            else np.array([s.phase for s in specs], dtype=np.float64)
-        )
+        self.phases: FloatArray = np.array([s.phase for s in specs], dtype=np.float64)
         self.rest_pose: FloatArray = np.array(
             [*config.rest_position, 0.0, 0.0, 0.0], dtype=np.float64
         )
         self.half_thickness: float = config.thickness / 2.0
 
+        # per-episode state, created in `reset`
+        self.body_id: int = -1
+        self.position: FloatArray = np.zeros(3)
+        self.quaternion: Vec4 = (0.0, 0.0, 0.0, 1.0)
+        self.rotation: FloatArray = np.eye(3)
+        self.lin_vel: FloatArray = np.zeros(3)
+        self.ang_vel: FloatArray = np.zeros(3)
+
+    def reset(self, aviary: Aviary, np_random: np.random.Generator) -> None:
+        """Draws the phases, spawns the body and puts it at its pose for now.
+
+        The caller registers the new body with the simulation
+        (`Aviary.register_all_new_bodies`).
+
+        Args:
+            aviary (Aviary): the simulation of the new episode; the platform
+                spawns in it.
+            np_random (np.random.Generator): the env's generator; draws the
+                phases.
+        """
+        config = self.config
+        self.live_aviary = aviary
+        specs = config.oscillations
+        self.phases = (
+            np_random.uniform(0.0, 2.0 * np.pi, size=len(specs))
+            if config.randomize_phase
+            else np.array([s.phase for s in specs], dtype=np.float64)
+        )
+
         # the body: a box with no mass, so only `track` moves it
-        client = ctx.aviary.client
+        client = aviary.client
         half_extents = (config.length / 2.0, config.width / 2.0, self.half_thickness)
         collision = client.createCollisionShape(
             pybullet.GEOM_BOX, halfExtents=half_extents
@@ -259,7 +267,7 @@ class MovingPlatformHandler(ClassInstance):
         visual = client.createVisualShape(
             pybullet.GEOM_BOX, halfExtents=half_extents, rgbaColor=_PLATFORM_COLOR
         )
-        self.body_id: int = client.createMultiBody(
+        self.body_id = client.createMultiBody(
             baseMass=0.0,
             baseCollisionShapeIndex=collision,
             baseVisualShapeIndex=visual,
@@ -268,12 +276,26 @@ class MovingPlatformHandler(ClassInstance):
         client.changeDynamics(self.body_id, -1, lateralFriction=config.lateral_friction)
 
         # live kinematic state, set by `track`
-        self.position: FloatArray = np.zeros(3)
-        self.quaternion: Vec4 = (0.0, 0.0, 0.0, 1.0)
-        self.rotation: FloatArray = np.eye(3)
-        self.lin_vel: FloatArray = np.zeros(3)
-        self.ang_vel: FloatArray = np.zeros(3)
+        self.position = np.zeros(3)
+        self.quaternion = (0.0, 0.0, 0.0, 1.0)
+        self.rotation = np.eye(3)
+        self.lin_vel = np.zeros(3)
+        self.ang_vel = np.zeros(3)
         self.track()
+
+    @property
+    def aviary(self) -> Aviary:
+        """The simulation of the current episode.
+
+        Returns:
+            Aviary: the simulation given to the last ``reset``.
+
+        Raises:
+            RuntimeError: if the handler has not been reset yet.
+        """
+        if self.live_aviary is None:
+            raise RuntimeError("The platform has no simulation, call `reset()` first.")
+        return self.live_aviary
 
     def _offsets(self, time: float) -> tuple[FloatArray, FloatArray]:
         """The offsets from the rest pose and their rates at a time.
@@ -308,8 +330,9 @@ class MovingPlatformHandler(ClassInstance):
 
     def track(self) -> None:
         """Moves the body to its pose at the simulation time and sets its velocity."""
-        client = self.ctx.aviary.client
-        offsets, rates = self._offsets(self.ctx.aviary.elapsed_time)
+        aviary = self.aviary
+        client = aviary.client
+        offsets, rates = self._offsets(aviary.elapsed_time)
         pose = self.rest_pose + offsets
         roll, pitch, yaw = pose[3:]
         droll, dpitch, dyaw = rates[3:]

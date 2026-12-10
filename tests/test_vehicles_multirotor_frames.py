@@ -202,7 +202,7 @@ def test_frame_holds_altitude(name: str, preset: MultirotorConfig):
 
 @pytest.mark.parametrize("name,preset", FRAMES)
 def test_frame_trajectory_matches_golden(name: str, preset: MultirotorConfig):
-    """Each frame bit-matches its captured golden mode-6 trajectory.
+    """Each frame matches its captured golden mode-6 trajectory.
 
     The frame is driven through the shared :func:`_rollout_frame` — the exact
     function the fixture was captured with — and every ``state`` / ``aux_state``

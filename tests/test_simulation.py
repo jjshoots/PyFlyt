@@ -18,7 +18,7 @@ SEED = 42
 
 @pytest.mark.parametrize("mode", [-1, 0, 7])
 def test_new_aviary_matches_golden(mode: int) -> None:
-    """The 2.0 Aviary reproduces the captured golden QuadX trajectory bit-for-bit.
+    """The 2.0 Aviary reproduces the captured golden QuadX trajectory.
 
     The golden fixtures were captured from the current 2.0 stack, which is proven
     bit-exact to PyFlyt 1.0 in git history; asserting against them freezes the
@@ -119,7 +119,7 @@ def test_pybullet_names_are_not_forwarded_to_the_client() -> None:
 
 
 def test_heterogeneous_fleet_matches_golden() -> None:
-    """A mixed quadx/fixedwing/rocket fleet reproduces its golden rollout bit-for-bit.
+    """A mixed quadx/fixedwing/rocket fleet reproduces its golden rollout.
 
     The golden fleet trajectory was captured from the current 2.0 stack (proven
     bit-exact to PyFlyt 1.0 in git history), covering per-drone state and

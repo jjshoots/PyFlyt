@@ -121,9 +121,9 @@ A behaviour that waits for an owner decision has a test marked `@pytest.mark.xfa
 
 **Golden fixtures.** `tests/golden/data/*.npz` are frozen, seeded reference trajectories. Tests re-run the rollout functions in `tests/golden/rollouts.py` and compare with the fixtures. The capture script and the tests import the same rollouts, so they cannot drift.
 
-- The fixtures were captured on Linux x86_64 and are compared bitwise there, which CI enforces. Other platforms compare floats with `rtol=atol=1e-11`; set `PYFLYT_GOLDEN_EXACT=1` to force bitwise.
+- Every platform, CI included, compares floats with `rtol=atol=1e-11`; integer and bool arrays, shapes, dtypes and keys must match exactly. Bitwise float equality holds only on the toolchain that captured the fixtures (measured: GCC 14 on `ubuntu-latest` differs by up to 9.99e-14, macOS arm64 by up to 2.3e-13). Set `PYFLYT_GOLDEN_EXACT=1` to compare bitwise on the capture machine.
 - A golden failure means the physics output changed. Find the cause before you touch a fixture. Never loosen the tolerance to hide a regression.
-- Recapture only when the change in output is intended, and only on Linux x86_64: `uv run python tests/golden/capture_golden.py` (on headless Linux, add the prefix `xvfb-run -a`). The script rewrites every fixture in `MANIFEST`.
+- Recapture only when the change in output is intended, on one machine: `uv run python tests/golden/capture_golden.py` (on headless Linux, add the prefix `xvfb-run -a`). The script rewrites every fixture in `MANIFEST`.
 - For a new rollout, add it to `MANIFEST` in `tests/golden/rollouts.py`, capture, and commit the new `.npz` with the test.
 - State each recapture and its reason in the commit message.
 

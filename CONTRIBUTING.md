@@ -130,23 +130,27 @@ In a test, do not construct anything with `render=True` or `render_mode="human"`
 The tests re-run the rollout functions in `tests/golden/rollouts.py` and compare the result with the fixtures.
 The capture script and the tests import the same rollouts, so they cannot drift apart.
 
-The comparison depends on the platform:
+The comparison:
 
-| Platform | Comparison |
+| Setting | Comparison |
 | --- | --- |
-| Linux x86_64, where the fixtures were captured and where CI runs | Bitwise |
-| Anywhere else | Floats with `rtol = atol = 1e-9` |
-| Anywhere, with `PYFLYT_GOLDEN_EXACT=1` | Bitwise |
+| Default, on every platform and in CI | Floats with `rtol = atol = 1e-11` |
+| `PYFLYT_GOLDEN_EXACT=1` | Floats bitwise |
+
+Integer and bool arrays, shapes, dtypes and keys must always match exactly.
+Bitwise float equality holds only on the toolchain that captured the fixtures.
+Other toolchains differ by float noise: up to 9.99e-14 with GCC 14 on GitHub's `ubuntu-latest`, and up to 2.3e-13 on macOS arm64.
+Use `PYFLYT_GOLDEN_EXACT=1` only on the capture machine.
 
 The policy:
 
 - A golden failure means that the physics output changed. Find the cause before you touch a fixture.
 - Recapture only when the change in output is intended.
-- Capture only on Linux x86_64.
+- Capture all fixtures on one machine.
 - Never loosen the tolerance to hide a regression.
-- State each recapture and its reason in the commit message.
+- State each recapture, its reason and the capture machine in the commit message.
 
-To recapture, on Linux x86_64:
+To recapture (on headless Linux; elsewhere, drop `xvfb-run -a`):
 
 ```sh
 xvfb-run -a uv run python tests/golden/capture_golden.py
