@@ -1,0 +1,101 @@
+# Runs the test suite: a fast tier first, then the full suite on every supported
+# Python version on Linux, and once on macOS arm64.
+---
+name: tests
+
+on:
+  push:
+    branches: [master, v2]
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fast:
+    name: fast tier
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb libgl1 libglx-mesa0 libgl1-mesa-dri
+      - name: Install dependencies
+        run: uv sync --locked
+      - name: Fast tier
+        run: make test-fast
+
+  linux:
+    name: linux (python ${{ matrix.python-version }})
+    needs: fast
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        # keep in step with `requires-python` and the classifiers in pyproject.toml
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: ${{ matrix.python-version }}
+          enable-cache: true
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb libgl1 libglx-mesa0 libgl1-mesa-dri
+      - name: Install dependencies
+        run: uv sync --locked
+      - name: Full suite
+        # `make test` wraps pytest in xvfb-run; --gui also runs the GUI-window tests.
+        # PYFLYT_GOLDEN_EXACT is left unset on purpose: this runner is Linux x86_64,
+        # the capture platform, so the golden fixtures are compared bitwise.
+        run: make test PYTEST_ARGS="--gui --cov=PyFlyt --cov-report=xml --cov-report=term"
+      - name: Upload coverage reports to Codecov
+        uses: codecov/codecov-action@v7
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: coverage.xml
+          flags: python-${{ matrix.python-version }}
+          fail_ci_if_error: false
+
+  macos:
+    name: macos arm64 (python 3.12)
+    needs: fast
+    runs-on: macos-latest
+    timeout-minutes: 60
+    # Not yet proven on a GitHub runner (the pybullet source build depends on the
+    # runner's Xcode SDK). Drop this line once the job has gone green.
+    continue-on-error: true
+    env:
+      # pybullet's bundled zlib redefines fdopen, which newer macOS SDKs reject
+      CFLAGS: "-Dfdopen=fdopen"
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - name: Install dependencies
+        run: uv sync --locked
+      - name: Full suite
+        # No Xvfb and no --gui here: PyBullet's macOS GUI is Cocoa, so `gui` tests
+        # stay deselected. Off the capture platform the golden fixtures are
+        # compared with a tolerance (rtol = atol = 1e-9).
+        run: make test

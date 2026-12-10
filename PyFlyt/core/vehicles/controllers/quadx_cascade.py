@@ -3,7 +3,7 @@
 This is a verbatim port of the flight-control cascade that lived inside 1.0's
 ``QuadX.set_mode`` / ``QuadX.update_control``, re-expressed as a
 :class:`~PyFlyt.core.vehicles.controllers.base.FlightController`. All gains are
-config data (:class:`~PyFlyt.core.vehicles.controllers.pid.PIDGains`); the
+config data (:class:`~PyFlyt.core.vehicles.controllers.pid.PIDConfig`); the
 controller owns nothing physical and knows nothing about mixing — it turns a
 setpoint into a normalized ``[roll, pitch, yaw, thrust]`` command vector, and
 the owning :class:`~PyFlyt.core.vehicles.multirotor.Multirotor` mixes and
@@ -22,7 +22,7 @@ Flight modes (identical to 1.0):
 
 Mode ``-1`` (raw per-rotor pwm) is a drone-level convention handled entirely by
 the :class:`~PyFlyt.core.vehicles.multirotor.Multirotor`; it never reaches this
-controller, which is why :attr:`QuadXCascade.valid_modes` excludes it.
+controller, which is why :meth:`QuadXCascadeConfig.valid_modes` excludes it.
 """
 
 from __future__ import annotations
@@ -32,11 +32,12 @@ from collections.abc import Sequence
 
 import numpy as np
 
+from PyFlyt.base.types import FloatArray
 from PyFlyt.core.vehicles.controllers.base import (
     FlightController,
     FlightControllerConfig,
 )
-from PyFlyt.core.vehicles.controllers.pid import PID, PIDGains
+from PyFlyt.core.vehicles.controllers.pid import PID, PIDConfig
 
 
 class QuadXCascadeConfig(FlightControllerConfig):
@@ -48,26 +49,35 @@ class QuadXCascadeConfig(FlightControllerConfig):
     loops (``z_pos``, ``z_vel``) are one-dimensional.
 
     Attributes:
-        ang_vel (PIDGains): angular-velocity loop; outputs normalized body
+        ang_vel (PIDConfig): angular-velocity loop; outputs normalized body
             torque. Three-dimensional.
-        ang_pos (PIDGains): angular-position loop; outputs an angular-velocity
+        ang_pos (PIDConfig): angular-position loop; outputs an angular-velocity
             command. Three-dimensional.
-        lin_vel (PIDGains): horizontal linear-velocity loop; outputs an
+        lin_vel (PIDConfig): horizontal linear-velocity loop; outputs an
             angular-position command. Two-dimensional.
-        lin_pos (PIDGains): horizontal linear-position loop; outputs a
+        lin_pos (PIDConfig): horizontal linear-position loop; outputs a
             linear-velocity command. Two-dimensional.
-        z_pos (PIDGains): height-position loop; outputs a z-velocity command.
+        z_pos (PIDConfig): height-position loop; outputs a z-velocity command.
             One-dimensional.
-        z_vel (PIDGains): z-velocity loop; outputs a normalized thrust command.
+        z_vel (PIDConfig): z-velocity loop; outputs a normalized thrust command.
             One-dimensional.
     """
 
-    ang_vel: PIDGains
-    ang_pos: PIDGains
-    lin_vel: PIDGains
-    lin_pos: PIDGains
-    z_pos: PIDGains
-    z_vel: PIDGains
+    ang_vel: PIDConfig
+    ang_pos: PIDConfig
+    lin_vel: PIDConfig
+    lin_pos: PIDConfig
+    z_pos: PIDConfig
+    z_vel: PIDConfig
+
+    def valid_modes(self) -> Sequence[int]:
+        """The built-in flight modes this controller implements.
+
+        Returns:
+            Sequence[int]: ``range(0, 8)`` — modes 0 through 7. Mode -1 is a
+                drone-level convention and is deliberately excluded.
+        """
+        return range(0, 8)
 
     def instantiate(self, control_period: float) -> QuadXCascade:
         """Instantiates the live QuadX cascade controller.
@@ -101,27 +111,17 @@ class QuadXCascade(FlightController):
         self.PIDs: list[PID] = []
         self.z_PIDs: list[PID] = []
 
-    @property
-    def valid_modes(self) -> Sequence[int]:
-        """The built-in flight modes this controller implements.
-
-        Returns:
-            Sequence[int]: ``range(0, 8)`` — modes 0 through 7. Mode -1 is a
-                drone-level convention and is deliberately excluded.
-        """
-        return range(0, 8)
-
-    def default_setpoint(self, mode: int, state: np.ndarray) -> np.ndarray:
+    def default_setpoint(self, mode: int, state: FloatArray) -> FloatArray:
         """The setpoint preset applied when switching into ``mode``.
 
         Verbatim port of 1.0 ``QuadX.set_mode``'s preset block.
 
         Args:
             mode (int): the mode being switched into.
-            state (np.ndarray): the vehicle's current (4, 3) state.
+            state (FloatArray): the vehicle's current (4, 3) state.
 
         Returns:
-            np.ndarray: the preset setpoint.
+            FloatArray: the preset setpoint.
         """
         if mode == 0:
             # racing mode, thrust to 0
@@ -144,8 +144,9 @@ class QuadXCascade(FlightController):
         Verbatim port of 1.0 ``QuadX.set_mode``'s PID-instantiation block. The
         two height loops are always rebuilt (1.0 held them for the object's
         lifetime); the attitude/linear loops are rebuilt only for the modes that
-        use them, honoring the ``[:2]`` gain slicing for the horizontal
-        linear-velocity modes 4/5/6.
+        use them. In the horizontal linear-velocity modes 4/5/6 only the
+        roll/pitch axes of the angular-position loop run (``dims=2``),
+        mirroring 1.0's ``self.Kp_ang_pos[:2]`` slicing.
 
         Args:
             mode (int): the mode being switched into.
@@ -170,7 +171,7 @@ class QuadXCascade(FlightController):
         elif mode in [4, 5, 6]:
             self.PIDs = [
                 self.config.ang_vel.instantiate(period),
-                self._sliced(self.config.ang_pos, 2, period),
+                self.config.ang_pos.instantiate(period, dims=2),
                 self.config.lin_vel.instantiate(period),
             ]
         elif mode == 7:
@@ -186,30 +187,7 @@ class QuadXCascade(FlightController):
         for controller in self.z_PIDs:
             controller.reset()
 
-    @staticmethod
-    def _sliced(gains: PIDGains, dims: int, period: float) -> PID:
-        """Instantiates a PID from the first ``dims`` entries of ``gains``.
-
-        Mirrors 1.0's ``self.Kp_ang_pos[:2]`` slicing for the horizontal-velocity
-        modes, where only the roll/pitch axes of the angular-position loop run.
-
-        Args:
-            gains (PIDGains): the source gains to slice.
-            dims (int): number of leading entries to keep.
-            period (float): seconds per control step.
-
-        Returns:
-            PID: the sliced, live PID.
-        """
-        return PID(
-            np.array(gains.kp[:dims]),
-            np.array(gains.ki[:dims]),
-            np.array(gains.kd[:dims]),
-            np.array(gains.lim[:dims]),
-            period,
-        )
-
-    def step(self, mode: int, state: np.ndarray, setpoint: np.ndarray) -> np.ndarray:
+    def step(self, mode: int, state: FloatArray, setpoint: FloatArray) -> FloatArray:
         """Runs one control step, cascading the setpoint down to a command.
 
         Verbatim port of 1.0 ``QuadX.update_control``'s cascade, up to (but not
@@ -220,11 +198,11 @@ class QuadXCascade(FlightController):
 
         Args:
             mode (int): the active flight mode (0..7).
-            state (np.ndarray): the vehicle's current (4, 3) state.
-            setpoint (np.ndarray): the current setpoint.
+            state (FloatArray): the vehicle's current (4, 3) state.
+            setpoint (FloatArray): the current setpoint.
 
         Returns:
-            np.ndarray: the normalized ``[roll, pitch, yaw, thrust]`` command.
+            FloatArray: the normalized ``[roll, pitch, yaw, thrust]`` command.
         """
         setpoint = np.asarray(setpoint)
 

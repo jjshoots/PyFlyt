@@ -8,30 +8,29 @@ untouched; only construction-time validation moved into the pydantic spec.
 from __future__ import annotations
 
 import numpy as np
-from pydantic import BaseModel, Field, NonNegativeFloat
+from pydantic import Field
 
+from PyFlyt.base import FrozenModel
+from PyFlyt.base.types import FloatArray, FrozenSequence, NonNegativeVec3, StrictInt
 from PyFlyt.core.components.base import (
     ComponentConfig,
     ComponentInstance,
     DroneContext,
 )
 
-NonNegativeVec3 = tuple[NonNegativeFloat, NonNegativeFloat, NonNegativeFloat]
-"""A 3-vector whose every component is nonnegative."""
 
-
-class BoringBodySpec(BaseModel):
+class BoringBodySpec(FrozenModel):
     """Physical description of a single plain body moving through the air.
 
     Attributes:
-        link_id (int): URDF link ID representing the body.
+        link_id (StrictInt): URDF link ID representing the body.
         drag_coefs (NonNegativeVec3): drag coefficients in the link-referenced
             XYZ directions.
         normal_areas (NonNegativeVec3): frontal areas in the link-referenced
             XYZ directions.
     """
 
-    link_id: int
+    link_id: StrictInt
     drag_coefs: NonNegativeVec3
     normal_areas: NonNegativeVec3
 
@@ -40,10 +39,10 @@ class BoringBodiesConfig(ComponentConfig):
     """Config for an array of plain bodies experiencing drag.
 
     Attributes:
-        bodies (list[BoringBodySpec]): one spec per body.
+        bodies (FrozenSequence[BoringBodySpec]): one spec per body.
     """
 
-    bodies: list[BoringBodySpec] = Field(min_length=1)
+    bodies: FrozenSequence[BoringBodySpec] = Field(min_length=1)
 
     def instantiate(self, ctx: DroneContext) -> BoringBodies:
         """Instantiates the vectorized array of boring bodies.
@@ -88,7 +87,7 @@ class BoringBodies(ComponentInstance):
         """Reset the boring bodies."""
         self.local_body_velocities = np.zeros((len(self.body_ids), 3))
 
-    def get_states(self) -> np.ndarray:
+    def get_states(self) -> FloatArray:
         """Gets the current state of the components.
 
         Boring bodies have no actuation state; PyFlyt 1.0 raised
@@ -96,15 +95,15 @@ class BoringBodies(ComponentInstance):
         instead returns an empty array.
 
         Returns:
-            np.ndarray: an empty ``(0,)`` array.
+            FloatArray: an empty ``(0,)`` array.
         """
         return np.zeros((0,))
 
-    def state_update(self, rotation_matrix: np.ndarray) -> None:
+    def state_update(self, rotation_matrix: FloatArray) -> None:
         """Updates the local velocities of the boring bodies.
 
         Args:
-            rotation_matrix (np.ndarray): (3, 3) OR (num_bodies, 3, 3) rotation
+            rotation_matrix (FloatArray): (3, 3) OR (num_bodies, 3, 3) rotation
                 matrix expressing world velocities in the local frame.
 
         Raises:

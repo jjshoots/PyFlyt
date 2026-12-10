@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 372" width="780" height="372">
+  <defs><marker id="vehicle_composition-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="pf-head" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text x="16" y="20" text-anchor="start" class="pf-title">A Multirotor: its Config fields and the path of one control step</text>
+  <rect class="pf-group" x="130" y="34" width="500" height="266" rx="8"/>
+  <text x="620" y="292" text-anchor="end" class="pf-sub">Multirotor: an Instance of MultirotorConfig</text>
+
+  <rect class="pf-box-accent" x="16" y="84" width="96" height="44" rx="6"/>
+  <text x="64" y="103" text-anchor="middle" class="pf-title">setpoint</text>
+  <text x="64" y="119" text-anchor="middle" class="pf-sub pf-code">set_setpoint</text>
+
+  <rect class="pf-box" x="150" y="84" width="140" height="44" rx="6"/>
+  <text x="220" y="103" text-anchor="middle" class="pf-title">mode controller</text>
+  <text x="220" y="119" text-anchor="middle" class="pf-sub pf-code">mode_controllers</text>
+
+  <rect class="pf-box" x="150" y="174" width="140" height="44" rx="6"/>
+  <text x="220" y="193" text-anchor="middle" class="pf-title">flight controller</text>
+  <text x="220" y="209" text-anchor="middle" class="pf-sub pf-code">controller</text>
+
+  <rect class="pf-box" x="350" y="174" width="96" height="44" rx="6"/>
+  <text x="398" y="193" text-anchor="middle" class="pf-title">mixer</text>
+  <text x="398" y="209" text-anchor="middle" class="pf-sub pf-code">mixer</text>
+
+  <rect class="pf-box" x="502" y="174" width="114" height="44" rx="6"/>
+  <text x="559" y="193" text-anchor="middle" class="pf-title">Motors</text>
+  <text x="559" y="209" text-anchor="middle" class="pf-sub pf-code">rotors</text>
+
+  <rect class="pf-box" x="502" y="230" width="114" height="44" rx="6"/>
+  <text x="559" y="249" text-anchor="middle" class="pf-title">BoringBodies</text>
+  <text x="559" y="265" text-anchor="middle" class="pf-sub"><tspan class="pf-code">body</tspan> (optional)</text>
+
+  <rect class="pf-box-accent" x="672" y="174" width="92" height="100" rx="6"/>
+  <text x="718" y="214" text-anchor="middle" class="pf-title">PyBullet</text>
+  <text x="718" y="232" text-anchor="middle" class="pf-sub">body from</text>
+  <text x="718" y="247" text-anchor="middle" class="pf-sub pf-code">urdf_path</text>
+
+  <path class="pf-arrow" d="M112 106 L147 106" marker-end="url(#vehicle_composition-n)"/>
+  <path class="pf-arrow" d="M220 128 L220 171" marker-end="url(#vehicle_composition-n)"/>
+  <text x="228" y="154" text-anchor="start" class="pf-sub">base-mode setpoint</text>
+  <path class="pf-arrow" d="M290 196 L347 196" marker-end="url(#vehicle_composition-n)"/>
+  <text x="320" y="188" text-anchor="middle" class="pf-sub">command</text>
+  <path class="pf-arrow" d="M446 196 L499 196" marker-end="url(#vehicle_composition-n)"/>
+  <text x="474" y="188" text-anchor="middle" class="pf-sub">pwm</text>
+  <path class="pf-arrow" d="M616 196 L669 196" marker-end="url(#vehicle_composition-n)"/>
+  <path class="pf-arrow" d="M616 252 L669 252" marker-end="url(#vehicle_composition-n)"/>
+  <text x="651" y="188" text-anchor="middle" class="pf-sub">forces</text>
+
+  <path class="pf-arrow" d="M40 128 L40 196 L147 196" marker-end="url(#vehicle_composition-n)"/>
+  <text x="46" y="152" text-anchor="start" class="pf-sub">built-in</text>
+  <text x="46" y="166" text-anchor="start" class="pf-sub">flight mode</text>
+
+  <path class="pf-arrow" d="M88 84 L88 60 L559 60 L559 171" marker-end="url(#vehicle_composition-n)"/>
+  <text x="330" y="53" text-anchor="middle" class="pf-sub">flight mode -1: the setpoint is the pwm of each rotor</text>
+
+  <path class="pf-arrow" d="M718 274 L718 326 L220 326 L220 221" marker-end="url(#vehicle_composition-n)"/>
+  <text x="469" y="343" text-anchor="middle" class="pf-sub">state: angular velocity, orientation, linear velocity, position</text>
+  <text x="16" y="364" text-anchor="start" class="pf-sub">Bottom label of each box: the field of MultirotorConfig that describes it.</text>
+</svg>

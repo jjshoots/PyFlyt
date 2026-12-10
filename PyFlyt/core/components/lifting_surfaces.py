@@ -11,9 +11,16 @@ and a hard :class:`ValueError`.
 from __future__ import annotations
 
 import numpy as np
-from pydantic import BaseModel, Field, PositiveFloat, model_validator
+from pydantic import Field, model_validator
 
-from PyFlyt.base import UnitVec3
+from PyFlyt.base import FrozenModel
+from PyFlyt.base.types import (
+    FloatArray,
+    FrozenSequence,
+    PositiveFloat,
+    StrictInt,
+    UnitVec3,
+)
 from PyFlyt.core.components.base import (
     ComponentConfig,
     ComponentInstance,
@@ -22,7 +29,7 @@ from PyFlyt.core.components.base import (
 from PyFlyt.core.utils.compile_helpers import jitter
 
 
-class LiftingSurfaceSpec(BaseModel):
+class LiftingSurfaceSpec(FrozenModel):
     """Physical description of a single aerodynamic lifting surface.
 
     Parameter names are kept identical to PyFlyt 1.0's ``LiftingSurface`` so
@@ -36,7 +43,7 @@ class LiftingSurfaceSpec(BaseModel):
     after normalization.
 
     Attributes:
-        link_id (int): URDF link ID where this surface's forces are applied.
+        link_id (StrictInt): URDF link ID where this surface's forces are applied.
         lifting_unit (UnitVec3): unit vector along which lift acts, link frame.
         forward_unit (UnitVec3): unit vector along the direction of travel,
             link frame; must be orthogonal to ``lifting_unit``.
@@ -55,7 +62,7 @@ class LiftingSurfaceSpec(BaseModel):
             nonzero (``tau = physics_period`` is equivalent to instantaneous).
     """
 
-    link_id: int
+    link_id: StrictInt
     lifting_unit: UnitVec3 = (0.0, 0.0, 1.0)
     forward_unit: UnitVec3 = (1.0, 0.0, 0.0)
     Cl_alpha_2D: float
@@ -96,11 +103,11 @@ class LiftingSurfacesConfig(ComponentConfig):
     """Config for an array of aerodynamic lifting surfaces.
 
     Attributes:
-        surfaces (list[LiftingSurfaceSpec]): one spec per surface; order
+        surfaces (FrozenSequence[LiftingSurfaceSpec]): one spec per surface; order
             defines the command ordering used by ``physics_update``.
     """
 
-    surfaces: list[LiftingSurfaceSpec] = Field(min_length=1)
+    surfaces: FrozenSequence[LiftingSurfaceSpec] = Field(min_length=1)
 
     def instantiate(self, ctx: DroneContext) -> LiftingSurfaces:
         """Instantiates the array of lifting surfaces.
@@ -173,11 +180,11 @@ class _LiftingSurface:
         """Reset the lifting surface."""
         self.actuation = 0.0
 
-    def state_update(self, surface_velocity: np.ndarray) -> None:
+    def state_update(self, surface_velocity: FloatArray) -> None:
         """Updates the local surface velocity of the lifting surface.
 
         Args:
-            surface_velocity (np.ndarray): the (3,) local surface velocity.
+            surface_velocity (FloatArray): the (3,) local surface velocity.
         """
         self.local_surface_velocity = surface_velocity
 
@@ -242,14 +249,14 @@ class _LiftingSurface:
     @staticmethod
     @jitter
     def _compute_aoa_freestream(
-        local_surface_velocity: np.ndarray, lift_unit: np.ndarray, drag_unit: np.ndarray
+        local_surface_velocity: FloatArray, lift_unit: FloatArray, drag_unit: FloatArray
     ) -> tuple[float, float]:
         """Computes the angle of attack (alpha) and the freestream speed.
 
         Args:
-            local_surface_velocity (np.ndarray): local_surface_velocity from self
-            lift_unit (np.ndarray): lift_unit from self
-            drag_unit (np.ndarray): drag_unit from self
+            local_surface_velocity (FloatArray): local_surface_velocity from self
+            lift_unit (FloatArray): lift_unit from self
+            drag_unit (FloatArray): drag_unit from self
 
         Returns:
             tuple[float, float]: the angle of attack and freestream speed.
@@ -372,10 +379,10 @@ class _LiftingSurface:
         half_rho: float,
         area: float,
         chord: float,
-        lift_unit: np.ndarray,
-        drag_unit: np.ndarray,
-        torque_unit: np.ndarray,
-    ) -> tuple[np.ndarray, np.ndarray]:
+        lift_unit: FloatArray,
+        drag_unit: FloatArray,
+        torque_unit: FloatArray,
+    ) -> tuple[FloatArray, FloatArray]:
         """Compute the force and torque vectors on the surface.
 
         Args:
@@ -387,12 +394,12 @@ class _LiftingSurface:
             half_rho (float): half_rho from self
             area (float): area from self
             chord (float): chord from self
-            lift_unit (np.ndarray): lift_unit from self
-            drag_unit (np.ndarray): drag_unit from self
-            torque_unit (np.ndarray): torque_unit from self
+            lift_unit (FloatArray): lift_unit from self
+            drag_unit (FloatArray): drag_unit from self
+            torque_unit (FloatArray): torque_unit from self
 
         Returns:
-            tuple[np.ndarray, np.ndarray]: the force and torque vectors.
+            tuple[FloatArray, FloatArray]: the force and torque vectors.
         """
         # compute dynamic pressure
         Q = half_rho * np.square(freestream_speed)
@@ -436,20 +443,20 @@ class LiftingSurfaces(ComponentInstance):
         for surface in self.surfaces:
             surface.reset()
 
-    def get_states(self) -> np.ndarray:
+    def get_states(self) -> FloatArray:
         """Gets the current state of the components.
 
         Returns:
-            np.ndarray: a (num_surfaces,) array of the actuation state of each
+            FloatArray: a (num_surfaces,) array of the actuation state of each
                 surface.
         """
         return np.array([surface.actuation for surface in self.surfaces])
 
-    def state_update(self, rotation_matrix: np.ndarray) -> None:
+    def state_update(self, rotation_matrix: FloatArray) -> None:
         """Updates all local surface velocities of the lifting surfaces.
 
         Args:
-            rotation_matrix (np.ndarray): (3, 3) OR (num_surfaces, 3, 3)
+            rotation_matrix (FloatArray): (3, 3) OR (num_surfaces, 3, 3)
                 rotation matrix expressing world velocities in the local frame.
 
         Raises:
@@ -489,11 +496,11 @@ class LiftingSurfaces(ComponentInstance):
         for surface, velocity in zip(self.surfaces, surface_velocities):
             surface.state_update(velocity)
 
-    def physics_update(self, cmd: np.ndarray) -> None:
+    def physics_update(self, cmd: FloatArray) -> None:
         """Converts actuation commands into forces on the lifting surfaces.
 
         Args:
-            cmd (np.ndarray): the full command array, normalized in ``[-1, 1]``,
+            cmd (FloatArray): the full command array, normalized in ``[-1, 1]``,
                 one element per surface in spec order.
         """
         assert len(cmd.shape) == 1, f"`{cmd=}` must be 1D array."

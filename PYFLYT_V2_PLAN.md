@@ -4,31 +4,50 @@
 > current: check off items, log decisions in [§9](#9-decision-log), revise scope in
 > [§8](#8-scope-cut-order) rather than silently dropping things.
 >
-> Started 2026-07-19 · Target **ICRA 2027, deadline 2026-09-15 (AoE)** · Conference
-> 2027-05-24→28 · Fallbacks: RA-L (rolling), IROS 2027 (~March).
+> Started 2026-07-19 · Status sections last rewritten **2026-12-10** against the working
+> tree.
+>
+> **Venue: owner decision pending.** The original target was ICRA 2027, whose deadline
+> (2026-09-15) has passed. This repository holds no record of a submission. The fallbacks
+> recorded when the plan was started were RA-L (rolling) and IROS 2027 (~March). See
+> [§7](#7-timeline) and the open decisions in [§9](#9-decision-log).
 
 ---
 
 ## 0. Current state — resume here
 
-- **Branch:** `v2`, ~32 commits ahead of `master` (`git rev-list --count master..v2` is
-  authoritative). `master` stays 1.0/releasable until the 2.0 release. Version `2.0.0.dev0`.
-- **What works today:** the **entire codebase is a single config-driven 2.0 stack.** The
-  1.0 stack is fully deleted. Kernel → components → vehicles → composed `Aviary` → all 8
-  gym + 2 PettingZoo envs → domain randomization → custom-UAV path → all 10 examples.
-- **Tests:** **419 passing**, pyright **0 errors / 0 warnings**, ruff clean.
-  `uv sync && uv run pytest tests` (headless CI form:
-  `xvfb-run -a uv run pytest tests`). Numerical regression is anchored by **golden
-  fixtures** in `tests/golden/` (see [§5](#5-testing--the-golden-fixtures)).
+- **Branch:** `v2`, 35 commits ahead of `master` (`git rev-list --count master..v2` is
+  authoritative). The last commit is `6518f58` (2026-08-16). `master` stays 1.0 and
+  releasable until the 2.0 release. Version `2.0.0.dev0`.
+- **Working tree:** on 2026-12-10 the tree holds a large body of **uncommitted** work on
+  top of `6518f58` (about 90 modified, 30 deleted and 55 new paths in `git status`). The
+  status below describes that tree, not the last commit. Committing it is the first step
+  of any resume.
+- **What works today:** the whole codebase is one config-driven 2.0 stack; the 1.0 stack
+  is deleted. Kernel → components → vehicles → composed `Aviary` → 8 Gymnasium and 2
+  PettingZoo envs → domain randomization → custom-vehicle path → the examples in
+  `examples/core`.
+- **Done since the last committed plan (2026-08-16), all in the working tree:**
+  - The env layer is on the config pattern: one typed config per env, typed info models
+    and reset options, and common base envs for both APIs ([§2](#2-architecture-map-as-built)).
+  - Configs are frozen and strict (`FrozenModel`); `replace()` is the one way to change one.
+  - Custom controllers are a config family (`ModeControllerConfig`); `PIDGains` and
+    `ControlClass` are gone.
+  - Built-in wind models exist (`ConstantWindConfig`, `PowerLawWindConfig`,
+    `GustWindConfig`).
+  - `Aviary` forwards no PyBullet attribute; raw calls go through `aviary.client`.
+  - Presets are builder functions in `presets.py`.
+  - Tooling: `Makefile` gates, two test tiers, headless-by-default tests, platform-aware
+    golden comparison, Ruler-generated agent instructions, the pattern library and the
+    `fanout-gardener` skill, an import-layer contract and a drift ratchet in pre-commit.
+  - The docs are rewritten for 2.0, with `MIGRATION.md` and `CHANGELOG.md`
+    ([§6.4](#64-cleanup)).
+- **Tests:** see [§5](#5-testing--the-golden-fixtures) for the counts and how to run them.
 - **Every layer was verified bit-exact against 1.0 before 1.0 was deleted** (that proof
   lives in git history; golden fixtures now guard against drift).
-- **Immediate next work:** Part C **Tier 1 complete**; **Tier 2 in progress** — the
-  **airship** landed (new `Buoyancy` component; `AIRSHIP_DEFAULT`). Next Tier-2 items:
-  **rotor-failure quad** (design call: *runtime* fault injection driven by config, not
-  static DR — a fault schedule as data, the strongest thesis demo) and **glider** (needs a
-  built-in thermal wind-field model; first scope-cut). Then the experiments/benchmark. See
-  [§6](#6-part-c--the-remaining-work-paper-novelty). One cleanup item outstanding: the Sphinx
-  docs still describe the 1.0 API ([§6.4](#64-cleanup)).
+- **What remains** ([§6](#6-part-c--the-remaining-work-paper-novelty)): the rotor-failure
+  quadcopter, the glider, task generalisation across morphologies, the benchmark with
+  baselines, and physics validation. None of these has code in the tree yet.
 
 ---
 
@@ -37,7 +56,7 @@
 PyFlyt 2.0 makes **a UAV experiment a single serializable, hashable config tree**:
 
 ```
-AviaryConfig → [DroneConfig, ...] → [component Specs/Configs, controller, mixer, camera]
+EnvConfig → AviaryConfig → [DroneConfig, ...] → [component Specs/Configs, controller, mixer, camera]
 ```
 
 A vehicle is *data*, not code. A hexacopter is a `MultirotorConfig` with six `RotorSpec`s;
@@ -56,64 +75,85 @@ shim.
 
 ## 2. Architecture map (as built)
 
-Real modules and the key public names, so this doc doubles as a wayfinding reference.
+Real modules and the key public names, as of the 2026-12-10 working tree. The design
+contract that new code is checked against is the pattern library,
+`.ruler/skills/fanout-gardener/reference/patterns.md`, with the exemplar files in
+`north_star.md` beside it; `AGENTS.md` has the rules in short.
 
 | Layer | Location | Key names |
 | --- | --- | --- |
-| **Config kernel** | `PyFlyt/base/` | `ClassConfig` (`.instantiate()`, `.hash`, `resolve()`, dispatching `__new__`), `ClassInstance`, `AnyVariant`, `register_auto_variant`/`derive_variant`, `hash_basemodel`; types `Vec2/3/4`, `UnitVec3` (self-normalizing), strict/positive aliases |
-| **Domain randomization** | `PyFlyt/base/randomize.py` | `Randomizer[T]` (dotted-path `*`-wildcard rules → sampled config), distribution family `DistributionConfig` → `UniformConfig`/`NormalConfig`/`ScaledConfig`/`ShiftedConfig`/`ChoiceConfig` |
-| **Components** (physics elements) | `PyFlyt/core/components/` | `DroneContext`, `ComponentConfig`/`ComponentInstance`; per-item **Spec** + plural **Config** + vectorized **Instance**: `RotorSpec`/`RotorsConfig`/`Motors` (+ opt-in fidelity: `ground_effect`/`rotor_drag_coef`/`battery` on `RotorsConfig`, `radius` on `RotorSpec`, `BatterySpec`; all default-off), `LiftingSurfaceSpec`/…/`LiftingSurfaces`, `BoringBodySpec`/…/`BoringBodies`, `BoosterSpec`/…/`Boosters`, `GimbalSpec`/…/`Gimbals` (a *modulator*), `BuoyancySpec`/`BuoyancyConfig`/`Buoyancy` (constant world-vertical lift `rho*V*g`) |
-| **Vehicles** | `PyFlyt/core/vehicles/` | `DroneConfig`/`DroneInstance` + `AviaryContext` (`base.py`); `MultirotorConfig`/`Multirotor` + mixer family `MixerConfig`→`SignMixerConfig`/`GeometryMixerConfig` (`multirotor.py`; geometry mixer normalizes per command-axis column and mixes about the **whole-body CoM**); `FixedwingConfig`/`Fixedwing`; `RocketConfig`/`Rocket`; `QuadplaneConfig`/`Quadplane` VTOL (`quadplane.py`: lift rotors + cruise pusher + wing); `AirshipConfig`/`Airship` (`airship.py`: buoyant envelope + fore/aft drag + gimballed thrusters); `CameraConfig` (+ `Camera` impl in `_camera_impl.py`) |
-| **Controllers** | `PyFlyt/core/vehicles/controllers/` | `FlightControllerConfig`/`FlightController`, `ControlClass` (custom-controller ABC), `PIDGains`/`PID` (jitclass in `_pid_impl.py`), `QuadXCascadeConfig`/`QuadXCascade` (the 1.0 mode −1..7 cascade as data; geometry-agnostic — reused by every multirotor frame and the quadplane hover) |
-| **Presets** | `PyFlyt/core/vehicles/presets.py` | `QUADX_CF2X`, `FIXEDWING_DEFAULT`, `ACROWING`, `ROCKET_DEFAULT` (1.0 bit-for-bit); `HEX_X`/`OCT_X`/`COAX_X8`/`Y6` geometry-mixed frames; `QUADPLANE_DEFAULT` VTOL; `AIRSHIP_DEFAULT` blimp. Frame/airship URDFs generated by `tools/generate_multirotor_frames.py` and `tools/generate_airship.py` (geometry-as-code) |
-| **Simulation** | `PyFlyt/core/simulation.py` | `AviaryConfig` (top of the tree), `Aviary` (**owns** `.client`, delegates raw pybullet via `__getattr__`) |
-| **Wind** | `PyFlyt/core/wind/` | `WindFieldConfig`/`WindField` (variant family) + `WindFieldClass` (custom-model ABC) |
-| **Gym envs** | `PyFlyt/gym_envs/` | 8 envs; bases take `drone_config` + optional `Randomizer` |
-| **PettingZoo envs** | `PyFlyt/pz_envs/` | `MAQuadXHoverEnv`, `MAFixedwingDogfightEnv`; fleet construction, per-agent DR |
+| **Config kernel** | `PyFlyt/base/` | `config.py`: `FrozenModel` (frozen, `extra="forbid"`, `.hash`, `.replace()`), `ClassConfig` (`.instantiate()`, `resolve()`, dispatching `__new__`, `__variant_family__` / `__registry_module__` / `__variant_abstract__`), `ClassInstance`. `auto_variant.py`: `AnyVariant`, `register_auto_variant`, `derive_variant`, `resolve_variant_class`, `ConfigRegistrationError`. `hashing.py`: `hash_basemodel`. `types.py`: `Strict*`, `Positive*` / `NonNegative*`, `Vec2/3/4`, `NonNegativeVec3`, `UnitVec3` (self-normalizing), and the array aliases `FloatArray` / `IntArray` / `BoolArray` / `VectorLike` |
+| **Domain randomization** | `PyFlyt/base/randomize.py` | `Randomizer[T]` (dotted-path rules with `*` and integer segments → a sampled, validated config), distribution family `DistributionConfig` → `UniformConfig` / `NormalConfig` / `ScaledConfig` / `ShiftedConfig` / `ChoiceConfig` |
+| **Components** (physics elements) | `PyFlyt/core/components/` | `base.py`: `SimulationHandle` (the typed PyBullet subset components act through), `DroneContext`, `ComponentConfig` / `ComponentInstance`. Per module a **Spec**, a plural **Config** and a vectorized **Instance**: `RotorSpec` / `RotorsConfig` / `Motors` (+ opt-in fidelity: `ground_effect`, `rotor_drag_coef`, `battery: BatterySpec`; all default-off), `LiftingSurfaceSpec` / `LiftingSurfacesConfig` / `LiftingSurfaces`, `BoringBodySpec` / `BoringBodiesConfig` / `BoringBodies`, `BoosterSpec` / `BoostersConfig` / `Boosters`, `GimbalSpec` / `GimbalsConfig` / `Gimbals` (a *modulator*), `BuoyancySpec` / `BuoyancyConfig` / `Buoyancy` |
+| **Vehicles** | `PyFlyt/core/vehicles/` | `base.py`: `DroneConfig` / `DroneInstance`, `AviaryContext`. `multirotor.py`: `MultirotorConfig` / `Multirotor`, mixer family `MixerConfig` → `SignMixerConfig` / `GeometryMixerConfig` (per-column normalization, mixes about the whole-body CoM). `fixedwing.py`, `rocket.py`, `quadplane.py` (lift rotors + cruise pusher + wing), `airship.py` (buoyant envelope + drag + gimballed thrusters). `camera.py`: `CameraConfig` / `Camera` |
+| **Controllers** | `PyFlyt/core/vehicles/controllers/` | `base.py`: `FlightControllerConfig` / `FlightController` (a vehicle's built-in modes) and `ModeControllerConfig` / `ModeController` (a custom mode on top of a built-in one; listed in `DroneConfig.mode_controllers`). `pid.py`: `PIDConfig` / `PID` (jitted kernel in `_pid_impl.py`). `quadx_cascade.py`: `QuadXCascadeConfig` / `QuadXCascade` (modes 0..7 as data; reused by every multirotor frame and the quadplane hover) |
+| **Presets** | `PyFlyt/core/vehicles/presets.py` | A builder function and a constant per preset: `QUADX_CF2X`, `FIXEDWING_DEFAULT`, `ACROWING`, `ROCKET_DEFAULT` (1.0 bit-for-bit); `HEX_X` / `OCT_X` / `COAX_X8` / `Y6` geometry-mixed frames; `QUADPLANE_DEFAULT`; `AIRSHIP_DEFAULT`. Frame and airship URDFs are generated by `tools/generate_multirotor_frames.py` and `tools/generate_airship.py` |
+| **Simulation** | `PyFlyt/core/simulation.py` | `AviaryConfig` (root of the tree: `drones`, `physics_hz`, `world_scale`, `render`, `wind`), `Aviary` (**owns** `.client`; satisfies `SimulationHandle`; forwards nothing else) |
+| **Wind** | `PyFlyt/core/wind/` | `base.py`: `WindFieldConfig` / `WindField` (variant family), `WindFunction`, `WindFieldClass`. `models.py`: `ConstantWindConfig`, `PowerLawWindConfig`, `GustWindConfig` |
+| **Env kernel** | `PyFlyt/gym_envs/` | `env_config.py`: `BaseEnvConfig` → `EnvConfig` (single vehicle). `env_payloads.py`: `EnvInfo`, `AircraftEnvInfo`, `ResetOptions`, `parse_reset_options`. `base_env.py`: `PyFlytBaseEnv` (owns `reset` / `step`; hooks). Imported by both env layers |
+| **Gym envs** | `PyFlyt/gym_envs/` | Family bases `QuadXBaseEnv` / `FixedwingBaseEnv` / `RocketBaseEnv` with `QuadXEnvConfig` / `FixedwingEnvConfig` / `RocketEnvConfig`; 8 task envs, each with its own `<Env>Config` and `instantiate(render_mode)`; `WaypointHandlerConfig` / `WaypointHandler`; `FlattenWaypointEnv` |
+| **PettingZoo envs** | `PyFlyt/pz_envs/` | `ma_base_env.py`: `MAEnvConfig`, `MAPyFlytBaseEnv`. `MAQuadXHoverEnv` and `MAFixedwingDogfightEnv` with their configs; per-agent domain randomization |
+| **Tooling** | repo root | `Makefile` (`install`, `format`, `test-fast`, `test`, `ruler`), `.pre-commit-config.yaml` (ruff, codespell, pyright, import-linter, drift ratchet in `precommit/`), `.ruler/` (source of `AGENTS.md` / `CLAUDE.md` and of the `fanout-gardener` skill), `tests/conftest.py` (`--fast`, `--gui`) |
+| **Docs** | `docs_source/`, repo root | Sphinx source for 2.0 (getting started, concepts, how-to, environments, reference); `MIGRATION.md`, `CHANGELOG.md`, `CONTRIBUTING.md`. `docs/` is the committed built HTML and still holds the 1.0 build |
 
-**Each configurable thing is a Config/Instance pair.** A `Config` is a pydantic model
+**Each configurable thing is a Config/Instance pair.** A config is a frozen pydantic model
 (serializable, hashable, the *only* construction input); its `.instantiate(ctx)` returns
-the live `Instance`. Polymorphic families auto-register subclasses under a `variant` string
+the live instance. Polymorphic families auto-register subclasses under a `variant` string
 derived from the class name (`MultirotorConfig` → `"multirotor"`); `AnyVariant` fields
 resolve `{"variant": ...}` dicts to the right subclass on load. Config fields hold plain
-Python (`tuple[float,...]`); the single `np.array` boxing happens once inside each
-`Instance.__init__`. Construction invariants are `model_validator(mode="after")` (can't be
-stripped by `-O`), not scattered `assert`s.
+Python (`tuple[float, ...]`); the single `np.array` boxing happens once inside each
+instance's `__init__`. Construction invariants are `model_validator(mode="after")`, not
+scattered `assert`s.
 
-The real end-to-end API:
+The real end-to-end API (every line of this block is run by the docs snippets):
 
 ```python
-from PyFlyt.core.simulation import AviaryConfig
-from PyFlyt.core.vehicles.presets import QUADX_CF2X, FIXEDWING_DEFAULT, ROCKET_DEFAULT
+import numpy as np
+
 from PyFlyt.base import Randomizer, ScaledConfig
+from PyFlyt.core import AviaryConfig
+from PyFlyt.core.vehicles import FIXEDWING_DEFAULT, QUADX_CF2X, ROCKET_DEFAULT
+from PyFlyt.gym_envs import QuadXHoverEnvConfig
 
 # heterogeneous fleet, one hashable config tree
-cfg = AviaryConfig(drones=[
+config = AviaryConfig(drones=[
     QUADX_CF2X,
-    FIXEDWING_DEFAULT.with_pose(start_pos=(15, 0, 5)),
-    ROCKET_DEFAULT.with_pose(start_pos=(-15, 0, 1)),
+    FIXEDWING_DEFAULT.with_pose(start_pos=(15.0, 0.0, 5.0)),
+    ROCKET_DEFAULT.with_pose(start_pos=(-15.0, 0.0, 1.0)),
 ])
-env = cfg.instantiate()            # -> Aviary; env.hash identifies the experiment
-env.set_mode([7, 0, 0]); env.step()
+aviary = config.instantiate()      # -> Aviary; config.hash identifies the experiment
+aviary.set_mode([7, 0, 0])
+aviary.step()
+aviary.disconnect()
 
-# domain randomization is just sampling the config
-rand = Randomizer(base=QUADX_CF2X,
-                  rules={"rotors.*.max_rpm": ScaledConfig(low=0.9, high=1.1)})
-sampled = rand.sample(np_random)   # a fresh MultirotorConfig; DR reaches the live physics
+# domain randomization is sampling the config
+randomizer = Randomizer(
+    base=QUADX_CF2X,
+    rules={"rotors.rotors.*.max_rpm": ScaledConfig(low=0.9, high=1.1)},
+)
+sampled = randomizer.sample(np.random.default_rng(0))   # a fresh MultirotorConfig
+
+# an env is built from one config; it samples a new vehicle on every reset
+env = QuadXHoverEnvConfig(randomizer=randomizer).instantiate()
+env.reset(seed=0)
+env.close()
 ```
 
 ## 3. Part A — Packaging & tooling (uv) — DONE
 
 - [x] `uv.lock` committed; dev deps in PEP-735 `[dependency-groups]`; `uv sync` / `uv run pytest`.
-- [x] `requires-python = ">=3.10"`; CI matrix 3.10–3.13 via `astral-sh/setup-uv`.
-- [x] Dropped the `numpy < 2.0.0` pin (locked numpy 2.4.6).
+- [x] `requires-python = ">=3.10"`; CI matrix on uv via `astral-sh/setup-uv`.
+- [x] Dropped the `numpy < 2.0.0` pin (locked numpy 2.2.6 on Python 3.10, 2.4.6 on newer versions).
 - [x] pybullet numpy-support build handled by `[tool.uv.extra-build-dependencies] pybullet
-      = ["numpy"]` (experimental in uv 0.8.x — revisit if the API changes). Verified
-      `pybullet.isNumpyEnabled() == 1`. Readme's "install numpy+wheel first" hack removed.
+      = ["numpy"]`. Verified `pybullet.isNumpyEnabled() == 1`. On macOS the pybullet build
+      needs `CFLAGS="-Dfdopen=fdopen"`.
 - [x] **ruff** replaces black/isort/flake8/pyupgrade/pydocstyle (google-convention docs);
       kept pyright + codespell. Version → `2.0.0.dev0`.
-- [x] CI (`linux-test.yml`, `build-publish.yml`, `pre-commit.yml`) on uv; trigger on `v2`.
-- [x] `pydantic >= 2.10, < 3` is a **core** dependency (locked 2.13.4).
+- [x] `pydantic >= 2.10, < 3` is a **core** dependency (locked 2.13.4); `pyyaml` dropped.
+- [x] `Makefile` gates: `make install / format / test-fast / test / ruler`.
+- [x] Agent instructions generated from `.ruler/` (`make ruler`); the pattern library and
+      the `fanout-gardener` skill.
+- [x] `py.typed` shipped; import-layer contract and drift ratchet in pre-commit.
 
 ## 4. Part B — The config-instance architecture — DONE
 
@@ -130,153 +170,155 @@ plain Python; instances hold numpy.
 
 ### What 2.0 killed from 1.0
 
+`MIGRATION.md` is the full, user-facing mapping. In short:
+
 | 1.0 | 2.0 |
 | --- | --- |
-| Per-vehicle ad-hoc YAML schemas | Vehicles are Python config constants (`QUADX_CF2X`, …); YAML/JSON optional via `Config.resolve(...)` — one generic loader |
+| Per-vehicle ad-hoc YAML schemas | Vehicles are Python configs built in `presets.py`; JSON via `model_dump_json()` / `Config.resolve(...)` |
 | Folder-name == URDF == YAML == `drone_model` | Explicit `urdf_path` field (URDF stays; geometry/inertia belong there) |
 | `drone_type_mappings` string dict | `__init_subclass__` auto-registration; custom UAV = `MyDroneConfig` + `MyDrone`, zero central edits |
 | Sign conventions / motor maps baked into `QuadX` Python | `RotorSpec` list + a mixer; `GeometryMixer` derives allocation from URDF geometry |
 | `assert`/`warnings.warn`/`ValueError` across ~7 files | `model_validator`s on configs (e.g. mixer rank check; orthogonality now *raises*) |
-| `Aviary(BulletClient)` inheritance leaking pybullet's API | `Aviary` **owns** `.client` |
-| `drone_options` dicts mutated by envs | Env configs nest `AviaryConfig` nest `AnyDroneConfig` |
+| `Aviary(BulletClient)` inheritance leaking pybullet's API | `Aviary` **owns** `.client` and forwards nothing |
+| `drone_options` dicts mutated by envs | Env configs hold a `drone_config` and an optional `Randomizer` |
+| `register_controller` / `ControlClass` | `ModeControllerConfig` in `DroneConfig.mode_controllers` |
+| Flat env keyword arguments, free-form `info` dicts | One typed config per env; typed info models |
 
 ### Build checklist (all done)
 
-- [x] Kernel `PyFlyt/base/` (`config`, `auto_variant`, `hashing`, `types`) — 27 tests.
-- [x] All 5 components as Spec/Config/Instance triples — each **numerically exact** vs 1.0
+- [x] Kernel `PyFlyt/base/` (`config`, `auto_variant`, `hashing`, `types`).
+- [x] Components as Spec/Config/Instance triples — each **numerically exact** vs 1.0
       over 50–60 seeded steps. `Gimbals` is a *modulator* (produces rotations consumed by
-      other components; its `physics_update` raises with a pointer to `compute_rotation`).
+      other components).
 - [x] `DroneConfig`/`DroneInstance`: base owns URDF loading, state estimation, component
-      bookkeeping, custom-controller dispatch, camera capture (all 1.0 copy-paste). Spawn
-      pose on the config (full-experiment hashing).
+      bookkeeping, mode-controller dispatch, camera capture. Spawn pose on the config
+      (full-experiment hashing).
 - [x] Generic `Multirotor` (replaces `QuadX`; `QUADX_CF2X` preset) — **bit-exact** vs 1.0
-      across all 9 flight modes, 120-step trajectories, noise active, mid-flight waypoint
-      changes. `QuadXCascadeConfig` carries the cascade as data. `GeometryMixer`
-      sign-matches the hand-written `motor_map` and rank-rejects uncontrollable layouts.
+      across all 9 flight modes. `QuadXCascadeConfig` carries the cascade as data.
       *Deliberate deviation:* z-loop PIDs reset on mode change (1.0's stale z-integrator
       across `set_mode` was a latent bug, not preserved).
-- [x] `Fixedwing` (+ free `ACROWING` preset) and `Rocket` — bit-exact vs 1.0 (fixedwing
-      modes −1/0 + setpoint change; rocket ignition/reignition, throttle sweeps, both
-      gimbal axes). Fixedwing `starting_velocity` and rocket `starting_fuel_ratio` are
-      config fields.
+- [x] `Fixedwing` (+ `ACROWING` preset) and `Rocket` — bit-exact vs 1.0. Fixedwing
+      `starting_velocity` and rocket `starting_fuel_ratio` are config fields.
 - [x] `AviaryConfig`/composed `Aviary` (`core/simulation.py`) — bit-exact vs 1.0 including
       a heterogeneous fleet + polymorphic JSON round-trip of the whole tree.
 - [x] `Randomizer` + distribution family — DR proven complete-by-construction (a sampled
       config's live drone carries the sampled physics); unmatched rule paths raise at
-      construction. 32 tests.
-- [x] Custom-UAV example (`examples/core/custom_uavs/rocket_brick_v2.py`) — proves a new
+      construction.
+- [x] Custom-UAV example (`examples/core/custom_uavs/rocket_brick_v2.py`) — a new
       vehicle needs zero central registration; bit-exact vs the 1.0 brick.
+- [x] Frozen, strict configs (`FrozenModel`) with `replace()`.
+- [x] Env layer on the pattern: `EnvConfig` hierarchy, `instantiate(render_mode)`, typed
+      info and reset options, `PyFlytBaseEnv` / `MAPyFlytBaseEnv`.
+- [x] Mode controllers as a config family; `PIDConfig`.
 
 ## 5. Testing & the golden fixtures
 
-- 11 test files (`tests/test_*.py`) + `tests/golden/`.
-- **Golden fixtures** (`tests/golden/`): the equivalence-vs-1.0 tests were re-anchored on
-  frozen reference trajectories captured from the (proven) 2.0 stack. `rollouts.py` is the
-  single source of truth for every canonical seeded rollout — **both** `capture_golden.py`
-  and the tests import the same helpers, so they can't drift. 22 `.npz` fixtures in
-  `tests/golden/data/`, byte-deterministic. To regenerate:
+- Run `make test-fast` in the inner loop and `make test` before a merge; `make format` is
+  the lint, type and layering gate.
+- As of 2026-12-10: **20 test files** (`tests/test_*.py`), **33 golden
+  fixtures** (`tests/golden/data/*.npz`), `make test` **859 passed, 1 xfailed** on macOS arm64.
+- **Two tiers.** `--fast` deselects tests marked `slow`. Both tiers run in parallel
+  (`pytest-xdist`).
+- **Headless by default.** Tests marked `gui` run only with `--gui`; without it, a GUI
+  connection to PyBullet raises. CI runs the full suite under Xvfb with `--gui`.
+- **Golden fixtures** (`tests/golden/`): frozen, seeded reference trajectories captured
+  from the (proven) 2.0 stack. `rollouts.py` is the single source of truth for every
+  canonical rollout — both `capture_golden.py` and the tests import the same helpers.
+  Comparison is bitwise on Linux x86_64 (the capture platform, and CI) and
+  `rtol = atol = 1e-9` elsewhere; `PYFLYT_GOLDEN_EXACT=1` forces bitwise anywhere.
+  Recapture only on Linux x86_64 and only for an intended change:
   `xvfb-run -a uv run python tests/golden/capture_golden.py`.
 - The 2.0==1.0 proof itself lives in git history (the equivalence tests as originally
   committed), not in the live suite.
 
 ## 6. Part C — the remaining work (paper novelty)
 
-This is what's left, and it's the actual ICRA contribution. Ordered by impact ÷ effort.
-The config architecture makes most of Tier 1 "just data."
+Ordered by impact ÷ effort.
 
-### 6.1 Tier 1 — falls out of the redesign
+### 6.1 Tier 1 — falls out of the redesign — DONE
 
-- [x] **Multirotor variant presets** — DONE (`00dc707`). `HEX_X`, `OCT_X`, `COAX_X8`, `Y6`
-      in `presets.py`, each a `MultirotorConfig` with a `GeometryMixerConfig` (allocation
-      derived from URDF geometry, not hand-written). URDFs are emitted by
-      `tools/generate_multirotor_frames.py` (geometry-as-code source of truth). All four fly
-      on the *unmodified* cf2x cascade gains. Flying them for the first time exposed and
-      fixed a real `GeometryMixer` bug: a single global max-abs normalization crushed the
-      collective-thrust column ~40× (every geometry-mixed multirotor sank, cf2x included);
-      now each command-axis column is normalized independently, and a geometry-mixed cf2x
-      lands identically to the hand-tuned sign-mixed cf2x. Headline test: a flat 3-rotor
-      tricopter is *rejected at instantiation* (rank < 4) from config geometry alone.
-      +21 tests, 377 passing.
-- [x] **Quadplane VTOL** — DONE (`52c38f1`). `QuadplaneConfig`/`Quadplane` +
-      `QUADPLANE_DEFAULT` on the bundled quadplane URDF: the honest hybrid composing 4 lift
-      rotors (hover via the multirotor cascade + geometry mixer) + 1 cruise pusher + a fixed
-      wing, one config. Hover modes 0..7; mode -1 raw `[lift×4, cruise×1, surfaces×5]` for
-      transition/cruise (left to the RL benchmark). Hovers stably and transitions to ~16 m/s
-      wing-borne flight (`examples/core/11_vtol_transition.py`). Building it exposed and fixed
-      a real `GeometryMixer` bug: it mixed about the URDF root, not the whole-body CoM, so a
-      mass-offset vehicle read pure collective as roll/pitch and fought itself. Now mixes
-      about the CoM — symmetric multirotors (cf2x, the frames) have CoM==root and are
-      byte-identical. (Chose the non-tilting quadplane over a tiltrotor: it reuses the
-      existing URDF and needs no new gimbal-fed-rotor plumbing; a tiltrotor via `Gimbals`
-      feeding `Motors.physics_update(rotation=…)` remains a clean future addition.)
-- [x] **Opt-in fidelity components** — DONE (`2c8b051`). Three opt-in rotor effects, all
-      off by default (existing fixtures byte-identical), each a citable model: ground effect
-      (Cheeseman–Bennett), rotor drag (Faessler linear), battery voltage sag. Implemented as
-      fields on `RotorsConfig` applied in `Motors.physics_update` and threaded through
-      `MultirotorConfig` so a preset enables them by config alone. +18 tests.
-- [x] **Fix the deferred 1.0 noise bug** — DONE (`b3197d9`). `np_random.normal(*x.shape)`
-      passed the element count as the *mean* (a single biased scalar draw), not per-element
-      zero-mean noise; fixed both sites (`components/motors.py`, `components/boosters.py`) to
-      `normal(size=x.shape)`. Audited the whole tree — those were the only two buggy sites
-      (`base/randomize.py` already used `normal(mean, std)` correctly). Recaptured the 16
-      affected fixtures (every preset with active noise: quadx/fixedwing `noise_ratio=0.02`,
-      rocket/rocket_brick `0.01`). 356 passed.
+- [x] **Multirotor variant presets** (`00dc707`). `HEX_X`, `OCT_X`, `COAX_X8`, `Y6`, each a
+      `MultirotorConfig` with a `GeometryMixerConfig`, flying on the unmodified cf2x
+      cascade gains. A flat 3-rotor tricopter is *rejected at instantiation* (rank < 4).
+- [x] **Quadplane VTOL** (`52c38f1`). `QuadplaneConfig`/`Quadplane` + `QUADPLANE_DEFAULT`.
+      Hover modes 0..7; mode -1 raw `[lift×4, cruise×1, surfaces×5]` for transition and
+      cruise (`examples/core/11_vtol_transition.py`).
+- [x] **Opt-in fidelity components** (`2c8b051`). Ground effect (Cheeseman–Bennett), rotor
+      drag (Faessler linear), battery voltage sag; all off by default.
+- [x] **The deferred 1.0 noise bug** (`b3197d9`). Motor and booster throttle noise is now
+      zero-mean and per element.
 
-### 6.2 Tier 2 — one new physics primitive each (all three in scope, per D1)
+### 6.2 Tier 2 — one new physics primitive each
 
-- [x] **Airship/blimp** — DONE. `Buoyancy` component (the one new primitive: a
-      constant world-vertical lift `rho*V*g` applied at the envelope, well above the
-      CoM, so the craft is passively pendulum-stable) + reused `BoringBodies` drag +
-      `Motors` vectored by `Gimbals`. `AirshipConfig`/`Airship` (`vehicles/airship.py`),
-      `AIRSHIP_DEFAULT` preset, URDF from `tools/generate_airship.py`. Near-neutral
-      buoyancy; modes -1 (raw) and 0 (`[forward, yaw, climb]`): common thrust cruises
-      (~6 m/s), differential thrust banks into a coordinated turn, tilting the thrusters
-      vectors thrust up to climb (`examples/core/12_airship.py`). +23 tests, 2 golden
-      fixtures. Two design refinements surfaced by flying it: thrusters at the CoM height
-      (no thrust-pitch coupling) and drag split fore/aft (a single central drag body sits
-      on the rotation axis and can't damp yaw/pitch — the long body must). Building it
-      also exposed a real `Motors` bug (see decision log: the gimballed-motor path never
-      ran under numba).
-- [ ] **Rotor-failure quadcopter**: fault injection via DR over `RotorSpec`; best demo of
-      the thesis.
-- [ ] **Glider/soaring** via the wind-field API (thermals) — exercises `WindFieldConfig`
-      (the family is built; no built-in models yet). *First scope-cut candidate — see §8.*
+- [x] **Airship/blimp** (`a93a7f5`). `Buoyancy` component, `AirshipConfig`/`Airship`,
+      `AIRSHIP_DEFAULT`, URDF from `tools/generate_airship.py`; modes -1 and 0
+      (`examples/core/12_airship.py`).
+- [ ] **Rotor-failure quadcopter.** Not started: no code in the tree.
+      **Design: owner decision pending.** Earlier versions of this plan recorded two
+      different designs and never chose between them:
+      1. *Static, through domain randomization*: a `Randomizer` rule over the `RotorSpec`
+         fields of one rotor (for example `"rotors.rotors.0.thrust_coef"`). This works
+         today with no new code; the handicap is fixed for a whole episode.
+      2. *Runtime fault injection driven by config*: a fault schedule as data, so that a
+         rotor fails in mid-flight. This needs a new config and a hook in `Motors` or
+         `Multirotor`.
+- [ ] **Glider/soaring** via the wind-field API. Not started. The wind family now has
+      built-in models (constant, power-law shear, gust) but no thermal model, and there is
+      no glider vehicle or preset. *First scope-cut candidate — see [§8](#8-scope-cut-order).*
 
 Out of scope for 2.0: helicopters (cyclic/collective flapping is its own project),
 underwater, flapping wing.
 
 ### 6.3 Environments & experiments
 
-- [ ] Generalize hover/waypoint task definitions across morphologies (env already takes any
-      4-actuator `MultirotorConfig`; DR hook already wired).
-- [ ] New tasks: VTOL transition; tasks for the Tier-2 vehicles.
-- [ ] **Flagship experiment**: one benchmark suite, N morphologies, shared tasks + DR,
-      PPO/SAC baselines. **Start baseline training early — GPU-hours are the schedule
-      risk.**
+- [ ] **Task generalisation across morphologies.** Partly in place: every env config has a
+      `drone_config` field typed to its vehicle family and a `randomizer` field, and the
+      QuadX envs accept any multirotor that takes a 4-value command. Not done: the hover
+      and waypoint tasks are still one env class per vehicle family, and no env flies the
+      quadplane or the airship.
+- [ ] New tasks: VTOL transition; tasks for the Tier-2 vehicles. Not started.
+- [ ] **Benchmark and baselines**: one benchmark suite, N morphologies, shared tasks + DR,
+      PPO/SAC baselines. Not started: the repository holds no training code, no baseline
+      results and no benchmark definition. (`tools/benchmark.py` measures simulation
+      speed; it is not this benchmark.)
 - [ ] Stretch: a morphology-conditioned policy trained across sampled vehicles (the config
-      *is* the morphology encoding).
-- [ ] Fidelity validation of the Tier-1 physics against their published models.
+      *is* the morphology encoding). Not started.
+- [ ] **Physics validation** of the Tier-1 fidelity models and the new vehicles against
+      their published models or data. Not started: the tests check the implemented
+      formulas and regressions, not agreement with external data.
 
 ### 6.4 Cleanup
 
-- [ ] **Docs** (`docs_source/`) still describe the 1.0 API/classes — the last 1.0-era
-      artifact in the repo. Regenerate (manual Sphinx build per the repo workflow). Not a
-      blocker for the above.
+- [x] **Docs** (`docs_source/`) rewritten for the 2.0 API: getting started, concepts,
+      how-to guides, one page per environment, autodoc reference. Every snippet is run
+      headless. `MIGRATION.md`, `CHANGELOG.md`, `readme.md` and `CONTRIBUTING.md` are
+      updated with it.
+- [ ] **Published docs.** `docs/` (the HTML that GitHub Pages serves) is still the 1.0
+      build. Rebuild it with `docs_source/build_docs.sh` at the 2.0 release.
+- [ ] **Commit the working tree** ([§0](#0-current-state--resume-here)).
+- [ ] **Release.** Merge `v2` into `master` and tag `2.0.0` (decision D3). Date: owner
+      decision pending.
 
-## 7. Timeline (weeks from 2026-07-19)
+## 7. Timeline
+
+The original schedule ran eight and a half weeks from 2026-07-19 to the ICRA 2027
+deadline of 2026-09-15. It is kept here as a record.
 
 | Weeks | Dates | Planned work | Actual |
 | --- | --- | --- | --- |
-| 1 | Jul 19–26 | Part A + kernel | **Done far ahead** — Parts A+B, all vehicles, composed Aviary, all envs, DR, custom UAV, AND the full 1.0 retirement all landed by ~Jul 28 |
-| 2–3 | Jul 26–Aug 9 | Componentize; port vehicles; kill YAML | ↑ done |
-| 3–4 | Aug 2–16 | Tier-1 physics; VTOL; Tier-2 | **← current focus (Part C, §6)** |
-| 4–5 | Aug 9–23 | Env rework, DR, tasks; docs | env rework done; tasks/docs remain |
-| 5–7 | Aug 16–Sep 6 | Baseline training + benchmarks | not started — the real long pole |
-| 7–8.5 | Aug 30–Sep 15 | Paper writing, figures, ablations | — |
+| 1 | Jul 19–26 | Part A + kernel | Done far ahead: Parts A+B, all vehicles, composed Aviary, all envs, DR, custom UAV, and the 1.0 retirement landed by ~Jul 28 |
+| 2–3 | Jul 26–Aug 9 | Componentize; port vehicles; kill YAML | Done |
+| 3–4 | Aug 2–16 | Tier-1 physics; VTOL; Tier-2 | Tier 1 and the airship done by Aug 16; rotor failure and glider not started |
+| 4–5 | Aug 9–23 | Env rework, DR, tasks; docs | Env rework, DR and docs done (in the 2026-12-10 working tree); new tasks not started |
+| 5–7 | Aug 16–Sep 6 | Baseline training + benchmarks | Not started |
+| 7–8.5 | Aug 30–Sep 15 | Paper writing, figures, ablations | Not started; no paper material is in this repository |
 
-The structural migration compressed ~4 planned weeks into ~9 days. The schedule risk is now
-entirely in **experiments** (GPU-hours), not architecture. Buffer exists; spend it on
-training, not more refactoring.
+The structural migration was fast; the work that did not happen is the experimental half
+(tasks, baselines, validation). The 2026-09-15 deadline passed with that half open.
+
+**New schedule: owner decision pending.** It depends on the venue
+([§9](#9-decision-log)). The risk named in the original plan still holds: the long pole
+is baseline training (GPU-hours), not architecture.
 
 ## 8. Scope-cut order
 
@@ -289,15 +331,29 @@ thesis):
 4. Reduce baseline algorithm count (keep one of PPO/SAC everywhere)
 5. Slip venue: RA-L / IROS 2027
 
+Status on 2026-12-10: the airship is built, so cut 3 can now only remove the rotor-failure
+quadcopter. Cut 5 has happened in effect, since the ICRA deadline passed; which venue
+replaces it is an open decision.
+
 ## 9. Decision log
 
 ### Open
 
-*(none)*
+- **Venue and deadline.** ICRA 2027 (2026-09-15) has passed. Recorded fallbacks: RA-L
+  (rolling), IROS 2027 (~March). *Owner decision pending.*
+- **Rotor-failure design.** Static randomization over `RotorSpec`, or runtime fault
+  injection from a config-described schedule ([§6.2](#62-tier-2--one-new-physics-primitive-each)).
+  *Owner decision pending.*
+- **Glider in or out.** It is the designated first scope cut and is not started.
+  *Owner decision pending.*
+- **Scope of the benchmark**: which morphologies, which tasks, which baselines
+  ([§6.3](#63-environments--experiments)). *Owner decision pending.*
+- **2.0 release date** and the rebuild of the published docs. *Owner decision pending.*
 
 ### Resolved
 
-- **2026-07-19 — Paper target: ICRA 2027** (deadline 2026-09-15). (Jet)
+- **2026-07-19 — Paper target: ICRA 2027** (deadline 2026-09-15). (Jet) — the deadline has
+  passed; see Open.
 - **2026-07-19 — uv for install & deps.** (Jet)
 - **2026-07-19 — Pydantic is a core dependency**; config pattern follows eluve-py2's
   `ClassConfig`/`ClassInstance`/auto-variant design with the two deviations in §4. (Jet)
@@ -317,27 +373,31 @@ thesis):
   rotation=…)`, already supported) is a clean future add. (Claude, chief-architect call)
 - **2026-08-16 — `Motors` gimballed-thrust path was dead code, fixed while building the
   airship.** `Motors.physics_update(rotation=…)` resolved the vectored thrust axis with a
-  batched `(n,3,3)@(n,3,1)` matmul *inside* the numba-jitted kernel, which numba can't
-  compile — but no vehicle had ever passed a rotation to `Motors` (the rocket vectors its
-  *boosters*, not motors), so it never ran. The airship is the first gimballed-motor
-  vehicle. Fix: resolve the axis in numpy before the jitted call (exactly how `Boosters`
-  already did it); byte-identical for the no-rotation path, so all 31 existing golden
-  fixtures are unchanged. Same lesson as the mixer, now a pattern: **a code path with no
-  closed-loop flight test can harbour silent bugs — each new vehicle is the first real
-  test of the machinery it exercises.**
-- **`GeometryMixer` fixed twice, both surfaced by *flying* it for the first time** (it had
-  only ever been rank/sign-tested): (1) global max-abs normalization crushed the collective
-  column ~40× → now **per-column** normalization; (2) allocation was about the URDF root →
-  now about the **whole-body CoM**. Both are byte-identical for symmetric multirotors
-  (cf2x, frames). Lesson: a component with no closed-loop flight test can harbour silent
-  correctness bugs; the frame/VTOL work doubled as the mixer's first real flight test.
+  batched matmul *inside* the numba-jitted kernel, which numba can't compile — but no
+  vehicle had ever passed a rotation to `Motors`. Fix: resolve the axis in numpy before
+  the jitted call (as `Boosters` already did); byte-identical for the no-rotation path.
+- **`GeometryMixer` fixed twice, both surfaced by *flying* it for the first time**:
+  (1) global max-abs normalization crushed the collective column ~40× → now **per-column**
+  normalization; (2) allocation was about the URDF root → now about the **whole-body
+  CoM**. Both are byte-identical for symmetric multirotors (cf2x, frames). Lesson: a
+  component with no closed-loop flight test can harbour silent correctness bugs; each new
+  vehicle is the first real test of the machinery it exercises.
+- **Architect's rulings R1–R14 on code shape** are recorded in the pattern library
+  (`.ruler/skills/fanout-gardener/reference/patterns.md`), not here: frozen strict
+  configs, one-line `instantiate`, presets as builders, typed env configs and info
+  models, no `Any` / `**kwargs` / `dict[str, Any]` payloads. That file is the contract;
+  its **Open** list names the shapes still to migrate.
 
 ### Working practices (learned this migration)
 
 - Design the durable architecture in-context; delegate mechanical porting/testing/deletion
-  to Opus subagents against tight specs, verifying output before committing.
+  to subagents against tight specs, verifying output before committing.
 - Concurrent **file-mutating** subagents must be isolated — disjoint file sets still collide
   at the git layer (one agent's `git stash` captured another's WIP). Use worktree isolation
   or forbid git state-changing ops in their prompts.
 - Every port was gated on **bit-exact equivalence vs the live 1.0 oracle** before that
   oracle was deleted. That discipline is why the retirement was safe.
+- A new pattern is copied by the next agent that reads nearby code. Count new code shapes
+  against the pattern library while they are still few (`/fanout-gardener`).
+- Documentation snippets are run, not written from memory: the 2.0 docs rewrite found
+  stale examples in docstrings that no test executed.

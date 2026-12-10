@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 372" width="780" height="372">
+  <defs><marker id="simulation_loop-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="pf-head" d="M0 0L10 5L0 10z"/></marker><marker id="simulation_loop-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="pf-head-accent" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text x="16" y="22" text-anchor="start" class="pf-title">One agent step with the default rates</text>
+  <text x="16" y="56" text-anchor="start" class="pf-title">agent step</text>
+  <text x="16" y="72" text-anchor="start" class="pf-sub pf-code">agent_hz = 30</text>
+  <rect class="pf-box-accent" x="152" y="40" width="610" height="38" rx="5"/>
+  <text x="457" y="64" text-anchor="middle">env.step(action): 1 action, 1 observation, 1 reward</text>
+  <text x="16" y="112" text-anchor="start" class="pf-title">control step</text>
+  <text x="16" y="128" text-anchor="start" class="pf-sub pf-code">control_hz = 120</text>
+  <rect class="pf-box" x="152" y="96" width="149.5" height="38" rx="5"/>
+  <rect class="pf-box-accent pf-pulse pf-pulse-1" x="152" y="96" width="149.5" height="38" rx="5"/>
+  <text x="226.75" y="120" text-anchor="middle" class="pf-code">aviary.step()</text>
+  <rect class="pf-box" x="305.5" y="96" width="149.5" height="38" rx="5"/>
+  <rect class="pf-box-accent pf-pulse pf-pulse-2" x="305.5" y="96" width="149.5" height="38" rx="5"/>
+  <text x="380.25" y="120" text-anchor="middle" class="pf-code">aviary.step()</text>
+  <rect class="pf-box" x="459" y="96" width="149.5" height="38" rx="5"/>
+  <rect class="pf-box-accent pf-pulse pf-pulse-3" x="459" y="96" width="149.5" height="38" rx="5"/>
+  <text x="533.75" y="120" text-anchor="middle" class="pf-code">aviary.step()</text>
+  <rect class="pf-box" x="612.5" y="96" width="149.5" height="38" rx="5"/>
+  <rect class="pf-box-accent pf-pulse pf-pulse-4" x="612.5" y="96" width="149.5" height="38" rx="5"/>
+  <text x="687.25" y="120" text-anchor="middle" class="pf-code">aviary.step()</text>
+  <text x="16" y="168" text-anchor="start" class="pf-title">physics step</text>
+  <text x="16" y="184" text-anchor="start" class="pf-sub pf-code">physics_hz = 240</text>
+  <rect class="pf-box" x="152" y="152" width="72.75" height="38" rx="5"/>
+  <rect class="pf-box-accent pf-pulse pf-pulse-1" x="152" y="152" width="72.75" height="38" rx="5"/>
+  <text x="188.375" y="176" text-anchor="middle" class="pf-sub pf-code">1</text>
+  <rect class="pf-box" x="228.75" y="152" width="72.75" height="38" rx="5"/>
+  <rect class="pf-box-accent pf-pulse pf-pulse-1" x="228.75" y="152" width="72.75" height="38" rx="5"/>
+  <text x="265.125" y="176" text-anchor="middle" class="pf-sub pf-code">2</text>
+  <rect class="pf-box" x="305.5" y="152" width="72.75" height="38" rx="5"/>
+  <rect class="pf-box-accent pf-pulse pf-pulse-2" x="305.5" y="152" width="72.75" height="38" rx="5"/>
+  <text x="341.875" y="176" text-anchor="middle" class="pf-sub pf-code">3</text>
+  <rect class="pf-box" x="382.25" y="152" width="72.75" height="38" rx="5"/>
+  <rect class="pf-box-accent pf-pulse pf-pulse-2" x="382.25" y="152" width="72.75" height="38" rx="5"/>
+  <text x="418.625" y="176" text-anchor="middle" class="pf-sub pf-code">4</text>
+  <rect class="pf-box" x="459" y="152" width="72.75" height="38" rx="5"/>
+  <rect class="pf-box-accent pf-pulse pf-pulse-3" x="459" y="152" width="72.75" height="38" rx="5"/>
+  <text x="495.375" y="176" text-anchor="middle" class="pf-sub pf-code">5</text>
+  <rect class="pf-box" x="535.75" y="152" width="72.75" height="38" rx="5"/>
+  <rect class="pf-box-accent pf-pulse pf-pulse-3" x="535.75" y="152" width="72.75" height="38" rx="5"/>
+  <text x="572.125" y="176" text-anchor="middle" class="pf-sub pf-code">6</text>
+  <rect class="pf-box" x="612.5" y="152" width="72.75" height="38" rx="5"/>
+  <rect class="pf-box-accent pf-pulse pf-pulse-4" x="612.5" y="152" width="72.75" height="38" rx="5"/>
+  <text x="648.875" y="176" text-anchor="middle" class="pf-sub pf-code">7</text>
+  <rect class="pf-box" x="689.25" y="152" width="72.75" height="38" rx="5"/>
+  <rect class="pf-box-accent pf-pulse pf-pulse-4" x="689.25" y="152" width="72.75" height="38" rx="5"/>
+  <text x="725.625" y="176" text-anchor="middle" class="pf-sub pf-code">8</text>
+  <text x="152" y="212" text-anchor="start" class="pf-sub">1 agent step = 4 control steps = 8 physics steps. Each rate must divide the rate below it.</text>
+  <rect class="pf-group" x="16" y="232" width="748" height="128" rx="8"/>
+  <text x="26" y="248" text-anchor="start" class="pf-sub">Inside one physics step, for each armed vehicle</text>
+  <rect class="pf-box-accent" x="30" y="262" width="128" height="84" rx="6"/>
+  <text x="94" y="288" text-anchor="middle" class="pf-title pf-code">update_control</text>
+  <text x="94" y="310" text-anchor="middle" class="pf-sub">flight controller,</text>
+  <text x="94" y="326" text-anchor="middle" class="pf-sub">at control_hz only</text>
+  <path class="pf-arrow-accent" d="M161 304 L176 304" marker-end="url(#simulation_loop-a)"/>
+  <rect class="pf-box" x="180" y="262" width="128" height="84" rx="6"/>
+  <text x="244" y="288" text-anchor="middle" class="pf-title pf-code">update_physics</text>
+  <text x="244" y="310" text-anchor="middle" class="pf-sub">forces of each</text>
+  <text x="244" y="326" text-anchor="middle" class="pf-sub">component</text>
+  <path class="pf-arrow-accent" d="M311 304 L326 304" marker-end="url(#simulation_loop-a)"/>
+  <rect class="pf-box" x="330" y="262" width="128" height="84" rx="6"/>
+  <text x="394" y="288" text-anchor="middle" class="pf-title pf-code">stepSimulation</text>
+  <text x="394" y="310" text-anchor="middle" class="pf-sub">PyBullet integrates</text>
+  <text x="394" y="326" text-anchor="middle" class="pf-sub">1 / physics_hz</text>
+  <path class="pf-arrow-accent" d="M461 304 L476 304" marker-end="url(#simulation_loop-a)"/>
+  <rect class="pf-box" x="480" y="262" width="128" height="84" rx="6"/>
+  <text x="544" y="288" text-anchor="middle" class="pf-title pf-code">update_state</text>
+  <text x="544" y="310" text-anchor="middle" class="pf-sub">state and</text>
+  <text x="544" y="326" text-anchor="middle" class="pf-sub">auxiliary state</text>
+  <path class="pf-arrow-accent" d="M611 304 L626 304" marker-end="url(#simulation_loop-a)"/>
+  <rect class="pf-box" x="630" y="262" width="128" height="84" rx="6"/>
+  <text x="694" y="288" text-anchor="middle" class="pf-title pf-code">update_last</text>
+  <text x="694" y="310" text-anchor="middle" class="pf-sub">camera image,</text>
+  <text x="694" y="326" text-anchor="middle" class="pf-sub">at its fps</text>
+</svg>

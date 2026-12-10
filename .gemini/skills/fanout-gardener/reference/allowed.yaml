@@ -1,0 +1,54 @@
+# Accepted exceptions for /fanout-gardener. measure_drift.py reads this file and
+# prints matching sites as ALLOWED instead of HACK/RARE.
+#
+# Add an entry only after the owner agrees. One entry per (fingerprint, path).
+#   fingerprint: exact fingerprint string from the census
+#   path:        fnmatch glob, repo-relative (`*` also matches `/`)
+#   reason:      why this site may differ from the north star
+#   date:        YYYY-MM-DD the exception was granted
+#
+# The file is read by a small stdlib parser, not a YAML library: keep it a flat
+# list of `- key: value` maps, one key per line, with no inline comments.
+#
+# Seeded 2026-12-10 with the exception ruling R2 names; extended the same day
+# with rulings R15 to R17 (`patterns.md`) and the live info model. The owner
+# confirmed every entry on 2026-12-10.
+# The other established exceptions (the kernel's generic `getattr` /
+# `import_module` / `model_copy(update=)`, the wind callable) are listed in
+# `north_star.md` and are not allowed here until the owner agrees.
+#
+# The pre-commit ratchet keeps its own baseline for `PyFlyt/`, with a reason per
+# entry: `precommit/drift_allowlist.json`. An exception for library code that
+# the ratchet also counts needs an entry in both files.
+- fingerprint: "shape:instantiate-not-constructor"
+  path: "tests/*"
+  reason: "ruling R2 (owner-confirmed, 2026-12-10): a test stub may return None or self from instantiate to satisfy the abstract method"
+  date: 2026-12-10
+- fingerprint: "shape:instantiate-not-constructor"
+  path: "PyFlyt/base/randomize.py"
+  reason: "ruling R15 (owner-confirmed, 2026-12-10): a stateless value-object config (a distribution) is its own live form and may return self from instantiate"
+  date: 2026-12-10
+- fingerprint: "rng:unseeded-default-rng"
+  path: "PyFlyt/core/simulation.py"
+  reason: "ruling R16 (owner-confirmed, 2026-12-10): an unseeded default_rng() is allowed only as the fallback of a root entry point, here Aviary.__init__ when the caller passes no generator"
+  date: 2026-12-10
+- fingerprint: "sig:var-args"
+  path: "PyFlyt/base/config.py"
+  reason: "ruling R17 (owner-confirmed, 2026-12-10): ClassConfig.instantiate(*args: Any, **kwargs: Any) -> Any is the one sanctioned variadic signature; every family root narrows it"
+  date: 2026-12-10
+- fingerprint: "sig:var-kwargs"
+  path: "PyFlyt/base/config.py"
+  reason: "ruling R17 (owner-confirmed, 2026-12-10): ClassConfig.instantiate, the one sanctioned variadic signature; the same file holds ClassConfig.__new__(**data: object), which mirrors the pydantic constructor to dispatch a family root on variant"
+  date: 2026-12-10
+- fingerprint: "type:any-annotation"
+  path: "PyFlyt/base/config.py"
+  reason: "ruling R17 (owner-confirmed, 2026-12-10): the Any of ClassConfig.instantiate(*args: Any, **kwargs: Any) -> Any"
+  date: 2026-12-10
+- fingerprint: "shape:basemodel-not-frozen"
+  path: "PyFlyt/gym_envs/env_payloads.py"
+  reason: "EnvInfo is live per-episode state, not config data: the env sets its fields as events occur (extra=forbid, validate_assignment); it is dumped to a dict only at the env API boundary"
+  date: 2026-12-10
+- fingerprint: "env:unknown-reset-option-ignored"
+  path: "PyFlyt/pz_envs/ma_base_env.py"
+  reason: "owner-confirmed, 2026-12-10: at the PettingZoo boundary an unknown reset-option key is ignored (parse_known_reset_options), since PettingZoo's own parallel_api_test resets with an undeclared option; the Gymnasium envs stay strict. No census fingerprint matches this shape yet; the entry records the ruling"
+  date: 2026-12-10

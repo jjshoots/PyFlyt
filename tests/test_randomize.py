@@ -6,7 +6,8 @@ every distribution, serialization round-trips, ``instantiate`` identity), the
 and the :class:`Randomizer` itself: construction-time path validation,
 determinism, base immutability, type preservation, nested-tree randomization
 over an :class:`AviaryConfig`, content hashing, and an end-to-end check that a
-sampled config actually reaches the live physics.
+sampled config actually reaches the live physics. The example in the module
+docstring is run as a doctest.
 """
 
 from __future__ import annotations
@@ -168,13 +169,13 @@ def test_different_seed_yields_different_sampled_config():
 
 def test_sampling_does_not_mutate_the_base_config():
     """Sampling walks a fresh model_dump and never mutates the base config."""
-    before = QUADX_CF2X.rotors[0].thrust_coef
+    before = QUADX_CF2X.rotors.rotors[0].thrust_coef
     rand = Randomizer(
         base=QUADX_CF2X,
-        rules={"rotors.*.thrust_coef": ScaledConfig(low=0.5, high=1.5)},
+        rules={"rotors.rotors.*.thrust_coef": ScaledConfig(low=0.5, high=1.5)},
     )
     rand.sample(default_rng(0))
-    assert QUADX_CF2X.rotors[0].thrust_coef == before
+    assert QUADX_CF2X.rotors.rotors[0].thrust_coef == before
 
 
 # ---------------------------------------------------------------------------
@@ -197,13 +198,13 @@ def test_sample_returns_the_base_config_type():
 
 
 def test_wildcard_hits_all_rotors_with_independent_draws():
-    """A rotors.*.thrust_coef rule hits all four rotors with distinct draws."""
+    """A rotors.rotors.*.thrust_coef rule hits all four rotors with distinct draws."""
     rand = Randomizer(
         base=QUADX_CF2X,
-        rules={"rotors.*.thrust_coef": UniformConfig(low=1e-9, high=2e-9)},
+        rules={"rotors.rotors.*.thrust_coef": UniformConfig(low=1e-9, high=2e-9)},
     )
     sampled = rand.sample(default_rng(0))
-    coefs = [rotor.thrust_coef for rotor in sampled.rotors]
+    coefs = [rotor.thrust_coef for rotor in sampled.rotors.rotors]
     assert len(coefs) == 4
     assert len(set(coefs)) == 4
 
@@ -212,14 +213,14 @@ def test_explicit_index_hits_exactly_one_rotor():
     """An explicit index rule changes only the targeted rotor."""
     rand = Randomizer(
         base=QUADX_CF2X,
-        rules={"rotors.0.max_rpm": ScaledConfig(low=2.0, high=2.0)},
+        rules={"rotors.rotors.0.max_rpm": ScaledConfig(low=2.0, high=2.0)},
     )
     sampled = rand.sample(default_rng(0))
-    assert sampled.rotors[0].max_rpm == pytest.approx(
-        2.0 * QUADX_CF2X.rotors[0].max_rpm
+    assert sampled.rotors.rotors[0].max_rpm == pytest.approx(
+        2.0 * QUADX_CF2X.rotors.rotors[0].max_rpm
     )
     for i in (1, 2, 3):
-        assert sampled.rotors[i].max_rpm == QUADX_CF2X.rotors[i].max_rpm
+        assert sampled.rotors.rotors[i].max_rpm == QUADX_CF2X.rotors.rotors[i].max_rpm
 
 
 def test_scalar_top_level_path_hits_one_field():
@@ -232,19 +233,19 @@ def test_negative_index_targets_the_last_element():
     """A negative index resolves against the tail of the list."""
     rand = Randomizer(
         base=QUADX_CF2X,
-        rules={"rotors.-1.max_rpm": ScaledConfig(low=2.0, high=2.0)},
+        rules={"rotors.rotors.-1.max_rpm": ScaledConfig(low=2.0, high=2.0)},
     )
     sampled = rand.sample(default_rng(0))
-    assert sampled.rotors[-1].max_rpm == pytest.approx(
-        2.0 * QUADX_CF2X.rotors[-1].max_rpm
+    assert sampled.rotors.rotors[-1].max_rpm == pytest.approx(
+        2.0 * QUADX_CF2X.rotors.rotors[-1].max_rpm
     )
-    assert sampled.rotors[0].max_rpm == QUADX_CF2X.rotors[0].max_rpm
+    assert sampled.rotors.rotors[0].max_rpm == QUADX_CF2X.rotors.rotors[0].max_rpm
 
 
 def test_out_of_range_index_matches_nothing():
     """An out-of-range index selects no leaf."""
     data = QUADX_CF2X.model_dump()
-    assert _matched_leaves(data, ["rotors", "9", "max_rpm"]) == []
+    assert _matched_leaves(data, ["rotors", "rotors", "9", "max_rpm"]) == []
 
 
 # ---------------------------------------------------------------------------
@@ -295,9 +296,9 @@ def test_matched_leaves_resolves_dict_list_mix():
 @pytest.mark.parametrize(
     "path",
     [
-        "rotors.*.nope",  # typo'd leaf
+        "rotors.rotors.*.nope",  # typo'd leaf
         "rotational_drag_coef.*",  # wildcard on a scalar
-        "rotors.9.max_rpm",  # index out of range
+        "rotors.rotors.9.max_rpm",  # index out of range
         "not_a_key",  # nonexistent top-level key
     ],
 )
@@ -316,7 +317,7 @@ def test_scaled_on_tuple_field_raises_type_error_at_sample():
     """A relative distribution on a tuple leaf raises a helpful TypeError."""
     rand = Randomizer(
         base=QUADX_CF2X,
-        rules={"rotors.*.thrust_unit": ScaledConfig(low=0.9, high=1.1)},
+        rules={"rotors.rotors.*.thrust_unit": ScaledConfig(low=0.9, high=1.1)},
     )
     with pytest.raises(TypeError, match="randomizes scalar fields"):
         rand.sample(default_rng(0))
@@ -326,7 +327,7 @@ def test_shifted_on_tuple_field_raises_type_error_at_sample():
     """ShiftedConfig on a tuple leaf raises the same scalar-guard TypeError."""
     rand = Randomizer(
         base=QUADX_CF2X,
-        rules={"rotors.0.thrust_unit": ShiftedConfig(low=-0.1, high=0.1)},
+        rules={"rotors.rotors.0.thrust_unit": ShiftedConfig(low=-0.1, high=0.1)},
     )
     with pytest.raises(TypeError, match="randomizes scalar fields"):
         rand.sample(default_rng(0))
@@ -346,15 +347,17 @@ def test_nested_tree_randomization_over_aviary():
     base = AviaryConfig(drones=[QUADX_CF2X, QUADX_CF2X.with_pose((5.0, 0.0, 1.0))])
     rand = Randomizer(
         base=base,
-        rules={"drones.*.rotors.*.max_rpm": UniformConfig(low=1000.0, high=2000.0)},
+        rules={
+            "drones.*.rotors.rotors.*.max_rpm": UniformConfig(low=1000.0, high=2000.0)
+        },
     )
     sampled = rand.sample(default_rng(1))
 
     drone0, drone1 = sampled.drones
     assert isinstance(drone0, MultirotorConfig)
     assert isinstance(drone1, MultirotorConfig)
-    vals0 = [rotor.max_rpm for rotor in drone0.rotors]
-    vals1 = [rotor.max_rpm for rotor in drone1.rotors]
+    vals0 = [rotor.max_rpm for rotor in drone0.rotors.rotors]
+    vals1 = [rotor.max_rpm for rotor in drone1.rotors.rotors]
     # every rotor across both drones got an independent draw
     assert len(set(vals0)) == 4
     assert len(set(vals1)) == 4
@@ -413,7 +416,7 @@ def test_sampled_config_reaches_the_live_motors():
     """A sampled thrust_coef propagates all the way into the live motor array."""
     sampled = Randomizer(
         base=QUADX_CF2X,
-        rules={"rotors.*.thrust_coef": UniformConfig(low=1e-9, high=2e-9)},
+        rules={"rotors.rotors.*.thrust_coef": UniformConfig(low=1e-9, high=2e-9)},
     ).sample(default_rng(3))
 
     aviary = AviaryConfig(drones=[sampled]).instantiate(np_random=default_rng(0))
@@ -422,7 +425,37 @@ def test_sampled_config_reaches_the_live_motors():
         assert isinstance(drone, Multirotor)
         # thrust_coef is stored with a trailing [..., None] axis, so flatten it
         live = drone.motors.thrust_coef.flatten()
-        expected = [rotor.thrust_coef for rotor in sampled.rotors]
+        expected = [rotor.thrust_coef for rotor in sampled.rotors.rotors]
         assert np.allclose(live, expected)
     finally:
         aviary.disconnect()
+
+
+# ---------------------------------------------------------------------------
+# 13. the documented example
+# ---------------------------------------------------------------------------
+
+
+def test_module_docstring_example_runs():
+    """The example in the `PyFlyt.base.randomize` module docstring runs as written."""
+    import doctest
+
+    from PyFlyt.base import randomize
+
+    results = doctest.testmod(randomize)
+    assert results.attempted > 0
+    assert results.failed == 0
+
+
+def test_error_message_names_a_path_that_exists():
+    """The path the scalar-leaf error recommends is itself a valid rule path."""
+    with pytest.raises(TypeError) as excinfo:
+        Randomizer(
+            base=QUADX_CF2X,
+            rules={"rotors.rotors.*.thrust_unit": ScaledConfig(low=0.9, high=1.1)},
+        ).sample(default_rng(0))
+    assert "`rotors.rotors.*.thrust_coef`" in str(excinfo.value)
+    Randomizer(
+        base=QUADX_CF2X,
+        rules={"rotors.rotors.*.thrust_coef": ScaledConfig(low=0.9, high=1.1)},
+    ).sample(default_rng(0))

@@ -10,26 +10,24 @@ The gimbal is a *modulator*: it applies no forces of its own. Each physics
 step the drone asks it for a rotation matrix via ``compute_rotation`` and feeds
 that into ``Boosters.physics_update`` so the thrust axis is vectored.
 
-:data:`ROCKET_DEFAULT` bakes ``models/vehicles/rocket/rocket.yaml`` verbatim,
-reproducing 1.0's ``drone_type="rocket"``.
+:data:`~PyFlyt.core.vehicles.presets.ROCKET_DEFAULT` reproduces 1.0's
+``drone_type="rocket"``.
 """
 
 from __future__ import annotations
 
-import numpy as np
+from collections.abc import Sequence
 
-from PyFlyt.base import NonNegativeFloat
-from PyFlyt.core.components.boosters import Boosters, BoostersConfig, BoosterSpec
-from PyFlyt.core.components.boring_bodies import (
-    BoringBodies,
-    BoringBodiesConfig,
-    BoringBodySpec,
-)
-from PyFlyt.core.components.gimbals import Gimbals, GimbalsConfig, GimbalSpec
+import numpy as np
+from pydantic import model_validator
+
+from PyFlyt.base.types import FloatArray, FrozenSequence, NonNegativeFloat
+from PyFlyt.core.components.boosters import Boosters, BoostersConfig
+from PyFlyt.core.components.boring_bodies import BoringBodies, BoringBodiesConfig
+from PyFlyt.core.components.gimbals import Gimbals, GimbalsConfig
 from PyFlyt.core.components.lifting_surfaces import (
     LiftingSurfaces,
     LiftingSurfacesConfig,
-    LiftingSurfaceSpec,
 )
 from PyFlyt.core.vehicles.base import AviaryContext, DroneConfig, DroneInstance
 
@@ -43,9 +41,9 @@ class RocketConfig(DroneConfig):
 
     Attributes:
         bodies (BoringBodiesConfig): the fuselage drag body.
-        finlets (list[LiftingSurfaceSpec]): the four controllable finlets, in
+        finlets (LiftingSurfacesConfig): the four controllable finlets, in
             the order the finlet mixing matrix's rows address them.
-        finlet_map (tuple[tuple[float, float, float], ...]): 1.0's ``finlet_map``
+        finlet_map (FrozenSequence[tuple[float, float, float]]): 1.0's ``finlet_map``
             — one ``(force_x, force_y, yaw)`` mixing row per finlet, mapping the
             three finlet setpoint channels to per-finlet actuation.
         boosters (BoostersConfig): the throttleable, reignitable booster.
@@ -55,11 +53,54 @@ class RocketConfig(DroneConfig):
     """
 
     bodies: BoringBodiesConfig
-    finlets: list[LiftingSurfaceSpec]
-    finlet_map: tuple[tuple[float, float, float], ...]
+    finlets: LiftingSurfacesConfig
+    finlet_map: FrozenSequence[tuple[float, float, float]]
     boosters: BoostersConfig
     gimbal: GimbalsConfig
     starting_fuel_ratio: NonNegativeFloat = 0.05
+
+    @model_validator(mode="after")
+    def _check_actuator_counts(self) -> RocketConfig:
+        """Requires the fixed actuator layout the 8-element command assumes.
+
+        The command vector is ``[finlet0..3, ignition, throttle, gimbal1,
+        gimbal2]``: four finlets (one ``finlet_map`` row each), one booster and
+        one gimbal.
+
+        Returns:
+            RocketConfig: the validated config.
+
+        Raises:
+            ValueError: if there are not exactly four finlets, the
+                ``finlet_map`` does not have one row per finlet, or there is not
+                exactly one booster and one gimbal.
+        """
+        n_finlets = len(self.finlets.surfaces)
+        if n_finlets != 4:
+            raise ValueError(f"`finlets` must hold exactly 4 finlets, got {n_finlets}.")
+        if len(self.finlet_map) != n_finlets:
+            raise ValueError(
+                f"`finlet_map` must have one row per finlet ({n_finlets}), got "
+                f"{len(self.finlet_map)}."
+            )
+        if len(self.boosters.boosters) != 1:
+            raise ValueError(
+                "`boosters` must hold exactly 1 booster, got "
+                f"{len(self.boosters.boosters)}."
+            )
+        if len(self.gimbal.gimbals) != 1:
+            raise ValueError(
+                f"`gimbal` must hold exactly 1 gimbal, got {len(self.gimbal.gimbals)}."
+            )
+        return self
+
+    def builtin_modes(self) -> Sequence[int]:
+        """The flight modes this vehicle implements itself.
+
+        Returns:
+            Sequence[int]: mode 0 only.
+        """
+        return (0,)
 
     def instantiate(self, ctx: AviaryContext) -> Rocket:
         """Instantiates the live rocket.
@@ -103,9 +144,7 @@ class Rocket(DroneInstance):
         self.config: RocketConfig = config
 
         self.bodies: BoringBodies = config.bodies.instantiate(self.drone_ctx)
-        self.finlets: LiftingSurfaces = LiftingSurfacesConfig(
-            surfaces=config.finlets
-        ).instantiate(self.drone_ctx)
+        self.finlets: LiftingSurfaces = config.finlets.instantiate(self.drone_ctx)
         self.finlet_map = np.array(config.finlet_map)
         self.boosters: Boosters = config.boosters.instantiate(self.drone_ctx)
         self.gimbal: Gimbals = config.gimbal.instantiate(self.drone_ctx)
@@ -137,31 +176,21 @@ class Rocket(DroneInstance):
         """Sets the current flight mode of the vehicle.
 
         The rocket has exactly one built-in mode, 0 (see the class docstring
-        for its 7-channel setpoint); any other mode must be a registered
-        custom controller.
+        for its 7-channel setpoint); any other mode must be the mode
+        of a configured mode controller.
 
         Args:
             mode (int): flight mode.
         """
-        if mode != 0 and mode not in self.registered_controllers:
-            raise ValueError(
-                f"`mode` must be 0 or a registered controller id in "
-                f"{sorted(self.registered_controllers)}, got {mode}."
-            )
-
-        self.mode = mode
-
-        # custom controllers are instanced fresh on selection
-        if mode in self.registered_controllers:
-            self.instanced_controllers[mode] = self.registered_controllers[mode]()
+        self._select_mode(mode)
 
     def update_control(self, physics_step: int) -> None:
         """Runs through the controllers.
 
         In mode 0 the first three setpoint channels are mixed through
         ``finlet_map`` (clamped to ``[-1, 1]``) and prepended to the pass-through
-        booster channels to form the 8-element ``cmd``. Any other (registered)
-        mode delegates to its custom controller, whose output *is* the 8-element
+        booster channels to form the 8-element ``cmd``. Any other mode
+        delegates to its mode controller, whose output *is* the 8-element
         ``cmd`` directly (finlet mixing is bypassed, exactly as in 1.0).
 
         Args:
@@ -181,16 +210,11 @@ class Rocket(DroneInstance):
             self.cmd = np.concatenate((finlet_cmd.flatten(), self.setpoint[3:]))
             return
 
-        # otherwise, check that we have a custom controller
-        if self.mode not in self.registered_controllers:
-            raise ValueError(
-                f"Don't have other modes aside from 0, received {self.mode}."
-            )
-
-        # custom controllers run if any; their output is the raw 8-element cmd
-        cmd = self.instanced_controllers[self.mode].step(self.state, self.setpoint)
+        # any other mode belongs to a mode controller, whose output is the
+        # raw (8,) cmd
+        _, cmd = self._cascade_mode_controller()
         assert cmd.shape == (8,), (
-            f"custom controller outputting wrong shape, expected (8,) but got "
+            f"mode controller outputting wrong shape, expected (8,) but got "
             f"{cmd.shape}."
         )
         self.cmd = cmd
@@ -217,111 +241,14 @@ class Rocket(DroneInstance):
             rotation=rotation,
         )
 
-    def _component_state_update(self, rotation: np.ndarray) -> None:
+    def _component_state_update(self, rotation: FloatArray) -> None:
         """Feeds the current rotation to the drag body and finlets.
 
         Mirrors 1.0's ``update_state``: only the fuselage and the finlets need
         the simulation's rotation; the booster and gimbal do not.
 
         Args:
-            rotation (np.ndarray): (3, 3) world-to-local rotation matrix.
+            rotation (FloatArray): (3, 3) world-to-local rotation matrix.
         """
         self.bodies.state_update(rotation)
         self.finlets.state_update(rotation)
-
-
-# motor/aero constants baked from models/vehicles/rocket/rocket.yaml
-_FINLET_PARAMS: dict[str, float] = {
-    "Cl_alpha_2D": 6.283,
-    "chord": 0.5,
-    "span": 0.5,
-    "flap_to_chord": 1.0,
-    "eta": 0.65,
-    "alpha_0_base": 0.0,
-    "alpha_stall_P_base": 20.0,
-    "alpha_stall_N_base": -20.0,
-    "Cd_0": 0.01,
-    "deflection_limit": 45.0,
-    "tau": 0.05,
-}
-
-ROCKET_DEFAULT: RocketConfig = RocketConfig(
-    urdf_path="vehicles/rocket/rocket.urdf",
-    control_hz=120,
-    # fuselage drag body on link 0 (body_params)
-    bodies=BoringBodiesConfig(
-        bodies=[
-            BoringBodySpec(
-                link_id=0,
-                drag_coefs=(1.16, 1.16, 2.0),
-                normal_areas=(1.7649, 1.7649, 0.1075),
-            )
-        ]
-    ),
-    # four grid-fin finlets: links 0,1 are the x-axis fins (lift along +y),
-    # links 2,3 are the y-axis fins (lift along +x); all point "forward" -z.
-    finlets=[
-        LiftingSurfaceSpec(
-            link_id=0,
-            lifting_unit=(0.0, 1.0, 0.0),
-            forward_unit=(0.0, 0.0, -1.0),
-            **_FINLET_PARAMS,
-        ),
-        LiftingSurfaceSpec(
-            link_id=1,
-            lifting_unit=(0.0, 1.0, 0.0),
-            forward_unit=(0.0, 0.0, -1.0),
-            **_FINLET_PARAMS,
-        ),
-        LiftingSurfaceSpec(
-            link_id=2,
-            lifting_unit=(1.0, 0.0, 0.0),
-            forward_unit=(0.0, 0.0, -1.0),
-            **_FINLET_PARAMS,
-        ),
-        LiftingSurfaceSpec(
-            link_id=3,
-            lifting_unit=(1.0, 0.0, 0.0),
-            forward_unit=(0.0, 0.0, -1.0),
-            **_FINLET_PARAMS,
-        ),
-    ],
-    # 1.0's finlet_map, one (force_x, force_y, yaw) mixing row per finlet
-    finlet_map=(
-        (+0.0, +1.0, +1.0),  # pos_x fin
-        (+0.0, +1.0, -1.0),  # neg_x fin
-        (+1.0, +0.0, -1.0),  # pos_y fin
-        (+1.0, +0.0, +1.0),  # neg_y fin
-    ),
-    # single throttleable, reignitable booster on link 1, tank on link 0
-    boosters=BoostersConfig(
-        boosters=[
-            BoosterSpec(
-                link_id=1,
-                fueltank_id=0,
-                tau=0.01,
-                total_fuel_mass=410.9,
-                max_fuel_rate=1.451,
-                max_inertia=(1678.0, 1678.0, 7.01),
-                min_thrust=2966.7,
-                max_thrust=7607.0,
-                thrust_unit=(0.0, 0.0, 1.0),
-                reignitable=True,
-                noise_ratio=0.01,
-            )
-        ]
-    ),
-    # two-axis booster gimbal, +-5 degrees on each orthogonal axis
-    gimbal=GimbalsConfig(
-        gimbals=[
-            GimbalSpec(
-                gimbal_unit_1=(1.0, 0.0, 0.0),
-                gimbal_unit_2=(0.0, 1.0, 0.0),
-                gimbal_tau=0.01,
-                gimbal_range_degrees=(5.0, 5.0),
-            )
-        ]
-    ),
-    starting_fuel_ratio=0.05,
-)
-"""The 1:10 scale SpaceX rocket — 2.0 twin of 1.0's ``rocket``."""

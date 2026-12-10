@@ -1,0 +1,714 @@
+"""Tests that the whole config tree is real data: it serializes, hashes and stays frozen.
+
+The cases are discovered, not listed: the preset builders in
+``PyFlyt.core.vehicles.presets``, the variant family registries, and the concrete
+env config classes of the Gymnasium and PettingZoo layers. A new preset or env
+config is covered with no edit here; a new wind field or distribution needs one
+sample in ``_FAMILY_SAMPLES`` and the suite fails until it has one.
+
+Covers:
+- discovery: the count of each kind has a floor, every wind and distribution
+  variant has a sample, and every other family variant is inside a preset
+  (section 1)
+- Python and JSON round-trips keep the value, the hash and the concrete class
+  of every nested config, also through the family root (section 2)
+- the hash is stable across fresh constructions and across processes, and
+  changes with any single leaf (section 3)
+- JSON schema generation (section 4)
+- frozen fields and rejected unknown fields, at every level of the tree
+  (section 5)
+- no legacy 1.0 vehicle YAML file ships with the package (section 6)
+"""
+
+from __future__ import annotations
+
+import importlib
+import inspect
+import json
+import os
+import pathlib
+import subprocess
+import sys
+from collections.abc import Callable, Iterator
+
+import pydantic
+import pytest
+
+from PyFlyt.base import (
+    ChoiceConfig,
+    ClassConfig,
+    DistributionConfig,
+    FrozenModel,
+    NormalConfig,
+    Randomizer,
+    ScaledConfig,
+    ShiftedConfig,
+    UniformConfig,
+)
+from PyFlyt.core import AviaryConfig
+from PyFlyt.core.vehicles import DroneConfig, MultirotorConfig, presets
+from PyFlyt.core.wind import (
+    ConstantWindConfig,
+    GustWindConfig,
+    PowerLawWindConfig,
+    WindFieldConfig,
+)
+from PyFlyt.gym_envs import QuadXHoverEnvConfig
+from PyFlyt.gym_envs.env_config import BaseEnvConfig
+
+Path = tuple[str | int, ...]
+"""Where a value sits in a ``model_dump()`` payload: dict keys and sequence indices."""
+
+# the counts on the day this file was written; discovery may grow, never shrink
+_MIN_FAMILY_ROOTS = 7
+_MIN_PRESET_COVERED_VARIANTS = 14
+_MIN_PRESET_BUILDERS = 10
+_MIN_WIND_CONFIGS = 3
+_MIN_DISTRIBUTION_CONFIGS = 5
+_MIN_GYM_ENV_CONFIGS = 8
+_MIN_PZ_ENV_CONFIGS = 2
+
+# one sample of every family member that has required fields and no preset
+_FAMILY_SAMPLES: list[ClassConfig] = [
+    ConstantWindConfig(velocity=(1.0, -2.0, 0.5)),
+    PowerLawWindConfig(reference_velocity=(3.0, 1.0, 0.0), reference_height=8.0),
+    GustWindConfig(intensity=(0.5, 0.25, 0.125), mean_velocity=(1.0, 0.0, 0.0)),
+    UniformConfig(low=-1.0, high=2.0),
+    NormalConfig(mean=0.5, std=2.0),
+    ScaledConfig(low=0.5, high=2.0),
+    ShiftedConfig(low=-1.0, high=2.0),
+    ChoiceConfig(choices=(1.0, 2.0, 4.0)),
+]
+
+# ===========================================================================
+# discovery
+# ===========================================================================
+
+
+def _library_subclasses(root: type[ClassConfig]) -> list[type[ClassConfig]]:
+    """Lists every subclass of a config class that PyFlyt itself defines.
+
+    Test modules and examples define config classes too, and they land in the
+    same registries when they share a process; they are not PyFlyt's.
+
+    Args:
+        root (type[ClassConfig]): the class to walk down from.
+
+    Returns:
+        list[type[ClassConfig]]: the strict subclasses defined under ``PyFlyt``,
+            in definition order.
+    """
+    found: list[type[ClassConfig]] = []
+    for subclass in root.__subclasses__():
+        # a parametrized generic (`EnvConfig[MultirotorConfig]`) is a pydantic
+        # by-product, not a class that anyone wrote
+        if subclass.__module__.startswith("PyFlyt.") and "[" not in subclass.__name__:
+            found.append(subclass)
+        found.extend(_library_subclasses(subclass))
+    return list(dict.fromkeys(found))
+
+
+def _family_roots() -> list[type[ClassConfig]]:
+    """Lists PyFlyt's variant family roots, with their registries filled.
+
+    Returns:
+        list[type[ClassConfig]]: the family roots.
+    """
+    roots = [
+        cls for cls in _library_subclasses(ClassConfig) if cls.__variant_root__ is cls
+    ]
+    for root in roots:
+        importlib.import_module(vars(root)["__registry_module__"])
+    return roots
+
+
+def _members(root: type[ClassConfig]) -> list[type[ClassConfig]]:
+    """Lists the registered members of a family that PyFlyt itself defines.
+
+    Args:
+        root (type[ClassConfig]): the family root.
+
+    Returns:
+        list[type[ClassConfig]]: the registered config classes.
+    """
+    importlib.import_module(vars(root)["__registry_module__"])
+    return [
+        cls
+        for cls in root.__registry__.values()
+        if cls.__module__.startswith("PyFlyt.")
+    ]
+
+
+def _preset_builders() -> dict[str, Callable[[], DroneConfig]]:
+    """Finds every public preset builder in ``presets.py``.
+
+    Returns:
+        dict[str, Callable[[], DroneConfig]]: the builders by function name.
+    """
+    return {
+        name: function
+        for name, function in vars(presets).items()
+        if inspect.isfunction(function)
+        and function.__module__ == presets.__name__
+        and not name.startswith("_")
+        and not inspect.signature(function).parameters
+    }
+
+
+def _env_config_classes(module_prefix: str) -> list[type[ClassConfig]]:
+    """Finds every concrete env config class of one env layer.
+
+    Args:
+        module_prefix (str): the package of the layer, e.g. ``PyFlyt.gym_envs``.
+
+    Returns:
+        list[type[ClassConfig]]: the env configs that can be instantiated.
+    """
+    # the classes exist only once the layer is imported
+    importlib.import_module(module_prefix)
+    return [
+        cls
+        for cls in _library_subclasses(BaseEnvConfig)
+        if cls.__module__.startswith(module_prefix) and not inspect.isabstract(cls)
+    ]
+
+
+def _fleet() -> AviaryConfig:
+    """Builds an aviary that holds every preset at once, in a wind.
+
+    Returns:
+        AviaryConfig: one vehicle per preset builder, spaced along x.
+    """
+    return AviaryConfig(
+        drones=tuple(
+            build().with_pose(start_pos=(5.0 * index, 0.0, 10.0))
+            for index, build in enumerate(_preset_builders().values())
+        ),
+        wind=GustWindConfig(intensity=(0.5, 0.5, 0.2), mean_velocity=(1.0, 0.0, 0.0)),
+    )
+
+
+def _randomized_fleet() -> Randomizer[AviaryConfig]:
+    """Builds a randomizer over the whole fleet: the deepest tree there is.
+
+    Returns:
+        Randomizer[AviaryConfig]: the fleet with one rule per distribution.
+    """
+    return Randomizer[AviaryConfig](
+        base=_fleet(),
+        rules={
+            "physics_hz": ChoiceConfig(choices=(240.0, 480.0)),
+            "world_scale": UniformConfig(low=1.0, high=2.0),
+            "wind.time_constant": ScaledConfig(low=0.5, high=2.0),
+            "drones.0.rotors.rotors.*.max_rpm": ShiftedConfig(low=-100.0, high=100.0),
+            "drones.0.rotational_drag_coef": NormalConfig(mean=1e-4, std=1e-5),
+        },
+    )
+
+
+def _randomized_env() -> QuadXHoverEnvConfig:
+    """Builds an env config that carries a randomizer.
+
+    Returns:
+        QuadXHoverEnvConfig: the hover task with a randomized vehicle.
+    """
+    return QuadXHoverEnvConfig(
+        randomizer=Randomizer[MultirotorConfig](
+            base=presets.quadx_cf2x(),
+            rules={"rotors.rotors.*.max_rpm": ScaledConfig(low=0.9, high=1.1)},
+        )
+    )
+
+
+def _sample_factory(sample: ClassConfig) -> Callable[[], FrozenModel]:
+    """Makes a factory that rebuilds a sample from its own field values.
+
+    Args:
+        sample (ClassConfig): the sample config.
+
+    Returns:
+        Callable[[], FrozenModel]: builds a fresh, equal config on every call.
+    """
+    return lambda: type(sample)(
+        **{name: getattr(sample, name) for name in sample.model_fields_set}
+    )
+
+
+def _discover() -> dict[str, Callable[[], FrozenModel]]:
+    """Collects one factory per config under test, keyed by ``kind:name``.
+
+    A factory, not a config, so a test can build the same config twice.
+
+    Returns:
+        dict[str, Callable[[], FrozenModel]]: the cases.
+    """
+    cases: dict[str, Callable[[], FrozenModel]] = {}
+    for name, build in _preset_builders().items():
+        cases[f"preset:{name}"] = build
+    for sample in _FAMILY_SAMPLES:
+        kind = "wind" if isinstance(sample, WindFieldConfig) else "distribution"
+        cases[f"{kind}:{sample.variant}"] = _sample_factory(sample)
+    for cls in _env_config_classes("PyFlyt.gym_envs"):
+        cases[f"gym_env:{cls.__name__}"] = cls
+    for cls in _env_config_classes("PyFlyt.pz_envs"):
+        cases[f"pz_env:{cls.__name__}"] = cls
+    cases["aviary:fleet"] = _fleet
+    cases["randomizer:fleet"] = _randomized_fleet
+    cases["gym_env:randomized"] = _randomized_env
+    return cases
+
+
+_CASES = _discover()
+_CASE_IDS = list(_CASES)
+
+# the leaf sweep re-validates the config once per leaf; the fleets have more
+# than a thousand leaves, all of them already swept through the presets
+_LEAF_CASE_IDS = [
+    pytest.param(
+        case_id,
+        marks=pytest.mark.slow if case_id.endswith(":fleet") else (),
+    )
+    for case_id in _CASE_IDS
+]
+
+
+# ===========================================================================
+# tree helpers
+# ===========================================================================
+
+
+def _leaves(node: object, path: Path = ()) -> Iterator[tuple[Path, object]]:
+    """Walks a ``model_dump()`` payload down to its scalar values.
+
+    Args:
+        node (object): the payload, or a part of it.
+        path (Path): where `node` sits in the payload.
+
+    Yields:
+        tuple[Path, object]: the path and the value of each scalar.
+    """
+    if isinstance(node, dict):
+        for key, value in node.items():
+            yield from _leaves(value, (*path, key))
+    elif isinstance(node, (list, tuple)):
+        for index, value in enumerate(node):
+            yield from _leaves(value, (*path, index))
+    else:
+        yield path, node
+
+
+def _dict_paths(node: object, path: Path = ()) -> Iterator[Path]:
+    """Finds every dict in a ``model_dump()`` payload.
+
+    Args:
+        node (object): the payload, or a part of it.
+        path (Path): where `node` sits in the payload.
+
+    Yields:
+        Path: the path of each dict, the payload itself first.
+    """
+    if isinstance(node, dict):
+        yield path
+        for key, value in node.items():
+            yield from _dict_paths(value, (*path, key))
+    elif isinstance(node, (list, tuple)):
+        for index, value in enumerate(node):
+            yield from _dict_paths(value, (*path, index))
+
+
+def _with_value(node: object, path: Path, value: object) -> object:
+    """Returns a copy of a payload with the value at one path replaced.
+
+    A path one key past an existing dict adds that key.
+
+    Args:
+        node (object): the payload, or a part of it.
+        path (Path): where to put `value`, relative to `node`.
+        value (object): the new value.
+
+    Returns:
+        object: the changed copy; `node` is left as it was.
+    """
+    if not path:
+        return value
+    head, rest = path[0], path[1:]
+    if isinstance(node, dict):
+        return {**node, head: _with_value(node.get(head), rest, value)}
+    assert isinstance(node, (list, tuple)) and isinstance(head, int)
+    items = list(node)
+    items[head] = _with_value(items[head], rest, value)
+    return items
+
+
+def _changed(path: Path, value: object) -> object:
+    """Picks a different value of the same type for a leaf.
+
+    Args:
+        path (Path): where the leaf sits.
+        value (object): the current value.
+
+    Returns:
+        object: a different value, or `value` itself where no change is
+            possible (a ``variant`` discriminator, ``None``, an infinite float).
+    """
+    if isinstance(value, bool):
+        return not value
+    if isinstance(value, int):
+        return value + 1
+    if isinstance(value, float):
+        return value * 1.5 + 0.25
+    if isinstance(value, str) and path[-1] != "variant":
+        return value + "_changed"
+    return value
+
+
+def _class_tree(node: object) -> object:
+    """Maps a config tree to the concrete class of every config in it.
+
+    Equality already compares the classes of nested models; this states the
+    recovery of the concrete subclasses as its own, readable assertion.
+
+    Args:
+        node (object): a model, a container of models, or a scalar.
+
+    Returns:
+        object: the same structure with each model replaced by
+            ``(class, {field: subtree})`` and each scalar by ``None``.
+    """
+    if isinstance(node, pydantic.BaseModel):
+        # pydantic gives a parametrized generic its own class; name its origin
+        origin = type(node).__pydantic_generic_metadata__["origin"]
+        return (
+            origin if origin is not None else type(node),
+            {
+                name: _class_tree(getattr(node, name))
+                for name in type(node).model_fields
+            },
+        )
+    if isinstance(node, dict):
+        return {key: _class_tree(value) for key, value in node.items()}
+    if isinstance(node, (list, tuple)):
+        return [_class_tree(value) for value in node]
+    return None
+
+
+def _models(node: object) -> Iterator[pydantic.BaseModel]:
+    """Walks a config tree and yields every model in it.
+
+    Args:
+        node (object): a model, a container of models, or a scalar.
+
+    Yields:
+        pydantic.BaseModel: the model itself, then each nested model.
+    """
+    if isinstance(node, pydantic.BaseModel):
+        yield node
+        for name in type(node).model_fields:
+            yield from _models(getattr(node, name))
+    elif isinstance(node, dict):
+        for value in node.values():
+            yield from _models(value)
+    elif isinstance(node, (list, tuple)):
+        for value in node:
+            yield from _models(value)
+
+
+def _assert_same(restored: FrozenModel, original: FrozenModel) -> None:
+    """Asserts that a restored config is the original in every observable way.
+
+    Args:
+        restored (FrozenModel): the config that came back.
+        original (FrozenModel): the config that went in.
+    """
+    assert restored is not original
+    assert restored == original
+    assert restored.hash == original.hash
+    assert _class_tree(restored) == _class_tree(original)
+
+
+# ===========================================================================
+# 1. discovery cannot silently go empty
+# ===========================================================================
+
+
+def test_discovery_finds_at_least_the_known_configs():
+    """Each kind of config is discovered at least as often as when this was written."""
+    kinds = [case_id.split(":")[0] for case_id in _CASE_IDS]
+    roots = _family_roots()
+
+    assert len(roots) >= _MIN_FAMILY_ROOTS, [root.__name__ for root in roots]
+    assert len(_preset_builders()) >= _MIN_PRESET_BUILDERS
+    assert kinds.count("preset") >= _MIN_PRESET_BUILDERS
+    assert kinds.count("wind") >= _MIN_WIND_CONFIGS
+    assert kinds.count("distribution") >= _MIN_DISTRIBUTION_CONFIGS
+    # the randomized env is an extra case on top of the discovered defaults
+    assert kinds.count("gym_env") - 1 >= _MIN_GYM_ENV_CONFIGS
+    assert kinds.count("pz_env") >= _MIN_PZ_ENV_CONFIGS
+
+
+def test_every_preset_constant_comes_from_a_builder():
+    """A module-level preset is the output of a public builder, so it is covered."""
+    built = [build() for build in _preset_builders().values()]
+    constants = {
+        name: value
+        for name, value in vars(presets).items()
+        if isinstance(value, DroneConfig)
+    }
+
+    assert len(constants) >= _MIN_PRESET_BUILDERS
+    for name, constant in constants.items():
+        assert constant in built, f"presets.{name} has no public builder"
+
+
+@pytest.mark.parametrize("root", [WindFieldConfig, DistributionConfig])
+def test_every_wind_and_distribution_variant_has_a_sample(root: type[ClassConfig]):
+    """A new wind field or distribution fails here until it has a sample."""
+    sampled = {type(sample) for sample in _FAMILY_SAMPLES}
+    missing = [cls.__name__ for cls in _members(root) if cls not in sampled]
+
+    assert not missing, f"add a sample to _FAMILY_SAMPLES for {missing}"
+
+
+def test_every_other_family_variant_is_inside_a_preset():
+    """Components, mixers, controllers and vehicles are covered through the presets."""
+    in_presets = {type(model) for model in _models(_fleet())}
+    sampled_roots = (WindFieldConfig, DistributionConfig)
+
+    covered = 0
+    for root in _family_roots():
+        if root in sampled_roots:
+            continue
+        # a family may have no member of its own (`ModeControllerConfig` is an
+        # extension point for users), so the floor is on the total
+        members = _members(root)
+        covered += len(members)
+        missing = [cls.__name__ for cls in members if cls not in in_presets]
+        assert not missing, f"no preset holds a {root.__name__} of class {missing}"
+    assert covered >= _MIN_PRESET_COVERED_VARIANTS
+
+
+# ===========================================================================
+# 2. round-trips: Python, JSON, and through the family root
+# ===========================================================================
+
+
+@pytest.mark.parametrize("case_id", _CASE_IDS)
+def test_python_round_trip(case_id: str):
+    """``model_validate(model_dump())`` gives back an equal config with the same hash."""
+    config = _CASES[case_id]()
+
+    _assert_same(type(config).model_validate(config.model_dump()), config)
+
+
+@pytest.mark.parametrize("case_id", _CASE_IDS)
+def test_json_round_trip(case_id: str):
+    """``model_validate_json(model_dump_json())`` gives back the same config.
+
+    The JSON text is plain: nested configs are objects with a ``variant``
+    string, and the concrete class of every one of them is recovered.
+    """
+    config = _CASES[case_id]()
+    document = config.model_dump_json()
+
+    _assert_same(type(config).model_validate_json(document), config)
+    # the text is standard JSON, and loading it as plain data works as well
+    _assert_same(type(config).model_validate(json.loads(document)), config)
+
+
+@pytest.mark.parametrize(
+    "case_id",
+    [
+        case_id
+        for case_id in _CASE_IDS
+        if case_id.split(":")[0] in ("preset", "wind", "distribution")
+    ],
+)
+def test_family_root_resolves_plain_json(case_id: str):
+    """``Root.resolve`` finds the concrete class from the ``variant`` in plain JSON."""
+    config = _CASES[case_id]()
+    assert isinstance(config, ClassConfig)
+    root = type(config).__variant_root__
+    assert root is not None and root is not type(config)
+
+    restored = root.resolve(json.loads(config.model_dump_json()))
+
+    assert type(restored) is type(config)
+    _assert_same(restored, config)
+
+
+def test_aviary_recovers_every_nested_variant_from_plain_json():
+    """A fleet loaded from JSON holds the concrete vehicle, component and wind classes."""
+    fleet = _fleet()
+    assert len({type(drone) for drone in fleet.drones}) >= 5
+
+    restored = AviaryConfig.model_validate_json(fleet.model_dump_json())
+
+    assert [type(drone) for drone in restored.drones] == [
+        type(drone) for drone in fleet.drones
+    ]
+    assert type(restored.wind) is GustWindConfig
+    # no nested config fell back to its family root
+    roots = set(_family_roots())
+    assert not [model for model in _models(restored) if type(model) in roots]
+    _assert_same(restored, fleet)
+
+
+def test_randomizer_recovers_base_and_rules_from_plain_json():
+    """A randomizer loaded from JSON holds its base tree and concrete distributions."""
+    randomizer = _randomized_fleet()
+
+    restored = Randomizer[AviaryConfig].model_validate_json(
+        randomizer.model_dump_json()
+    )
+
+    assert {type(rule) for rule in restored.rules.values()} == set(
+        _members(DistributionConfig)
+    )
+    _assert_same(restored, randomizer)
+
+
+@pytest.mark.parametrize("parametrized", [False, True])
+def test_randomizer_of_a_family_member_round_trips_through_json(parametrized: bool):
+    """`Randomizer(base=...)` and `Randomizer[X](base=...)` both survive JSON."""
+    rules: dict[str, DistributionConfig] = {
+        "rotors.rotors.*.max_rpm": ScaledConfig(low=0.9, high=1.1)
+    }
+    if parametrized:
+        randomizer = Randomizer[MultirotorConfig](base=presets.QUADX_CF2X, rules=rules)
+    else:
+        randomizer = Randomizer(base=presets.QUADX_CF2X, rules=rules)
+
+    restored = type(randomizer).model_validate_json(randomizer.model_dump_json())
+
+    assert type(restored.base) is MultirotorConfig
+    assert restored == randomizer
+    assert restored.hash == randomizer.hash
+
+
+# ===========================================================================
+# 3. hashing
+# ===========================================================================
+
+
+@pytest.mark.parametrize("case_id", _CASE_IDS)
+def test_hash_is_stable_across_fresh_constructions(case_id: str):
+    """Two separately built configs of the same content have the same hash."""
+    first, second = _CASES[case_id](), _CASES[case_id]()
+
+    assert first is not second
+    assert first == second
+    assert first.hash == second.hash
+
+
+def test_hash_is_stable_across_processes():
+    """Another interpreter, with another string hash seed, computes the same hashes."""
+    builders = _preset_builders()
+    script = (
+        "import json; from PyFlyt.core.vehicles import presets; "
+        f"print(json.dumps({{n: getattr(presets, n)().hash for n in {list(builders)}}}))"
+    )
+
+    result = subprocess.run(
+        [sys.executable, "-c", script],
+        capture_output=True,
+        text=True,
+        timeout=120,
+        env={**os.environ, "PYTHONHASHSEED": "12345"},
+    )
+
+    assert result.returncode == 0, result.stderr
+    # pybullet prints a banner on import; the hashes are the last line
+    assert json.loads(result.stdout.strip().splitlines()[-1]) == {
+        name: build().hash for name, build in builders.items()
+    }
+
+
+@pytest.mark.parametrize("case_id", _LEAF_CASE_IDS)
+def test_hash_changes_with_any_single_leaf(case_id: str):
+    """Changing one leaf of a config, wherever it is in the tree, changes the hash.
+
+    Every scalar of the dump is changed in turn. A change that validation
+    rejects (a constraint) or absorbs (a unit vector is normalized back) makes
+    no new config and is skipped; every other change must give a new hash.
+    """
+    config = _CASES[case_id]()
+    payload = config.model_dump()
+    leaves = list(_leaves(payload))
+
+    changed_paths: list[Path] = []
+    for path, value in leaves:
+        new_value = _changed(path, value)
+        if new_value == value:
+            continue
+        try:
+            candidate = type(config).model_validate(
+                _with_value(payload, path, new_value)
+            )
+        except pydantic.ValidationError:
+            continue
+        if candidate == config:
+            continue
+        assert candidate.hash != config.hash, f"hash ignores {path}"
+        changed_paths.append(path)
+
+    # the sweep must really have changed something: at least half of the leaves
+    assert changed_paths
+    assert len(changed_paths) >= len(leaves) // 2, changed_paths
+
+
+# ===========================================================================
+# 4. JSON schema
+# ===========================================================================
+
+
+@pytest.mark.parametrize("case_id", _CASE_IDS)
+@pytest.mark.parametrize("mode", ["validation", "serialization"])
+def test_json_schema_generates(case_id: str, mode: pydantic.json_schema.JsonSchemaMode):
+    """Every config class describes itself as a JSON schema that names its fields."""
+    config_class = type(_CASES[case_id]())
+
+    schema = config_class.model_json_schema(mode=mode)
+
+    assert set(schema["properties"]) == set(config_class.model_fields)
+    # the schema is itself plain JSON
+    assert json.loads(json.dumps(schema)) == schema
+
+
+# ===========================================================================
+# 5. immutability and strictness
+# ===========================================================================
+
+
+@pytest.mark.parametrize("case_id", _CASE_IDS)
+def test_assigning_any_field_raises(case_id: str):
+    """No field of any config in the tree can be reassigned, even to its own value."""
+    config = _CASES[case_id]()
+
+    for model in _models(config):
+        assert isinstance(model, FrozenModel), type(model).__name__
+        for name in type(model).model_fields:
+            with pytest.raises(pydantic.ValidationError, match="frozen"):
+                setattr(model, name, getattr(model, name))
+
+
+@pytest.mark.parametrize("case_id", _CASE_IDS)
+def test_unknown_field_raises_at_every_level(case_id: str):
+    """A key that is not a field is rejected wherever it is put in the tree."""
+    config = _CASES[case_id]()
+    payload = config.model_dump()
+
+    for path in _dict_paths(payload):
+        with pytest.raises(pydantic.ValidationError, match="not_a_field"):
+            type(config).model_validate(_with_value(payload, (*path, "not_a_field"), 0))
+
+
+# ===========================================================================
+# 6. legacy parameter files
+# ===========================================================================
+
+
+def test_no_unread_vehicle_yaml_ships_with_the_package() -> None:
+    """The presets are the one source of vehicle parameters; no YAML ships beside them."""
+    models = pathlib.Path(presets.__file__).parents[2] / "models" / "vehicles"
+    assert models.is_dir()
+    assert sorted(path.name for path in models.rglob("*.yaml")) == []

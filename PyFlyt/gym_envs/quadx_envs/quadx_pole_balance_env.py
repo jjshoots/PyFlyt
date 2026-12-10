@@ -2,116 +2,102 @@
 
 from __future__ import annotations
 
-from typing import Any, Literal
-
 import numpy as np
 from gymnasium import spaces
 
-from PyFlyt.base import Randomizer
-from PyFlyt.core.vehicles import MultirotorConfig
-from PyFlyt.core.vehicles.presets import QUADX_CF2X
-from PyFlyt.gym_envs.quadx_envs.quadx_base_env import QuadXBaseEnv
+from PyFlyt.base.types import (
+    FloatArray,
+    PositiveFloat,
+    PositiveInt,
+    StrictBool,
+    StrictInt,
+)
+from PyFlyt.core.vehicles import CameraConfig
+from PyFlyt.gym_envs.env_config import RenderMode, checked_env_config
+from PyFlyt.gym_envs.env_payloads import AircraftEnvInfo
+from PyFlyt.gym_envs.quadx_envs.quadx_base_env import QuadXBaseEnv, QuadXEnvConfig
 from PyFlyt.gym_envs.utils.pole_handler import PoleHandler
 
 
-class QuadXPoleBalanceEnv(QuadXBaseEnv):
+class QuadXPoleBalanceEnvConfig(QuadXEnvConfig):
+    """Config of the QuadX pole balance task.
+
+    Attributes:
+        sparse_reward (StrictBool): whether to use sparse rewards or not.
+        flight_mode (StrictInt): the flight mode of the UAV; direct motor
+            commands by default, because any underlying controller introduces
+            too much control latency.
+        flight_dome_size (PositiveFloat): size of the allowable flying area.
+        max_duration_seconds (PositiveFloat): maximum simulation time of the
+            environment.
+        agent_hz (PositiveInt): looprate of the agent to environment
+            interaction.
+        camera (CameraConfig): the render camera, set back from the vehicle
+            so that the pole is in view.
+    """
+
+    sparse_reward: StrictBool = False
+    flight_mode: StrictInt = -1
+    flight_dome_size: PositiveFloat = 3.0
+    max_duration_seconds: PositiveFloat = 20.0
+    agent_hz: PositiveInt = 40
+    camera: CameraConfig = CameraConfig(position_offset=(-3.0, 0.0, 1.0))
+
+    def instantiate(self, render_mode: None | RenderMode = None) -> QuadXPoleBalanceEnv:
+        """Instantiates the env.
+
+        Args:
+            render_mode (None | RenderMode): how to render, or ``None`` to
+                not render.
+
+        Returns:
+            QuadXPoleBalanceEnv: the env.
+        """
+        return QuadXPoleBalanceEnv(self, render_mode)
+
+
+class QuadXPoleBalanceEnv(
+    QuadXBaseEnv[FloatArray, QuadXPoleBalanceEnvConfig, AircraftEnvInfo]
+):
     """Simple Hover Environment with the additional goal of keeping a pole upright.
 
     Actions are direct motor PWM commands because any underlying controller introduces too much control latency.
     The target is to not crash and not let the pole hit the ground for the longest time possible.
-
-    Args:
-        sparse_reward (bool): whether to use sparse rewards or not.
-        flight_mode (int): the flight mode of the UAV
-        flight_dome_size (float): size of the allowable flying area.
-        max_duration_seconds (float): maximum simulation time of the environment.
-        angle_representation (Literal["euler", "quaternion"]): can be "euler" or "quaternion".
-        agent_hz (int): looprate of the agent to environment interaction.
-        render_mode (None | Literal["human", "rgb_array"]): render_mode
-        render_resolution (tuple[int, int]): render_resolution.
-
     """
 
     def __init__(
         self,
-        sparse_reward: bool = False,
-        flight_mode: int = -1,
-        flight_dome_size: float = 3.0,
-        max_duration_seconds: float = 20.0,
-        angle_representation: Literal["euler", "quaternion"] = "quaternion",
-        agent_hz: int = 40,
-        render_mode: None | Literal["human", "rgb_array"] = None,
-        render_resolution: tuple[int, int] = (480, 480),
-        drone_config: MultirotorConfig = QUADX_CF2X,
-        randomizer: None | Randomizer[MultirotorConfig] = None,
-    ):
-        """__init__.
+        config: None | QuadXPoleBalanceEnvConfig = None,
+        render_mode: None | RenderMode = None,
+    ) -> None:
+        """Builds the env from its config.
 
         Args:
-            sparse_reward (bool): whether to use sparse rewards or not.
-            flight_mode (int): the flight mode of the UAV.
-            flight_dome_size (float): size of the allowable flying area.
-            max_duration_seconds (float): maximum simulation time of the environment.
-            angle_representation (Literal["euler", "quaternion"]): can be "euler" or "quaternion".
-            agent_hz (int): looprate of the agent to environment interaction.
-            render_mode (None | Literal["human", "rgb_array"]): render_mode.
-            render_resolution (tuple[int, int]): render_resolution.
-            drone_config (MultirotorConfig): the vehicle to fly; defaults to
-                `QUADX_CF2X`.
-            randomizer (None | Randomizer[MultirotorConfig]): optional domain
-                randomizer sampled every reset.
-
+            config (None | QuadXPoleBalanceEnvConfig): the config describing
+                this env; ``None`` is the default config.
+            render_mode (None | RenderMode): how to render, or ``None`` to
+                not render.
         """
         super().__init__(
-            flight_mode=flight_mode,
-            flight_dome_size=flight_dome_size,
-            max_duration_seconds=max_duration_seconds,
-            angle_representation=angle_representation,
-            agent_hz=agent_hz,
+            config=checked_env_config(config, QuadXPoleBalanceEnvConfig),
             render_mode=render_mode,
-            render_resolution=render_resolution,
-            drone_config=drone_config,
-            randomizer=randomizer,
+            info_type=AircraftEnvInfo,
         )
+
         # init the pole
         self.pole = PoleHandler()
 
-        """GYMNASIUM STUFF"""
         # Define observation space
         self.observation_space = spaces.Box(
             low=-np.inf,
             high=np.inf,
-            shape=(
-                self.combined_space.shape[0] + self.pole.observation_space.shape[0],
-            ),
+            shape=(self.combined_space.shape[0] + self.pole.observation_dim,),
             dtype=np.float64,
         )
 
-        """ ENVIRONMENT CONSTANTS """
-        self.sparse_reward = sparse_reward
-
-    def reset(
-        self, *, seed: None | int = None, options: None | dict[str, Any] = dict()
-    ) -> tuple[np.ndarray, dict[str, Any]]:
-        """Reset.
-
-        Args:
-            seed: seed to pass to the base environment.
-            options: None
-
-        """
-        super().begin_reset(
-            seed,
-            options,
-            drone_options={
-                "drone_model": "primitive_drone",
-                "camera_position_offset": np.array([-3.0, 0.0, 1.0]),
-            },
-        )
-        self.pole.reset(p=self.env, start_location=np.array([0.0, 0.0, 1.55]))
-        super().end_reset(seed, options)
-
-        return self.state, self.info
+    def reset_task(self) -> None:
+        """Spawns the pole on top of the vehicle."""
+        self.pole.reset(self.aviary, start_location=(0.0, 0.0, 1.55))
 
     def compute_state(self) -> None:
         """Computes the state of the current timestep.
@@ -128,82 +114,44 @@ class QuadXPoleBalanceEnv(QuadXBaseEnv):
         ------ bottom position XYZ
         ------ top velocity XYZ
         ------ bottom velocity XYZ
-        - auxiliary information (vector of 4 values)
         """
         # compute attitude of self
-        ang_vel, ang_pos, lin_vel, lin_pos, quaternion = super().compute_attitude()
-        aux_state = super().compute_auxiliary()
+        ang_vel, ang_pos, lin_vel, lin_pos, quaternion = self.compute_attitude()
+        aux_state = self.compute_auxiliary()
         rotation = (
-            np.array(self.env.getMatrixFromQuaternion(quaternion)).reshape(3, 3).T
-        )
-
-        # compute the pole's states
-        (
-            pole_top_pos,
-            pole_top_vel,
-            pole_bot_pos,
-            pole_bot_vel,
-        ) = self.pole.compute_state(
-            rotation=rotation,
-            uav_lin_pos=lin_pos,
-            uav_lin_vel=lin_vel,
+            np.array(self.aviary.client.getMatrixFromQuaternion(quaternion))
+            .reshape(3, 3)
+            .T
         )
 
         # combine everything
-        if self.angle_representation == 0:
-            self.state = np.concatenate(
-                [
-                    ang_vel,
-                    ang_pos,
-                    lin_vel,
-                    lin_pos,
-                    self.action,
-                    aux_state,
-                    pole_top_pos,
-                    pole_bot_pos,
-                    pole_top_vel,
-                    pole_bot_vel,
-                ],
-                axis=-1,
-            )
-        elif self.angle_representation == 1:
-            self.state = np.concatenate(
-                [
-                    ang_vel,
-                    quaternion,
-                    lin_vel,
-                    lin_pos,
-                    self.action,
-                    aux_state,
-                    pole_top_pos,
-                    pole_bot_pos,
-                    pole_top_vel,
-                    pole_bot_vel,
-                ],
-                axis=-1,
-            )
+        self.state = np.concatenate(
+            [
+                self.attitude_observation(
+                    ang_vel, ang_pos, lin_vel, lin_pos, quaternion, aux_state
+                ),
+                self.pole.compute_state(
+                    rotation=rotation, uav_lin_pos=lin_pos, uav_lin_vel=lin_vel
+                ),
+            ],
+            axis=-1,
+        )
 
     def compute_term_trunc_reward(self) -> None:
         """Computes the termination, truncation, and reward of the current timestep."""
-        super().compute_base_term_trunc_reward()
+        self.compute_base_term_trunc_reward()
 
-        if not self.sparse_reward:
+        if not self.config.sparse_reward:
             # distance from 0, 0, 1 hover point
-            linear_distance = np.linalg.norm(
-                self.env.state(0)[-1] - np.array([0.0, 0.0, 1.0])
+            linear_distance = float(
+                np.linalg.norm(self.aviary.state(0)[-1] - np.array([0.0, 0.0, 1.0]))
             )
 
             # how far are we from 0 roll pitch
-            angular_distance = np.linalg.norm(self.env.state(0)[1][:2])
+            angular_distance = float(np.linalg.norm(self.aviary.state(0)[1][:2]))
             self.reward -= linear_distance + angular_distance
             self.reward -= self.pole.leaningness
             self.reward += 1.0
 
-            # Negative Reward For High Yaw rate, To prevent high yaw while training
-            yaw_rate = abs(
-                self.env.state(0)[0][2]
-            )  # Assuming z-axis is the last component
-            yaw_rate_penalty = 0.01 * yaw_rate**2  # Add penalty for high yaw rate
-            self.reward -= (
-                yaw_rate_penalty  # You can adjust the coefficient (0.01) as needed
-            )
+            # negative reward for high yaw rate, to prevent high yaw while training
+            self.reward -= self.yaw_rate_penalty()

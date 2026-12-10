@@ -1,0 +1,44 @@
+# Checks the prose, runs the snippets and builds the Sphinx documentation with
+# warnings as errors. Build only: nothing is
+# deployed, and the committed HTML in docs/ is not touched.
+---
+name: docs
+
+on:
+  push:
+    branches: [master, v2]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: sphinx build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      # autodoc imports PyFlyt, so the package and its dependencies are installed
+      - name: Install dependencies
+        run: uv sync --locked
+      # the prose follows docs_source/STYLE.md (Simplified Technical English)
+      - name: Check the style of the prose
+        run: python3 tools/docs_style_check.py --quiet
+      # every Python snippet of the docs, readme.md and MIGRATION.md runs headless
+      - name: Run the snippets
+        run: uv run --locked python tools/docs_run_snippets.py
+      - name: Build HTML (warnings are errors)
+        run: >
+          uv run --locked --with-requirements docs_source/requirements.txt
+          sphinx-build -W --keep-going -b html docs_source "$RUNNER_TEMP/docs-html"

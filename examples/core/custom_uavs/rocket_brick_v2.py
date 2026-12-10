@@ -29,9 +29,11 @@ absolute paths unchanged.
 from __future__ import annotations
 
 import os
+from collections.abc import Sequence
 
 import numpy as np
 
+from PyFlyt.base.types import FloatArray
 from PyFlyt.core.components.boosters import Boosters, BoostersConfig, BoosterSpec
 from PyFlyt.core.components.boring_bodies import (
     BoringBodies,
@@ -61,6 +63,14 @@ class RocketBrickConfig(DroneConfig):
     booster: BoostersConfig
     starting_fuel_ratio: float = 1.0
 
+    def builtin_modes(self) -> Sequence[int]:
+        """The flight modes this vehicle implements itself.
+
+        Returns:
+            Sequence[int]: mode 0 only.
+        """
+        return (0,)
+
     def instantiate(self, ctx: AviaryContext) -> RocketBrick:
         """Instantiates the live flying brick.
 
@@ -84,7 +94,7 @@ class RocketBrick(DroneInstance):
     In mode 0 the setpoint passes straight through to the actuator command
     ``cmd = [ignition, throttle]``, exactly as in the 1.0 brick. The base class
     handles URDF loading, state estimation, uniform component reset, aux-state
-    assembly, and the custom-controller escape hatch; all this subclass supplies
+    assembly, and mode-controller dispatch; all this subclass supplies
     is how the two components are wired together.
     """
 
@@ -125,29 +135,19 @@ class RocketBrick(DroneInstance):
         """Sets the current flight mode of the vehicle.
 
         The brick has exactly one built-in mode, 0 (see the class docstring for
-        its 2-channel setpoint); any other mode must be a registered custom
-        controller.
+        its 2-channel setpoint); any other mode must be the mode of a configured
+        mode controller.
 
         Args:
             mode (int): flight mode.
         """
-        if mode != 0 and mode not in self.registered_controllers:
-            raise ValueError(
-                f"`mode` must be 0 or a registered controller id in "
-                f"{sorted(self.registered_controllers)}, got {mode}."
-            )
-
-        self.mode = mode
-
-        # custom controllers are instanced fresh on selection
-        if mode in self.registered_controllers:
-            self.instanced_controllers[mode] = self.registered_controllers[mode]()
+        self._select_mode(mode)
 
     def update_control(self, physics_step: int) -> None:
         """Runs through the controllers.
 
         In mode 0 the 2-element setpoint passes straight through to ``cmd``. Any
-        other (registered) mode delegates to its custom controller, whose (2,)
+        other mode delegates to its mode controller, whose (2,)
         output *is* the ``cmd`` directly, mirroring 1.0.
 
         Args:
@@ -162,16 +162,11 @@ class RocketBrick(DroneInstance):
             self.cmd = self.setpoint
             return
 
-        # otherwise, check that we have a custom controller
-        if self.mode not in self.registered_controllers:
-            raise ValueError(
-                f"Don't have other modes aside from 0, received {self.mode}."
-            )
-
-        # custom controllers run if any; their output is the raw (2,) cmd
-        cmd = self.instanced_controllers[self.mode].step(self.state, self.setpoint)
+        # any other mode belongs to a mode controller, whose output is the
+        # raw (2,) cmd
+        _, cmd = self._cascade_mode_controller()
         assert cmd.shape == (2,), (
-            f"custom controller outputting wrong shape, expected (2,) but got "
+            f"mode controller outputting wrong shape, expected (2,) but got "
             f"{cmd.shape}."
         )
         self.cmd = cmd
@@ -185,7 +180,7 @@ class RocketBrick(DroneInstance):
         self.body.physics_update()
         self.booster.physics_update(self.cmd[[0]], self.cmd[[1]])
 
-    def _component_state_update(self, rotation: np.ndarray) -> None:
+    def _component_state_update(self, rotation: FloatArray) -> None:
         """Feeds the current rotation to the brick drag body.
 
         Mirrors 1.0's ``update_state``: only the brick needs the simulation's
@@ -193,7 +188,7 @@ class RocketBrick(DroneInstance):
         not.
 
         Args:
-            rotation (np.ndarray): (3, 3) world-to-local rotation matrix.
+            rotation (FloatArray): (3, 3) world-to-local rotation matrix.
         """
         self.body.state_update(rotation)
 

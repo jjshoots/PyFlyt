@@ -1,0 +1,742 @@
+"""Sphinx directives that generate PyFlyt documentation from the live code.
+
+- ``pyflyt-config``: the field table of a pydantic model.
+- ``pyflyt-space``: the observation space or the action space of an env.
+- ``pyflyt-info``: the info keys of an env.
+- ``pyflyt-presets``: the table of the vehicle presets.
+- ``pyflyt-diagram``: an inline SVG from ``_diagrams/`` with a caption.
+- ``pyflyt-clip``: a looping video from ``_static/clips/`` with a poster.
+
+The env directives build the env without a display (PyBullet ``DIRECT``).
+"""
+
+from __future__ import annotations
+
+import html
+import importlib
+import inspect
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+from docutils import nodes
+from docutils.parsers.rst import Directive, directives
+from pydantic import BaseModel
+from pydantic.fields import FieldInfo
+from pydantic_core import PydanticUndefined
+from sphinx import addnodes
+from sphinx.application import Sphinx
+
+DOCS_DIR = Path(__file__).resolve().parent.parent
+
+# --------------------------------------------------------------------------- #
+# helpers
+# --------------------------------------------------------------------------- #
+
+
+def import_object(path: str) -> Any:
+    """Imports ``package.module.Name`` and returns ``Name``."""
+    module_name, _, name = path.rpartition(".")
+    return getattr(importlib.import_module(module_name), name)
+
+
+def inline(text: str) -> list[nodes.Node]:
+    """Converts text with `code` or ``code`` spans to docutils nodes."""
+    out: list[nodes.Node] = []
+    for index, part in enumerate(re.split(r"``(.+?)``|`(.+?)`", text)):
+        if part is None or part == "":
+            continue
+        if index % 3 == 0:
+            out.append(nodes.Text(part))
+        else:
+            out.append(nodes.literal(part, part))
+    return out
+
+
+def code(text: str) -> list[nodes.Node]:
+    """One literal node."""
+    return [nodes.literal(text, text)]
+
+
+def make_table(
+    headers: list[str], rows: list[list[list[nodes.Node]]], classes: list[str]
+) -> nodes.Node:
+    """Builds a table node. A cell is a list of inline nodes."""
+    table = nodes.table(classes=["pyflyt-table", *classes])
+    group = nodes.tgroup(cols=len(headers))
+    table += group
+    for _ in headers:
+        group += nodes.colspec(colwidth=1)
+    head = nodes.thead()
+    group += head
+    head_row = nodes.row()
+    head += head_row
+    for header in headers:
+        entry = nodes.entry()
+        entry += nodes.paragraph("", header)
+        head_row += entry
+    body = nodes.tbody()
+    group += body
+    for row in rows:
+        row_node = nodes.row()
+        body += row_node
+        for header, cell in zip(headers, row):
+            entry = nodes.entry()
+            paragraph = nodes.paragraph()
+            # on a narrow screen the row is stacked and this label names the cell
+            if cell:
+                paragraph += nodes.inline("", header, classes=["pyflyt-cell-label"])
+                paragraph += nodes.Text(" ")
+            paragraph += cell
+            entry += paragraph
+            row_node += entry
+    # a wrapper so that a wide table scrolls inside itself on a narrow screen
+    wrapper = nodes.container(classes=["pyflyt-table-wrap"])
+    wrapper += table
+    return wrapper
+
+
+def class_xref(cls: type, text: None | str = None) -> nodes.Node:
+    """A link to the reference entry of a class, if the entry exists."""
+    target = f"{cls.__module__}.{cls.__qualname__}"
+    label = text or cls.__name__
+    xref = addnodes.pending_xref(
+        "",
+        refdomain="py",
+        reftype="class",
+        reftarget=target,
+        refwarn=False,
+        refexplicit=True,
+    )
+    xref += nodes.literal(label, label)
+    return xref
+
+
+# --------------------------------------------------------------------------- #
+# pyflyt-config
+# --------------------------------------------------------------------------- #
+
+ATTRIBUTE_RE = re.compile(r"^(\w+)\s*(?:\((.*)\))?:\s*(.*)$")
+
+
+def parse_attributes(doc: None | str) -> dict[str, tuple[str, str]]:
+    """Parses the ``Attributes:`` section of a Google docstring.
+
+    Returns ``{name: (type text, description)}``.
+    """
+    if not doc:
+        return {}
+    lines = inspect.cleandoc(doc).splitlines()
+    try:
+        start = lines.index("Attributes:") + 1
+    except ValueError:
+        return {}
+    out: dict[str, tuple[str, str]] = {}
+    current: None | str = None
+    for line in lines[start:]:
+        if not line.strip():
+            continue
+        indent = len(line) - len(line.lstrip())
+        if indent == 0:
+            break
+        match = ATTRIBUTE_RE.match(line.strip())
+        if indent == 4 and match:
+            current = match.group(1)
+            out[current] = (match.group(2) or "", match.group(3).strip())
+        elif current is not None:
+            type_text, description = out[current]
+            out[current] = (type_text, f"{description} {line.strip()}".strip())
+    return out
+
+
+def origin_class(cls: type) -> type:
+    """The generic origin of a parametrized pydantic model, else the class."""
+    metadata = getattr(cls, "__pydantic_generic_metadata__", None)
+    if metadata and metadata.get("origin") is not None:
+        return metadata["origin"]
+    return cls
+
+
+def model_lineage(model: type[BaseModel]) -> list[type]:
+    """The pydantic ancestors of a model, itself first, generics collapsed."""
+    lineage: list[type] = []
+    for klass in model.__mro__:
+        klass = origin_class(klass)
+        if klass is BaseModel or not issubclass(klass, BaseModel):
+            continue
+        if klass not in lineage:
+            lineage.append(klass)
+    return lineage
+
+
+def field_origins(model: type[BaseModel]) -> dict[str, type]:
+    """Maps each field to the first class that declares it."""
+    origins: dict[str, type] = {}
+    for klass in reversed(model_lineage(model)):
+        for name in vars(klass).get("__annotations__", {}):
+            if name in model.model_fields and name not in origins:
+                origins[name] = klass
+    for name in model.model_fields:
+        origins.setdefault(name, origin_class(model))
+    return origins
+
+
+def preset_name(value: BaseModel) -> None | str:
+    """The name of the preset constant that equals a Config, if there is one."""
+    presets = importlib.import_module("PyFlyt.core.vehicles.presets")
+    for name, preset in vars(presets).items():
+        if name.isupper() and not name.startswith("_") and type(preset) is type(value):
+            if preset == value:
+                return name
+    return None
+
+
+def short_repr(value: Any, limit: int = 48) -> str:
+    """A repr that names presets and keeps nested models short."""
+    if isinstance(value, BaseModel):
+        name = preset_name(value)
+        if name is not None:
+            return name
+        cls = type(value)
+        changed = []
+        for field_name, field in cls.model_fields.items():
+            if field_name == "variant":
+                continue
+            current = getattr(value, field_name)
+            if field.is_required() or current != field.get_default(
+                call_default_factory=True
+            ):
+                changed.append(f"{field_name}={short_repr(current, 24)}")
+        text = f"{cls.__name__}({', '.join(changed)})"
+        return text if len(text) <= limit + 24 else f"{cls.__name__}(...)"
+    if isinstance(value, float) and value in (float("inf"), float("-inf")):
+        return "inf" if value > 0 else "-inf"
+    text = repr(value)
+    return text if len(text) <= limit else text[: limit - 3] + "..."
+
+
+def type_text(annotation: Any) -> str:
+    """A short, readable form of a type annotation."""
+    if isinstance(annotation, type):
+        return annotation.__name__
+    text = str(annotation)
+    text = re.sub(r"\b[\w.]+\.(\w+)", r"\1", text)
+    return text.replace("NoneType", "None").replace("Union", "").replace("typing.", "")
+
+
+def constraint_text(field: FieldInfo, declared_type: str) -> str:
+    """The constraints of a field, from its metadata and its declared type."""
+    parts: list[str] = []
+    symbols = {"gt": ">", "ge": "≥", "lt": "<", "le": "≤"}
+    for item in field.metadata:
+        for attribute, symbol in symbols.items():
+            bound = getattr(item, attribute, None)
+            if bound is not None:
+                parts.append(f"{symbol} {bound:g}")
+        if getattr(item, "strict", None):
+            parts.append("no type conversion")
+        for attribute in ("min_length", "max_length"):
+            bound = getattr(item, attribute, None)
+            if bound is not None:
+                parts.append(f"{attribute.replace('_', ' ')} {bound}")
+    by_name = {
+        "Positive": "> 0",
+        "NonNegative": "≥ 0",
+        "Strict": "no type conversion",
+        "UnitVec3": "normalized to length 1",
+        "UnitInterval": "0 to 1",
+    }
+    for key, text in by_name.items():
+        if key in declared_type and text not in parts:
+            parts.append(text)
+    return ", ".join(parts)
+
+
+class ConfigDirective(Directive):
+    """Renders the field table of a pydantic model, grouped by origin class."""
+
+    required_arguments = 1
+    option_spec = {
+        "no-inherited": directives.flag,
+        "flat": directives.flag,
+    }
+
+    def run(self) -> list[nodes.Node]:
+        """Builds one table per class that declares fields."""
+        model = import_object(self.arguments[0])
+        if not (isinstance(model, type) and issubclass(model, BaseModel)):
+            raise self.error(f"{self.arguments[0]} is not a pydantic model")
+        lineage = model_lineage(model)
+        docs: dict[str, tuple[str, str]] = {}
+        for klass in reversed(lineage):
+            docs.update(parse_attributes(klass.__doc__))
+        origins = field_origins(model)
+
+        groups: dict[type, list[list[list[nodes.Node]]]] = {}
+        for name, field in model.model_fields.items():
+            origin = origins[name]
+            if "no-inherited" in self.options and origin is not origin_class(model):
+                continue
+            declared, description = docs.get(name, ("", ""))
+            declared = declared or type_text(field.annotation)
+            if field.is_required():
+                default: list[nodes.Node] = [nodes.emphasis("", "required")]
+            else:
+                value = field.get_default(call_default_factory=True)
+                default = code(short_repr(value))
+            if name == "variant":
+                description = description or (
+                    "The name of this class in its variant family. Set automatically."
+                )
+            constraint = constraint_text(field, declared)
+            if description:
+                description = description[0].upper() + description[1:]
+            # three columns so that the table fits the content column: the type
+            # goes under the field name, the constraint under the description
+            field_cell: list[nodes.Node] = [
+                *code(name),
+                nodes.inline("", declared, classes=["pyflyt-field-type"]),
+            ]
+            description_cell: list[nodes.Node] = inline(description)
+            if constraint:
+                description_cell.append(
+                    nodes.inline(
+                        "", f"Constraint: {constraint}", classes=["pyflyt-constraint"]
+                    )
+                )
+            groups.setdefault(origin, []).append(
+                [field_cell, default, description_cell]
+            )
+
+        headers = ["Field and type", "Default", "Description"]
+        if not groups:
+            return [nodes.paragraph("", "This model has no fields.")]
+        if "flat" in self.options or len(groups) == 1:
+            rows = [row for klass in lineage for row in groups.get(klass, [])]
+            return [make_table(headers, rows, ["pyflyt-config-table"])]
+        out: list[nodes.Node] = []
+        for klass in lineage:
+            if klass not in groups:
+                continue
+            caption = nodes.paragraph(classes=["pyflyt-table-caption"])
+            if klass is origin_class(model):
+                caption += nodes.Text("Fields of ")
+            else:
+                caption += nodes.Text("Fields from ")
+            caption += class_xref(klass)
+            out.append(caption)
+            out.append(make_table(headers, groups[klass], ["pyflyt-config-table"]))
+        return out
+
+
+# --------------------------------------------------------------------------- #
+# pyflyt-space, pyflyt-info
+# --------------------------------------------------------------------------- #
+
+_ENV_CACHE: dict[tuple[str, str], dict[str, Any]] = {}
+
+
+def probe_env(path: str, config_json: str) -> dict[str, Any]:
+    """Builds an env without a display and records its spaces and info."""
+    key = (path, config_json)
+    if key in _ENV_CACHE:
+        return _ENV_CACHE[key]
+    env_class = import_object(path)
+    overrides = json.loads(config_json) if config_json else {}
+    signature = inspect.signature(env_class.__init__)
+    config = None
+    if overrides:
+        annotation = signature.parameters["config"].annotation
+        module = importlib.import_module(env_class.__module__)
+        config_name = re.findall(r"\w+Config", str(annotation))[-1]
+        config = getattr(module, config_name)(**overrides)
+    env = env_class(config, None)
+    try:
+        if hasattr(env, "possible_agents"):
+            agent = env.possible_agents[0]
+            _, infos = env.reset(seed=0)
+            record = {
+                "observation": env.observation_space(agent),
+                "action": env.action_space(agent),
+                "info": infos[agent],
+                "agents": list(env.possible_agents),
+            }
+        else:
+            _, info = env.reset(seed=0)
+            record = {
+                "observation": env.observation_space,
+                "action": env.action_space,
+                "info": info,
+                "agents": None,
+            }
+        record["info_type"] = env.info_type
+    finally:
+        env.close()
+    _ENV_CACHE[key] = record
+    return record
+
+
+def number(value: float) -> str:
+    """A short text for one bound."""
+    if np.isposinf(value):
+        return "inf"
+    if np.isneginf(value):
+        return "-inf"
+    for name, constant in (("pi", np.pi), ("2 pi", 2 * np.pi), ("pi/2", np.pi / 2)):
+        if np.isclose(abs(value), constant) and value != 0:
+            return name if value > 0 else f"-{name}"
+    return f"{value:g}"
+
+
+def bound_text(array: np.ndarray) -> str:
+    """A short text for the lower or the upper bound of a Box."""
+    flat = np.asarray(array, dtype=np.float64).reshape(-1)
+    if flat.size == 0:
+        return ""
+    if np.all(flat == flat[0]):
+        return number(flat[0])
+    if flat.size <= 8:
+        return ", ".join(number(v) for v in flat)
+    values, counts = np.unique(flat, return_counts=True)
+    common = values[np.argmax(counts)]
+    others = np.flatnonzero(flat != common)
+    if others.size <= 3:
+        exceptions = ", ".join(f"[{i}]: {number(flat[i])}" for i in others)
+        return f"{number(common)}; {exceptions}"
+    return f"{number(flat.min())} to {number(flat.max())} (differs by element)"
+
+
+def space_rows(key: str, space: Any) -> list[list[list[nodes.Node]]]:
+    """The table rows that describe a Gymnasium space."""
+    from gymnasium import spaces
+
+    name = code(key) if key else [nodes.Text("(whole space)")]
+    if isinstance(space, spaces.Dict):
+        rows = []
+        for child_key, child in space.spaces.items():
+            rows += space_rows(f"{key}.{child_key}" if key else child_key, child)
+        return rows
+    if isinstance(space, spaces.Box):
+        return [
+            [
+                name,
+                code("Box"),
+                code(str(space.shape)),
+                code(str(space.dtype)),
+                code(bound_text(space.low)),
+                code(bound_text(space.high)),
+            ]
+        ]
+    if isinstance(space, spaces.Sequence):
+        inner = space.feature_space
+        row = space_rows(key, inner)[0]
+        shape = getattr(inner, "shape", None)
+        if getattr(space, "stack", False):
+            stacked = f"(n, {', '.join(str(s) for s in shape)})" if shape else "(n,)"
+        else:
+            stacked = f"n x {shape}" if shape else "n items"
+        row[1] = code(f"Sequence of {type(inner).__name__}")
+        row[2] = code(stacked)
+        return [row]
+    return [[name, code(type(space).__name__), code(str(space)), [], [], []]]
+
+
+class SpaceDirective(Directive):
+    """Renders the observation space or the action space of an env."""
+
+    required_arguments = 1
+    option_spec = {
+        "kind": lambda arg: directives.choice(arg, ("observation", "action")),
+        "config": directives.unchanged,
+    }
+
+    def run(self) -> list[nodes.Node]:
+        """Builds the env and describes one of its spaces."""
+        kind = self.options.get("kind", "observation")
+        config_json = self.options.get("config", "")
+        try:
+            record = probe_env(self.arguments[0], config_json)
+        except Exception as error:  # noqa: BLE001
+            raise self.error(f"cannot build {self.arguments[0]}: {error!r}") from error
+        rows = space_rows("", record[kind])
+        headers = ["Key", "Space", "Shape", "Dtype", "Low", "High"]
+        if len(rows) == 1 and not isinstance(rows[0][0][0], nodes.literal):
+            headers = headers[1:]
+            rows = [rows[0][1:]]
+        caption = nodes.paragraph(classes=["pyflyt-table-caption"])
+        label = f"{kind.capitalize()} space"
+        if record["agents"]:
+            label += f" of one agent ({len(record['agents'])} agents)"
+        if config_json:
+            label += " with "
+            caption += nodes.Text(label)
+            overrides = json.loads(config_json)
+            text = ", ".join(f"{k}={v!r}" for k, v in overrides.items())
+            caption += nodes.literal(text, text)
+        else:
+            caption += nodes.Text(f"{label} with the default config")
+        caption += nodes.Text(".")
+        return [caption, make_table(headers, rows, ["pyflyt-space-table"])]
+
+
+class InfoDirective(Directive):
+    """Renders the info keys of an env from its info model and a real reset."""
+
+    required_arguments = 1
+    option_spec = {"config": directives.unchanged}
+
+    def run(self) -> list[nodes.Node]:
+        """Builds the env, resets it and lists the keys of its info."""
+        try:
+            record = probe_env(self.arguments[0], self.options.get("config", ""))
+        except Exception as error:  # noqa: BLE001
+            raise self.error(f"cannot build {self.arguments[0]}: {error!r}") from error
+        info_type = record["info_type"]
+        docs: dict[str, tuple[str, str]] = {}
+        for klass in reversed(model_lineage(info_type)):
+            docs.update(parse_attributes(klass.__doc__))
+        rows = []
+        for key, value in record["info"].items():
+            description = docs.get(key, ("", ""))[1]
+            if description:
+                description = description[0].upper() + description[1:]
+            rows.append(
+                [
+                    code(key),
+                    code(type(value).__name__),
+                    code(repr(value)),
+                    inline(description),
+                ]
+            )
+        caption = nodes.paragraph(classes=["pyflyt-table-caption"])
+        caption += nodes.Text("Keys of ")
+        caption += nodes.literal("info", "info")
+        if record["agents"]:
+            caption += nodes.Text(" of one agent")
+        caption += nodes.Text(", from the info model ")
+        caption += class_xref(info_type)
+        caption += nodes.Text(".")
+        headers = ["Key", "Type", "Value after reset", "Description"]
+        return [caption, make_table(headers, rows, ["pyflyt-info-table"])]
+
+
+# --------------------------------------------------------------------------- #
+# pyflyt-presets
+# --------------------------------------------------------------------------- #
+
+
+class PresetsDirective(Directive):
+    """Renders the table of the vehicle presets."""
+
+    def run(self) -> list[nodes.Node]:
+        """Lists each preset constant with its builder and its class."""
+        presets = importlib.import_module("PyFlyt.core.vehicles.presets")
+        vehicles = importlib.import_module("PyFlyt.core.vehicles")
+        rows = []
+        for name, value in vars(presets).items():
+            if not (name.isupper() and isinstance(value, BaseModel)):
+                continue
+            if name.startswith("_"):
+                continue
+            builder = getattr(presets, name.lower(), None)
+            summary = ""
+            if builder is not None and builder.__doc__:
+                summary = builder.__doc__.strip().splitlines()[0]
+                summary = re.sub(r"^Builds (the|a|an) ", "", summary)
+                summary = summary[0].upper() + summary[1:]
+            module = (
+                "PyFlyt.core.vehicles"
+                if hasattr(vehicles, name)
+                else "PyFlyt.core.vehicles.presets"
+            )
+            rows.append(
+                [
+                    code(name),
+                    code(f"{name.lower()}()") if builder else [],
+                    [class_xref(type(value))],
+                    code(module),
+                    code(", ".join(str(m) for m in value.builtin_modes())),
+                    inline(summary),
+                ]
+            )
+        headers = [
+            "Constant",
+            "Builder function",
+            "Class",
+            "Import from",
+            "Built-in modes",
+            "Vehicle",
+        ]
+        return [make_table(headers, rows, ["pyflyt-presets-table"])]
+
+
+# --------------------------------------------------------------------------- #
+# pyflyt-diagram, pyflyt-clip
+# --------------------------------------------------------------------------- #
+
+
+class DiagramDirective(Directive):
+    """Inlines a hand-authored SVG from ``_diagrams/`` in a captioned figure.
+
+    The SVG is inline so that it can use ``currentColor`` and the CSS
+    variables of the theme. The content of the directive is the caption.
+    """
+
+    required_arguments = 1
+    has_content = True
+    option_spec = {"alt": directives.unchanged_required}
+
+    def run(self) -> list[nodes.Node]:
+        """Reads the SVG file and wraps it in a figure."""
+        name = self.arguments[0]
+        path = DOCS_DIR / "_diagrams" / f"{name}.svg"
+        self.state.document.settings.env.note_dependency(str(path))
+        svg = path.read_text(encoding="utf-8")
+        alt = html.escape(self.options["alt"])
+        label = f"diagram-{name}"
+        # the alt text is the accessible description of the inline SVG
+        svg = svg.replace(
+            "<svg ",
+            f'<svg role="img" aria-labelledby="{label}-title" ',
+            1,
+        )
+        svg = re.sub(
+            r"(<svg[^>]*>)", rf'\1<title id="{label}-title">{alt}</title>', svg, count=1
+        )
+        figure = nodes.container(classes=["pyflyt-diagram", f"pyflyt-diagram-{name}"])
+        figure += nodes.raw("", f'<div class="pyflyt-diagram-svg">{svg}</div>', format="html")
+        caption = nodes.paragraph(classes=["pyflyt-diagram-caption"])
+        caption += inline(" ".join(self.content))
+        figure += caption
+        return [figure]
+
+
+class ClipDirective(Directive):
+    """Embeds a looping, muted clip from ``_static/clips/`` with a poster.
+
+    When the video file does not exist, only the poster image is shown.
+    """
+
+    required_arguments = 1
+    has_content = True
+    option_spec = {"alt": directives.unchanged_required}
+
+    def run(self) -> list[nodes.Node]:
+        """Writes the video element; the path is relative to the page."""
+        name = self.arguments[0]
+        env = self.state.document.settings.env
+        depth = env.docname.count("/")
+        prefix = "../" * depth + "_static/clips/"
+        clips = DOCS_DIR / "_static" / "clips"
+        alt = html.escape(self.options["alt"])
+        poster = f"{prefix}{name}.jpg"
+        sources = "".join(
+            f'<source src="{prefix}{name}.{ext}" type="video/{ext}">'
+            for ext in ("mp4",)
+            if (clips / f"{name}.{ext}").exists()
+        )
+        if sources:
+            media = (
+                # `_static/pyflyt.js` starts the video when it is on screen
+                f'<video class="pyflyt-clip-video" data-autoplay loop muted '
+                f'playsinline preload="none" poster="{poster}" aria-label="{alt}" '
+                f'width="480" height="360">{sources}</video>'
+            )
+        else:
+            media = (
+                f'<img class="pyflyt-clip-video" src="{poster}" alt="{alt}" '
+                f'loading="lazy" width="480" height="360">'
+            )
+        figure = nodes.container(classes=["pyflyt-clip"])
+        figure += nodes.raw("", media, format="html")
+        if self.content:
+            caption = nodes.paragraph(classes=["pyflyt-diagram-caption"])
+            caption += inline(" ".join(self.content))
+            figure += caption
+        return [figure]
+
+
+# --------------------------------------------------------------------------- #
+# pyflyt-glossary
+# --------------------------------------------------------------------------- #
+
+
+def vocabulary(style_path: Path) -> list[tuple[str, str, str]]:
+    """Reads the controlled vocabulary table of ``STYLE.md``.
+
+    Returns ``(approved term, meaning, unapproved synonyms)`` rows.
+    """
+    rows: list[tuple[str, str, str]] = []
+    in_table = False
+    for line in style_path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("| Approved term"):
+            in_table = True
+            continue
+        if in_table:
+            if not line.startswith("|"):
+                break
+            cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+            if set(cells[0]) <= {"-", " ", ":"}:
+                continue
+            rows.append((cells[0], cells[1], cells[2] if len(cells) > 2 else ""))
+    return rows
+
+
+class GlossaryDirective(Directive):
+    """Renders the controlled vocabulary of ``STYLE.md`` as a glossary."""
+
+    def run(self) -> list[nodes.Node]:
+        """Builds a Sphinx glossary so that ``{term}`` references resolve."""
+        from docutils.statemachine import StringList
+
+        style_path = DOCS_DIR / "STYLE.md"
+        self.state.document.settings.env.note_dependency(str(style_path))
+        lines = [".. glossary::", "   :sorted:", ""]
+        for term, meaning, avoid in vocabulary(style_path):
+            lines.append(f"   {term.strip('`')}")
+            text = re.sub(r"(?<!`)`([^`]+)`(?!`)", r"``\1``", meaning)
+            lines.append(f"      {text}")
+            if avoid and avoid != "-":
+                lines.append("")
+                lines.append(f"      Do not write: {avoid}.")
+            lines.append("")
+        container = nodes.container(classes=["pyflyt-glossary"])
+        self.state.nested_parse(StringList(lines, "STYLE.md"), 0, container)
+        return [container]
+
+
+def strip_model_attributes(
+    app: Sphinx, what: str, name: str, obj: Any, options: Any, lines: list[str]
+) -> None:
+    """Replaces the ``Attributes:`` section of a pydantic model by its table.
+
+    The section and the table say the same thing; the table also shows the
+    default and the constraints of each field, read from the live model.
+    """
+    if not (what == "class" and isinstance(obj, type) and issubclass(obj, BaseModel)):
+        return
+    if "Attributes:" in lines:
+        start = lines.index("Attributes:")
+        end = start + 1
+        while end < len(lines) and (not lines[end].strip() or lines[end][:1] == " "):
+            end += 1
+        del lines[start:end]
+    if obj.model_fields and "[" not in obj.__name__:
+        path = f"{obj.__module__}.{obj.__qualname__}"
+        lines += ["", f".. pyflyt-config:: {path}", "   :flat:", ""]
+
+
+def setup(app: Sphinx) -> dict[str, Any]:
+    """Registers the directives."""
+    app.add_directive("pyflyt-config", ConfigDirective)
+    app.add_directive("pyflyt-space", SpaceDirective)
+    app.add_directive("pyflyt-info", InfoDirective)
+    app.add_directive("pyflyt-presets", PresetsDirective)
+    app.add_directive("pyflyt-diagram", DiagramDirective)
+    app.add_directive("pyflyt-clip", ClipDirective)
+    app.add_directive("pyflyt-glossary", GlossaryDirective)
+    # before napoleon (priority 500), which would turn the section into fields
+    app.connect("autodoc-process-docstring", strip_model_attributes, priority=400)
+    return {"version": "1.0", "parallel_read_safe": True, "parallel_write_safe": True}

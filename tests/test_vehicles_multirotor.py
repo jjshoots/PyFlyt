@@ -14,7 +14,8 @@ Covers:
   :mod:`golden.rollouts`, so the two can never drift;
 - the geometry-derived mixer: its rank, its sign agreement with the
   hand-written motor map, and its controllability rank check;
-- the custom-controller escape hatch.
+- the sign mixer's row count, validated on the vehicle config;
+- the configured mode controllers.
 """
 
 from __future__ import annotations
@@ -25,11 +26,22 @@ import numpy as np
 import pytest
 from golden import assert_matches_golden
 from golden.rollouts import rollout_quadx_mode, rollout_quadx_waypoint
+from pydantic import ValidationError
 
+from PyFlyt.core.components.motors import BatterySpec
 from PyFlyt.core.simulation import Aviary, AviaryConfig
 from PyFlyt.core.vehicles.base import DroneConfig
-from PyFlyt.core.vehicles.controllers.base import ControlClass, FlightControllerConfig
-from PyFlyt.core.vehicles.multirotor import GeometryMixerConfig, MultirotorConfig
+from PyFlyt.core.vehicles.controllers.base import (
+    FlightControllerConfig,
+    ModeController,
+    ModeControllerConfig,
+)
+from PyFlyt.core.vehicles.controllers.pid import PIDConfig
+from PyFlyt.core.vehicles.multirotor import (
+    GeometryMixerConfig,
+    MultirotorConfig,
+    SignMixerConfig,
+)
 from PyFlyt.core.vehicles.presets import QUADX_CF2X
 
 SEED = 42
@@ -80,9 +92,8 @@ def test_quadx_cascade_config_round_trip():
 def test_quadx_cf2x_hash_stable_and_content_sensitive():
     """A stable hash that changes when a gain changes.
 
-    The mutated config is rebuilt through ``resolve`` (a fresh instance) rather
-    than ``model_copy`` — the latter copies the object's ``__dict__``, which
-    carries over the ``cached_property`` ``hash`` and would mask the change.
+    The mutated config is rebuilt through ``resolve``, exercising the full
+    serialize -> edit -> deserialize path.
     """
     assert DroneConfig.resolve(QUADX_CF2X.model_dump()).hash == QUADX_CF2X.hash
 
@@ -90,6 +101,12 @@ def test_quadx_cf2x_hash_stable_and_content_sensitive():
     dumped["controller"]["z_vel"]["kp"] = [3.0]
     changed = DroneConfig.resolve(dumped)
     assert changed.hash != QUADX_CF2X.hash
+
+
+def test_pid_gains_length_mismatch_rejected():
+    """PID gain vectors of differing lengths are rejected at construction."""
+    with pytest.raises(ValidationError, match="must have the same length"):
+        PIDConfig(kp=(1.0, 1.0), ki=(0.0,), kd=(0.0, 0.0), lim=(1.0, 1.0))
 
 
 # ===========================================================================
@@ -133,7 +150,7 @@ def test_geometry_mixer_matches_sign_mixer_signs():
     (controllable), and its pseudo-inverse's sign pattern must reproduce the
     hand-written 1.0 ``motor_map`` in every roll/pitch/yaw/thrust column.
     """
-    geo_config = QUADX_CF2X.model_copy(update={"mixer": GeometryMixerConfig()})
+    geo_config = QUADX_CF2X.replace({"mixer": GeometryMixerConfig()})
     env = _make_env(geo_config)
     try:
         drone: Any = env.drones[0]
@@ -141,7 +158,9 @@ def test_geometry_mixer_matches_sign_mixer_signs():
         assert derived.shape == (4, 4)
         assert np.linalg.matrix_rank(derived, tol=1e-9) == 4
 
-        sign_matrix = np.array(QUADX_CF2X.mixer.matrix)
+        sign_mixer = QUADX_CF2X.mixer
+        assert isinstance(sign_mixer, SignMixerConfig)
+        sign_matrix = np.array(sign_mixer.matrix)
         np.testing.assert_array_equal(np.sign(derived), np.sign(sign_matrix))
     finally:
         env.disconnect()
@@ -154,29 +173,43 @@ def test_geometry_mixer_rejects_degenerate_layout():
     rows of the allocation matrix, dropping its rank below 4 so the vehicle
     cannot span all four command axes.
     """
-    degenerate_rotors = [r.model_copy(update={"link_id": 0}) for r in QUADX_CF2X.rotors]
-    degenerate = QUADX_CF2X.model_copy(
-        update={"mixer": GeometryMixerConfig(), "rotors": degenerate_rotors}
+    degenerate_rotors = QUADX_CF2X.rotors.replace(
+        {"rotors": [r.replace({"link_id": 0}) for r in QUADX_CF2X.rotors.rotors]}
+    )
+    degenerate = QUADX_CF2X.replace(
+        {"mixer": GeometryMixerConfig(), "rotors": degenerate_rotors}
     )
     with pytest.raises(ValueError, match="rank"):
         _make_env(degenerate)
 
 
-# ===========================================================================
-# 3b. opt-in fidelity effects thread from the vehicle config to the motors
-# ===========================================================================
+def test_sign_mixer_row_count_validated_on_config():
+    """A sign mixer with the wrong row count is rejected at construction.
 
-
-def test_multirotor_config_threads_fidelity_to_motors():
-    """MultirotorConfig fidelity fields reach the live Motors array.
-
-    The three opt-in rotor effects live on the internal ``RotorsConfig``; the
-    vehicle config must forward them so a preset can enable them by config alone
-    (``QUADX_CF2X.model_copy(update=...)``). A default config leaves every effect
-    off; an enabled config surfaces on ``drone.motors``.
+    The mixer needs one row per rotor. That is a cross-field invariant of the
+    vehicle config, so it fails when the config is built, before any simulation
+    exists.
     """
-    from PyFlyt.core.components.motors import BatterySpec
+    sign_mixer = QUADX_CF2X.mixer
+    assert isinstance(sign_mixer, SignMixerConfig)
+    short = SignMixerConfig(matrix=sign_mixer.matrix[:-1])
+    with pytest.raises(ValidationError, match="one row per rotor"):
+        QUADX_CF2X.replace({"mixer": short})
 
+
+# ===========================================================================
+# 3b. opt-in fidelity effects live on the nested rotor array config
+# ===========================================================================
+
+
+def test_multirotor_nested_rotors_config_reaches_motors():
+    """The nested ``RotorsConfig`` is the config of the live Motors array.
+
+    The three opt-in rotor effects are fields of the ``RotorsConfig`` nested in
+    the vehicle config, so a preset enables them by config alone
+    (``QUADX_CF2X.replace({"rotors": ...})``). A default config leaves every
+    effect off; an enabled config surfaces on ``drone.motors``.
+    """
     # default: all effects off
     env = _make_env(QUADX_CF2X)
     try:
@@ -189,19 +222,20 @@ def test_multirotor_config_threads_fidelity_to_motors():
         env.disconnect()
 
     # enabled via config: threaded through to the live motors
-    rotors = [r.model_copy(update={"radius": 0.05}) for r in QUADX_CF2X.rotors]
-    enabled = QUADX_CF2X.model_copy(
-        update={
-            "rotors": rotors,
+    rotors = QUADX_CF2X.rotors.replace(
+        {
+            "rotors": [r.replace({"radius": 0.05}) for r in QUADX_CF2X.rotors.rotors],
             "ground_effect": True,
             "rotor_drag_coef": 0.15,
             "battery": BatterySpec(internal_resistance=0.2),
         }
     )
+    enabled = QUADX_CF2X.replace({"rotors": rotors})
     env = _make_env(enabled)
     try:
         drone = env.drones[0]
         motors = drone.motors
+        assert motors.config is rotors
         assert motors.ground_effect is True
         assert motors.rotor_drag_coef == 0.15
         assert motors.battery is not None
@@ -210,17 +244,43 @@ def test_multirotor_config_threads_fidelity_to_motors():
 
 
 # ===========================================================================
-# 4. custom-controller escape hatch (1.0-compatible)
+# 4. configured mode controllers (1.0-compatible)
 # ===========================================================================
 
 
-class _Passthrough(ControlClass):
+class _QuadxPassthroughConfig(ModeControllerConfig):
+    """Config of a trivial mode controller emitting a fixed (4,) command."""
+
+    def instantiate(self, control_period: float) -> _Passthrough:
+        """Instantiates the live controller.
+
+        Args:
+            control_period (float): seconds per control step.
+
+        Returns:
+            _Passthrough: the live controller.
+        """
+        return _Passthrough(self, control_period)
+
+
+class _Passthrough(ModeController):
     """A trivial custom controller emitting a fixed (4,) command."""
 
     OUTPUT = np.array([0.1, 0.2, 0.3, 0.4])
 
+    def __init__(self, config: _QuadxPassthroughConfig, control_period: float) -> None:
+        """Counts resets so the tests can see the controller being selected.
+
+        Args:
+            config (_QuadxPassthroughConfig): the config describing this controller.
+            control_period (float): seconds per control step.
+        """
+        super().__init__(config, control_period)
+        self.resets = 0
+
     def reset(self) -> None:
-        """No internal state to reset."""
+        """Counts the reset; there is no other internal state."""
+        self.resets += 1
 
     def step(self, state: np.ndarray, setpoint: np.ndarray) -> np.ndarray:
         """Returns the fixed command regardless of inputs.
@@ -235,20 +295,61 @@ class _Passthrough(ControlClass):
         return self.OUTPUT.copy()
 
 
-def test_custom_controller_escape_hatch():
+def test_mode_controller_from_config():
     """A custom controller at id 8 over base mode -1 drives pwm directly.
 
-    A registered controller runs first, and with base mode -1 its (4,) output
+    A configured mode controller runs first, and with base mode -1 its (4,) output
     becomes the raw pwm with no mixing or saturation.
     """
-    env = _make_env()
+    config = QUADX_CF2X.replace(
+        {"mode_controllers": [_QuadxPassthroughConfig(mode=8, base_mode=-1)]}
+    )
+    assert DroneConfig.resolve(config.model_dump()) == config
+
+    env = _make_env(config)
     try:
         drone: Any = env.drones[0]
-        drone.register_controller(
-            controller_id=8, controller_constructor=_Passthrough, base_mode=-1
-        )
         env.set_mode(8)
+        assert drone.mode_controllers[8].resets == 1
         env.step()
         np.testing.assert_array_equal(drone.pwm, _Passthrough.OUTPUT)
+    finally:
+        env.disconnect()
+
+
+def test_mode_controller_ids_validated_on_config():
+    """Mode controllers must add a new mode over a built-in one.
+
+    A controller on a built-in mode id, two controllers on one id, and a
+    controller cascading into a mode the vehicle does not have are each rejected
+    when the vehicle config is built.
+    """
+    with pytest.raises(ValidationError, match="is a built-in mode"):
+        QUADX_CF2X.replace(
+            {"mode_controllers": [_QuadxPassthroughConfig(mode=7, base_mode=-1)]}
+        )
+
+    with pytest.raises(ValidationError, match="two controllers on `mode` 8"):
+        QUADX_CF2X.replace(
+            {
+                "mode_controllers": [
+                    _QuadxPassthroughConfig(mode=8, base_mode=-1),
+                    _QuadxPassthroughConfig(mode=8, base_mode=0),
+                ]
+            }
+        )
+
+    with pytest.raises(ValidationError, match="is not a built-in mode"):
+        QUADX_CF2X.replace(
+            {"mode_controllers": [_QuadxPassthroughConfig(mode=8, base_mode=42)]}
+        )
+
+
+def test_unconfigured_mode_rejected():
+    """Selecting a mode that is neither built-in nor configured raises."""
+    env = _make_env()
+    try:
+        with pytest.raises(ValueError, match="`mode` must be one of"):
+            env.drones[0].set_mode(8)
     finally:
         env.disconnect()

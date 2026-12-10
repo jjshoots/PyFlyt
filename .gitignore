@@ -149,3 +149,9 @@ dmypy.json
 
 # Cython debug symbols
 cython_debug/
+
+# Claude Code local settings (user-specific)
+.claude/settings.local.json
+
+# Ruler writes runtime metadata on regeneration.
+**/.ruler-managed.json

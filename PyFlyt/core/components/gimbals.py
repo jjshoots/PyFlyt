@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import numpy as np
-from pydantic import BaseModel, Field, PositiveFloat, model_validator
+from pydantic import Field, model_validator
 
-from PyFlyt.base import UnitVec3, Vec2
+from PyFlyt.base import FrozenModel
+from PyFlyt.base.types import FloatArray, FrozenSequence, PositiveFloat, UnitVec3, Vec2
 from PyFlyt.core.components.base import (
     ComponentConfig,
     ComponentInstance,
@@ -14,12 +15,12 @@ from PyFlyt.core.components.base import (
 from PyFlyt.core.utils.compile_helpers import jitter
 
 
-class GimbalSpec(BaseModel):
+class GimbalSpec(FrozenModel):
     """Physical description of a single servo-actuated gimbal.
 
     Each gimbal rotates about two axes. Unlike PyFlyt 1.0, which only *warned*
     when the two axes were not orthogonal, 2.0 requires orthogonality and
-    raises at construction time (see :meth:`_validate_orthogonal`).
+    raises at construction time (see :meth:`_check_orthogonal`).
 
     Attributes:
         gimbal_unit_1 (UnitVec3): first unit vector the gimbal rotates around.
@@ -37,7 +38,7 @@ class GimbalSpec(BaseModel):
     gimbal_range_degrees: Vec2
 
     @model_validator(mode="after")
-    def _validate_orthogonal(self) -> GimbalSpec:
+    def _check_orthogonal(self) -> GimbalSpec:
         """Enforces axis orthogonality and a nonnegative actuation range.
 
         PyFlyt 1.0 only emitted a warning for non-orthogonal axes; 2.0 tightens
@@ -72,11 +73,11 @@ class GimbalsConfig(ComponentConfig):
     """Config for an array of servo-actuated gimbals.
 
     Attributes:
-        gimbals (list[GimbalSpec]): one spec per gimbal; order defines the
+        gimbals (FrozenSequence[GimbalSpec]): one spec per gimbal; order defines the
             command ordering.
     """
 
-    gimbals: list[GimbalSpec] = Field(min_length=1)
+    gimbals: FrozenSequence[GimbalSpec] = Field(min_length=1)
 
     def instantiate(self, ctx: DroneContext) -> Gimbals:
         """Instantiates the vectorized gimbal array.
@@ -145,11 +146,11 @@ class Gimbals(ComponentInstance):
         self.rotation1 = np.array([np.eye(3)] * self.num_gimbals, dtype=np.float64)
         self.rotation2 = np.array([np.eye(3)] * self.num_gimbals, dtype=np.float64)
 
-    def get_states(self) -> np.ndarray:
+    def get_states(self) -> FloatArray:
         """Gets the current state of the components.
 
         Returns:
-            np.ndarray: a (2 * num_gimbals, ) array where every pair of values
+            FloatArray: a (2 * num_gimbals, ) array where every pair of values
                 represents the current state of the gimbal.
         """
         return np.concatenate(
@@ -158,32 +159,15 @@ class Gimbals(ComponentInstance):
             ]
         )
 
-    def physics_update(self) -> None:
-        """Gimbals are modulators and apply no forces themselves.
-
-        A gimbal's output is the rotation matrices from
-        :meth:`compute_rotation`, which the owning drone feeds into the
-        consuming component's ``physics_update`` (e.g. boosters or motors).
-
-        Raises:
-            NotImplementedError: always; call :meth:`compute_rotation` and
-                pass its result to the consuming component instead.
-        """
-        raise NotImplementedError(
-            "Gimbals is a modulator: it applies no forces. Call "
-            "`compute_rotation` and pass the result to the consuming "
-            "component's `physics_update` (e.g. Boosters or Motors)."
-        )
-
-    def compute_rotation(self, gimbal_command: np.ndarray) -> np.ndarray:
+    def compute_rotation(self, gimbal_command: FloatArray) -> FloatArray:
         """Returns a rotation vector after the gimbal rotation.
 
         Args:
-            gimbal_command (np.ndarray): (num_gimbals, 2) array of floats
+            gimbal_command (FloatArray): (num_gimbals, 2) array of floats
                 between [-1, 1].
 
         Returns:
-            np.ndarray: (num_gimbals, 3, 3) rotation matrices for all gimbals.
+            FloatArray: (num_gimbals, 3, 3) rotation matrices for all gimbals.
         """
         assert np.all(gimbal_command >= -1.0) and np.all(gimbal_command <= 1.0), (
             f"`{gimbal_command=} has values out of bounds of -1.0 and 1.0.`"
@@ -211,23 +195,23 @@ class Gimbals(ComponentInstance):
     @staticmethod
     @jitter
     def _jitted_compute_rotation(
-        gimbal_angles: np.ndarray,
-        w1: np.ndarray,
-        w2: np.ndarray,
-        w1_squared: np.ndarray,
-        w2_squared: np.ndarray,
-    ) -> tuple[np.ndarray, np.ndarray]:
+        gimbal_angles: FloatArray,
+        w1: FloatArray,
+        w2: FloatArray,
+        w1_squared: FloatArray,
+        w2_squared: FloatArray,
+    ) -> tuple[FloatArray, FloatArray]:
         """Compute the rotation matrix given the gimbal action values.
 
         Args:
-            gimbal_angles (np.ndarray): gimbal_angles
-            w1 (np.ndarray): w1 from self
-            w2 (np.ndarray): w2 from self
-            w1_squared (np.ndarray): w1_squared from self
-            w2_squared (np.ndarray): w2_squared from self
+            gimbal_angles (FloatArray): gimbal_angles
+            w1 (FloatArray): w1 from self
+            w2 (FloatArray): w2 from self
+            w1_squared (FloatArray): w1_squared from self
+            w2_squared (FloatArray): w2_squared from self
 
         Returns:
-            tuple[np.ndarray, np.ndarray]: the two per-axis rotation matrices.
+            tuple[FloatArray, FloatArray]: the two per-axis rotation matrices.
         """
         # precompute some things
         sin_angles = np.sin(gimbal_angles)

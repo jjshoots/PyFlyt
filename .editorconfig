@@ -1,0 +1,35 @@
+# Mirrors the ruff formatter (88 columns, 4 spaces, LF) and the pre-commit
+# whitespace hooks (trailing-whitespace, end-of-file-fixer).
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.py]
+max_line_length = 88
+
+[*.{yml,yaml,toml,json,cff}]
+indent_size = 2
+
+[{Makefile,*.mk}]
+indent_style = tab
+
+[*.bat]
+end_of_line = crlf
+
+[*.{urdf,dae,npz}]
+insert_final_newline = unset
+trim_trailing_whitespace = unset
+indent_style = unset
+indent_size = unset
+
+[docs/**]
+insert_final_newline = unset
+trim_trailing_whitespace = unset
+indent_style = unset
+indent_size = unset

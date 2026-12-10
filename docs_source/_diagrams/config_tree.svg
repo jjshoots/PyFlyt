@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 428" width="780" height="428">
+  <defs><marker id="config_tree-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="pf-head" d="M0 0L10 5L0 10z"/></marker><marker id="config_tree-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="pf-head-accent" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text x="16" y="22" text-anchor="start" class="pf-title">Config tree: frozen data</text>
+  <text x="548" y="22" text-anchor="start" class="pf-title">Instances: live objects</text>
+  <rect class="pf-box-accent" x="16" y="38" width="172" height="30" rx="6"/>
+  <text x="102" y="57.5" text-anchor="middle" class="pf-title pf-code">AviaryConfig</text>
+  <rect class="pf-box-accent" x="548" y="38" width="172" height="30" rx="6"/>
+  <text x="634" y="57.5" text-anchor="middle" class="pf-title pf-code">Aviary</text>
+  <path class="pf-arrow-accent" d="M194 58 L540 58" marker-end="url(#config_tree-a)"/>
+  <text x="396" y="51" text-anchor="middle" class="pf-sub pf-code">instantiate(np_random)</text>
+  <rect class="pf-box" x="38" y="84" width="172" height="30" rx="6"/>
+  <text x="124" y="103.5" text-anchor="middle" class="pf-title pf-code">MultirotorConfig</text>
+  <rect class="pf-box" x="570" y="84" width="172" height="30" rx="6"/>
+  <text x="656" y="103.5" text-anchor="middle" class="pf-title pf-code">Multirotor</text>
+  <path class="pf-arrow-accent" d="M216 104 L562 104" marker-end="url(#config_tree-a)"/>
+  <text x="396" y="97" text-anchor="middle" class="pf-sub pf-code">instantiate(AviaryContext)</text>
+  <rect class="pf-box" x="60" y="130" width="172" height="30" rx="6"/>
+  <text x="146" y="149.5" text-anchor="middle" class="pf-title pf-code">RotorsConfig</text>
+  <rect class="pf-box" x="592" y="130" width="172" height="30" rx="6"/>
+  <text x="678" y="149.5" text-anchor="middle" class="pf-title pf-code">Motors</text>
+  <path class="pf-arrow-accent" d="M238 150 L584 150" marker-end="url(#config_tree-a)"/>
+  <text x="396" y="143" text-anchor="middle" class="pf-sub pf-code">instantiate(DroneContext)</text>
+  <rect class="pf-box" x="60" y="176" width="172" height="30" rx="6"/>
+  <text x="146" y="195.5" text-anchor="middle" class="pf-title pf-code">SignMixerConfig</text>
+  <rect class="pf-box" x="592" y="176" width="172" height="30" rx="6"/>
+  <text x="678" y="195.5" text-anchor="middle" class="pf-title pf-code">Mixer</text>
+  <path class="pf-arrow-accent" d="M238 196 L584 196" marker-end="url(#config_tree-a)"/>
+  <text x="396" y="189" text-anchor="middle" class="pf-sub pf-code">instantiate(DroneContext, rotors)</text>
+  <rect class="pf-box" x="60" y="222" width="172" height="30" rx="6"/>
+  <text x="146" y="241.5" text-anchor="middle" class="pf-title pf-code">QuadXCascadeConfig</text>
+  <rect class="pf-box" x="592" y="222" width="172" height="30" rx="6"/>
+  <text x="678" y="241.5" text-anchor="middle" class="pf-title pf-code">QuadXCascade</text>
+  <path class="pf-arrow-accent" d="M238 242 L584 242" marker-end="url(#config_tree-a)"/>
+  <text x="396" y="235" text-anchor="middle" class="pf-sub pf-code">instantiate(control_period)</text>
+  <rect class="pf-box" x="38" y="268" width="172" height="30" rx="6"/>
+  <text x="124" y="287.5" text-anchor="middle" class="pf-title pf-code">FixedwingConfig</text>
+  <rect class="pf-box" x="570" y="268" width="172" height="30" rx="6"/>
+  <text x="656" y="287.5" text-anchor="middle" class="pf-title pf-code">Fixedwing</text>
+  <path class="pf-arrow-accent" d="M216 288 L562 288" marker-end="url(#config_tree-a)"/>
+  <text x="396" y="281" text-anchor="middle" class="pf-sub pf-code">instantiate(AviaryContext)</text>
+  <rect class="pf-box" x="60" y="314" width="172" height="30" rx="6"/>
+  <text x="146" y="333.5" text-anchor="middle" class="pf-title pf-code">LiftingSurfacesConfig</text>
+  <rect class="pf-box" x="592" y="314" width="172" height="30" rx="6"/>
+  <text x="678" y="333.5" text-anchor="middle" class="pf-title pf-code">LiftingSurfaces</text>
+  <path class="pf-arrow-accent" d="M238 334 L584 334" marker-end="url(#config_tree-a)"/>
+  <text x="396" y="327" text-anchor="middle" class="pf-sub pf-code">instantiate(DroneContext)</text>
+  <rect class="pf-box" x="38" y="360" width="172" height="30" rx="6"/>
+  <text x="124" y="379.5" text-anchor="middle" class="pf-title pf-code">GustWindConfig</text>
+  <rect class="pf-box" x="570" y="360" width="172" height="30" rx="6"/>
+  <text x="656" y="379.5" text-anchor="middle" class="pf-title pf-code">GustWind</text>
+  <path class="pf-arrow-accent" d="M216 380 L562 380" marker-end="url(#config_tree-a)"/>
+  <text x="396" y="373" text-anchor="middle" class="pf-sub pf-code">instantiate(np_random)</text>
+  <path class="pf-arrow" d="M26 68 L26 99 L38 99"/>
+  <path class="pf-arrow" d="M558 68 L558 99 L570 99"/>
+  <path class="pf-arrow" d="M48 114 L48 145 L60 145"/>
+  <path class="pf-arrow" d="M580 114 L580 145 L592 145"/>
+  <path class="pf-arrow" d="M48 114 L48 191 L60 191"/>
+  <path class="pf-arrow" d="M580 114 L580 191 L592 191"/>
+  <path class="pf-arrow" d="M48 114 L48 237 L60 237"/>
+  <path class="pf-arrow" d="M580 114 L580 237 L592 237"/>
+  <path class="pf-arrow" d="M26 68 L26 283 L38 283"/>
+  <path class="pf-arrow" d="M558 68 L558 283 L570 283"/>
+  <path class="pf-arrow" d="M48 298 L48 329 L60 329"/>
+  <path class="pf-arrow" d="M580 298 L580 329 L592 329"/>
+  <path class="pf-arrow" d="M26 68 L26 375 L38 375"/>
+  <path class="pf-arrow" d="M558 68 L558 375 L570 375"/>
+  <text x="16" y="416" text-anchor="start" class="pf-sub">Serialize, hash, replace and randomize the left side.</text>
+  <text x="548" y="416" text-anchor="start" class="pf-sub">The right side holds the runtime state.</text>
+</svg>

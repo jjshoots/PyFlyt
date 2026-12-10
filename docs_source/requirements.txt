@@ -1,3 +1,8 @@
-sphinx
-myst_parser
-pydata-sphinx-theme
+# Docs-only dependencies, pinned. PyFlyt itself comes from the project lock file.
+sphinx==9.1.1
+myst-parser==5.2.0
+pydata-sphinx-theme==0.24.0
+sphinx-copybutton==0.5.2
+sphinx-design==0.8.0
+sphinxext-opengraph==0.13.0
+sphinx-sitemap==2.9.1

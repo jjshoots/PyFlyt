@@ -3,81 +3,119 @@
 from __future__ import annotations
 
 import os
-from typing import Any, Literal
 
 import numpy as np
-import pybullet as p
 from gymnasium.spaces import Box
+from pydantic import model_validator
+from typing_extensions import Self
 
-from PyFlyt.base import Randomizer
-from PyFlyt.core.vehicles import RocketConfig
-from PyFlyt.core.vehicles.presets import ROCKET_DEFAULT
-from PyFlyt.gym_envs.rocket_envs.rocket_base_env import RocketBaseEnv
+from PyFlyt.base.types import (
+    FloatArray,
+    NonNegativeFloat,
+    PositiveFloat,
+    PositiveInt,
+    StrictBool,
+    Vec3,
+)
+from PyFlyt.core.vehicles import DroneConfig
+from PyFlyt.gym_envs.env_config import RenderMode, checked_env_config
+from PyFlyt.gym_envs.rocket_envs.rocket_base_env import (
+    RocketBaseEnv,
+    RocketEnvConfig,
+    RocketEnvInfo,
+    RocketResetOptions,
+)
 
 
-class RocketLandingEnv(RocketBaseEnv):
+class RocketLandingEnvConfig(RocketEnvConfig):
+    """Config of the Rocket landing task.
+
+    Attributes:
+        sparse_reward (StrictBool): whether to use sparse rewards or not.
+        starting_fuel_ratio (NonNegativeFloat): fraction of full fuel the
+            rocket starts every episode with; it overrides the vehicle's own
+            `starting_fuel_ratio`.
+        start_pos (Vec3): spawn position of the vehicle when the drop is not
+            randomized; must not be above `ceiling`.
+        ceiling (PositiveFloat): the absolute ceiling of the flying area.
+        max_displacement (PositiveFloat): the maximum horizontal distance the
+            rocket can go.
+        max_duration_seconds (PositiveFloat): maximum simulation time of the
+            environment.
+        agent_hz (PositiveInt): looprate of the agent to environment
+            interaction.
+    """
+
+    sparse_reward: StrictBool = False
+    starting_fuel_ratio: NonNegativeFloat = 0.05
+    start_pos: Vec3 = (0.0, 0.0, 450.0)
+    ceiling: PositiveFloat = 500.0
+    max_displacement: PositiveFloat = 200.0
+    max_duration_seconds: PositiveFloat = 30.0
+    agent_hz: PositiveInt = 40
+
+    @model_validator(mode="after")
+    def _check_start_below_ceiling(self) -> Self:
+        """Rejects a spawn position that is out of bounds from the first step.
+
+        Returns:
+            Self: the validated config.
+        """
+        if self.start_pos[2] > self.ceiling:
+            raise ValueError(
+                f"`start_pos` height ({self.start_pos[2]}) must not be above "
+                f"`ceiling` ({self.ceiling}); set both together."
+            )
+        return self
+
+    def instantiate(self, render_mode: None | RenderMode = None) -> RocketLandingEnv:
+        """Instantiates the env.
+
+        Args:
+            render_mode (None | RenderMode): how to render, or ``None`` to
+                not render.
+
+        Returns:
+            RocketLandingEnv: the env.
+        """
+        return RocketLandingEnv(self, render_mode)
+
+
+class RocketLandingEnv(
+    RocketBaseEnv[FloatArray, RocketLandingEnvConfig, RocketEnvInfo]
+):
     """Rocket Landing Environment.
 
     Actions are finlet_x, finlet_y, finlet_roll, booster ignition, throttle, booster gimbal x, booster gimbal y
     The goal is to land the rocket on the landing pad.
 
-    Args:
-        sparse_reward (bool): whether to use sparse rewards or not.
-        ceiling (float): the absolute ceiling of the flying area.
-        max_displacement (float): the maximum horizontal distance the rocket can go.
-        max_duration_seconds (float): maximum simulation time of the environment.
-        angle_representation (Literal["euler", "quaternion"]): can be "euler" or "quaternion".
-        agent_hz (int): looprate of the agent to environment interaction.
-        render_mode (None | Literal["human", "rgb_array"]): render_mode
-        render_resolution (tuple[int, int]): render_resolution.
-
+    A ``reset`` that is given no options randomizes and accelerates the drop;
+    pass ``options={}`` to drop from the configured pose, at rest.
     """
+
+    default_reset_options = RocketResetOptions(
+        randomize_drop=True, accelerate_drop=True
+    )
 
     def __init__(
         self,
-        sparse_reward: bool = False,
-        ceiling: float = 500.0,
-        max_displacement: float = 200.0,
-        max_duration_seconds: float = 30.0,
-        angle_representation: Literal["euler", "quaternion"] = "quaternion",
-        agent_hz: int = 40,
-        render_mode: None | Literal["human", "rgb_array"] = None,
-        render_resolution: tuple[int, int] = (480, 480),
-        drone_config: RocketConfig = ROCKET_DEFAULT,
-        randomizer: None | Randomizer[RocketConfig] = None,
-    ):
-        """__init__.
+        config: None | RocketLandingEnvConfig = None,
+        render_mode: None | RenderMode = None,
+    ) -> None:
+        """Builds the env from its config.
 
         Args:
-            sparse_reward (bool): whether to use sparse rewards or not.
-            ceiling (float): the absolute ceiling of the flying area.
-            max_displacement (float): the maximum horizontal distance the rocket can go.
-            max_duration_seconds (float): maximum simulation time of the environment.
-            angle_representation (Literal["euler", "quaternion"]): can be "euler" or "quaternion".
-            agent_hz (int): looprate of the agent to environment interaction.
-            render_mode (None | Literal["human", "rgb_array"]): render_mode
-            render_resolution (tuple[int, int]): render_resolution.
-            drone_config (RocketConfig): the vehicle to fly; defaults to
-                `ROCKET_DEFAULT`.
-            randomizer (None | Randomizer[RocketConfig]): optional domain
-                randomizer sampled every reset.
-
+            config (None | RocketLandingEnvConfig): the config describing this
+                env; ``None`` is the default config.
+            render_mode (None | RenderMode): how to render, or ``None`` to
+                not render.
         """
         super().__init__(
-            start_pos=np.array([[0.0, 0.0, ceiling * 0.9]]),
-            start_orn=np.array([[0.0, 0.0, 0.0]]),
-            ceiling=ceiling,
-            max_displacement=max_displacement,
-            max_duration_seconds=max_duration_seconds,
-            angle_representation=angle_representation,
-            agent_hz=agent_hz,
+            config=checked_env_config(config, RocketLandingEnvConfig),
             render_mode=render_mode,
-            render_resolution=render_resolution,
-            drone_config=drone_config,
-            randomizer=randomizer,
+            info_type=RocketEnvInfo,
         )
 
-        """GYMNASIUM STUFF"""
         # the space is the standard space + pad touch indicator
         self.observation_space = Box(
             low=np.array([*self.combined_space.low, 0.0]),
@@ -89,31 +127,33 @@ class RocketLandingEnv(RocketBaseEnv):
         file_dir = os.path.dirname(os.path.realpath(__file__))
         self.targ_obj_dir = os.path.join(file_dir, "../../models/landing_pad.urdf")
 
-        """CONSTANTS"""
-        self.sparse_reward = sparse_reward
+        # per-episode state, created in `reset`
+        self.landing_pad_id: int = -1
+        self.landing_pad_contact: float = 0.0
+        self.ang_vel: FloatArray = np.zeros((3,))
+        self.ang_pos: FloatArray = np.zeros((3,))
+        self.lin_vel: FloatArray = np.zeros((3,))
+        self.lin_pos: FloatArray = np.zeros((3,))
+        self.ground_lin_vel: FloatArray = np.zeros((3,))
+        self.previous_ang_vel: FloatArray = np.zeros((3,))
+        self.previous_lin_vel: FloatArray = np.zeros((3,))
+        self.previous_lin_pos: FloatArray = np.zeros((3,))
+        self.previous_ground_lin_vel: FloatArray = np.zeros((3,))
 
-    def reset(
-        self, *, seed: None | int = None, options: None | dict[str, Any] = dict()
-    ) -> tuple[np.ndarray, dict]:
-        """Resets the environment.
+    def sample_drone_config(self) -> DroneConfig:
+        """The vehicle of this episode, with the task's starting fuel.
 
-        Args:
-            seed: int
-            options: None
-
+        Returns:
+            DroneConfig: the vehicle config, before it is posed.
         """
-        if options is None:
-            options = dict(
-                randomize_drop=True,
-                accelerate_drop=True,
-            )
-
-        super().begin_reset(
-            seed=seed,
-            options=options,
-            drone_options=dict(starting_fuel_ratio=0.05),
+        return (
+            super()
+            .sample_drone_config()
+            .replace({"starting_fuel_ratio": self.config.starting_fuel_ratio})
         )
 
+    def reset_task(self) -> None:
+        """Resets the tracked values and spawns the landing pad."""
         # reset the tracked parameters
         self.landing_pad_contact = 0.0
         self.ang_vel = np.zeros((3,))
@@ -126,16 +166,12 @@ class RocketLandingEnv(RocketBaseEnv):
         self.previous_lin_pos = np.zeros((3,))
         self.previous_ground_lin_vel = np.zeros((3,))
 
-        # randomly generate the target landing location
-        self.landing_pad_id = self.env.loadURDF(
+        # the target landing location
+        self.landing_pad_id = self.aviary.client.loadURDF(
             self.targ_obj_dir,
             basePosition=np.array([0.0, 0.0, 0.1]),
             useFixedBase=True,
         )
-
-        super().end_reset(seed, options)
-
-        return self.state, self.info
 
     def compute_state(self) -> None:
         """Computes the state of the current timestep.
@@ -145,8 +181,9 @@ class RocketLandingEnv(RocketBaseEnv):
         - ang_pos (vector of 3/4 values)
         - lin_vel (vector of 3 values)
         - lin_pos (vector of 3 values)
-        - previous_action (vector of 4 values)
-        - auxiliary information (vector of 4 values)
+        - previous_action (vector of 7 values)
+        - auxiliary information (vector of 9 values)
+        - landing pad contact (1 value)
         """
         # update the previous values to current values
         self.previous_ang_vel = self.ang_vel.copy()
@@ -161,60 +198,51 @@ class RocketLandingEnv(RocketBaseEnv):
             self.lin_vel,
             self.lin_pos,
             quaternion,
-        ) = super().compute_attitude()
-        aux_state = super().compute_auxiliary()
+        ) = self.compute_attitude()
+        aux_state = self.compute_auxiliary()
 
         # compute rotation matrices for converting things
-        rotation = np.array(p.getMatrixFromQuaternion(quaternion)).reshape(3, 3)
+        rotation = np.array(
+            self.aviary.client.getMatrixFromQuaternion(quaternion)
+        ).reshape(3, 3)
 
         # compute ground velocity for reward computation later
         self.ground_lin_vel = np.matmul(self.lin_vel, rotation.T)
 
         # combine everything
-        if self.angle_representation == 0:
-            self.state = np.concatenate(
-                [
+        self.state = np.concatenate(
+            [
+                self.attitude_observation(
                     self.ang_vel,
                     self.ang_pos,
                     self.lin_vel,
                     self.lin_pos,
-                    self.action,
-                    aux_state,
-                    np.array([self.landing_pad_contact]),
-                ],
-                axis=-1,
-            )
-        elif self.angle_representation == 1:
-            self.state = np.concatenate(
-                [
-                    self.ang_vel,
                     quaternion,
-                    self.lin_vel,
-                    self.lin_pos,
-                    self.action,
                     aux_state,
-                    np.array([self.landing_pad_contact]),
-                ],
-                axis=-1,
-            )
+                ),
+                np.array([self.landing_pad_contact]),
+            ],
+            axis=-1,
+        )
 
     def compute_term_trunc_reward(self) -> None:
         """Computes the termination, truncation, and reward of the current timestep."""
-        super().compute_base_term_trunc_reward(
-            collision_ignore_mask=[self.env.drones[0].Id, self.landing_pad_id]
+        drone_id = self.aviary.drones[0].Id
+        self.compute_base_term_trunc_reward(
+            collision_ignore_mask=[drone_id, self.landing_pad_id]
         )
 
         # compute reward
-        if not self.sparse_reward:
+        if not self.config.sparse_reward:
             # progress to the pad
-            lateral_progress = float(  # noqa
+            lateral_progress = float(
                 np.linalg.norm(self.previous_lin_pos[:2])
                 - np.linalg.norm(self.lin_pos[:2])
             )
             vertical_progress = float(self.previous_lin_pos[-1] - self.lin_pos[-1])
 
             # absolute distances to the pad
-            lateral_distance = np.linalg.norm(self.lin_pos[:2]) + 0.1  # noqa
+            lateral_distance = float(np.linalg.norm(self.lin_pos[:2]) + 0.1)
 
             # deceleration as long as we're still falling
             # (x+1)/(e^x)
@@ -226,10 +254,8 @@ class RocketLandingEnv(RocketBaseEnv):
                 * (1.0 if (self.ground_lin_vel[-1] < 0.0) else -1.0)
             )
 
-            # dictionarize reward components for debugging
-
             # composite reward together
-            self.reward += (
+            self.reward += float(
                 -0.3  # negative offset to discourage staying in the air
                 + (0.3 / lateral_distance)  # reward for staying over landing pad
                 + (10.0 * lateral_progress)  # reward for making progress to landing pad
@@ -240,7 +266,7 @@ class RocketLandingEnv(RocketBaseEnv):
             )
 
         # check if we touched the landing pad
-        if self.env.contact_array[self.env.drones[0].Id, self.landing_pad_id]:
+        if self.aviary.contact_array[drone_id, self.landing_pad_id]:
             self.landing_pad_contact = 1.0
 
             # the reward minus collision speed
@@ -259,7 +285,7 @@ class RocketLandingEnv(RocketBaseEnv):
             or np.linalg.norm(self.previous_lin_vel) > 1.0
         ):
             self.termination |= True
-            self.info["fatal_collision"] = True
+            self.info.fatal_collision = True
             return
 
         # if our both velocities are less than 0.02 m/s and we upright, we LANDED!
@@ -269,6 +295,6 @@ class RocketLandingEnv(RocketBaseEnv):
             and np.linalg.norm(self.ang_pos[:2]) < 0.1
         ):
             self.truncation |= True
-            self.info["env_complete"] = True
+            self.info.env_complete = True
             self.reward += 3.0
             return

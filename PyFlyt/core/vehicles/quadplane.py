@@ -27,37 +27,31 @@ acting on one body — not a bespoke transition autopilot.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from collections.abc import Sequence
 
 import numpy as np
+from pydantic import model_validator
 
-from PyFlyt.base import AnyVariant, NonNegativeFloat, Vec3
+from PyFlyt.base.types import FloatArray, NonNegativeFloat, Vec3
 from PyFlyt.core.components.lifting_surfaces import (
     LiftingSurfaces,
     LiftingSurfacesConfig,
-    LiftingSurfaceSpec,
 )
-from PyFlyt.core.components.motors import Motors, RotorsConfig, RotorSpec
+from PyFlyt.core.components.motors import Motors, RotorsConfig
 from PyFlyt.core.vehicles.base import AviaryContext, DroneConfig, DroneInstance
-from PyFlyt.core.vehicles.controllers.base import FlightControllerConfig
-from PyFlyt.core.vehicles.multirotor import MixerConfig
-
-if TYPE_CHECKING:
-    AnyMixerConfig = MixerConfig
-    AnyFlightControllerConfig = FlightControllerConfig
-else:
-    AnyMixerConfig = AnyVariant(MixerConfig)
-    AnyFlightControllerConfig = AnyVariant(FlightControllerConfig)
+from PyFlyt.core.vehicles.controllers.base import AnyFlightControllerConfig
+from PyFlyt.core.vehicles.multirotor import AnyMixerConfig
 
 
 class QuadplaneConfig(DroneConfig):
     """A quadplane VTOL described entirely by data.
 
     Attributes:
-        lift_rotors (list[RotorSpec]): the vertical VTOL rotors; the hover mixer
-            and controller act on exactly these, in this order.
-        cruise_rotors (list[RotorSpec]): the forward-thrust cruise rotor(s).
-        surfaces (list[LiftingSurfaceSpec]): the aerodynamic surfaces.
+        lift_rotors (RotorsConfig): the vertical VTOL rotors; the hover mixer
+            and controller act on exactly these, in the order of its ``rotors``
+            list.
+        cruise_rotors (RotorsConfig): the forward-thrust cruise rotor(s).
+        surfaces (LiftingSurfacesConfig): the aerodynamic surfaces.
         hover_mixer (AnyMixerConfig): maps the hover ``[roll, pitch, yaw,
             thrust]`` command to per-lift-rotor pwm.
         hover_controller (None | AnyFlightControllerConfig): the hover flight
@@ -68,13 +62,38 @@ class QuadplaneConfig(DroneConfig):
             a quadplane starts at hover, so this defaults to zero.
     """
 
-    lift_rotors: list[RotorSpec]
-    cruise_rotors: list[RotorSpec]
-    surfaces: list[LiftingSurfaceSpec]
+    lift_rotors: RotorsConfig
+    cruise_rotors: RotorsConfig
+    surfaces: LiftingSurfacesConfig
     hover_mixer: AnyMixerConfig
     hover_controller: None | AnyFlightControllerConfig = None
     pwm_floor: NonNegativeFloat = 0.05
     starting_velocity: Vec3 = (0.0, 0.0, 0.0)
+
+    @model_validator(mode="after")
+    def _check_hover_mixer_rotors(self) -> QuadplaneConfig:
+        """Requires the hover mixer to be able to mix over the lift rotors.
+
+        Returns:
+            QuadplaneConfig: the validated config.
+
+        Raises:
+            ValueError: if ``hover_mixer`` rejects ``lift_rotors`` (for example
+                a sign mixer whose row count differs from the lift-rotor count).
+        """
+        self.hover_mixer.check_rotors(self.lift_rotors.rotors)
+        return self
+
+    def builtin_modes(self) -> Sequence[int]:
+        """The flight modes this vehicle implements itself.
+
+        Returns:
+            Sequence[int]: mode -1 (raw per-actuator commands), then the modes
+                of the configured hover controller, if any.
+        """
+        if self.hover_controller is None:
+            return (-1,)
+        return (-1, *self.hover_controller.valid_modes())
 
     def instantiate(self, ctx: AviaryContext) -> Quadplane:
         """Instantiates the live quadplane.
@@ -101,16 +120,12 @@ class Quadplane(DroneInstance):
         super().__init__(config, ctx)
         self.config: QuadplaneConfig = config
 
-        self.lift_motors: Motors = RotorsConfig(rotors=config.lift_rotors).instantiate(
-            self.drone_ctx
+        self.lift_motors: Motors = config.lift_rotors.instantiate(self.drone_ctx)
+        self.cruise_motors: Motors = config.cruise_rotors.instantiate(self.drone_ctx)
+        self.surfaces: LiftingSurfaces = config.surfaces.instantiate(self.drone_ctx)
+        self.mixer = config.hover_mixer.instantiate(
+            self.drone_ctx, config.lift_rotors.rotors
         )
-        self.cruise_motors: Motors = RotorsConfig(
-            rotors=config.cruise_rotors
-        ).instantiate(self.drone_ctx)
-        self.surfaces: LiftingSurfaces = LiftingSurfacesConfig(
-            surfaces=config.surfaces
-        ).instantiate(self.drone_ctx)
-        self.mixer = config.hover_mixer.instantiate(self.drone_ctx, config.lift_rotors)
         self.controller = (
             config.hover_controller.instantiate(self.control_period)
             if config.hover_controller is not None
@@ -122,9 +137,9 @@ class Quadplane(DroneInstance):
         self.components.append(self.cruise_motors)
         self.components.append(self.surfaces)
 
-        self.n_lift = len(config.lift_rotors)
-        self.n_cruise = len(config.cruise_rotors)
-        self.n_surf = len(config.surfaces)
+        self.n_lift = len(config.lift_rotors.rotors)
+        self.n_cruise = len(config.cruise_rotors.rotors)
+        self.n_surf = len(config.surfaces.surfaces)
         self.num_actuators = self.n_lift + self.n_cruise + self.n_surf
 
         self.starting_velocity = np.asarray(config.starting_velocity)
@@ -134,7 +149,9 @@ class Quadplane(DroneInstance):
 
     def _reset_hook(self) -> None:
         """Imparts the starting velocity, sets the default mode, zeros commands."""
-        self.p.resetBaseVelocity(self.Id, self.starting_velocity, [0.0, 0.0, 0.0])
+        self.p.client.resetBaseVelocity(
+            self.Id, self.starting_velocity, [0.0, 0.0, 0.0]
+        )
         self.set_mode(0 if self.controller is not None else -1)
         self.lift_pwm = np.zeros(self.n_lift)
         self.cruise_pwm = np.zeros(self.n_cruise)
@@ -151,31 +168,16 @@ class Quadplane(DroneInstance):
 
         Raises:
             ValueError: if ``mode`` is neither -1, a hover controller mode, nor
-                a registered custom-controller id.
+                the mode of a configured mode controller.
         """
-        valid = {-1} | (
-            set(self.controller.valid_modes) if self.controller is not None else set()
-        )
-        if mode not in valid and mode not in self.registered_controllers:
-            raise ValueError(
-                f"`mode` must be one of {sorted(valid)} or be registered in "
-                f"{self.registered_controllers.keys()=}, got {mode}."
-            )
-
-        self.mode = mode
-
-        # custom controllers wrap a base mode
-        if mode in self.registered_controllers:
-            self.instanced_controllers[mode] = self.registered_controllers[mode]()
-            mode = self.registered_base_modes[mode]
+        mode = self._select_mode(mode)
 
         if mode == -1:
             self.setpoint = np.zeros(self.num_actuators)
             return
 
         assert self.controller is not None
-        state = getattr(self, "state", np.zeros((4, 3)))
-        self.setpoint = self.controller.default_setpoint(mode, state)
+        self.setpoint = self.controller.default_setpoint(mode, self.state)
         self.controller.reset(mode)
 
     def update_control(self, physics_step: int) -> None:
@@ -187,16 +189,12 @@ class Quadplane(DroneInstance):
         if physics_step % self.physics_control_ratio != 0:
             return
 
-        setpoint = self.setpoint
-        mode = self.mode
-
-        # custom controllers run first if any
-        if mode in self.registered_controllers:
-            setpoint = self.instanced_controllers[mode].step(self.state, setpoint)
-            mode = self.registered_base_modes[mode]
+        # a mode controller, if the mode has one, runs ahead of its base mode
+        mode, setpoint = self._cascade_mode_controller()
+        if self.mode in self.mode_controllers:
             expected = (self.num_actuators,) if mode == -1 else (4,)
             assert setpoint.shape == expected, (
-                f"custom controller outputting wrong shape, expected {expected} "
+                f"mode controller outputting wrong shape, expected {expected} "
                 f"but got {setpoint.shape}."
             )
 
@@ -215,7 +213,7 @@ class Quadplane(DroneInstance):
         self.cruise_pwm = np.zeros(self.n_cruise)
         self.surf_cmd = np.zeros(self.n_surf)
 
-    def _saturate(self, pwm: np.ndarray) -> np.ndarray:
+    def _saturate(self, pwm: FloatArray) -> FloatArray:
         """Saturates lift-rotor pwm, preserving spread where possible.
 
         Verbatim of the multirotor's motor-saturation handling: shift the
@@ -223,10 +221,10 @@ class Quadplane(DroneInstance):
         final clip.
 
         Args:
-            pwm (np.ndarray): raw per-lift-rotor pwm from the mixer.
+            pwm (FloatArray): raw per-lift-rotor pwm from the mixer.
 
         Returns:
-            np.ndarray: saturated pwm in ``[pwm_floor, 1]``.
+            FloatArray: saturated pwm in ``[pwm_floor, 1]``.
         """
         high, low = np.max(pwm), np.min(pwm)
         if high != low:
@@ -242,10 +240,10 @@ class Quadplane(DroneInstance):
         self.cruise_motors.physics_update(self.cruise_pwm)
         self.surfaces.physics_update(self.surf_cmd)
 
-    def _component_state_update(self, rotation: np.ndarray) -> None:
+    def _component_state_update(self, rotation: FloatArray) -> None:
         """Feeds the current rotation to the lifting surfaces.
 
         Args:
-            rotation (np.ndarray): (3, 3) world-to-local rotation matrix.
+            rotation (FloatArray): (3, 3) world-to-local rotation matrix.
         """
         self.surfaces.state_update(rotation)

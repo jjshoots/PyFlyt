@@ -23,9 +23,12 @@ vehicle, all from one config tree.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
+
 import numpy as np
 from pydantic import model_validator
 
+from PyFlyt.base.types import FloatArray
 from PyFlyt.core.components.boring_bodies import BoringBodies, BoringBodiesConfig
 from PyFlyt.core.components.buoyancy import Buoyancy, BuoyancyConfig
 from PyFlyt.core.components.gimbals import Gimbals, GimbalsConfig
@@ -69,6 +72,15 @@ class AirshipConfig(DroneConfig):
             )
         return self
 
+    def builtin_modes(self) -> Sequence[int]:
+        """The flight modes this vehicle implements itself.
+
+        Returns:
+            Sequence[int]: mode -1 (raw per-actuator commands) and mode 0 (the
+                compact ``[forward, yaw, climb]`` command).
+        """
+        return (-1, 0)
+
     def instantiate(self, ctx: AviaryContext) -> Airship:
         """Instantiates the live airship.
 
@@ -96,8 +108,8 @@ class Airship(DroneInstance):
       the standard two-thruster airship): ``forward`` is common thrust,
       ``yaw`` is differential thrust (port minus starboard), and ``climb``
       tilts both thrusters to vector thrust upward.
-    - any registered custom controller id, cascading into a base mode exactly as
-      the other vehicles do.
+    - the mode of any configured mode controller, cascading into a base mode
+      exactly as the other vehicles do.
     """
 
     def __init__(self, config: AirshipConfig, ctx: AviaryContext) -> None:
@@ -136,29 +148,18 @@ class Airship(DroneInstance):
 
         Mode -1 takes raw per-actuator commands; mode 0 takes the compact
         ``[forward, yaw, climb]`` command and is only defined for the standard
-        two-thruster airship. Registered custom controllers wrap a base mode.
+        two-thruster airship. A mode added by a mode controller cascades into
+        one of these base modes.
 
         Args:
             mode (int): flight mode.
 
         Raises:
-            ValueError: if ``mode`` is neither -1, 0, nor a registered
-                controller id, or if mode 0 is selected on an airship that does
-                not have exactly two thrusters.
+            ValueError: if ``mode`` is neither -1, 0, nor the mode of a
+                configured mode controller, or if mode 0 is selected on an
+                airship that does not have exactly two thrusters.
         """
-        if mode not in (-1, 0) and mode not in self.registered_controllers:
-            raise ValueError(
-                f"`mode` must be -1 or 0 or be registered in "
-                f"{self.registered_controllers.keys()=}, got {mode}."
-            )
-
-        self.mode = mode
-
-        # custom controllers wrap a base mode
-        base_mode = mode
-        if mode in self.registered_controllers:
-            self.instanced_controllers[mode] = self.registered_controllers[mode]()
-            base_mode = self.registered_base_modes[mode]
+        base_mode = self._select_mode(mode)
 
         if base_mode == 0 and self.num_thrusters != 2:
             raise ValueError(
@@ -183,16 +184,12 @@ class Airship(DroneInstance):
         if physics_step % self.physics_control_ratio != 0:
             return
 
-        setpoint = self.setpoint
-        mode = self.mode
-
-        # custom controllers run first if any
-        if mode in self.registered_controllers:
-            setpoint = self.instanced_controllers[mode].step(self.state, setpoint)
-            mode = self.registered_base_modes[mode]
+        # a mode controller, if the mode has one, runs ahead of its base mode
+        mode, setpoint = self._cascade_mode_controller()
+        if self.mode in self.mode_controllers:
             expected = (self.num_actuators,) if mode == -1 else (3,)
             assert setpoint.shape == expected, (
-                f"custom controller outputting wrong shape, expected {expected} "
+                f"mode controller outputting wrong shape, expected {expected} "
                 f"but got {setpoint.shape}."
             )
 
@@ -225,13 +222,13 @@ class Airship(DroneInstance):
         rotation = self.gimbal.compute_rotation(gimbal_cmd)
         self.motors.physics_update(pwm, rotation=rotation)
 
-    def _component_state_update(self, rotation: np.ndarray) -> None:
+    def _component_state_update(self, rotation: FloatArray) -> None:
         """Feeds the current rotation to the drag bodies.
 
         Only the drag bodies need the simulation's rotation (for their local
         velocities); buoyancy, thrusters, and gimbals do not.
 
         Args:
-            rotation (np.ndarray): (3, 3) world-to-local rotation matrix.
+            rotation (FloatArray): (3, 3) world-to-local rotation matrix.
         """
         self.bodies.state_update(rotation)

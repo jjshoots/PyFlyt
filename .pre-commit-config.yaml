@@ -31,10 +31,28 @@ repos:
     hooks:
       - id: pyright
         name: pyright
-        entry: pyright
-        language: node
+        # run from the project environment (pyright is pinned in the dev group) so
+        # it type-checks against the installed dependencies; a standalone pyright
+        # resolves no third-party types and passes vacuously
+        entry: uv run pyright
+        language: system
         pass_filenames: false
         types: [python]
-        additional_dependencies: ["pyright@1.1.403"]
         args:
           - --project=pyproject.toml
+      - id: lint-imports
+        name: import-linter (layering contract)
+        # the contracts are in pyproject.toml under [tool.importlinter]
+        entry: uv run lint-imports
+        language: system
+        pass_filenames: false
+        files: ^(PyFlyt/.*\.py|pyproject\.toml)$
+      - id: drift-ratchet
+        name: drift ratchet (banned shapes may not grow in PyFlyt/)
+        # baseline and reasons: precommit/drift_allowlist.json. The default run
+        # does the self-check (fingerprints, allowlist, mirror of the gardener's
+        # census) before it counts, so it also runs when the census changes.
+        entry: uv run python precommit/check_drift.py
+        language: system
+        pass_filenames: false
+        files: ^(PyFlyt/.*\.py|precommit/.*|\.ruler/skills/fanout-gardener/scripts/measure_drift\.py)$

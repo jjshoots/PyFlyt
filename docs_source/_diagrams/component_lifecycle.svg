@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" width="780" height="300">
+  <defs><marker id="component_lifecycle-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="pf-head" d="M0 0L10 5L0 10z"/></marker><marker id="component_lifecycle-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="pf-head-accent" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text x="16" y="22" text-anchor="start" class="pf-title">The methods of a component Instance, and the vehicle method that calls each</text>
+  <rect class="pf-box-accent" x="16" y="118" width="120" height="56" rx="6"/>
+  <text x="76" y="143" text-anchor="middle" class="pf-title pf-code">reset()</text>
+  <text x="76" y="159" text-anchor="middle" class="pf-sub">makes the state</text>
+  <text x="76" y="100" text-anchor="middle" class="pf-sub pf-code">vehicle.reset()</text>
+  <rect class="pf-group" x="166" y="56" width="462" height="196" rx="8"/>
+  <text x="176" y="72" text-anchor="start" class="pf-sub">Each physics step</text>
+  <rect class="pf-box" x="182" y="118" width="152" height="56" rx="6"/>
+  <text x="258" y="143" text-anchor="middle" class="pf-title pf-code">physics_update(...)</text>
+  <text x="258" y="159" text-anchor="middle" class="pf-sub">applies the forces</text>
+  <text x="258" y="100" text-anchor="middle" class="pf-sub pf-code">vehicle.update_physics()</text>
+  <rect class="pf-box" x="364" y="118" width="104" height="56" rx="6"/>
+  <text x="416" y="143" text-anchor="middle" class="pf-title">PyBullet</text>
+  <text x="416" y="159" text-anchor="middle" class="pf-sub">stepSimulation</text>
+  <rect class="pf-box" x="498" y="90" width="116" height="46" rx="6"/>
+  <text x="556" y="110" text-anchor="middle" class="pf-title pf-code">state_update(R)</text>
+  <text x="556" y="126" text-anchor="middle" class="pf-sub">reads the airflow</text>
+  <rect class="pf-box" x="498" y="158" width="116" height="46" rx="6"/>
+  <text x="556" y="178" text-anchor="middle" class="pf-title pf-code">get_states()</text>
+  <text x="556" y="194" text-anchor="middle" class="pf-sub">flat array</text>
+  <text x="620" y="78" text-anchor="end" class="pf-sub pf-code">vehicle.update_state()</text>
+  <rect class="pf-box-accent" x="656" y="158" width="108" height="46" rx="6"/>
+  <text x="710" y="178" text-anchor="middle" class="pf-title pf-code">aux_state</text>
+  <text x="710" y="194" text-anchor="middle" class="pf-sub">of the vehicle</text>
+  <path class="pf-arrow" d="M136 146 L179 146" marker-end="url(#component_lifecycle-n)"/>
+  <path class="pf-arrow" d="M334 146 L361 146" marker-end="url(#component_lifecycle-n)"/>
+  <path class="pf-arrow" d="M468 140 L482 140 L482 113 L495 113" marker-end="url(#component_lifecycle-n)"/>
+  <path class="pf-arrow" d="M556 136 L556 155" marker-end="url(#component_lifecycle-n)"/>
+  <path class="pf-arrow" d="M614 181 L653 181" marker-end="url(#component_lifecycle-n)"/>
+  <path class="pf-arrow" d="M556 204 L556 232 L258 232 L258 177" marker-end="url(#component_lifecycle-n)"/>
+  <text x="407" y="246" text-anchor="middle" class="pf-sub">next physics step</text>
+  <text x="16" y="276" text-anchor="start" class="pf-sub">physics_update: only a component that applies a force. state_update: only a component that needs the airflow.</text>
+  <text x="16" y="292" text-anchor="start" class="pf-sub">The vehicle joins get_states() of each component, in order, into its auxiliary state.</text>
+</svg>

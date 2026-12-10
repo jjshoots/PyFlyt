@@ -11,40 +11,52 @@ from __future__ import annotations
 
 import hashlib
 import json
-from typing import Any
+from collections.abc import Mapping
+from types import BuiltinFunctionType, FunctionType
 
 from pydantic import BaseModel
 
+from PyFlyt.base._narrowing import is_dict, is_list, is_set, is_tuple
 
-def _qualified_name(obj: Any) -> str:
-    """Serializes a class or callable as its fully qualified name.
+Canonical = None | bool | int | float | str | list["Canonical"] | dict[str, "Canonical"]
+"""A canonical, JSON-serializable value: what a config is hashed over."""
+
+
+def _qualified_name(obj: object) -> str:
+    """Serializes a class or callable as a fully qualified name.
+
+    A class or a function is named by itself. Any other callable (a
+    ``functools.partial``, an instance with ``__call__``) has no stable name
+    of its own and is named by its class.
 
     Args:
-        obj (Any): a class or callable.
+        obj (object): a class or callable.
 
     Returns:
         str: ``module.qualname`` of the object.
     """
-    module = getattr(obj, "__module__", "<unknown>")
-    qualname = getattr(obj, "__qualname__", None) or getattr(obj, "__name__", repr(obj))
-    return f"{module}.{qualname}"
+    if isinstance(obj, (type, FunctionType, BuiltinFunctionType)):
+        return f"{obj.__module__}.{obj.__qualname__}"
+    return f"{type(obj).__module__}.{type(obj).__qualname__}"
 
 
-def _stable_serialize(obj: Any) -> Any:
-    """Recursively canonicalizes a ``model_dump()`` payload for hashing.
+def _canonical(obj: object) -> Canonical:
+    """Recursively canonicalizes one value of a ``model_dump()`` payload.
 
     Args:
-        obj (Any): any value appearing in a ``model_dump()`` payload.
+        obj (object): any value appearing in a ``model_dump()`` payload.
 
     Returns:
-        Any: a canonical, JSON-serializable representation.
+        Canonical: a canonical, JSON-serializable representation.
     """
-    if isinstance(obj, dict):
-        return {str(k): _stable_serialize(obj[k]) for k in sorted(obj, key=str)}
-    if isinstance(obj, (list, tuple)):
-        return [_stable_serialize(v) for v in obj]
-    if isinstance(obj, (set, frozenset)):
-        return sorted(_stable_serialize(v) for v in obj)
+    if is_dict(obj):
+        return {str(k): _canonical(obj[k]) for k in sorted(obj, key=str)}
+    if is_list(obj) or is_tuple(obj):
+        return [_canonical(v) for v in obj]
+    if is_set(obj):
+        # a set has no order: sort its members by their serialized form, which
+        # is defined for every canonical value (mixed types included)
+        return sorted((_canonical(v) for v in obj), key=_serialized)
     if isinstance(obj, bytes):
         return obj.hex()
     if isinstance(obj, type) or callable(obj):
@@ -53,6 +65,31 @@ def _stable_serialize(obj: Any) -> Any:
         return obj
     # fall back to str for anything exotic (Paths, Enums already dumped, etc.)
     return str(obj)
+
+
+def _serialized(value: Canonical) -> str:
+    """Serializes a canonical value to its one JSON text.
+
+    Args:
+        value (Canonical): the canonical value.
+
+    Returns:
+        str: compact JSON with sorted keys.
+    """
+    return json.dumps(value, sort_keys=True, separators=(",", ":"))
+
+
+def _stable_serialize(payload: Mapping[str, object]) -> dict[str, Canonical]:
+    """Canonicalizes a ``model_dump()`` payload for hashing.
+
+    Args:
+        payload (Mapping[str, object]): a ``model_dump()`` payload.
+
+    Returns:
+        dict[str, Canonical]: the payload with sorted string keys, sets as
+            sorted lists, and classes and callables as qualified names.
+    """
+    return {key: _canonical(payload[key]) for key in sorted(payload)}
 
 
 def hash_basemodel(model: BaseModel) -> str:
@@ -64,6 +101,5 @@ def hash_basemodel(model: BaseModel) -> str:
     Returns:
         str: hex digest identifying the model's content.
     """
-    payload = _stable_serialize(model.model_dump())
-    serialized = json.dumps(payload, sort_keys=True, separators=(",", ":"))
+    serialized = _serialized(_stable_serialize(model.model_dump()))
     return hashlib.sha256(serialized.encode("utf-8")).hexdigest()

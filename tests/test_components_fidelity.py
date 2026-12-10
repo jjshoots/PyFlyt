@@ -26,7 +26,7 @@ from golden.rollouts import (
 
 from PyFlyt.core.components.base import DroneContext
 from PyFlyt.core.components.motors import BatterySpec, Motors, RotorsConfig, RotorSpec
-from PyFlyt.core.simulation import AviaryConfig
+from PyFlyt.core.simulation import Aviary, AviaryConfig
 from PyFlyt.core.vehicles.presets import QUADX_CF2X
 
 # seed shared by every headless aviary spun up here; the fidelity methods under
@@ -42,7 +42,7 @@ _RADIUS = 0.05
 # ---------------------------------------------------------------------------
 
 
-def _quadx_env(pose: tuple[float, float, float]) -> AviaryConfig:
+def _quadx_env(pose: tuple[float, float, float]) -> Aviary:
     """Spawns a single seeded, headless ``QUADX_CF2X`` at ``pose``.
 
     Args:
@@ -56,7 +56,7 @@ def _quadx_env(pose: tuple[float, float, float]) -> AviaryConfig:
     )
 
 
-def _motor_ctx(env: AviaryConfig) -> DroneContext:
+def _motor_ctx(env: Aviary) -> DroneContext:
     """Builds a DroneContext bound to the aviary's sole spawned drone.
 
     Args:
@@ -89,7 +89,7 @@ def _ground_effect_factors_at(height: float, cap: float = 2.0) -> np.ndarray:
     """
     env = _quadx_env((0.0, 0.0, height))
     try:
-        rotors = [r.model_copy(update={"radius": _RADIUS}) for r in QUADX_CF2X.rotors]
+        rotors = [r.replace({"radius": _RADIUS}) for r in QUADX_CF2X.rotors.rotors]
         motors = RotorsConfig(
             rotors=rotors, ground_effect=True, ground_effect_cap=cap
         ).instantiate(_motor_ctx(env))
@@ -135,9 +135,7 @@ def test_ground_effect_cap_clamps_at_very_low_altitude():
 
 def test_ground_effect_requires_radius_on_every_rotor():
     """Enabling ground effect without a rotor radius is rejected at config time."""
-    rotors = [
-        RotorSpec(link_id=0, thrust_coef=1e-9, torque_coef=1e-11, max_rpm=1000)
-    ]
+    rotors = [RotorSpec(link_id=0, thrust_coef=1e-9, torque_coef=1e-11, max_rpm=1000)]
     with pytest.raises(ValueError, match="radius"):
         RotorsConfig(rotors=rotors, ground_effect=True)
 
@@ -159,13 +157,13 @@ def _drag_forces(coef: float, velocity: list[float]) -> np.ndarray:
     """
     env = _quadx_env((0.0, 0.0, 1.0))
     try:
-        rotors = [r.model_copy(update={"noise_ratio": 0.0}) for r in QUADX_CF2X.rotors]
+        rotors = [r.replace({"noise_ratio": 0.0}) for r in QUADX_CF2X.rotors.rotors]
         motors = RotorsConfig(rotors=rotors, rotor_drag_coef=coef).instantiate(
             _motor_ctx(env)
         )
         motors.reset()
         motors.throttle = np.full(motors.num_motors, 0.5)
-        env.resetBaseVelocity(env.drones[0].Id, velocity, [0.0, 0.0, 0.0])
+        env.client.resetBaseVelocity(env.drones[0].Id, velocity, [0.0, 0.0, 0.0])
         return motors._rotor_drag_forces()
     finally:
         env.disconnect()
@@ -196,7 +194,7 @@ def test_rotor_drag_scales_linearly_with_coefficient():
 # ===========================================================================
 
 
-def _battery_motors(env: AviaryConfig, **battery_kwargs) -> Motors:
+def _battery_motors(env: Aviary, **battery_kwargs) -> Motors:
     """Instantiates a reset, battery-backed quadx motor array on ``env``.
 
     Args:
@@ -207,7 +205,7 @@ def _battery_motors(env: AviaryConfig, **battery_kwargs) -> Motors:
         Motors: the reset live motor array with a shared battery bus.
     """
     motors = RotorsConfig(
-        rotors=QUADX_CF2X.rotors, battery=BatterySpec(**battery_kwargs)
+        rotors=QUADX_CF2X.rotors.rotors, battery=BatterySpec(**battery_kwargs)
     ).instantiate(_motor_ctx(env))
     motors.reset()
     return motors
@@ -293,9 +291,7 @@ def test_battery_spec_rejects_floor_above_nominal():
 def test_fidelity_effects_are_off_by_default():
     """A plain rotor array carries none of the opt-in fidelity effects."""
     cfg = RotorsConfig(
-        rotors=[
-            RotorSpec(link_id=0, thrust_coef=1e-9, torque_coef=1e-11, max_rpm=1000)
-        ]
+        rotors=[RotorSpec(link_id=0, thrust_coef=1e-9, torque_coef=1e-11, max_rpm=1000)]
     )
     assert cfg.battery is None
     assert cfg.ground_effect is False

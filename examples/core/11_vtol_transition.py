@@ -27,20 +27,26 @@ env.set_setpoint(0, np.array([0.0, 0.0, 0.0, 20.0]))
 for _ in range(240):
     env.step()
 state = env.state(0)
-print(f"After hover — height: {state[3, 2]:.2f} m, forward speed: {state[2, 1]:.2f} m/s")
+print(
+    f"After hover — height: {state[3, 2]:.2f} m, forward speed: {state[2, 1]:.2f} m/s"
+)
 
 # --- phase 2: transition — raw control, cruise motor to full, lift rotors eased ---
 # actuator order: [lift x4, cruise x1, surfaces x5]
 env.set_mode(-1)
-transition_cmd = np.concatenate([
-    np.full(4, 0.62),   # lift rotors: eased but still carrying, wing loads up
-    np.full(1, 1.0),    # cruise rotor: full forward thrust
-    np.zeros(5),        # surfaces: neutral
-])
+transition_cmd = np.concatenate(
+    [
+        np.full(4, 0.62),  # lift rotors: eased but still carrying, wing loads up
+        np.full(1, 1.0),  # cruise rotor: full forward thrust
+        np.zeros(5),  # surfaces: neutral
+    ]
+)
 env.set_setpoint(0, transition_cmd)
 for _ in range(240):
     env.step()
 state = env.state(0)
-print(f"After transition — height: {state[3, 2]:.2f} m, forward speed: {state[2, 1]:.2f} m/s")
+print(
+    f"After transition — height: {state[3, 2]:.2f} m, forward speed: {state[2, 1]:.2f} m/s"
+)
 
 env.disconnect()

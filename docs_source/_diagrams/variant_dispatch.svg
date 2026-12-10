@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" width="780" height="300">
+  <defs><marker id="variant_dispatch-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="pf-head" d="M0 0L10 5L0 10z"/></marker><marker id="variant_dispatch-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="pf-head-accent" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text x="16" y="22" text-anchor="start" class="pf-title">DroneConfig.resolve(data): from JSON data to the correct Config class</text>
+  <rect class="pf-box" x="16" y="44" width="212" height="150" rx="6"/>
+  <text x="28" y="64" text-anchor="start" class="pf-sub">data (from JSON)</text>
+  <text x="28" y="86" class="pf-code" xml:space="preserve">{</text>
+  <text x="28" y="104" class="pf-code pf-accent-text" xml:space="preserve">  "variant": "fixedwing",</text>
+  <text x="28" y="122" class="pf-code" xml:space="preserve">  "urdf_path": "...",</text>
+  <text x="28" y="140" class="pf-code" xml:space="preserve">  "surfaces": {...},</text>
+  <text x="28" y="158" class="pf-code" xml:space="preserve">  "rotors": {...}</text>
+  <text x="28" y="176" class="pf-code" xml:space="preserve">}</text>
+  <rect class="pf-box" x="284" y="44" width="236" height="150" rx="6"/>
+  <text x="296" y="64" text-anchor="start" class="pf-sub pf-code">DroneConfig.__registry__</text>
+  <text x="298" y="86" text-anchor="start" class="pf-code">"multirotor"</text>
+  <text x="398" y="86" text-anchor="start" class="pf-code">MultirotorConfig</text>
+  <rect class="pf-box-accent" x="290" y="93" width="224" height="21" rx="4"/>
+  <text x="298" y="108" text-anchor="start" class="pf-code pf-accent-text">"fixedwing"</text>
+  <text x="398" y="108" text-anchor="start" class="pf-code">FixedwingConfig</text>
+  <text x="298" y="130" text-anchor="start" class="pf-code">"rocket"</text>
+  <text x="398" y="130" text-anchor="start" class="pf-code">RocketConfig</text>
+  <text x="298" y="152" text-anchor="start" class="pf-code">"quadplane"</text>
+  <text x="398" y="152" text-anchor="start" class="pf-code">QuadplaneConfig</text>
+  <text x="298" y="174" text-anchor="start" class="pf-code">"airship"</text>
+  <text x="398" y="174" text-anchor="start" class="pf-code">AirshipConfig</text>
+  <rect class="pf-box-accent" x="576" y="96" width="188" height="48" rx="6"/>
+  <text x="670" y="117" text-anchor="middle" class="pf-title pf-code">FixedwingConfig</text>
+  <text x="670" y="133" text-anchor="middle" class="pf-sub">validated, frozen</text>
+  <path class="pf-arrow-accent" d="M228 104 L287 104" marker-end="url(#variant_dispatch-a)"/>
+  <text x="257" y="96" text-anchor="middle" class="pf-accent-text">1</text>
+  <path class="pf-arrow-accent" d="M514 104 L544 104 L544 120 L573 120" marker-end="url(#variant_dispatch-a)"/>
+  <text x="544" y="96" text-anchor="middle" class="pf-accent-text">2</text>
+  <text x="16" y="222" text-anchor="start" class="pf-sub">1  resolve reads the variant and finds the class in the registry of the variant family.</text>
+  <text x="16" y="240" text-anchor="start" class="pf-sub">2  The class validates the data: FixedwingConfig.model_validate(data).</text>
+  <text x="16" y="264" text-anchor="start" class="pf-sub">A field of type AnyVariant(DroneConfig), such as AviaryConfig.drones, does the same for each dict that it receives.</text>
+  <text x="16" y="282" text-anchor="start" class="pf-sub">A registry miss imports __registry_module__ one time, then an unknown variant raises ValueError.</text>
+</svg>

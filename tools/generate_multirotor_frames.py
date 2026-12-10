@@ -195,7 +195,9 @@ def main() -> None:
         with open(path, "w") as handle:
             handle.write(_urdf(name, mass, rotors))
         drag_link = len(rotors)
-        print(f"{name}: mass={mass}kg  {len(rotors)} rotors  drag_body=link {drag_link}")
+        print(
+            f"{name}: mass={mass}kg  {len(rotors)} rotors  drag_body=link {drag_link}"
+        )
         for i, (x, y, z, spin) in enumerate(rotors):
             print(
                 f"    prop{i} (link {i}): "

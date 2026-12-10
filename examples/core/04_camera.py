@@ -11,8 +11,8 @@ from PyFlyt.core.vehicles import QUADX_CF2X
 from PyFlyt.core.vehicles.camera import CameraConfig
 
 # attach a camera to a copy of the preset: 110-degree FOV, 30-degree uptilt, 30 fps
-drone = QUADX_CF2X.model_copy(
-    update={
+drone = QUADX_CF2X.replace(
+    {
         "camera": CameraConfig(
             fps=30,
             angle_degrees=30.0,

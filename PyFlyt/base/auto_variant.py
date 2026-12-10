@@ -13,14 +13,15 @@ from __future__ import annotations
 
 import importlib
 import re
-from typing import TYPE_CHECKING, Annotated, Any, Literal, TypeVar
+from collections.abc import Callable
+from typing import TYPE_CHECKING, Annotated, Literal, TypeVar
 
 from pydantic import BeforeValidator, SerializeAsAny
 
+from PyFlyt.base._narrowing import is_dict
+
 if TYPE_CHECKING:
     from PyFlyt.base.config import ClassConfig
-
-_STRIP_SUFFIXES = ("Config", "Output")
 
 _T = TypeVar("_T", bound="ClassConfig")
 
@@ -53,10 +54,7 @@ def derive_variant(cls_name: str) -> str:
     Returns:
         str: the derived variant discriminator.
     """
-    name = cls_name
-    for suffix in _STRIP_SUFFIXES:
-        name = name.removesuffix(suffix)
-    return _camel_to_snake(name)
+    return _camel_to_snake(cls_name.removesuffix("Config"))
 
 
 def register_auto_variant(cls: type, registry: dict[str, type]) -> None:
@@ -70,56 +68,81 @@ def register_auto_variant(cls: type, registry: dict[str, type]) -> None:
     Args:
         cls (type): the config subclass being defined.
         registry (dict[str, type]): the family registry to register into.
+
+    Raises:
+        ConfigRegistrationError: if a different class (another module or
+            qualified name) already holds the derived variant.
     """
     derived = derive_variant(cls.__name__)
     cls.__annotations__["variant"] = Literal[derived]
     cls.variant = derived  # pyright: ignore[reportAttributeAccessIssue]
-    if derived in registry:
+    previous = registry.get(derived)
+    if previous is not None and (
+        previous.__module__ != cls.__module__
+        or previous.__qualname__ != cls.__qualname__
+    ):
         raise ConfigRegistrationError(
             f"Variant '{derived}' is already registered by "
             f"{registry[derived].__module__}.{registry[derived].__qualname__}; "
             f"rename {cls.__module__}.{cls.__qualname__}."
         )
+    # the same definition run again (a re-run notebook cell, a reloaded module)
+    # replaces its earlier registration
     registry[derived] = cls
 
 
 def resolve_variant_class(
-    base_cls: type[ClassConfig], variant: str, registry_module: str | None = None
-) -> type[ClassConfig]:
+    base_cls: type[_T],
+    variant: str,
+    registry_module: str | None = None,
+    family: type[ClassConfig] | None = None,
+) -> type[_T]:
     """Looks up a variant's config class in a family's registry.
 
     On a registry miss, lazily imports ``registry_module`` (an import-trigger
     module that imports every subclass of the family) and retries once.
 
     Args:
-        base_cls (type[ClassConfig]): the family root class.
+        base_cls (type[_T]): the family root class, or a member of the family
+            that the variant must be (a subclass of).
         variant (str): the variant discriminator to resolve.
         registry_module (None | str): dotted module path to lazily import on a
-            registry miss; defaults to the family root's ``__registry_module__``.
+            registry miss; defaults to the family's ``__registry_module__``.
+        family (None | type[ClassConfig]): the family whose registry is
+            searched, when ``base_cls`` is not in it (``ClassConfig`` itself);
+            defaults to ``base_cls``.
 
     Returns:
-        type[ClassConfig]: the registered config subclass.
+        type[_T]: the registered config subclass.
+
+    Raises:
+        ValueError: if no class is registered under ``variant``.
+        TypeError: if the registered class is not a ``base_cls``.
     """
-    registry: dict[str, type[ClassConfig]] = base_cls.__registry__
+    owner = family or base_cls
+    registry = owner.__registry__
     subcls = registry.get(variant)
     if subcls is None:
-        registry_module = registry_module or getattr(
-            base_cls, "__registry_module__", None
-        )
+        registry_module = registry_module or owner.__registry_module__
         if registry_module:
             importlib.import_module(registry_module)
             subcls = registry.get(variant)
     if subcls is None:
         raise ValueError(
-            f"Unknown variant '{variant}' for {base_cls.__name__}. "
+            f"Unknown variant '{variant}' for {owner.__name__}. "
             f"Available variants: {sorted(registry)}."
+        )
+    if not issubclass(subcls, base_cls):
+        raise TypeError(
+            f"Variant '{variant}' is {subcls.__name__}, which is not a "
+            f"{base_cls.__name__}."
         )
     return subcls
 
 
 def _make_variant_resolver(
     base_cls: type[ClassConfig], registry_module: str | None = None
-):
+) -> Callable[[object], object]:
     """Creates a ``BeforeValidator`` resolving ``{"variant": ...}`` dicts.
 
     Args:
@@ -127,12 +150,12 @@ def _make_variant_resolver(
         registry_module (None | str): dotted module path for lazy registration.
 
     Returns:
-        Callable: validator suitable for ``BeforeValidator``.
+        Callable[[object], object]: validator suitable for ``BeforeValidator``.
     """
 
-    def _resolve(v: Any) -> Any:
-        if isinstance(v, dict) and "variant" in v:
-            subcls = resolve_variant_class(base_cls, v["variant"], registry_module)
+    def _resolve(v: object) -> object:
+        if is_dict(v) and "variant" in v:
+            subcls = resolve_variant_class(base_cls, str(v["variant"]), registry_module)
             return subcls.model_validate(v)
         return v
 

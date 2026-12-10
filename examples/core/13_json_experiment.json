@@ -1,0 +1,478 @@
+{
+  "base": {
+    "drones": [
+      {
+        "urdf_path": "vehicles/cf2x/cf2x.urdf",
+        "start_pos": [
+          0.0,
+          0.0,
+          2.0
+        ],
+        "start_orn_euler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "control_hz": 120,
+        "camera": null,
+        "mode_controllers": [],
+        "variant": "multirotor",
+        "rotors": {
+          "variant": "rotors",
+          "rotors": [
+            {
+              "link_id": 0,
+              "thrust_coef": 3.16e-10,
+              "torque_coef": -7.94e-12,
+              "max_rpm": 39777.8642087865,
+              "tau": 0.01,
+              "noise_ratio": 0.02,
+              "thrust_unit": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "radius": null
+            },
+            {
+              "link_id": 1,
+              "thrust_coef": 3.16e-10,
+              "torque_coef": -7.94e-12,
+              "max_rpm": 39777.8642087865,
+              "tau": 0.01,
+              "noise_ratio": 0.02,
+              "thrust_unit": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "radius": null
+            },
+            {
+              "link_id": 2,
+              "thrust_coef": 3.16e-10,
+              "torque_coef": 7.94e-12,
+              "max_rpm": 39777.8642087865,
+              "tau": 0.01,
+              "noise_ratio": 0.02,
+              "thrust_unit": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "radius": null
+            },
+            {
+              "link_id": 3,
+              "thrust_coef": 3.16e-10,
+              "torque_coef": 7.94e-12,
+              "max_rpm": 39777.8642087865,
+              "tau": 0.01,
+              "noise_ratio": 0.02,
+              "thrust_unit": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "radius": null
+            }
+          ],
+          "ground_effect": false,
+          "ground_effect_cap": 2.0,
+          "rotor_drag_coef": 0.0,
+          "battery": null
+        },
+        "mixer": {
+          "variant": "sign_mixer",
+          "matrix": [
+            [
+              -1.0,
+              -1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              1.0,
+              1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "controller": {
+          "variant": "quad_x_cascade",
+          "ang_vel": {
+            "kp": [
+              0.04,
+              0.04,
+              0.08
+            ],
+            "ki": [
+              5e-7,
+              5e-7,
+              0.00027
+            ],
+            "kd": [
+              0.0001,
+              0.0001,
+              0.0
+            ],
+            "lim": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "ang_pos": {
+            "kp": [
+              2.0,
+              2.0,
+              2.0
+            ],
+            "ki": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kd": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "lim": [
+              3.0,
+              3.0,
+              3.0
+            ]
+          },
+          "lin_vel": {
+            "kp": [
+              0.8,
+              0.8
+            ],
+            "ki": [
+              0.3,
+              0.3
+            ],
+            "kd": [
+              0.5,
+              0.5
+            ],
+            "lim": [
+              0.4,
+              0.4
+            ]
+          },
+          "lin_pos": {
+            "kp": [
+              1.0,
+              1.0
+            ],
+            "ki": [
+              0.0,
+              0.0
+            ],
+            "kd": [
+              0.0,
+              0.0
+            ],
+            "lim": [
+              2.0,
+              2.0
+            ]
+          },
+          "z_pos": {
+            "kp": [
+              1.0
+            ],
+            "ki": [
+              0.0
+            ],
+            "kd": [
+              0.0
+            ],
+            "lim": [
+              1.0
+            ]
+          },
+          "z_vel": {
+            "kp": [
+              2.0
+            ],
+            "ki": [
+              0.5
+            ],
+            "kd": [
+              0.05
+            ],
+            "lim": [
+              1.0
+            ]
+          }
+        },
+        "body": {
+          "variant": "boring_bodies",
+          "bodies": [
+            {
+              "link_id": 4,
+              "drag_coefs": [
+                3.0,
+                3.0,
+                3.0
+              ],
+              "normal_areas": [
+                0.0004,
+                0.0004,
+                0.0004
+              ]
+            }
+          ]
+        },
+        "rotational_drag_coef": 0.0001,
+        "pwm_floor": 0.05
+      },
+      {
+        "urdf_path": "vehicles/fixedwing/fixedwing.urdf",
+        "start_pos": [
+          0.0,
+          5.0,
+          10.0
+        ],
+        "start_orn_euler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "control_hz": 120,
+        "camera": null,
+        "mode_controllers": [],
+        "variant": "fixedwing",
+        "surfaces": {
+          "variant": "lifting_surfaces",
+          "surfaces": [
+            {
+              "link_id": 3,
+              "lifting_unit": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "forward_unit": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "Cl_alpha_2D": 6.283,
+              "chord": 0.3,
+              "span": 0.3,
+              "flap_to_chord": 0.3,
+              "eta": 0.65,
+              "alpha_0_base": -2.0,
+              "alpha_stall_P_base": 14.0,
+              "alpha_stall_N_base": -9.0,
+              "Cd_0": 0.01,
+              "deflection_limit": 30.0,
+              "tau": 0.05
+            },
+            {
+              "link_id": 4,
+              "lifting_unit": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "forward_unit": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "Cl_alpha_2D": 6.283,
+              "chord": 0.3,
+              "span": 0.3,
+              "flap_to_chord": 0.3,
+              "eta": 0.65,
+              "alpha_0_base": -2.0,
+              "alpha_stall_P_base": 14.0,
+              "alpha_stall_N_base": -9.0,
+              "Cd_0": 0.01,
+              "deflection_limit": 30.0,
+              "tau": 0.05
+            },
+            {
+              "link_id": 1,
+              "lifting_unit": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "forward_unit": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "Cl_alpha_2D": 6.283,
+              "chord": 0.2,
+              "span": 0.625,
+              "flap_to_chord": 0.3,
+              "eta": 0.65,
+              "alpha_0_base": 0.0,
+              "alpha_stall_P_base": 9.0,
+              "alpha_stall_N_base": -9.0,
+              "Cd_0": 0.01,
+              "deflection_limit": 20.0,
+              "tau": 0.05
+            },
+            {
+              "link_id": 2,
+              "lifting_unit": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "forward_unit": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "Cl_alpha_2D": 6.283,
+              "chord": 0.2,
+              "span": 0.312,
+              "flap_to_chord": 0.3,
+              "eta": 0.65,
+              "alpha_0_base": 0.0,
+              "alpha_stall_P_base": 9.0,
+              "alpha_stall_N_base": -9.0,
+              "Cd_0": 0.01,
+              "deflection_limit": 20.0,
+              "tau": 0.05
+            },
+            {
+              "link_id": 5,
+              "lifting_unit": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "forward_unit": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "Cl_alpha_2D": 6.283,
+              "chord": 0.3,
+              "span": 1.6,
+              "flap_to_chord": 0.3,
+              "eta": 0.65,
+              "alpha_0_base": -2.0,
+              "alpha_stall_P_base": 14.0,
+              "alpha_stall_N_base": -9.0,
+              "Cd_0": 0.01,
+              "deflection_limit": 0.0,
+              "tau": 0.05
+            }
+          ]
+        },
+        "rotors": {
+          "variant": "rotors",
+          "rotors": [
+            {
+              "link_id": 0,
+              "thrust_coef": 3.16e-10,
+              "torque_coef": 7.94e-12,
+              "max_rpm": 238667.185252719,
+              "tau": 0.01,
+              "noise_ratio": 0.02,
+              "thrust_unit": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "radius": null
+            }
+          ],
+          "ground_effect": false,
+          "ground_effect_cap": 2.0,
+          "rotor_drag_coef": 0.0,
+          "battery": null
+        },
+        "actuation_map": [
+          [
+            0,
+            1.0
+          ],
+          [
+            0,
+            -1.0
+          ],
+          [
+            1,
+            1.0
+          ],
+          [
+            2,
+            -1.0
+          ],
+          [
+            1,
+            -1.0
+          ],
+          [
+            3,
+            1.0
+          ]
+        ],
+        "starting_velocity": [
+          20.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "physics_hz": 240,
+    "world_scale": 1.0,
+    "render": false,
+    "wind": {
+      "variant": "gust_wind",
+      "intensity": [
+        0.5,
+        0.5,
+        0.2
+      ],
+      "mean_velocity": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "time_constant": 1.0
+    }
+  },
+  "rules": {
+    "drones.0.rotors.rotors.*.max_rpm": {
+      "variant": "scaled",
+      "low": 0.95,
+      "high": 1.05
+    },
+    "drones.1.rotors.rotors.*.thrust_coef": {
+      "variant": "scaled",
+      "low": 0.9,
+      "high": 1.1
+    },
+    "wind.time_constant": {
+      "variant": "uniform",
+      "low": 0.5,
+      "high": 2.0
+    }
+  }
+}

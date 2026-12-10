@@ -4,7 +4,7 @@ Runs every rollout in :data:`golden.rollouts.MANIFEST` (using ONLY the PyFlyt
 2.0 stack) and writes each as a compact, deterministic ``.npz`` fixture under
 ``tests/golden/data/``. The tests then re-run the identical rollout functions and
 assert bitwise equality against these fixtures — so this script and the tests can
-never disagree.
+never disagree. Fixtures must be captured on Linux x86_64.
 
 The capture is fully seeded and re-runnable to identical bytes. Run it headless::
 

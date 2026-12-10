@@ -65,7 +65,9 @@ def _envelope_volume() -> float:
     return math.pi * ENV_RADIUS**2 * ENV_LENGTH
 
 
-def _cylinder_inertia(mass: float, radius: float, length: float) -> tuple[float, float, float]:
+def _cylinder_inertia(
+    mass: float, radius: float, length: float
+) -> tuple[float, float, float]:
     """Solid-cylinder inertia for an envelope whose axis lies along +x.
 
     Args:
@@ -81,7 +83,9 @@ def _cylinder_inertia(mass: float, radius: float, length: float) -> tuple[float,
     return (i_axis, i_perp, i_perp)
 
 
-def _box_inertia(mass: float, x: float, y: float, z: float) -> tuple[float, float, float]:
+def _box_inertia(
+    mass: float, x: float, y: float, z: float
+) -> tuple[float, float, float]:
     """Solid-box inertia diagonal.
 
     Args:
@@ -252,9 +256,13 @@ def main() -> None:
     area_x = math.pi * ENV_RADIUS**2
     area_yz = 2.0 * ENV_RADIUS * ENV_LENGTH
     print(f"airship -> {path}")
-    print(f"  envelope: cylinder R={ENV_RADIUS} L={ENV_LENGTH}  volume={volume:.4f} m^3")
+    print(
+        f"  envelope: cylinder R={ENV_RADIUS} L={ENV_LENGTH}  volume={volume:.4f} m^3"
+    )
     print(f"    buoyancy = 1.225 * V * 9.81 = {displaced * 9.81:.3f} N")
-    print(f"    displaced-air mass = {displaced:.4f} kg   vehicle mass = {weight:.4f} kg")
+    print(
+        f"    displaced-air mass = {displaced:.4f} kg   vehicle mass = {weight:.4f} kg"
+    )
     print(f"    net static lift = {(displaced - weight) * 9.81:+.3f} N")
     print(
         f"  drag frontal areas (per fore/aft station = half): "

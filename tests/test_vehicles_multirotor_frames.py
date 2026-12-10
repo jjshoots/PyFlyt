@@ -33,7 +33,7 @@ import pytest
 from golden import assert_matches_golden
 from golden.rollouts import _rollout_frame
 
-from PyFlyt.core.components.motors import RotorSpec
+from PyFlyt.core.components.motors import RotorsConfig, RotorSpec
 from PyFlyt.core.simulation import Aviary, AviaryConfig
 from PyFlyt.core.vehicles.base import DroneConfig
 from PyFlyt.core.vehicles.multirotor import GeometryMixerConfig, MultirotorConfig
@@ -49,7 +49,7 @@ FRAMES: list[tuple[str, MultirotorConfig]] = [
     ("y6", Y6),
 ]
 
-# cf2x rotor model constants, shared by all frames (from cf2x.yaml motor_params)
+# cf2x rotor model constants, shared by all frames (from the PyFlyt 1.0 cf2x.yaml motor_params)
 _THRUST_COEF = 3.16e-10
 _TORQUE_COEF = 7.94e-12
 _MAX_RPM = math.sqrt(2.0 / (4 * _THRUST_COEF))
@@ -118,7 +118,7 @@ def test_frame_mixer_shape_and_full_rank(name: str, preset: MultirotorConfig):
     try:
         drone: Any = env.drones[0]
         matrix = drone.mixer.matrix
-        assert matrix.shape == (len(preset.rotors), 4)
+        assert matrix.shape == (len(preset.rotors.rotors), 4)
         assert np.linalg.matrix_rank(matrix, tol=1e-9) == 4
     finally:
         env.disconnect()
@@ -234,17 +234,19 @@ def test_flat_tricopter_rejected():
     flat_tri = MultirotorConfig(
         urdf_path="vehicles/tri_flat/tri_flat.urdf",
         control_hz=120,
-        rotors=[
-            RotorSpec(
-                link_id=i,
-                thrust_coef=_THRUST_COEF,
-                torque_coef=(-1) ** i * _TORQUE_COEF,
-                max_rpm=_MAX_RPM,
-                tau=0.01,
-                thrust_unit=(0.0, 0.0, 1.0),
-            )
-            for i in range(3)
-        ],
+        rotors=RotorsConfig(
+            rotors=[
+                RotorSpec(
+                    link_id=i,
+                    thrust_coef=_THRUST_COEF,
+                    torque_coef=(-1) ** i * _TORQUE_COEF,
+                    max_rpm=_MAX_RPM,
+                    tau=0.01,
+                    thrust_unit=(0.0, 0.0, 1.0),
+                )
+                for i in range(3)
+            ]
+        ),
         mixer=GeometryMixerConfig(),
         controller=None,
     )

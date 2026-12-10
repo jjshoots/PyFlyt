@@ -28,9 +28,11 @@ import numpy as np
 import pytest
 from golden import assert_matches_golden
 from golden.rollouts import rollout_quadplane_hover, rollout_quadplane_transition
+from pydantic import ValidationError
 
 from PyFlyt.core.simulation import Aviary, AviaryConfig
 from PyFlyt.core.vehicles.base import DroneConfig
+from PyFlyt.core.vehicles.multirotor import SignMixerConfig
 from PyFlyt.core.vehicles.presets import QUADPLANE_DEFAULT
 from PyFlyt.core.vehicles.quadplane import QuadplaneConfig
 
@@ -190,6 +192,17 @@ def test_quadplane_rejects_invalid_mode():
             drone.set_mode(99)
     finally:
         env.disconnect()
+
+
+def test_quadplane_hover_mixer_row_count_validated_on_config():
+    """A hover sign mixer needs one row per lift rotor, checked on the config.
+
+    The quadplane has four lift rotors, so a three-row sign mixer cannot mix
+    over them and the config is rejected when it is built.
+    """
+    three_rows = SignMixerConfig(matrix=((0.0, 0.0, 0.0, 1.0),) * 3)
+    with pytest.raises(ValidationError, match="one row per rotor"):
+        QUADPLANE_DEFAULT.replace({"hover_mixer": three_rows})
 
 
 # ===========================================================================

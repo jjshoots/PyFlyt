@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 420" width="780" height="420">
+  <defs><marker id="environment_layers-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="pf-head" d="M0 0L10 5L0 10z"/></marker><marker id="environment_layers-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="pf-head-accent" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text x="16" y="22" text-anchor="start" class="pf-title">Gymnasium API: 1 vehicle</text>
+  <text x="404" y="22" text-anchor="start" class="pf-title">PettingZoo API: many vehicles</text>
+  <rect class="pf-box" x="16" y="36" width="360" height="58" rx="6"/>
+  <text x="28" y="56" text-anchor="start" class="pf-title">Task environment: observation, reward</text>
+  <text x="28" y="73" text-anchor="start" class="pf-sub pf-code">QuadXHoverEnv, RocketLandingEnv, ...</text>
+  <text x="28" y="87" text-anchor="start" class="pf-sub pf-code">Config: QuadXHoverEnvConfig, ...</text>
+  <rect class="pf-box" x="16" y="102" width="360" height="58" rx="6"/>
+  <text x="28" y="122" text-anchor="start" class="pf-title">Family base: action space, base termination</text>
+  <text x="28" y="139" text-anchor="start" class="pf-sub pf-code">QuadXBaseEnv, FixedwingBaseEnv, RocketBaseEnv</text>
+  <text x="28" y="153" text-anchor="start" class="pf-sub pf-code">Config: QuadXEnvConfig, FixedwingEnvConfig, ...</text>
+  <rect class="pf-box" x="16" y="168" width="360" height="58" rx="6"/>
+  <text x="28" y="188" text-anchor="start" class="pf-title">Base: reset and step skeletons, render</text>
+  <text x="28" y="205" text-anchor="start" class="pf-sub pf-code">PyFlytBaseEnv (gymnasium.Env)</text>
+  <text x="28" y="219" text-anchor="start" class="pf-sub pf-code">Config: EnvConfig (adds start_pos, start_orn)</text>
+  <rect class="pf-box" x="404" y="36" width="360" height="58" rx="6"/>
+  <text x="416" y="56" text-anchor="start" class="pf-title">Task environment: observation, reward</text>
+  <text x="416" y="73" text-anchor="start" class="pf-sub pf-code">MAQuadXHoverEnv, MAFixedwingDogfightEnv</text>
+  <text x="416" y="87" text-anchor="start" class="pf-sub pf-code">Config: MAQuadXHoverEnvConfig, ...</text>
+  <rect class="pf-box" x="404" y="102" width="360" height="58" rx="6"/>
+  <text x="416" y="122" text-anchor="start" class="pf-title">Family base: action space, base termination</text>
+  <text x="416" y="139" text-anchor="start" class="pf-sub pf-code">MAQuadXBaseEnv, MAFixedwingBaseEnv</text>
+  <text x="416" y="153" text-anchor="start" class="pf-sub pf-code">Config: MAQuadXEnvConfig, MAFixedwingEnvConfig</text>
+  <rect class="pf-box" x="404" y="168" width="360" height="58" rx="6"/>
+  <text x="416" y="188" text-anchor="start" class="pf-title">Base: reset and step skeletons</text>
+  <text x="416" y="205" text-anchor="start" class="pf-sub pf-code">MAPyFlytBaseEnv (pettingzoo.ParallelEnv)</text>
+  <text x="416" y="219" text-anchor="start" class="pf-sub pf-code">Config: MAEnvConfig (adds flight_dome_size)</text>
+  <rect class="pf-box-accent" x="16" y="246" width="748" height="52" rx="6"/>
+  <text x="390" y="268" text-anchor="middle" class="pf-title">BaseEnvConfig: the fields of each environment Config</text>
+  <text x="390" y="286" text-anchor="middle" class="pf-sub pf-code">drone_config, randomizer, agent_hz, max_duration_seconds, angle_representation, world_scale, camera</text>
+  <path class="pf-arrow" d="M196 232 L196 243" marker-end="url(#environment_layers-n)"/>
+  <path class="pf-arrow" d="M584 232 L584 243" marker-end="url(#environment_layers-n)"/>
+  <path class="pf-arrow" d="M390 298 L390 325" marker-end="url(#environment_layers-n)"/>
+  <text x="398" y="316" text-anchor="start" class="pf-sub">each reset: a new AviaryConfig, then instantiate(np_random)</text>
+  <rect class="pf-box" x="16" y="328" width="748" height="52" rx="6"/>
+  <text x="390" y="350" text-anchor="middle" class="pf-title">Aviary: the simulation of the current episode</text>
+  <text x="390" y="368" text-anchor="middle" class="pf-sub pf-code">env.aviary: vehicles, wind field, PyBullet client</text>
+  <text x="16" y="404" text-anchor="start" class="pf-sub">Each layer overrides hooks of the layer below. No layer copies the reset or step skeleton.</text>
+</svg>

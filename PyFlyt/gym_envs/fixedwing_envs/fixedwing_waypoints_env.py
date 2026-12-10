@@ -2,132 +2,113 @@
 
 from __future__ import annotations
 
-from typing import Any, Literal
+from pydantic import model_validator
+from typing_extensions import Self
 
-import numpy as np
-from gymnasium import spaces
+from PyFlyt.base.types import PositiveFloat, StrictBool, Vec3
+from PyFlyt.gym_envs.env_config import RenderMode, checked_env_config
+from PyFlyt.gym_envs.fixedwing_envs.fixedwing_base_env import (
+    FixedwingBaseEnv,
+    FixedwingEnvConfig,
+)
+from PyFlyt.gym_envs.utils.waypoint_handler import (
+    WaypointContext,
+    WaypointEnvInfo,
+    WaypointHandlerConfig,
+    WaypointObs,
+)
 
-from PyFlyt.base import Randomizer
-from PyFlyt.core.vehicles import FixedwingConfig
-from PyFlyt.core.vehicles.presets import FIXEDWING_DEFAULT
-from PyFlyt.gym_envs.fixedwing_envs.fixedwing_base_env import FixedwingBaseEnv
-from PyFlyt.gym_envs.utils.waypoint_handler import WaypointHandler
+
+class FixedwingWaypointsEnvConfig(FixedwingEnvConfig):
+    """Config of the Fixedwing waypoints task.
+
+    Attributes:
+        sparse_reward (StrictBool): whether to use sparse rewards or not.
+        waypoints (WaypointHandlerConfig): the waypoints to reach; yaw targets
+            are not supported.
+        start_pos (Vec3): spawn position of the vehicle.
+        flight_dome_size (PositiveFloat): size of the allowable flying area.
+        max_duration_seconds (PositiveFloat): maximum simulation time of the
+            environment.
+    """
+
+    sparse_reward: StrictBool = False
+    waypoints: WaypointHandlerConfig = WaypointHandlerConfig(
+        goal_reach_distance=2.0, min_height=0.5
+    )
+    start_pos: Vec3 = (0.0, 0.0, 10.0)
+    flight_dome_size: PositiveFloat = 100.0
+    max_duration_seconds: PositiveFloat = 120.0
+
+    @model_validator(mode="after")
+    def _check_no_yaw_targets(self) -> Self:
+        """Rejects yaw targets, which this task does not observe.
+
+        Returns:
+            Self: the validated config.
+        """
+        if self.waypoints.use_yaw_targets:
+            raise ValueError(
+                "`waypoints.use_yaw_targets` is not supported by the fixedwing "
+                "waypoints task, leave it False."
+            )
+        return self
+
+    def instantiate(
+        self, render_mode: None | RenderMode = None
+    ) -> FixedwingWaypointsEnv:
+        """Instantiates the env.
+
+        Args:
+            render_mode (None | RenderMode): how to render, or ``None`` to
+                not render.
+
+        Returns:
+            FixedwingWaypointsEnv: the env.
+        """
+        return FixedwingWaypointsEnv(self, render_mode)
 
 
-class FixedwingWaypointsEnv(FixedwingBaseEnv):
+class FixedwingWaypointsEnv(
+    FixedwingBaseEnv[WaypointObs, FixedwingWaypointsEnvConfig, WaypointEnvInfo]
+):
     """Fixedwing Waypoints Environment.
 
     Actions are roll, pitch, yaw, thrust commands.
     The target is a set of `[x, y, z]` targets in space
-
-    Args:
-        sparse_reward (bool): whether to use sparse rewards or not.
-        num_targets (int): number of waypoints in the environment.
-        goal_reach_distance (float): distance to the waypoints for it to be considered reached.
-        flight_mode (int): The flight mode of the UAV.
-        flight_dome_size (float): size of the allowable flying area.
-        max_duration_seconds (float): maximum simulation time of the environment.
-        angle_representation (Literal["euler", "quaternion"]): can be "euler" or "quaternion".
-        agent_hz (int): looprate of the agent to environment interaction.
-        render_mode (None | Literal["human", "rgb_array"]): render_mode
-        render_resolution (tuple[int, int]): render_resolution
-
     """
 
     def __init__(
         self,
-        sparse_reward: bool = False,
-        num_targets: int = 4,
-        goal_reach_distance: float = 2.0,
-        flight_mode: int = 0,
-        flight_dome_size: float = 100.0,
-        max_duration_seconds: float = 120.0,
-        angle_representation: Literal["euler", "quaternion"] = "quaternion",
-        agent_hz: int = 30,
-        render_mode: None | Literal["human", "rgb_array"] = None,
-        render_resolution: tuple[int, int] = (480, 480),
-        drone_config: FixedwingConfig = FIXEDWING_DEFAULT,
-        randomizer: None | Randomizer[FixedwingConfig] = None,
-    ):
-        """__init__.
+        config: None | FixedwingWaypointsEnvConfig = None,
+        render_mode: None | RenderMode = None,
+    ) -> None:
+        """Builds the env from its config.
 
         Args:
-            sparse_reward (bool): whether to use sparse rewards or not.
-            num_targets (int): number of waypoints in the environment.
-            goal_reach_distance (float): distance to the waypoints for it to be considered reached.
-            flight_mode (int): The flight mode of the UAV.
-            flight_dome_size (float): size of the allowable flying area.
-            max_duration_seconds (float): maximum simulation time of the environment.
-            angle_representation (Literal["euler", "quaternion"]): can be "euler" or "quaternion".
-            agent_hz (int): looprate of the agent to environment interaction.
-            render_mode (None | Literal["human", "rgb_array"]): render_mode
-            render_resolution (tuple[int, int]): render_resolution
-            drone_config (FixedwingConfig): the vehicle to fly; defaults to
-                `FIXEDWING_DEFAULT`.
-            randomizer (None | Randomizer[FixedwingConfig]): optional domain
-                randomizer sampled every reset.
-
+            config (None | FixedwingWaypointsEnvConfig): the config describing
+                this env; ``None`` is the default config.
+            render_mode (None | RenderMode): how to render, or ``None`` to
+                not render.
         """
         super().__init__(
-            start_pos=np.array([[0.0, 0.0, 10.0]]),
-            flight_mode=flight_mode,
-            flight_dome_size=flight_dome_size,
-            max_duration_seconds=max_duration_seconds,
-            angle_representation=angle_representation,
-            agent_hz=agent_hz,
+            config=checked_env_config(config, FixedwingWaypointsEnvConfig),
             render_mode=render_mode,
-            render_resolution=render_resolution,
-            drone_config=drone_config,
-            randomizer=randomizer,
+            info_type=WaypointEnvInfo,
         )
 
         # define waypoints
-        self.waypoints = WaypointHandler(
-            enable_render=self.render_mode is not None,
-            num_targets=num_targets,
-            use_yaw_targets=False,
-            goal_reach_distance=goal_reach_distance,
-            goal_reach_angle=np.inf,
-            flight_dome_size=flight_dome_size,
-            min_height=0.5,
-            np_random=self.np_random,
+        self.waypoints = self.config.waypoints.instantiate(
+            WaypointContext(
+                flight_dome_size=self.config.flight_dome_size,
+                enable_render=self.render_mode is not None,
+            )
         )
+        self.observation_space = self.waypoints.observation_space(self.combined_space)
 
-        # Define observation space
-        self.observation_space = spaces.Dict(
-            {
-                "attitude": self.combined_space,
-                "target_deltas": spaces.Sequence(
-                    space=spaces.Box(
-                        low=-2 * flight_dome_size,
-                        high=2 * flight_dome_size,
-                        shape=(3,),
-                        dtype=np.float64,
-                    ),
-                    stack=True,
-                ),
-            }
-        )
-
-        """ ENVIRONMENT CONSTANTS """
-        self.sparse_reward = sparse_reward
-
-    def reset(
-        self, *, seed: None | int = None, options: None | dict[str, Any] = dict()
-    ) -> tuple[dict[Literal["attitude", "target_deltas"], np.ndarray], dict]:
-        """Reset.
-
-        Args:
-            seed: seed to pass to the base environment.
-            options: None
-
-        """
-        super().begin_reset(seed, options)
-        self.waypoints.reset(self.env, self.np_random)
-        self.info["num_targets_reached"] = 0
-        super().end_reset()
-
-        return self.state, self.info
+    def reset_task(self) -> None:
+        """Samples the waypoints of the new episode."""
+        self.waypoints.reset(self.aviary, self.np_random)
 
     def compute_state(self) -> None:
         """Computes the state of the current timestep.
@@ -139,52 +120,28 @@ class FixedwingWaypointsEnv(FixedwingBaseEnv):
         ----- lin_vel (vector of 3 values)
         ----- lin_pos (vector of 3 values)
         ----- previous_action (vector of 4 values)
-        ----- auxiliary information (vector of 4 values)
+        ----- auxiliary information (vector of 6 values)
         - "target_deltas" (Sequence)
-        ----- list of body_frame distances to target (vector of 3/4 values)
+        ----- list of body_frame distances to target (vector of 3 values)
         """
-        ang_vel, ang_pos, lin_vel, lin_pos, quaternion = super().compute_attitude()
-        aux_state = super().compute_auxiliary()
+        ang_vel, ang_pos, lin_vel, lin_pos, quaternion = self.compute_attitude()
+        aux_state = self.compute_auxiliary()
 
-        # combine everything
-        new_state: dict[Literal["attitude", "target_deltas"], np.ndarray] = dict()
-        if self.angle_representation == 0:
-            new_state["attitude"] = np.concatenate(
-                [
-                    ang_vel,
-                    ang_pos,
-                    lin_vel,
-                    lin_pos,
-                    self.action,
-                    aux_state,
-                ],
-                axis=-1,
-            )
-        elif self.angle_representation == 1:
-            new_state["attitude"] = np.concatenate(
-                [
-                    ang_vel,
-                    quaternion,
-                    lin_vel,
-                    lin_pos,
-                    self.action,
-                    aux_state,
-                ],
-                axis=-1,
-            )
-
-        new_state["target_deltas"] = self.waypoints.distance_to_targets(
-            ang_pos, lin_pos, quaternion
+        self.state = self.waypoints.observation(
+            attitude=self.attitude_observation(
+                ang_vel, ang_pos, lin_vel, lin_pos, quaternion, aux_state
+            ),
+            ang_pos=ang_pos,
+            lin_pos=lin_pos,
+            quaternion=quaternion,
         )
-
-        self.state: dict[Literal["attitude", "target_deltas"], np.ndarray] = new_state
 
     def compute_term_trunc_reward(self) -> None:
         """Computes the termination, truncation, and reward of the current timestep."""
-        super().compute_base_term_trunc_reward()
+        self.compute_base_term_trunc_reward()
 
         # bonus reward if we are not sparse
-        if not self.sparse_reward:
+        if not self.config.sparse_reward:
             self.reward += max(3.0 * self.waypoints.progress_to_next_target, 0.0)
             self.reward += 1.0 / self.waypoints.distance_to_next_target
 
@@ -197,5 +154,5 @@ class FixedwingWaypointsEnv(FixedwingBaseEnv):
 
             # update infos and dones
             self.truncation |= self.waypoints.all_targets_reached
-            self.info["env_complete"] = self.waypoints.all_targets_reached
-            self.info["num_targets_reached"] = self.waypoints.num_targets_reached
+            self.info.env_complete = self.waypoints.all_targets_reached
+            self.info.num_targets_reached = self.waypoints.num_targets_reached

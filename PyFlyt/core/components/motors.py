@@ -17,15 +17,18 @@ a default rotor array is bit-identical to 1.0:
 from __future__ import annotations
 
 import numpy as np
-from pydantic import (
-    BaseModel,
-    Field,
+from pydantic import Field, model_validator
+
+from PyFlyt.base import FrozenModel
+from PyFlyt.base.types import (
+    FloatArray,
+    FrozenSequence,
     NonNegativeFloat,
     PositiveFloat,
-    model_validator,
+    StrictBool,
+    StrictInt,
+    UnitVec3,
 )
-
-from PyFlyt.base import UnitVec3
 from PyFlyt.core.components.base import (
     ComponentConfig,
     ComponentInstance,
@@ -34,7 +37,7 @@ from PyFlyt.core.components.base import (
 from PyFlyt.core.utils.compile_helpers import jitter
 
 
-class RotorSpec(BaseModel):
+class RotorSpec(FrozenModel):
     """Physical description of a single motor-driven propeller.
 
     The maximum RPM can be computed from a thrust target via
@@ -43,7 +46,7 @@ class RotorSpec(BaseModel):
     the right-hand rotation rule around ``thrust_unit``.
 
     Attributes:
-        link_id (int): URDF link ID where this rotor's forces are applied.
+        link_id (StrictInt): URDF link ID where this rotor's forces are applied.
         thrust_coef (PositiveFloat): thrust coefficient mapping rpm^2 to thrust.
         torque_coef (float): torque coefficient mapping rpm^2 to axial torque;
             its sign encodes the rotor's spin direction.
@@ -57,7 +60,7 @@ class RotorSpec(BaseModel):
             when the owning array enables ``ground_effect``.
     """
 
-    link_id: int
+    link_id: StrictInt
     thrust_coef: PositiveFloat
     torque_coef: float
     max_rpm: PositiveFloat
@@ -67,7 +70,7 @@ class RotorSpec(BaseModel):
     radius: None | PositiveFloat = None
 
 
-class BatterySpec(BaseModel):
+class BatterySpec(FrozenModel):
     """A shared battery bus whose voltage sags under load and with depletion.
 
     The bus terminal-voltage *ratio* (relative to nominal, fully-charged) is
@@ -111,9 +114,9 @@ class RotorsConfig(ComponentConfig):
     """Config for an array of motor-driven propellers.
 
     Attributes:
-        rotors (list[RotorSpec]): one spec per rotor; order defines the
+        rotors (FrozenSequence[RotorSpec]): one spec per rotor; order defines the
             command (pwm) ordering.
-        ground_effect (bool): enable Cheeseman-Bennett ground-effect thrust
+        ground_effect (StrictBool): enable Cheeseman-Bennett ground-effect thrust
             augmentation; requires every rotor to set ``radius``.
         ground_effect_cap (PositiveFloat): upper clamp on the ground-effect
             thrust multiplier, guarding the singularity at ``z -> 0``.
@@ -123,8 +126,8 @@ class RotorsConfig(ComponentConfig):
             voltage sag; ``None`` is an ideal, stiff supply.
     """
 
-    rotors: list[RotorSpec] = Field(min_length=1)
-    ground_effect: bool = False
+    rotors: FrozenSequence[RotorSpec] = Field(min_length=1)
+    ground_effect: StrictBool = False
     ground_effect_cap: PositiveFloat = 2.0
     rotor_drag_coef: NonNegativeFloat = 0.0
     battery: None | BatterySpec = None
@@ -206,24 +209,24 @@ class Motors(ComponentInstance):
         self.state_of_charge = 1.0
         self.voltage_ratio = 1.0
 
-    def get_states(self) -> np.ndarray:
+    def get_states(self) -> FloatArray:
         """Gets the current state of the components.
 
         Returns:
-            np.ndarray: an (num_motors, ) array for the current throttle level
+            FloatArray: an (num_motors, ) array for the current throttle level
                 of each motor.
         """
         return self.throttle.flatten()
 
     def physics_update(
-        self, pwm: np.ndarray, rotation: None | np.ndarray = None
+        self, pwm: FloatArray, rotation: None | FloatArray = None
     ) -> None:
         """Converts motor PWM values to forces, this motor allows negative thrust.
 
         Args:
-            pwm (np.ndarray): [num_motors, ] array defining the pwm values of
+            pwm (FloatArray): [num_motors, ] array defining the pwm values of
                 each motor from -1 to 1.
-            rotation (np.ndarray): (num_motors, 3, 3) rotation matrices to
+            rotation (FloatArray): (num_motors, 3, 3) rotation matrices to
                 rotate each motor's thrust axis around, this is readily
                 obtained from the `gimbals` component.
         """
@@ -288,14 +291,14 @@ class Motors(ComponentInstance):
                     self.ctx.uav_id, idx, force, [0.0, 0.0, 0.0], self.ctx.p.LINK_FRAME
                 )
 
-    def _sagged_max_rpm(self) -> np.ndarray:
+    def _sagged_max_rpm(self) -> FloatArray:
         """Effective per-rotor max RPM after battery voltage sag.
 
         Advances the state of charge and computes the terminal-voltage ratio
         under the current mean-throttle load, then scales the nominal max RPM.
 
         Returns:
-            np.ndarray: (num_motors,) effective maximum RPM this step.
+            FloatArray: (num_motors,) effective maximum RPM this step.
         """
         assert self.battery is not None
         load = float(np.mean(self.throttle))
@@ -313,7 +316,7 @@ class Motors(ComponentInstance):
         )
         return self.max_rpm * self.voltage_ratio
 
-    def _ground_effect_factors(self) -> np.ndarray:
+    def _ground_effect_factors(self) -> FloatArray:
         """Per-rotor Cheeseman-Bennett thrust multipliers from rotor heights.
 
         Reads each rotor link's world height ``z`` and returns
@@ -321,16 +324,18 @@ class Motors(ComponentInstance):
         above the ground the factor tends to 1 (no effect).
 
         Returns:
-            np.ndarray: (num_motors,) thrust multipliers, all >= 1.
+            FloatArray: (num_motors,) thrust multipliers, all >= 1.
         """
         link_states = self.ctx.p.getLinkStates(self.ctx.uav_id, self.motor_ids)
         heights = np.array([state[0][2] for state in link_states])
         # ratio (R / 4z)^2; guard z -> 0 by flooring it, the cap handles the rest
         ratio_sq = self.radius_sq / (4.0 * np.maximum(heights, 1e-6)) ** 2
-        factors = np.where(ratio_sq < 1.0, 1.0 / (1.0 - ratio_sq), self.ground_effect_cap)
+        factors = np.where(
+            ratio_sq < 1.0, 1.0 / (1.0 - ratio_sq), self.ground_effect_cap
+        )
         return np.clip(factors, 1.0, self.ground_effect_cap)
 
-    def _rotor_drag_forces(self) -> np.ndarray:
+    def _rotor_drag_forces(self) -> FloatArray:
         """Per-rotor Faessler linear rotor-drag forces, in each link's frame.
 
         The drag opposes the in-plane (perpendicular to the thrust axis)
@@ -339,7 +344,7 @@ class Motors(ComponentInstance):
         aviary provides a wind field.
 
         Returns:
-            np.ndarray: (num_motors, 3) drag forces in the link frame.
+            FloatArray: (num_motors, 3) drag forces in the link frame.
         """
         link_states = self.ctx.p.getLinkStates(
             self.ctx.uav_id, self.motor_ids, computeLinkVelocity=True
@@ -365,24 +370,24 @@ class Motors(ComponentInstance):
     @staticmethod
     @jitter
     def _jitted_compute_thrust_torque(
-        throttle: np.ndarray,
-        max_rpm: np.ndarray,
-        thrust_axis: np.ndarray,
-        thrust_coef: np.ndarray,
-        torque_coef: np.ndarray,
-    ) -> tuple[np.ndarray, np.ndarray]:
+        throttle: FloatArray,
+        max_rpm: FloatArray,
+        thrust_axis: FloatArray,
+        thrust_coef: FloatArray,
+        torque_coef: FloatArray,
+    ) -> tuple[FloatArray, FloatArray]:
         """Computes the thrusts and torques for the array of motors.
 
         Args:
-            throttle (np.ndarray): throttle from self
-            max_rpm (np.ndarray): max_rpm from self
-            thrust_axis (np.ndarray): (num_motors, 3) resolved thrust axis, with
+            throttle (FloatArray): throttle from self
+            max_rpm (FloatArray): max_rpm from self
+            thrust_axis (FloatArray): (num_motors, 3) resolved thrust axis, with
                 any gimbal rotation already applied by the caller
-            thrust_coef (np.ndarray): thrust_coef from self
-            torque_coef (np.ndarray): torque_coef from self
+            thrust_coef (FloatArray): thrust_coef from self
+            torque_coef (FloatArray): torque_coef from self
 
         Returns:
-            tuple[np.ndarray, np.ndarray]:
+            tuple[FloatArray, FloatArray]:
         """
         # throttle to rpm
         rpm = (throttle * max_rpm)[..., None]

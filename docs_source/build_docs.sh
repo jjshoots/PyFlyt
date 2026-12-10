@@ -1,7 +1,7 @@
 #!/bin/sh
 
 # delete the old build files
-rm -r ../docs ./build
+rm -rf ../docs ./build
 
 # build the thing
 make html linkcheck

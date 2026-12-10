@@ -1,46 +1,42 @@
-"""Flight controller bases: configs, the controller protocol, and PID gains.
+"""Flight controller bases: the two controller config families.
 
-A *flight controller* owns everything about a vehicle's built-in flight modes:
-which modes exist, the setpoint preset applied on a mode change, and the
-cascade that turns a setpoint into a normalized command vector each control
-step. Controllers are configs like everything else — gains are data.
+A *flight controller* (:class:`FlightControllerConfig`) owns everything about a
+vehicle's built-in flight modes: which modes exist, the setpoint preset applied
+on a mode change, and the cascade that turns a setpoint into a normalized
+command vector each control step. Controllers are configs like everything
+else — gains are data.
 
-The 1.0 ``ControlClass`` ABC is re-exported here as the interface for
-user-registered custom controllers (``DroneInstance.register_controller``).
+A *mode controller* (:class:`ModeControllerConfig`) adds a custom flight mode
+on top of any vehicle. It is bound to a new mode id and cascades into one of
+the vehicle's built-in modes: each control step its output becomes the setpoint
+of that base mode. A vehicle config lists its mode controllers in
+``DroneConfig.mode_controllers``, so a custom controller is part of the config
+tree (serialized and hashed) like everything else::
+
+    class HoldConfig(ModeControllerConfig):
+        target: Vec3 = (1.0, 1.0, 1.0)
+
+        def instantiate(self, control_period: float) -> Hold:
+            return Hold(self, control_period)
+
+    class Hold(ModeController):
+        def reset(self) -> None: ...
+        def step(self, state: FloatArray, setpoint: FloatArray) -> FloatArray: ...
+
+    drone = QUADX_CF2X.replace({"mode_controllers": [HoldConfig(mode=8, base_mode=6)]})
+
+Defining the config subclass registers it in the family, so no import-trigger
+edit is needed for a controller defined outside PyFlyt.
 """
 
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
+from abc import abstractmethod
 from collections.abc import Sequence
+from typing import TYPE_CHECKING
 
-import numpy as np
-
-from PyFlyt.base import ClassConfig, ClassInstance
-
-
-class ControlClass(ABC):
-    """Basic controller class to implement custom controllers.
-
-    Subclass this and register instances via
-    ``DroneInstance.register_controller`` to add custom flight modes.
-    """
-
-    @abstractmethod
-    def reset(self) -> None:
-        """Resets the internal state of the controller."""
-
-    @abstractmethod
-    def step(self, state: np.ndarray, setpoint: np.ndarray) -> np.ndarray:
-        """Steps the controller.
-
-        Args:
-            state (np.ndarray): the current state.
-            setpoint (np.ndarray): the current setpoint.
-
-        Returns:
-            np.ndarray: the controller's output command.
-        """
+from PyFlyt.base import AnyVariant, ClassConfig, ClassInstance
+from PyFlyt.base.types import FloatArray, StrictInt
 
 
 class FlightControllerConfig(ClassConfig):
@@ -48,6 +44,18 @@ class FlightControllerConfig(ClassConfig):
 
     __variant_family__ = True
     __registry_module__ = "PyFlyt.core.vehicles.controllers._registry"
+
+    @abstractmethod
+    def valid_modes(self) -> Sequence[int]:
+        """The built-in flight modes this controller implements.
+
+        This is config data, so a vehicle config can validate its custom
+        ``mode_controllers`` against it.
+
+        Returns:
+            Sequence[int]: valid mode integers (excluding -1).
+        """
+        raise NotImplementedError
 
     @abstractmethod
     def instantiate(self, control_period: float) -> FlightController:
@@ -60,6 +68,12 @@ class FlightControllerConfig(ClassConfig):
             FlightController: the live controller.
         """
         raise NotImplementedError
+
+
+if TYPE_CHECKING:
+    AnyFlightControllerConfig = FlightControllerConfig
+else:
+    AnyFlightControllerConfig = AnyVariant(FlightControllerConfig)
 
 
 class FlightController(ClassInstance):
@@ -80,26 +94,16 @@ class FlightController(ClassInstance):
         self.config = config
         self.control_period = control_period
 
-    @property
     @abstractmethod
-    def valid_modes(self) -> Sequence[int]:
-        """The built-in flight modes this controller implements.
-
-        Returns:
-            Sequence[int]: valid mode integers (excluding -1).
-        """
-        raise NotImplementedError
-
-    @abstractmethod
-    def default_setpoint(self, mode: int, state: np.ndarray) -> np.ndarray:
+    def default_setpoint(self, mode: int, state: FloatArray) -> FloatArray:
         """The setpoint preset applied when switching into ``mode``.
 
         Args:
             mode (int): the mode being switched into.
-            state (np.ndarray): the vehicle's current (4, 3) state.
+            state (FloatArray): the vehicle's current (4, 3) state.
 
         Returns:
-            np.ndarray: the preset setpoint.
+            FloatArray: the preset setpoint.
         """
         raise NotImplementedError
 
@@ -113,15 +117,91 @@ class FlightController(ClassInstance):
         raise NotImplementedError
 
     @abstractmethod
-    def step(self, mode: int, state: np.ndarray, setpoint: np.ndarray) -> np.ndarray:
+    def step(self, mode: int, state: FloatArray, setpoint: FloatArray) -> FloatArray:
         """Runs one control step, cascading the setpoint down to a command.
 
         Args:
             mode (int): the active flight mode.
-            state (np.ndarray): the vehicle's current (4, 3) state.
-            setpoint (np.ndarray): the current setpoint.
+            state (FloatArray): the vehicle's current (4, 3) state.
+            setpoint (FloatArray): the current setpoint.
 
         Returns:
-            np.ndarray: the normalized command vector for the mixer.
+            FloatArray: the normalized command vector for the mixer.
+        """
+        raise NotImplementedError
+
+
+class ModeControllerConfig(ClassConfig):
+    """Family root for custom flight-mode controllers.
+
+    A mode controller adds flight mode ``mode`` to a vehicle. While that mode
+    is selected, the controller's output is fed, as a setpoint, into the
+    vehicle's built-in mode ``base_mode``.
+
+    Attributes:
+        mode (StrictInt): the flight mode id this controller is selected by;
+            must not collide with one of the vehicle's built-in modes.
+        base_mode (StrictInt): the built-in mode this controller's output is
+            interpreted in.
+    """
+
+    __variant_family__ = True
+    __registry_module__ = "PyFlyt.core.vehicles.controllers._registry"
+
+    mode: StrictInt
+    base_mode: StrictInt
+
+    @abstractmethod
+    def instantiate(self, control_period: float) -> ModeController:
+        """Instantiates the live controller.
+
+        Args:
+            control_period (float): seconds per control step.
+
+        Returns:
+            ModeController: the live controller.
+        """
+        raise NotImplementedError
+
+
+if TYPE_CHECKING:
+    AnyModeControllerConfig = ModeControllerConfig
+else:
+    AnyModeControllerConfig = AnyVariant(ModeControllerConfig)
+
+
+class ModeController(ClassInstance):
+    """A live custom flight-mode controller.
+
+    The owning vehicle resets it each time its mode is selected, then steps it
+    once per control step ahead of the base mode it cascades into.
+    """
+
+    def __init__(self, config: ModeControllerConfig, control_period: float) -> None:
+        """Stores the config and control period.
+
+        Args:
+            config (ModeControllerConfig): the config describing this
+                controller.
+            control_period (float): seconds per control step.
+        """
+        self.config = config
+        self.control_period = control_period
+
+    @abstractmethod
+    def reset(self) -> None:
+        """Resets the internal state of the controller."""
+        raise NotImplementedError
+
+    @abstractmethod
+    def step(self, state: FloatArray, setpoint: FloatArray) -> FloatArray:
+        """Steps the controller.
+
+        Args:
+            state (FloatArray): the vehicle's current (4, 3) state.
+            setpoint (FloatArray): the setpoint given to this controller's mode.
+
+        Returns:
+            FloatArray: the setpoint for the base mode.
         """
         raise NotImplementedError

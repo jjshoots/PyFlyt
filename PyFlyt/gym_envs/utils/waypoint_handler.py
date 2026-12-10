@@ -4,144 +4,239 @@ from __future__ import annotations
 
 import math
 import os
+from typing import NamedTuple
 
 import numpy as np
-from pybullet_utils import bullet_client
+from gymnasium import spaces
+
+from PyFlyt.base import ClassConfig, ClassInstance
+from PyFlyt.base.types import (
+    FloatArray,
+    NonNegativeFloat,
+    NonNegativeInt,
+    PositiveFloat,
+    PositiveInt,
+    StrictBool,
+    Vec4,
+)
+from PyFlyt.core.simulation import Aviary
+from PyFlyt.gym_envs.env_payloads import AircraftEnvInfo
+
+WaypointObs = dict[str, FloatArray]
+"""The observation of a waypoint env: an ``attitude`` vector and the
+``target_deltas`` array, one row per waypoint left."""
 
 
-class WaypointHandler:
-    """Handler for Waypoints in the environments."""
+class WaypointEnvInfo(AircraftEnvInfo):
+    """Info of the envs whose task is to reach a list of waypoints.
 
-    def __init__(
-        self,
-        enable_render: bool,
-        num_targets: int,
-        use_yaw_targets: bool,
-        goal_reach_distance: float,
-        goal_reach_angle: float,
-        flight_dome_size: float,
-        min_height: float,
-        np_random: np.random.Generator,
-    ):
-        """__init__.
+    Attributes:
+        out_of_bounds (StrictBool): the vehicle left the allowed flying area.
+        env_complete (StrictBool): every waypoint was reached.
+        collision (StrictBool): the vehicle, or something attached to it,
+            collided.
+        num_targets_reached (NonNegativeInt): number of waypoints reached so far.
+    """
+
+    num_targets_reached: NonNegativeInt = 0
+
+
+class WaypointContext(NamedTuple):
+    """What a waypoint handler takes from the env that owns it.
+
+    Attributes:
+        flight_dome_size (float): radius of the allowable flying area; the
+            waypoints are sampled inside it.
+        enable_render (bool): whether to spawn a visual marker per waypoint.
+    """
+
+    flight_dome_size: float
+    enable_render: bool
+
+
+class WaypointHandlerConfig(ClassConfig):
+    """Config of the waypoints of an env.
+
+    Attributes:
+        num_targets (PositiveInt): number of waypoints in the environment.
+        use_yaw_targets (StrictBool): whether to match yaw targets before a
+            waypoint is considered reached.
+        goal_reach_distance (PositiveFloat): distance to a waypoint for it to
+            be considered reached.
+        goal_reach_angle (PositiveFloat): angle in radians to a waypoint for
+            it to be considered reached; only in effect if `use_yaw_targets`
+            is set.
+        min_height (NonNegativeFloat): lowest height a waypoint is placed at.
+    """
+
+    num_targets: PositiveInt = 4
+    use_yaw_targets: StrictBool = False
+    goal_reach_distance: PositiveFloat = 0.2
+    goal_reach_angle: PositiveFloat = 0.1
+    min_height: NonNegativeFloat = 0.1
+
+    def instantiate(self, ctx: WaypointContext) -> WaypointHandler:
+        """Instantiates the handler.
 
         Args:
-            enable_render (bool): enable_render
-            num_targets (int): num_targets
-            use_yaw_targets (bool): use_yaw_targets
-            goal_reach_distance (float): goal_reach_distance
-            goal_reach_angle (float): goal_reach_angle
-            flight_dome_size (float): flight_dome_size
-            min_height (float): min_height
-            np_random (np.random.Generator): np_random
+            ctx (WaypointContext): what the owning env provides.
 
+        Returns:
+            WaypointHandler: the handler.
         """
-        # constants
-        self.enable_render = enable_render
-        self.num_targets = num_targets
-        self.use_yaw_targets = use_yaw_targets
-        self.goal_reach_distance = goal_reach_distance
-        self.goal_reach_angle = goal_reach_angle
-        self.flight_dome_size = flight_dome_size
-        self.min_height = min_height
-        self.np_random = np_random
+        return WaypointHandler(self, ctx)
+
+
+class WaypointHandler(ClassInstance):
+    """Samples the waypoints of an episode and tracks progress through them."""
+
+    def __init__(self, config: WaypointHandlerConfig, ctx: WaypointContext) -> None:
+        """Stores the config; the waypoints are sampled in ``reset``.
+
+        Args:
+            config (WaypointHandlerConfig): the config describing the waypoints.
+            ctx (WaypointContext): what the owning env provides.
+        """
+        self.config = config
+        self.ctx = ctx
 
         # the target visual
         file_dir = os.path.dirname(os.path.realpath(__file__))
         self.targ_obj_dir = os.path.join(file_dir, "../../models/target.urdf")
 
-    def reset(
-        self,
-        p: bullet_client.BulletClient,
-        np_random: None | np.random.Generator = None,
-    ):
-        """Resets the waypoints."""
-        # store the client
-        self.p = p
+    @property
+    def delta_dim(self) -> int:
+        """Size of one row of the target deltas.
 
-        # update the random state
-        if np_random is not None:
-            self.np_random = np_random
+        Returns:
+            int: 4 with yaw targets, else 3.
+        """
+        return 4 if self.config.use_yaw_targets else 3
+
+    def observation_space(self, attitude_space: spaces.Box) -> spaces.Dict:
+        """Builds the observation space of a waypoint env.
+
+        Args:
+            attitude_space (spaces.Box): the space of the ``attitude`` vector.
+
+        Returns:
+            spaces.Dict: the ``attitude`` space and the ``target_deltas``
+                sequence space.
+        """
+        return spaces.Dict(
+            {
+                "attitude": attitude_space,
+                "target_deltas": spaces.Sequence(
+                    space=spaces.Box(
+                        low=-2 * self.ctx.flight_dome_size,
+                        high=2 * self.ctx.flight_dome_size,
+                        shape=(self.delta_dim,),
+                        dtype=np.float64,
+                    ),
+                    stack=True,
+                ),
+            }
+        )
+
+    def reset(self, aviary: Aviary, np_random: np.random.Generator) -> None:
+        """Samples new waypoints and, when rendering, spawns their markers.
+
+        Args:
+            aviary (Aviary): the simulation of the new episode.
+            np_random (np.random.Generator): the env's random generator.
+        """
+        self.aviary = aviary
+        num_targets = self.config.num_targets
 
         # reset the error
-        self.new_distance = np.inf
-        self.old_distance = np.inf
+        self.new_distance: float = np.inf
+        self.old_distance: float = np.inf
 
         # we sample from polar coordinates to generate linear targets
-        self.targets = np.zeros(shape=(self.num_targets, 3))
-        thetas = self.np_random.uniform(0.0, 2.0 * math.pi, size=(self.num_targets,))
-        phis = self.np_random.uniform(0.0, 2.0 * math.pi, size=(self.num_targets,))
-        for i, theta, phi in zip(range(self.num_targets), thetas, phis):
-            dist = self.np_random.uniform(low=1.0, high=self.flight_dome_size * 0.9)
+        self.targets: FloatArray = np.zeros(shape=(num_targets, 3))
+        thetas = np_random.uniform(0.0, 2.0 * math.pi, size=(num_targets,))
+        phis = np_random.uniform(0.0, 2.0 * math.pi, size=(num_targets,))
+        for i, theta, phi in zip(range(num_targets), thetas, phis):
+            dist = np_random.uniform(low=1.0, high=self.ctx.flight_dome_size * 0.9)
             x = dist * math.sin(phi) * math.cos(theta)
             y = dist * math.sin(phi) * math.sin(theta)
             z = abs(dist * math.cos(phi))
 
             # check for floor of z
             self.targets[i] = np.array(
-                [x, y, z if z > self.min_height else self.min_height]
+                [x, y, z if z > self.config.min_height else self.config.min_height]
             )
 
         # yaw targets
-        if self.use_yaw_targets:
-            self.yaw_targets = self.np_random.uniform(
-                low=-math.pi, high=math.pi, size=(self.num_targets,)
+        self.yaw_targets: FloatArray = np.zeros((0,))
+        self.yaw_error_scalar: float = np.inf
+        if self.config.use_yaw_targets:
+            self.yaw_targets = np_random.uniform(
+                low=-math.pi, high=math.pi, size=(num_targets,)
             )
 
         # if we are rendering, load in the targets
-        if self.enable_render:
-            self.target_visual = []
+        self.target_visual: list[int] = []
+        if self.ctx.enable_render:
             for target in self.targets:
                 self.target_visual.append(
-                    self.p.loadURDF(
+                    self.aviary.client.loadURDF(
                         self.targ_obj_dir,
                         basePosition=target,
                         useFixedBase=True,
-                        globalScaling=self.goal_reach_distance / 4.0,
+                        globalScaling=self.config.goal_reach_distance / 4.0,
                     )
                 )
+            self._recolour_visuals()
 
-            for i, visual in enumerate(self.target_visual):
-                self.p.changeVisualShape(
-                    visual,
-                    linkIndex=-1,
-                    rgbaColor=(0, 1 - (i / len(self.target_visual)), 0, 1),
-                )
+    def _recolour_visuals(self) -> None:
+        """Shades the markers of the waypoints left, the next one brightest."""
+        for i, visual in enumerate(self.target_visual):
+            self.aviary.client.changeVisualShape(
+                visual,
+                linkIndex=-1,
+                rgbaColor=(0, 1 - (i / len(self.target_visual)), 0, 1),
+            )
 
     @property
     def distance_to_next_target(self) -> float:
-        """distance_to_next_target.
+        """Distance to the next waypoint, as of the last observation.
 
         Returns:
-            float:
+            float: the distance.
         """
         return self.new_distance
 
     def distance_to_targets(
         self,
-        ang_pos: np.ndarray,
-        lin_pos: np.ndarray,
-        quaternion: np.ndarray,
-    ):
-        """distance_to_targets.
+        ang_pos: FloatArray,
+        lin_pos: FloatArray,
+        quaternion: Vec4,
+    ) -> FloatArray:
+        """Computes the body-frame deltas to every waypoint left.
 
         Args:
-            ang_pos (np.ndarray): ang_pos
-            lin_pos (np.ndarray): lin_pos
-            quaternion (np.ndarray): quaternion
+            ang_pos (FloatArray): (3,) Euler angles of the vehicle.
+            lin_pos (FloatArray): (3,) position of the vehicle.
+            quaternion (Vec4): orientation of the vehicle as a quaternion.
 
+        Returns:
+            FloatArray: (n, 3) position deltas, or (n, 4) with the yaw error
+                appended when yaw targets are used.
         """
         # rotation matrix
-        rotation = np.array(self.p.getMatrixFromQuaternion(quaternion)).reshape(3, 3)
+        rotation = np.array(
+            self.aviary.client.getMatrixFromQuaternion(quaternion)
+        ).reshape(3, 3)
 
         # drone to target
-        target_deltas = np.matmul((self.targets - lin_pos), rotation)
+        target_deltas: FloatArray = np.matmul((self.targets - lin_pos), rotation)
 
         # record distance to the next target
         self.old_distance = self.new_distance
         self.new_distance = float(np.linalg.norm(target_deltas[0]))
 
-        if self.use_yaw_targets:
+        if self.config.use_yaw_targets:
             yaw_errors = self.yaw_targets - ang_pos[-1]
 
             # rollover yaw
@@ -153,61 +248,87 @@ class WaypointHandler:
             target_deltas = np.concatenate([target_deltas, yaw_errors], axis=-1)
 
             # compute the yaw error scalar
-            self.yaw_error_scalar = np.abs(yaw_errors[0])
+            self.yaw_error_scalar = float(np.abs(yaw_errors[0, 0]))
 
         return target_deltas
 
+    def observation(
+        self,
+        attitude: FloatArray,
+        ang_pos: FloatArray,
+        lin_pos: FloatArray,
+        quaternion: Vec4,
+    ) -> WaypointObs:
+        """Builds the observation of a waypoint env, and records the progress.
+
+        Args:
+            attitude (FloatArray): the ``attitude`` vector of the env.
+            ang_pos (FloatArray): (3,) Euler angles of the vehicle.
+            lin_pos (FloatArray): (3,) position of the vehicle.
+            quaternion (Vec4): orientation of the vehicle as a quaternion.
+
+        Returns:
+            WaypointObs: the ``attitude`` vector and the ``target_deltas``.
+        """
+        return {
+            "attitude": attitude,
+            "target_deltas": self.distance_to_targets(ang_pos, lin_pos, quaternion),
+        }
+
     @property
-    def progress_to_next_target(self):
-        """progress_to_target."""
+    def progress_to_next_target(self) -> float:
+        """How much closer the next waypoint got over the last observation.
+
+        Returns:
+            float: the decrease in distance; 0.0 right after a reset or a
+                reached waypoint.
+        """
         if np.any(np.isinf(self.old_distance + self.new_distance)):
             return 0.0
         return self.old_distance - self.new_distance
 
     @property
-    def target_reached(self):
-        """target_reached."""
-        if not self.new_distance < self.goal_reach_distance:
+    def target_reached(self) -> bool:
+        """Whether the next waypoint is reached, as of the last observation.
+
+        Returns:
+            bool: within `goal_reach_distance` and, with yaw targets, within
+                `goal_reach_angle`.
+        """
+        if not self.new_distance < self.config.goal_reach_distance:
             return False
 
-        if not self.use_yaw_targets:
+        if not self.config.use_yaw_targets:
             return True
 
-        if self.yaw_error_scalar < self.goal_reach_angle:
-            return True
+        return self.yaw_error_scalar < self.config.goal_reach_angle
 
-        return False
-
-    def advance_targets(self):
-        """advance_targets."""
-        if len(self.targets) > 1:
-            # still have targets to go
-            self.targets = self.targets[1:]
-            if self.use_yaw_targets:
-                self.yaw_targets = self.yaw_targets[1:]
-        else:
-            self.targets = []
-            self.yaw_targets = []
+    def advance_targets(self) -> None:
+        """Drops the reached waypoint and moves on to the next one."""
+        self.targets = self.targets[1:]
+        if self.config.use_yaw_targets:
+            self.yaw_targets = self.yaw_targets[1:]
 
         # delete the reached target and recolour the others
-        if self.enable_render and len(self.target_visual) > 0:
-            self.p.removeBody(self.target_visual[0])
+        if len(self.target_visual) > 0:
+            self.aviary.client.removeBody(self.target_visual[0])
             self.target_visual = self.target_visual[1:]
-
-            # recolour
-            for i, visual in enumerate(self.target_visual):
-                self.p.changeVisualShape(
-                    visual,
-                    linkIndex=-1,
-                    rgbaColor=(0, 1 - (i / len(self.target_visual)), 0, 1),
-                )
+            self._recolour_visuals()
 
     @property
-    def num_targets_reached(self):
-        """num_targets_reached."""
-        return self.num_targets - len(self.targets)
+    def num_targets_reached(self) -> int:
+        """Number of waypoints reached so far.
+
+        Returns:
+            int: the count.
+        """
+        return self.config.num_targets - len(self.targets)
 
     @property
-    def all_targets_reached(self):
-        """all_targets_reached."""
+    def all_targets_reached(self) -> bool:
+        """Whether no waypoint is left.
+
+        Returns:
+            bool: True once the last waypoint was reached.
+        """
         return len(self.targets) == 0

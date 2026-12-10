@@ -1,6 +1,6 @@
 # PyFlyt Contribution Guidelines
 
-At this time we are currently accepting the current forms of contributions:
+We accept these contributions:
 
 - Bug reports
 - Pull requests for bug fixes
@@ -15,63 +15,198 @@ We may accept these contributions as well, but the approval process may take som
 
 # Development
 
-This section contains technical instructions & hints for the contributors.
+This section contains technical instructions and hints for contributors.
 
-## Code Formatting and Tests
+## Quick start
 
-TLDR;
+PyFlyt uses [uv](https://docs.astral.sh/uv/) for its environment and its dependencies.
 
-1. Download the `dev` dependencies with `pip3 install -e .[dev]`.
-2. Run pre-commit with `pre-commit run --all-files`.
-3. Run the test suite `pytest tests`.
+```sh
+git clone -b v2 https://github.com/jjshoots/PyFlyt && cd PyFlyt
+make install    # uv sync: the package and the dev dependencies
+make test-fast  # the fast, headless test tier
+```
 
-### Type checking
+| Command | What it does | When to run it |
+| --- | --- | --- |
+| `make install` | `uv sync`: installs the package and the `dev` dependency group | Once, and after `pyproject.toml` or `uv.lock` changes |
+| `make format` | The full pre-commit gate on all files | Before you commit |
+| `make test-fast` | The fast test tier (`pytest --fast`), in parallel | After each change |
+| `make test` | The full test suite, in parallel | Before you open or update a pull request |
+| `make ruler` | Regenerates the agent instructions from `.ruler/` | After you edit `.ruler/` |
 
-The project uses `pyright` to check types.
-To type check locally, install `pyright` per official [instructions](https://github.com/microsoft/pyright#command-line).
-It's configuration lives within `pyproject.toml`. It includes list of included and excluded files currently supporting type checks.
-To run `pyright` for the project, run the pre-commit process (`pre-commit run --all-files`) or `pyright --project=pyproject.toml`
-Alternatively, pyright is a built-in feature of VSCode that will automatically provide type hinting.
+`make help` lists every target.
+Run any other tool through uv, for example `uv run pytest tests/test_base.py`.
+
+Python 3.10 is the minimum version. Do not use newer syntax.
+
+### macOS
+
+On recent macOS toolchains the `pybullet` build fails in its bundled zlib with an error about `fdopen`.
+Prefix the command that builds it:
+
+```sh
+CFLAGS="-Dfdopen=fdopen" make install
+```
+
+## The design contract
+
+PyFlyt 2.0 is built on one pattern: `Config -> .instantiate(ctx) -> Instance`.
+Read these before you add a config, a component, a vehicle, an environment or a test:
+
+- [`AGENTS.md`](AGENTS.md): the rules in short, the repository map and the conventions.
+- [`.ruler/skills/fanout-gardener/reference/patterns.md`](.ruler/skills/fanout-gardener/reference/patterns.md): the pattern library. For each job it gives the canonical shape, the accepted variants, and the shapes that count as drift.
+- [`.ruler/skills/fanout-gardener/reference/north_star.md`](.ruler/skills/fanout-gardener/reference/north_star.md): the exemplar file of each tier.
+
+Copy the shape of the exemplar. A shape that the pattern library lists as **Open** is older code that has not been migrated: leave it, and do not add more of it.
+
+The conventions that reviews enforce most often:
+
+- Structured data that crosses a function boundary is a pydantic model, not a `dict`.
+- Every `instantiate` and `__init__` has an explicit, typed signature. No `**kwargs` passthrough.
+- No new `Any`, no `cast`, no bare `# type: ignore`.
+- A construction check is a field type or a `model_validator(mode="after")`, not an `assert`.
+- Field types come from `PyFlyt/base/types.py`. Annotate arrays with `FloatArray`, `IntArray` or `BoolArray`, not a bare `np.ndarray`.
+- A config never holds runtime state. Runtime handles go in a context.
+- Randomness comes from the one `np.random.Generator` that is passed in.
+- No backwards-compatibility shim for the 1.0 API.
+
+## Formatting, linting and types
+
+`make format` runs [pre-commit](https://pre-commit.com/) on all files.
+[`.pre-commit-config.yaml`](.pre-commit-config.yaml) is the definition of the gate, and CI runs the same hooks.
+
+| Hook | Checks |
+| --- | --- |
+| ruff, ruff-format | Lint and format; the rule sets are in `pyproject.toml` |
+| codespell | Spelling |
+| pyright | Types, in `PyFlyt/` and `tests/`; strict in `PyFlyt/base` |
+| import-linter | The layering contract of the packages, in `pyproject.toml` |
+| drift ratchet | The count of banned code shapes in `PyFlyt/` may not grow |
+
+Some hooks rewrite files. If `make format` fails after it changed files, run it again.
+
+To run the hooks on every commit, install them once:
+
+```sh
+uv run pre-commit install
+```
 
 ### Docstrings
 
-Pydocstyle has been added to the pre-commit process such that all new functions follow the [google docstring style](https://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html).
-All new functions require either a short docstring, a single line explaining the purpose of a function
-or a multiline docstring that documents each argument and the return type (if there is one) of the function.
-In addition, new file and class require top docstrings that should outline the purpose of the file/class.
-For classes, code block examples can be provided in the top docstring and not the constructor arguments.
+Docstrings follow the [Google style](https://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html), enforced by ruff.
+Every module, class and function needs one.
+Write `Args:` and `Attributes:` entries as `name (type): description`.
+The API reference of the documentation is generated from these docstrings, and the `Attributes:` section of a config is what documents its fields.
 
-To check your docstrings are correct, run `pre-commit run --all-files` or `pydocstyle --source --explain --convention=google`.
-If any docstrings fail, the source and reason for the failure is provided.
+## Tests
 
-### Git hooks
+The tests are in `tests/` and run in parallel with `pytest-xdist`.
 
-The CI will run several checks on the new code pushed to the repository.
-These checks can also be run locally without waiting for the CI by following the steps below:
+- **`make test-fast`** is the inner loop. It passes `--fast`, which deselects the tests marked `slow`. It runs in seconds and touches every layer once.
+- **`make test`** is the gate before a merge. It runs everything.
+- `uv run pytest tests/test_<name>.py` runs one file. Add `--fast` for the fast tier or `-n auto` to run in parallel.
+- Extra pytest arguments go in `PYTEST_ARGS`: `make test PYTEST_ARGS="-k waypoints"`.
 
-1. [install `pre-commit`](https://pre-commit.com/#install),
-2. Install the Git hooks by running `pre-commit install`.
+Mark a new test `@pytest.mark.slow` if it takes more than about one second.
+For a parametrized sweep, keep one representative parameter fast and mark the others slow (`tests/tiers.py` has a helper).
+Markers are strict: register a new one in `pyproject.toml`.
 
-Once those two steps are done, the Git hooks will be run automatically at every new commit.
-The Git hooks can also be run manually with `pre-commit run --all-files`, and if needed they can be skipped (not recommended) with `git commit --no-verify`.
-**Note:** you may have to run `pre-commit run --all-files` manually a couple of times to make it pass when you commit, as each formatting tool will first format the code and fail the first time but should pass the second time.
+### Tests are headless
 
-Additionally, for pull requests, the project runs a number of tests for the whole project using [pytest](https://docs.pytest.org/en/latest/getting-started.html#install-pytest).
-These tests can be run locally with `pytest` in the root folder.
+No test opens a window by default.
+
+- A test that needs the PyBullet GUI is marked `@pytest.mark.gui`. It is deselected unless you pass `--gui`.
+- Without `--gui`, any attempt to connect to PyBullet in a GUI mode raises, so a test cannot open a window by accident.
+- Camera and `rgb_array` tests need no display: a headless PyBullet client renders in software.
+- On Linux the make targets wrap pytest in `xvfb-run` when it is installed, and CI passes `--gui` under Xvfb.
+- Xvfb does not work for the PyBullet window on macOS. Do not pass `--gui` there unless you want windows to open.
+
+In a test, do not construct anything with `render=True` or `render_mode="human"` outside a `gui`-marked test.
+
+### Golden fixtures
+
+`tests/golden/data/*.npz` are frozen, seeded reference trajectories.
+The tests re-run the rollout functions in `tests/golden/rollouts.py` and compare the result with the fixtures.
+The capture script and the tests import the same rollouts, so they cannot drift apart.
+
+The comparison depends on the platform:
+
+| Platform | Comparison |
+| --- | --- |
+| Linux x86_64, where the fixtures were captured and where CI runs | Bitwise |
+| Anywhere else | Floats with `rtol = atol = 1e-9` |
+| Anywhere, with `PYFLYT_GOLDEN_EXACT=1` | Bitwise |
+
+The policy:
+
+- A golden failure means that the physics output changed. Find the cause before you touch a fixture.
+- Recapture only when the change in output is intended.
+- Capture only on Linux x86_64.
+- Never loosen the tolerance to hide a regression.
+- State each recapture and its reason in the commit message.
+
+To recapture, on Linux x86_64:
+
+```sh
+xvfb-run -a uv run python tests/golden/capture_golden.py
+```
+
+The script rewrites every fixture in `MANIFEST`.
+For a new rollout, add it to `MANIFEST` in `tests/golden/rollouts.py`, capture, and commit the new `.npz` together with its test.
+
+## Agent instructions (Ruler)
+
+The instructions for coding agents have one source: the `.ruler/` directory.
+
+- `.ruler/AGENTS.md` is the source of `AGENTS.md`, `CLAUDE.md` and `.github/copilot-instructions.md`.
+- `.ruler/skills/` is the source of the per-agent skill directories (`.claude/skills/`, `.agents/skills/`, `.cursor/skills/`, `.gemini/skills/`, `.github/skills/`).
+
+Do not edit the generated copies: the next run overwrites them.
+Edit the source, then regenerate:
+
+```sh
+make ruler
+```
+
+This runs a pinned version of [Ruler](https://github.com/intellectronica/ruler) through `npx`, so it needs Node.js.
+The generated files are committed, so that contributors without Ruler still get the rules.
+Commit the source and the regenerated output together.
+
+### The pattern library and `/fanout-gardener`
+
+In a repository where agents write much of the code, a new pattern is copied by the next agent that reads nearby code.
+The `fanout-gardener` skill (`.ruler/skills/fanout-gardener/`) finds new patterns while they are still few.
+It drives `make format` to green, counts every new code shape against the rest of the repository and the north-star files, has reviewers judge the rare ones against the pattern library, and reverts confirmed drift.
+
+Run `/fanout-gardener` in an agent session after a burst of agent-written code, before you merge a branch, or as a periodic sweep.
+The pattern library that it checks against is the same `patterns.md` that the design contract above points to; `/fanout-gardener --survey` refreshes it.
 
 ## Building the docs
 
-Make sure that you have install the requirements:
+The documentation source is in `docs_source/` (Sphinx, MyST markdown, the pydata theme).
+`docs/` holds the built HTML that GitHub Pages serves.
 
-```shell
-cd docs_source
-pip install -r requirements.txt
+The prose is written in Simplified Technical English with a controlled vocabulary.
+Read [`docs_source/STYLE.md`](docs_source/STYLE.md) before you write.
+
+To check a change, run the three gates that CI runs:
+
+```sh
+make -C docs_source check
 ```
 
-Then run
+1. `tools/docs_style_check.py` checks the prose against `STYLE.md`: sentence length, unapproved words, contractions.
+2. `tools/docs_run_snippets.py` runs every Python snippet in `docs_source/`, `readme.md` and `MIGRATION.md`, headless. The snippets of one page run in order as one script. A snippet opts out only with a `# doc: no-run: <reason>` comment.
+3. `sphinx-build -W` builds the HTML into `docs_source/build/html`, with warnings as errors.
 
-```shell
-./build_docs.sh
-```
+Field tables, observation and action spaces, info keys, the presets table and the glossary are generated from the live code by `docs_source/_ext/pyflyt_docs.py`; do not write them by hand.
+`tools/docs_render_clips.py` renders the clips and poster images from the real presets and envs (needs `ffmpeg`).
 
-Now, navigate to `docs` and open `index.html` in your browser.
+To publish, `docs_source/build_docs.sh` rebuilds `docs/` in place.
+Only do this for a release of the documentation: it replaces the committed HTML.
+
+## Changelog
+
+Add an entry to [`CHANGELOG.md`](CHANGELOG.md) under the unreleased version for every change that a user can notice.
+If the change breaks an API, also add a row to [`MIGRATION.md`](MIGRATION.md).

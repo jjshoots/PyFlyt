@@ -36,6 +36,8 @@ from PyFlyt.core.components.lifting_surfaces import (
     LiftingSurfaceSpec,
 )
 from PyFlyt.core.components.motors import RotorsConfig, RotorSpec
+from PyFlyt.core.simulation import AviaryConfig
+from PyFlyt.core.vehicles.presets import QUADX_CF2X
 
 # ---------------------------------------------------------------------------
 # helpers
@@ -51,7 +53,7 @@ def _valid_surface_spec(**overrides) -> LiftingSurfaceSpec:
     Returns:
         LiftingSurfaceSpec: the constructed spec.
     """
-    params = dict(
+    params: dict[str, object] = dict(
         link_id=1,
         lifting_unit=(0.0, 0.0, 1.0),
         forward_unit=(1.0, 0.0, 0.0),
@@ -68,7 +70,7 @@ def _valid_surface_spec(**overrides) -> LiftingSurfaceSpec:
         tau=0.05,
     )
     params.update(overrides)
-    return LiftingSurfaceSpec(**params)
+    return LiftingSurfaceSpec.model_validate(params)
 
 
 # ===========================================================================
@@ -177,10 +179,12 @@ def test_boring_bodies_rejects_empty_list():
 @pytest.mark.parametrize("field", ["drag_coefs", "normal_areas"])
 def test_boring_body_rejects_negative_terms(field):
     """Negative drag coefficients or normal areas are rejected."""
-    params = dict(link_id=4, drag_coefs=(1.0, 1.0, 1.0), normal_areas=(1.0, 1.0, 1.0))
+    params: dict[str, object] = dict(
+        link_id=4, drag_coefs=(1.0, 1.0, 1.0), normal_areas=(1.0, 1.0, 1.0)
+    )
     params[field] = (-1.0, 1.0, 1.0)
     with pytest.raises(ValueError):
-        BoringBodySpec(**params)
+        BoringBodySpec.model_validate(params)
 
 
 # ===========================================================================
@@ -217,20 +221,28 @@ def test_boring_bodies_expose_no_actuation_state():
     PyFlyt 1.0 raised ``NotImplementedError`` here; 2.0 instead returns ``(0,)``
     for a uniform component protocol.
     """
-    ctx = DroneContext(
-        p=None,
-        uav_id=0,
-        physics_period=1.0 / 240.0,
-        np_random=np.random.default_rng(0),
+    env = AviaryConfig(drones=[QUADX_CF2X]).instantiate(
+        np_random=np.random.default_rng(0)
     )
-    bodies = BoringBodiesConfig(
-        bodies=[
-            BoringBodySpec(
-                link_id=4, drag_coefs=(3.0, 3.0, 3.0), normal_areas=(4e-4, 4e-4, 4e-4)
-            )
-        ]
-    ).instantiate(ctx)
-    assert bodies.get_states().shape == (0,)
+    try:
+        ctx = DroneContext(
+            p=env,
+            uav_id=env.drones[0].Id,
+            physics_period=1.0 / env.physics_hz,
+            np_random=np.random.default_rng(0),
+        )
+        bodies = BoringBodiesConfig(
+            bodies=[
+                BoringBodySpec(
+                    link_id=4,
+                    drag_coefs=(3.0, 3.0, 3.0),
+                    normal_areas=(4e-4, 4e-4, 4e-4),
+                )
+            ]
+        ).instantiate(ctx)
+        assert bodies.get_states().shape == (0,)
+    finally:
+        env.disconnect()
 
 
 def test_boring_bodies_state_update_match_golden():

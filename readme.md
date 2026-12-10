@@ -1,85 +1,163 @@
-# PyFlyt - UAV Flight Simulator for Reinforcement Learning
+# PyFlyt
 
-Comes with Gymnasium and PettingZoo environments built in!
+PyFlyt is a flight simulator for reinforcement learning research on uncrewed aerial vehicles (UAVs).
+It supplies [Gymnasium](https://gymnasium.farama.org/) and [PettingZoo](https://pettingzoo.farama.org/) environments.
 
 <p align="center">
-    <img src="https://github.com/jjshoots/PyFlyt/blob/master/readme_assets/pyflyt_cover_photo.png?raw=true" width="600"/>
+    <img src="readme_assets/pyflyt_cover_photo.png" alt="A quadrotor, a fixed-wing vehicle and a rocket that fly above a checkered floor in PyFlyt" width="600"/>
 </p>
 
-#### [View the documentation here!](https://jjshoots.github.io/PyFlyt/documentation.html)
+#### [Read the documentation](https://jjshoots.github.io/PyFlyt/)
 
-This is a library for testing reinforcement learning algorithms on UAVs.
-This repo is still under development.
-We are also actively looking for users and developers, if this sounds like you, don't hesitate to get in touch!
+PyFlyt uses the [PyBullet](https://pybullet.org/wordpress/) physics engine.
+The project is in development.
+If you want to use PyFlyt or to help with its development, open an issue.
+
+> **This branch is PyFlyt 2.0. PyFlyt 2.0 has no release yet.**
+> In PyFlyt 2.0, a typed Config describes each vehicle, each simulation and each environment.
+> PyFlyt 2.0 is not compatible with the PyFlyt 1.0 API.
+> If you have PyFlyt 1.0 code, read [MIGRATION.md](MIGRATION.md).
+> [CHANGELOG.md](CHANGELOG.md) lists the changes.
 
 ## Installation
 
-Using [uv](https://docs.astral.sh/uv/) (recommended):
+PyFlyt needs Python 3.10 or newer.
+PyFlyt 2.0 is not on PyPI.
+Install PyFlyt 2.0 from this branch.
+
+Use [uv](https://docs.astral.sh/uv/) (recommended):
 
 ```sh
-uv add pyflyt
+uv add "pyflyt @ git+https://github.com/jjshoots/PyFlyt@v2"
 ```
 
-Or using pip:
+Or use pip:
 
 ```sh
 pip3 install wheel numpy
-pip3 install pyflyt
+pip3 install "pyflyt @ git+https://github.com/jjshoots/PyFlyt@v2"
 ```
 
-> With pip, `numpy` and `wheel` must be installed prior to `pyflyt` such that `pybullet` is built with `numpy` support; uv handles this automatically.
+> If you use pip, install `numpy` and `wheel` before `pyflyt`.
+> Then the `pybullet` build finds `numpy` and supports fast camera images.
+> uv does this step for you.
+
+> On macOS, the `pybullet` build can fail with an error about `fdopen`.
+> If it fails, put `CFLAGS="-Dfdopen=fdopen"` before the install command.
+
+`pip3 install pyflyt` installs the latest PyFlyt 1.0 release.
+This readme does not describe PyFlyt 1.0.
 
 For development:
 
 ```sh
-git clone https://github.com/jjshoots/PyFlyt && cd PyFlyt
-uv sync
-uv run pytest tests
+git clone -b v2 https://github.com/jjshoots/PyFlyt && cd PyFlyt
+make install
+make test-fast
 ```
 
-## Usage
+[CONTRIBUTING.md](CONTRIBUTING.md) gives the development procedure.
 
-Usage is similar to any other Gymnasium and PettingZoo environment:
+## Quick start
+
+### The simulator
+
+One config tree describes a simulation.
+The `AviaryConfig` lists the vehicles.
+Its `instantiate()` method builds the Aviary, which is the live simulation.
+
+```python
+import numpy as np
+
+from PyFlyt.core import AviaryConfig
+from PyFlyt.core.vehicles import FIXEDWING_DEFAULT, QUADX_CF2X
+
+# 2 vehicles of different types, with no PyBullet window
+config = AviaryConfig(
+    drones=[
+        QUADX_CF2X,
+        FIXEDWING_DEFAULT.with_pose(start_pos=(5.0, 0.0, 5.0)),
+    ],
+    render=False,
+)
+aviary = config.instantiate()
+
+# quadrotor: flight mode 7, the setpoint is x, y, yaw, z
+# fixed-wing: flight mode 0, the setpoint is roll, pitch, yaw, thrust
+aviary.set_mode([7, 0])
+aviary.set_setpoint(0, np.array([1.0, 0.0, 0.0, 2.0]))
+aviary.set_setpoint(1, np.array([0.0, 0.0, 0.0, 0.8]))
+
+for _ in range(480):
+    aviary.step()
+
+print(aviary.state(0)[3])  # position of the quadrotor
+aviary.disconnect()
+```
+
+To open the PyBullet window, set the `render` field of the `AviaryConfig` to `True`.
 
 ### Gymnasium
 
+A Config and a render mode build each environment.
+
 ```python
 import gymnasium
-import PyFlyt.gym_envs # noqa
 
-env = gymnasium.make("PyFlyt/QuadX-Hover-v4", render_mode="human")
-obs = env.reset()
+from PyFlyt.gym_envs import QuadXHoverEnvConfig
 
-termination = False
-truncation = False
+# each parameter of the environment is a field of its Config
+config = QuadXHoverEnvConfig(sparse_reward=False, flight_dome_size=5.0)
+env = gymnasium.make("PyFlyt/QuadX-Hover-v5", config=config, render_mode=None)
+observation, info = env.reset(seed=0)
 
-while not termination or truncation:
-    observation, reward, termination, truncation, info = env.step(env.action_space.sample())
+termination, truncation = False, False
+while not (termination or truncation):
+    # put your policy here
+    action = env.action_space.sample()
+    observation, reward, termination, truncation, info = env.step(action)
+env.close()
 ```
 
-View the official documentation for gymnasium environments [here](https://jjshoots.github.io/PyFlyt/documentation/gym_envs.html).
+To see the rollout in the PyBullet window, set `render_mode="human"`.
+The [environment pages](https://jjshoots.github.io/PyFlyt/environments.html) give the spaces, the reward and the Config of each environment.
 
 ### PettingZoo
 
 ```python
-from PyFlyt.pz_envs import MAFixedwingDogfightEnv
+from PyFlyt.pz_envs import MAFixedwingDogfightEnv, MAFixedwingDogfightEnvConfig
 
-env = MAFixedwingDogfightEnv(render_mode="human")
-observations, infos = env.reset()
+config = MAFixedwingDogfightEnvConfig(team_size=2)
+env = MAFixedwingDogfightEnv(config, render_mode=None)
+observations, infos = env.reset(seed=0)
 
 while env.agents:
-    # this is where you would insert your policy
+    # put your policy here
     actions = {agent: env.action_space(agent).sample() for agent in env.agents}
 
     observations, rewards, terminations, truncations, infos = env.step(actions)
 env.close()
 ```
 
-View the official documentation for pettingzoo environments [here](https://jjshoots.github.io/PyFlyt/documentation/pz_envs.html).
+The multi-agent environments use the PettingZoo parallel API.
+The [environment pages](https://jjshoots.github.io/PyFlyt/environments.html) include them.
+
+## Where to go next
+
+| Aim | Section of the documentation |
+| --- | --- |
+| Learn PyFlyt step by step | [Tutorials](https://jjshoots.github.io/PyFlyt/tutorials.html) |
+| Do one task, for example build a vehicle | [How-to guides](https://jjshoots.github.io/PyFlyt/how_to.html) |
+| Understand the design | [Concepts](https://jjshoots.github.io/PyFlyt/concepts.html) |
+| Find the facts about one environment | [Environments](https://jjshoots.github.io/PyFlyt/environments.html) |
+| Find a class or a function | [Reference](https://jjshoots.github.io/PyFlyt/reference.html) |
+
+[`examples/core`](examples/core) contains scripts that you can run.
+The scripts show cameras, mode controllers, custom vehicles, wind, a VTOL transition and an airship.
 
 ## Citation
 
-If you use our work in your research and would like to cite it, please use the following bibtex entry:
+If you use PyFlyt in your research, cite this paper:
 
 ```
 @article{tai2023pyflyt,
@@ -92,12 +170,21 @@ If you use our work in your research and would like to cite it, please use the f
 
 ## Gallery
 
-<p align="center">
-    <img src="https://github.com/jjshoots/PyFlyt/blob/master/readme_assets/fixedwing_waypoint.gif?raw=true" height="250px"/>
-    <img src="https://github.com/jjshoots/PyFlyt/blob/master/readme_assets/fixedwing_dogfight.gif?raw=true" height="250px"/>
-</p>
-<p align="center">
-    <img src="https://github.com/jjshoots/PyFlyt/blob/master/readme_assets/quadx_pole_waypoint.gif?raw=true" height="200px"/>
-    <img src="https://github.com/jjshoots/PyFlyt/blob/master/readme_assets/quadx_waypoint.gif?raw=true" height="200px"/>
-    <img src="https://github.com/jjshoots/PyFlyt/blob/master/readme_assets/quadx_ball_in_cup.gif?raw=true" height="200px"/>
-</p>
+Each picture is a link to the page of that environment.
+
+<table>
+  <tr>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/quadx_hover.html"><img src="readme_assets/posters/quadx_hover.jpg" alt="A quadrotor that holds a position above the floor" width="160"/><br/><sub>PyFlyt/QuadX-Hover-v5</sub></a></td>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/quadx_waypoints.html"><img src="readme_assets/posters/quadx_waypoints.jpg" alt="A quadrotor that flies to green waypoint markers" width="160"/><br/><sub>PyFlyt/QuadX-Waypoints-v5</sub></a></td>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/quadx_gates.html"><img src="readme_assets/posters/quadx_gates.jpg" alt="A quadrotor in front of a row of square gates" width="160"/><br/><sub>PyFlyt/QuadX-Gates-v4</sub></a></td>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/quadx_pole_balance.html"><img src="readme_assets/posters/quadx_pole_balance.jpg" alt="A quadrotor that balances a vertical pole" width="160"/><br/><sub>PyFlyt/QuadX-Pole-Balance-v5</sub></a></td>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/quadx_pole_waypoints.html"><img src="readme_assets/posters/quadx_pole_waypoints.jpg" alt="A quadrotor that carries a pole to a waypoint marker" width="160"/><br/><sub>PyFlyt/QuadX-Pole-Waypoints-v5</sub></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/quadx_ball_in_cup.html"><img src="readme_assets/posters/quadx_ball_in_cup.jpg" alt="A quadrotor with a ball that hangs below it on a string" width="160"/><br/><sub>PyFlyt/QuadX-Ball-In-Cup-v5</sub></a></td>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/fixedwing_waypoints.html"><img src="readme_assets/posters/fixedwing_waypoints.jpg" alt="A fixed-wing vehicle that flies to waypoint markers" width="160"/><br/><sub>PyFlyt/Fixedwing-Waypoints-v5</sub></a></td>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/rocket_landing.html"><img src="readme_assets/posters/rocket_landing.jpg" alt="A rocket that descends to a landing pad" width="160"/><br/><sub>PyFlyt/Rocket-Landing-v5</sub></a></td>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/ma_quadx_hover.html"><img src="readme_assets/posters/ma_quadx_hover.jpg" alt="Several quadrotors that each hold a position" width="160"/><br/><sub>MAQuadXHoverEnv</sub></a></td>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/ma_fixedwing_dogfight.html"><img src="readme_assets/posters/ma_fixedwing_dogfight.jpg" alt="Two teams of fixed-wing vehicles in a dogfight" width="160"/><br/><sub>MAFixedwingDogfightEnv</sub></a></td>
+  </tr>
+</table>

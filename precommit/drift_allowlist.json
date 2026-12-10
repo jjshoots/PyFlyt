@@ -1,0 +1,84 @@
+{
+  "_comment": "Baseline of the drift ratchet (precommit/check_drift.py). {fingerprint: {path: {count, reason}}}. Each count must equal the number of sites: the hook fails when a count rises (a banned shape was added) and when it falls (write the new, lower number, or delete the entry at zero, in the same change). Raising a count needs a ruled exception and a reason. _ratchet_exempt lists, as fnmatch patterns, the drift fingerprints of the gardener's census (measure_drift.py) that this ratchet deliberately does not count, each with its reason; the hook fails when the census flags a fingerprint that is neither counted nor listed here.",
+  "any": {
+    "PyFlyt/base/config.py": {
+      "count": 3,
+      "reason": "ClassConfig.instantiate is the kernel's one gradual signature, (*args: Any, **kwargs: Any) -> Any, so that every domain root can narrow it (patterns.md row 1.14, legit); *args: object would make each narrower override an incompatible override."
+    },
+    "PyFlyt/base/randomize.py": {
+      "count": 1,
+      "reason": "_DumpContainer alias: a (container, key) slot into a model_dump() tree is a list indexed by int or a dict indexed by str, known only per slot; the Any is confined to this alias."
+    },
+    "PyFlyt/core/simulation.py": {
+      "count": 1,
+      "reason": "_ClientCall = Callable[..., Any]: pybullet ships no types; the alias binds the client functions on the Aviary and the SimulationHandle protocol types the subset components call."
+    }
+  },
+  "var-args": {
+    "PyFlyt/base/config.py": {
+      "count": 1,
+      "reason": "ClassConfig.instantiate, the abstract gradual signature that domain roots narrow (patterns.md row 1.14, legit)."
+    }
+  },
+  "var-kwargs": {
+    "PyFlyt/base/config.py": {
+      "count": 2,
+      "reason": "ClassConfig.instantiate (abstract gradual signature, row 1.14) and ClassConfig.__new__(**data: object), which mirrors pydantic's BaseModel.__init__(**data) and refuses to construct a family root."
+    }
+  },
+  "basemodel-not-frozen": {
+    "PyFlyt/base/config.py": {
+      "count": 1,
+      "reason": "FrozenModel itself: the one class that derives BaseModel and sets frozen=True, extra='forbid' for all config data."
+    },
+    "PyFlyt/gym_envs/env_payloads.py": {
+      "count": 1,
+      "reason": "EnvInfo is live per-episode state, not config data: the env sets its fields as events occur (validate_assignment, extra='forbid')."
+    }
+  },
+  "model-copy-update": {
+    "PyFlyt/base/config.py": {
+      "count": 1,
+      "reason": "FrozenModel.model_copy forwards update= to pydantic so it can drop the cached hash from the copy; callers use replace()."
+    }
+  },
+  "_ratchet_exempt": {
+    "call:getattr-default": "Contextual (row 1.14): a getattr default is legit for optional duck-typed state; needs a reviewer, not a count.",
+    "call:hasattr-self": "Contextual (rows 3.2, 5.4): judged per site by the gardener's structure lens; no count can tell a guard from a probe.",
+    "call:private-attr": "Contextual (row 4.1): a class reaching its own module's private helper is legit; the census flags candidates for review.",
+    "call:module-dict-splat": "Preset-file shape (R8, row 3.9) judged per site by the gardener; no library site today and no ruled exception to count.",
+    "call:*(dynamic)": "getattr/setattr/delattr with a computed name (one site, ClassConfig variant wiring); reviewed per site, a count would only freeze it.",
+    "call:importlib.*": "importlib.import_module is the registry's lazy-load mechanism (auto_variant.py, row 1.3), legit by design.",
+    "call:sys.path.*": "Census hack family for scripts and tests (row 1.13); PyFlyt/ has none and a reviewer judges any new one.",
+    "call:warnings.filterwarnings": "Census hack family judged per site; no library site today.",
+    "call:print": "Library print calls are judged per site by the gardener (examples and tools print by design).",
+    "call:globals": "Risky builtin, judged per site by the gardener; no library site today.",
+    "call:locals": "Risky builtin, judged per site by the gardener; no library site today.",
+    "call:vars": "Risky builtin, judged per site by the gardener; no library site today.",
+    "call:exec": "Risky builtin, judged per site by the gardener; no library site today.",
+    "call:eval": "Risky builtin, judged per site by the gardener; no library site today.",
+    "call:__import__": "Risky builtin, judged per site by the gardener; no library site today.",
+    "env:info-key-write": "Env-layer shape (row 5.10) whose detection is name-based (info/options); reviewed per site, not counted.",
+    "env:per-substep-results": "Open item 2 (MAQuadXBaseEnv.results_per_substep): an owner decision, reported by the gardener, not ratcheted.",
+    "import:private-symbol": "Cross-module private imports are judged per site (rows 4.1, 7.2); the census counts them repo-wide.",
+    "import:pydantic-constrained": "Row 1.7 / R4: the census knows the alias list and the PyFlyt/base exemption; a reviewer reverts any new site.",
+    "shape:class-dict-registry": "R7 structural shape judged by the structure lens; no library site today.",
+    "shape:component-config-built-in-init": "Row 3.1 structural shape judged by the structure lens; no library site today.",
+    "shape:config-not-classconfig": "Row 1.1 naming shape judged by the structure lens; legit variants (Spec, ResetOptions) need judgement.",
+    "shape:config-without-attributes-doc": "Docstring shape (row 1.1); ruff D covers presence, the gardener judges the Attributes section.",
+    "shape:hook-raises-notimplemented": "Row 1.11 structural shape judged by the structure lens; no library site today.",
+    "shape:instantiate-does-work": "Row 1.2 legit variant (GeometryMixerConfig needs the loaded URDF); judged per site.",
+    "shape:instantiate-not-constructor": "R15 legit variant (DistributionConfig returns self); judged per site.",
+    "shape:lax-field(*)": "R5 field strictness: judged per field by the structure lens (lax numeric is canonical for counts).",
+    "shape:missing-future-import": "Row 1.13 layout shape; ruff and the gardener cover it, no library site today.",
+    "shape:post-init-validation": "R4 validation shape judged by the structure lens; no library site today.",
+    "shape:validator-name": "R4 naming shape judged by the structure lens; no library site today.",
+    "stmt:*": "Statement shapes (config/init/module asserts, local imports; rows 1.8, 1.11, 1.13): R11 makes hot-path asserts legit, so each needs judgement."
+  },
+  "unseeded-rng": {
+    "PyFlyt/core/simulation.py": {
+      "count": 1,
+      "reason": "R16: the unseeded default_rng() fallback of Aviary.__init__, the root entry point, used only when the caller passes no generator."
+    }
+  }
+}

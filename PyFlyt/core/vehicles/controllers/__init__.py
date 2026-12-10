@@ -1,8 +1,27 @@
 """Flight controllers for PyFlyt 2.0 vehicles."""
 
 from PyFlyt.core.vehicles.controllers.base import (
-    ControlClass,
     FlightController,
     FlightControllerConfig,
+    ModeController,
+    ModeControllerConfig,
 )
-from PyFlyt.core.vehicles.controllers.pid import PID, PIDGains
+from PyFlyt.core.vehicles.controllers.pid import (
+    PID,
+    PIDConfig,
+)
+from PyFlyt.core.vehicles.controllers.quadx_cascade import (
+    QuadXCascade,
+    QuadXCascadeConfig,
+)
+
+__all__ = [
+    "FlightController",
+    "FlightControllerConfig",
+    "ModeController",
+    "ModeControllerConfig",
+    "PID",
+    "PIDConfig",
+    "QuadXCascade",
+    "QuadXCascadeConfig",
+]

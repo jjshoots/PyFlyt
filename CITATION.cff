@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use our work in your research and would like to cite it, please cite the paper below."
+type: software
+title: "PyFlyt"
+authors:
+  - family-names: "Tai"
+    given-names: "Jun Jet"
+  - family-names: "Wong"
+    given-names: "Jim"
+  - family-names: "Innocente"
+    given-names: "Mauro"
+  - family-names: "Horri"
+    given-names: "Nadjim"
+  - family-names: "Brusey"
+    given-names: "James"
+  - family-names: "Phang"
+    given-names: "Swee King"
+repository-code: "https://github.com/jjshoots/PyFlyt"
+license: MIT
+preferred-citation:
+  type: article
+  title: "PyFlyt--UAV Simulation Environments for Reinforcement Learning Research"
+  authors:
+    - family-names: "Tai"
+      given-names: "Jun Jet"
+    - family-names: "Wong"
+      given-names: "Jim"
+    - family-names: "Innocente"
+      given-names: "Mauro"
+    - family-names: "Horri"
+      given-names: "Nadjim"
+    - family-names: "Brusey"
+      given-names: "James"
+    - family-names: "Phang"
+      given-names: "Swee King"
+  journal: "arXiv preprint arXiv:2304.01305"
+  year: 2023
+  url: "https://arxiv.org/abs/2304.01305"

@@ -1,0 +1,35 @@
+# Ruler config — https://ai.intellectronica.net/ruler
+# Source of truth: instructions in .ruler/*.md, skills in .ruler/skills/.
+# Edit those files, then run `make ruler` to regenerate CLAUDE.md, AGENTS.md,
+# .github/copilot-instructions.md, and the per-agent skill copies.
+# Do NOT edit the generated files.
+
+default_agents = ["claude", "codex", "copilot", "cursor", "gemini-cli"]
+
+[gitignore]
+# Generated files stay committed so contributors without ruler still get the rules.
+enabled = false
+
+[backup]
+enabled = false
+
+[skills]
+enabled = true
+
+[agents.claude]
+enabled = true
+output_path = "CLAUDE.md"
+
+[agents.codex]
+enabled = true
+output_path = "AGENTS.md"
+
+[agents.copilot]
+enabled = true
+output_path = ".github/copilot-instructions.md"
+
+[agents.cursor]
+enabled = true
+
+[agents.gemini-cli]
+enabled = true

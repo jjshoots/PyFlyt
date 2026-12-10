@@ -19,8 +19,16 @@ This is the one genuinely new physics primitive an airship needs; propulsion
 from __future__ import annotations
 
 import numpy as np
-from pydantic import BaseModel, Field, NonNegativeFloat, PositiveFloat
+from pydantic import Field
 
+from PyFlyt.base import FrozenModel
+from PyFlyt.base.types import (
+    FloatArray,
+    FrozenSequence,
+    NonNegativeFloat,
+    PositiveFloat,
+    StrictInt,
+)
 from PyFlyt.core.components.base import (
     ComponentConfig,
     ComponentInstance,
@@ -28,18 +36,18 @@ from PyFlyt.core.components.base import (
 )
 
 
-class BuoyancySpec(BaseModel):
+class BuoyancySpec(FrozenModel):
     """Physical description of a single buoyant body.
 
     Attributes:
-        link_id (int): URDF link ID whose displaced volume is buoyant; ``-1``
+        link_id (StrictInt): URDF link ID whose displaced volume is buoyant; ``-1``
             addresses the base link. The lift acts at this link's centre of
             mass, so for pendulum stability it should sit above the vehicle's
             overall centre of mass.
         volume (PositiveFloat): displaced fluid volume, cubic metres.
     """
 
-    link_id: int
+    link_id: StrictInt
     volume: PositiveFloat
 
 
@@ -47,7 +55,7 @@ class BuoyancyConfig(ComponentConfig):
     """Config for an array of buoyant bodies sharing an ambient fluid.
 
     Attributes:
-        bodies (list[BuoyancySpec]): one spec per buoyant body.
+        bodies (FrozenSequence[BuoyancySpec]): one spec per buoyant body.
         fluid_density (NonNegativeFloat): ambient fluid density, kg/m^3; the
             default ``1.225`` is sea-level air, so the *net* lift is the
             classic difference between displaced-air weight and the vehicle's
@@ -57,7 +65,7 @@ class BuoyancyConfig(ComponentConfig):
             vehicle's own weight are computed consistently.
     """
 
-    bodies: list[BuoyancySpec] = Field(min_length=1)
+    bodies: FrozenSequence[BuoyancySpec] = Field(min_length=1)
     fluid_density: NonNegativeFloat = 1.225
     gravity: PositiveFloat = 9.81
 
@@ -99,14 +107,14 @@ class Buoyancy(ComponentInstance):
     def reset(self) -> None:
         """Reset the buoyant bodies (they carry no dynamic state)."""
 
-    def get_states(self) -> np.ndarray:
+    def get_states(self) -> FloatArray:
         """Gets the current state of the components.
 
         Buoyant bodies have no actuation state; for a uniform component
         protocol this returns an empty array (as ``BoringBodies`` does).
 
         Returns:
-            np.ndarray: an empty ``(0,)`` array.
+            FloatArray: an empty ``(0,)`` array.
         """
         return np.zeros((0,))
 

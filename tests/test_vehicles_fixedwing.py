@@ -12,7 +12,7 @@ Covers:
   aux-state-for-aux-state against ``.npz`` fixtures captured from the current 2.0
   stack (proven bit-exact to PyFlyt 1.0 in git history). The rollout logic is
   shared verbatim with the capture script in :mod:`golden.rollouts`;
-- the custom-controller escape hatch.
+- the configured mode controllers.
 """
 
 from __future__ import annotations
@@ -29,8 +29,12 @@ from golden.rollouts import (
 
 from PyFlyt.core.simulation import Aviary, AviaryConfig
 from PyFlyt.core.vehicles.base import DroneConfig
-from PyFlyt.core.vehicles.controllers.base import ControlClass
-from PyFlyt.core.vehicles.fixedwing import ACROWING, FIXEDWING_DEFAULT, FixedwingConfig
+from PyFlyt.core.vehicles.controllers.base import (
+    ModeController,
+    ModeControllerConfig,
+)
+from PyFlyt.core.vehicles.fixedwing import FixedwingConfig
+from PyFlyt.core.vehicles.presets import ACROWING, FIXEDWING_DEFAULT
 
 SEED = 42
 
@@ -77,16 +81,15 @@ def test_acrowing_round_trip_and_distinct_hash():
 def test_fixedwing_hash_stable_and_content_sensitive():
     """A stable hash that changes when a surface parameter changes.
 
-    The mutated config is rebuilt through ``resolve`` (a fresh instance) rather
-    than ``model_copy`` — the latter copies the object's ``__dict__``, which
-    carries over the ``cached_property`` ``hash`` and would mask the change.
+    The mutated config is rebuilt through ``resolve``, exercising the full
+    serialize -> edit -> deserialize path.
     """
     assert DroneConfig.resolve(FIXEDWING_DEFAULT.model_dump()).hash == (
         FIXEDWING_DEFAULT.hash
     )
 
     dumped = FIXEDWING_DEFAULT.model_dump()
-    dumped["surfaces"][0]["chord"] = 0.999
+    dumped["surfaces"]["surfaces"][0]["chord"] = 0.999
     changed = DroneConfig.resolve(dumped)
     assert changed.hash != FIXEDWING_DEFAULT.hash
 
@@ -133,17 +136,43 @@ def test_setpoint_change_midflight_matches_golden():
 
 
 # ===========================================================================
-# 3. custom-controller escape hatch
+# 3. configured mode controllers
 # ===========================================================================
 
 
-class _Passthrough(ControlClass):
+class _PlanePassthroughConfig(ModeControllerConfig):
+    """Config of a trivial mode controller emitting a fixed (6,) command."""
+
+    def instantiate(self, control_period: float) -> _Passthrough:
+        """Instantiates the live controller.
+
+        Args:
+            control_period (float): seconds per control step.
+
+        Returns:
+            _Passthrough: the live controller.
+        """
+        return _Passthrough(self, control_period)
+
+
+class _Passthrough(ModeController):
     """A trivial custom controller emitting a fixed (6,) actuator command."""
 
     OUTPUT = np.array([0.1, 0.2, 0.3, 0.4, 0.5, 0.6])
 
+    def __init__(self, config: _PlanePassthroughConfig, control_period: float) -> None:
+        """Counts resets so the tests can see the controller being selected.
+
+        Args:
+            config (_PlanePassthroughConfig): the config describing this controller.
+            control_period (float): seconds per control step.
+        """
+        super().__init__(config, control_period)
+        self.resets = 0
+
     def reset(self) -> None:
-        """No internal state to reset."""
+        """Counts the reset; there is no other internal state."""
+        self.resets += 1
 
     def step(self, state: np.ndarray, setpoint: np.ndarray) -> np.ndarray:
         """Returns the fixed command regardless of inputs.
@@ -158,19 +187,22 @@ class _Passthrough(ControlClass):
         return self.OUTPUT.copy()
 
 
-def test_custom_controller_escape_hatch():
+def test_mode_controller_from_config():
     """A custom controller at id 5 over base mode -1 drives the actuators.
 
-    A registered controller runs first, and with base mode -1 its (6,) output
+    A configured mode controller runs first, and with base mode -1 its (6,) output
     becomes the raw per-actuator command with no remapping.
     """
-    env = _make_env()
+    config = FIXEDWING_DEFAULT.replace(
+        {"mode_controllers": [_PlanePassthroughConfig(mode=5, base_mode=-1)]}
+    )
+    assert DroneConfig.resolve(config.model_dump()) == config
+
+    env = _make_env(config)
     try:
         drone: Any = env.drones[0]
-        drone.register_controller(
-            controller_id=5, controller_constructor=_Passthrough, base_mode=-1
-        )
         env.set_mode(5)
+        assert drone.mode_controllers[5].resets == 1
         env.step()
         np.testing.assert_array_equal(drone.cmd, _Passthrough.OUTPUT)
     finally:

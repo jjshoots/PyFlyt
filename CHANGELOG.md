@@ -1,0 +1,128 @@
+# Changelog
+
+All notable changes to PyFlyt are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project aims to follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+Releases before 2.0.0 are documented in the [GitHub releases](https://github.com/jjshoots/PyFlyt/releases).
+
+## [2.0.0] - Unreleased
+
+PyFlyt 2.0 is a rewrite around one pattern: every configurable thing is a typed, immutable pydantic config that instantiates a live object.
+It breaks the 1.0 API throughout and ships no compatibility layer.
+`MIGRATION.md` maps every 1.0 name to its replacement.
+
+### Added
+
+- **Config kernel** (`PyFlyt.base`): `ClassConfig` with `instantiate()`, `ClassInstance`, and `FrozenModel`, the frozen and strict base of all config data.
+- `FrozenModel.replace()` to derive a validated copy of a config, and `FrozenModel.hash`, a stable SHA-256 of the config's content.
+- **Variant families**: polymorphic config families that register their members by class name, `Root.resolve()` to load any member from data, and `AnyVariant` for fields that accept any member.
+- Shared field types in `PyFlyt.base.types`: strict scalars, range-constrained numbers, `Vec2`/`Vec3`/`Vec4`, the self-normalizing `UnitVec3`, and the array aliases `FloatArray`, `IntArray`, `BoolArray`, `VectorLike`.
+- **`AviaryConfig`**, the root of the config tree: one serializable, hashable object that describes a whole simulation, including a JSON round trip of mixed fleets.
+- **Domain randomization**: `Randomizer`, which samples validated configs from a base config and `path -> distribution` rules, and the distribution family `UniformConfig`, `NormalConfig`, `ScaledConfig`, `ShiftedConfig`, `ChoiceConfig`.
+- A `randomizer` field on every environment config, sampling a fresh vehicle per episode (per agent in the PettingZoo envs).
+- **Generic multirotor**: `MultirotorConfig` / `Multirotor` for any rotor count and layout, with the mixer family `SignMixerConfig` and `GeometryMixerConfig`. The geometry mixer derives the allocation from the rotor positions in the URDF and rejects a layout that is not controllable.
+- Multirotor presets `HEX_X`, `OCT_X`, `COAX_X8` and `Y6`.
+- **Quadplane VTOL**: `QuadplaneConfig` / `Quadplane` and the preset `QUADPLANE_DEFAULT`.
+- **Airship**: `AirshipConfig` / `Airship`, the preset `AIRSHIP_DEFAULT`, and the new `Buoyancy` component (`BuoyancySpec`, `BuoyancyConfig`).
+- Opt-in rotor fidelity on `RotorsConfig`, all off by default: ground effect (`ground_effect`), rotor drag (`rotor_drag_coef`) and battery voltage sag (`BatterySpec`).
+- Built-in wind models as configs: `ConstantWindConfig`, `PowerLawWindConfig` and `GustWindConfig`.
+- **Controllers as config**: `QuadXCascadeConfig` (the cascaded PID controller of the quadrotor, with its gains as data), `PIDConfig`, and `ModeControllerConfig` / `ModeController` for custom flight modes listed in `DroneConfig.mode_controllers`.
+- `CameraConfig` as a field of every vehicle config.
+- Preset builder functions in `PyFlyt.core.vehicles.presets` (`quadx_cf2x()`, `fixedwing_default()`, ...) beside the preset constants.
+- **Typed environment configs**: one config class per environment (`QuadXHoverEnvConfig`, `RocketLandingEnvConfig`, `MAFixedwingDogfightEnvConfig`, ...), each with `instantiate(render_mode)`, and `WaypointHandlerConfig` for the waypoint tasks.
+- A `drone_config` field on every environment config, so a task runs on any vehicle of its family.
+- Typed info models (`EnvInfo`, `AircraftEnvInfo`, `WaypointEnvInfo`, `BallInCupEnvInfo`, `RocketEnvInfo`, `DogfightEnvInfo`) and typed reset options (`ResetOptions`, `RocketResetOptions`).
+- Common environment bases `PyFlytBaseEnv` (Gymnasium) and `MAPyFlytBaseEnv` (PettingZoo), which own the `reset` and `step` skeletons and expose hooks.
+- `Aviary.client`, the explicit handle to the PyBullet client.
+- `PyFlyt.__version__`, and a `py.typed` marker: the package ships its type hints.
+- Support for Python 3.10 and for numpy 2.
+- Examples `11_vtol_transition.py` and `12_airship.py`.
+- Generator scripts for the bundled airframes: `tools/generate_multirotor_frames.py` and `tools/generate_airship.py`.
+- Golden regression fixtures (`tests/golden/`), a fast test tier (`pytest --fast`), and headless-by-default tests (`pytest --gui` opts in to the PyBullet window).
+- Documentation for 2.0: getting started, concepts, how-to guides, a page per environment, API reference, and a migration guide.
+
+### Changed
+
+- **Simulation construction**: `Aviary(start_pos, start_orn, drone_type, ...)` is replaced by `AviaryConfig(drones=[...]).instantiate()`. Spawn poses are fields of each vehicle config.
+- **Environment construction**: an environment takes a `config` and a `render_mode`, and nothing else. `gymnasium.make(id, config=...)` replaces flat keyword arguments.
+- **Environment versions**: the behaviour of every environment changed (see Fixed), so each version goes up by one, and the old ids are not registered:
+  - `PyFlyt/QuadX-Hover-v4` -> `PyFlyt/QuadX-Hover-v5`: RGB render; action bounds per flight mode.
+  - `PyFlyt/QuadX-Waypoints-v4` -> `PyFlyt/QuadX-Waypoints-v5`: RGB render; action bounds per flight mode.
+  - `PyFlyt/QuadX-Gates-v3` -> `PyFlyt/QuadX-Gates-v4`: RGB render; action bounds per flight mode; the `target_deltas` space is a stacked `Sequence` that contains the observation; the gates are coloured through the env's own PyBullet client.
+  - `PyFlyt/QuadX-Pole-Balance-v4` -> `PyFlyt/QuadX-Pole-Balance-v5`: RGB render; action bounds per flight mode.
+  - `PyFlyt/QuadX-Pole-Waypoints-v4` -> `PyFlyt/QuadX-Pole-Waypoints-v5`: RGB render; action bounds per flight mode.
+  - `PyFlyt/QuadX-Ball-In-Cup-v4` -> `PyFlyt/QuadX-Ball-In-Cup-v5`: RGB render; action bounds per flight mode; the success limits are a distance and a speed, not their squares; no camera unless rendering; the typed info keys.
+  - `PyFlyt/Fixedwing-Waypoints-v4` -> `PyFlyt/Fixedwing-Waypoints-v5`: RGB render.
+  - `PyFlyt/Rocket-Landing-v4` -> `PyFlyt/Rocket-Landing-v5`: RGB render; `throttle_state` tracks the booster throttle; the spawn pose no longer leaks between resets; the bare env randomizes the drop on a `reset` without options.
+  - PettingZoo `metadata["name"]`: `ma_quadx_hover` -> `ma_quadx_hover_v3` (action bounds per flight mode) and `ma_fixedwing_team_dogfight` -> `ma_fixedwing_team_dogfight_v3` (`team_win` per team, raw actuator commands without assisted flight, no reward from the `reset`). PyFlyt 1.0 exported these envs as `...EnvV2`.
+- `render()` in `rgb_array` mode returns an RGB `(height, width, 3)` `uint8` frame, as Gymnasium expects; it returned RGBA `(height, width, 4)`. The `rgba_cam` observation of the gates env keeps its 4 channels.
+- The action bounds of the QuadX environments (Gymnasium and PettingZoo) follow the flight mode, from one table, `QUADX_ACTION_BOUNDS`: angles and angular rates in `[-pi, pi]`, thrust and pwm in `[0, 0.8]`, a height in `[0, inf)`, and velocities and horizontal positions unbounded. Before, modes 1 to 7 used the mode-0 box (which capped a mode-7 height at 0.8 m), and the PettingZoo envs used it for mode -1 too.
+- The ball-in-cup environment mounts its onboard camera only when it renders.
+- The simulation of an environment is `env.aviary`; it was `env.env`.
+- The PettingZoo environments are named `MAQuadXHoverEnv` and `MAFixedwingDogfightEnv`, without the `V2` suffix.
+- `Aviary` owns a PyBullet client instead of being one. Raw PyBullet calls go through `aviary.client`.
+- The simulator is reorganized: `PyFlyt.core.abstractions` and `PyFlyt.core.drones` become `PyFlyt.core.components`, `PyFlyt.core.vehicles`, `PyFlyt.core.vehicles.controllers` and `PyFlyt.core.wind`; `Aviary` is defined in `PyFlyt.core.simulation`.
+- Components are built from a list of per-element specs (`RotorSpec`, `LiftingSurfaceSpec`, `BoringBodySpec`, `BoosterSpec`, `GimbalSpec`) instead of parallel arrays.
+- A custom vehicle is a `DroneConfig` subclass and a `DroneInstance` subclass. It needs no registration.
+- A custom wind model is a `WindFieldConfig` subclass and a `WindField` subclass, passed as `AviaryConfig.wind`.
+- Invalid parameters raise `pydantic.ValidationError` when a config is built, instead of failing or warning at run time. Unknown fields are rejected.
+- Direction vectors are normalized when a config is built, without a warning. A pair of axes that must be orthogonal and is not now raises.
+- The `info` of an environment has a fixed set of keys, all present from the first `reset`.
+- An unknown key in `reset(options=...)` raises instead of being ignored.
+- The bare `RocketLandingEnv` randomizes and accelerates the drop on a `reset` without options, as it already did through `gymnasium.make`.
+- `BoringBodies.get_states()` returns an empty array instead of raising `NotImplementedError`.
+- `import PyFlyt` is light: the package root exposes `__version__` only.
+- Packaging and tooling: uv manages the environment and the lock file; ruff replaces black, isort, flake8, pyupgrade and pydocstyle; pyright and codespell stay.
+- Every config and spec a user edits is exported from its package (`PyFlyt.core.components`, `PyFlyt.core.vehicles`, `PyFlyt.core.wind`, `PyFlyt.gym_envs`, `PyFlyt.pz_envs`), each with `__all__`.
+- A variant family root can no longer be constructed (`ComponentConfig(variant=...)` validated twice); build the member class, or load a dict with `Root.resolve(data)`, which is typed as the root.
+- Packaging: SPDX `license = "MIT"` with `license-files`; the setuptools build requirement is bounded; `wheel` is no longer a build requirement.
+
+### Removed
+
+- The 1.0 simulator API: `PyFlyt.core.abstractions`, `PyFlyt.core.drones`, the `QuadX` class, `DroneClass`, and the `Aviary` constructor arguments `start_pos`, `start_orn`, `drone_type`, `drone_type_mappings`, `drone_options`, `wind_type`, `wind_options` and `seed`.
+- Vehicle YAML files as the source of vehicle parameters, and the `pyyaml` dependency. The six 1.0 YAML files no longer ship under `PyFlyt/models/vehicles/`.
+- `ControlClass` and `DroneClass.register_controller`; use `ModeControllerConfig`.
+- Flat keyword arguments on every Gymnasium and PettingZoo environment.
+- The `env.env` attribute of the Gymnasium environments.
+- The names `MAQuadXHoverEnvV2` and `MAFixedwingDogfightEnvV2`.
+- Forwarding of PyBullet functions as `Aviary` attributes.
+- `AviaryInitException`.
+- `PyFlyt.core.CameraRecorder` and `PyFlyt.core.abstractions.Obstacle`.
+- The upper bound `numpy < 2.0`.
+
+### Fixed
+
+- Motor and booster throttle noise was a single biased draw shared by all actuators; it is now zero-mean and independent per actuator.
+- A `Boosters` component with more than one booster failed to broadcast its ignition and thrust arrays; arrays of boosters now work elementwise.
+- `Motors.physics_update(rotation=...)`, the gimballed-thrust path, could not be compiled by numba and never ran; the airship is the first vehicle that uses it.
+- The height PID loops of the quadrotor kept their integrators across `set_mode`; they are now reset.
+- The dogfight environment drew the spawn height from the spawn radius bounds, so `spawn_min_height` and `spawn_max_height` had no effect.
+- The PettingZoo environments did not zero their action buffers on `reset`, so the first observation of an episode could carry the last action of the previous one.
+- In the rocket environments a `reset` with `randomize_drop` overwrote the stored spawn pose, which leaked into later resets without it.
+- A config with an infinite or NaN float (the default `flight_dome_size` of the QuadX environments) was written to JSON as `null` and did not load back; such values are now written as `Infinity`, `-Infinity` and `NaN`, and the content hash is unchanged.
+- `check_numpy` returned before its check and never warned; it now warns when PyBullet was built without numpy support.
+- The documented `Randomizer` example used the rule path `rotors.*.thrust_coef`, which raises; the docstring and the scalar-leaf error message now name the real path `rotors.rotors.*.thrust_coef`.
+- The `CameraConfig.resolution` docstring said `[width, height]`; the code has always used `(height, width)`, and the docstring now says so.
+- An unparametrized `Randomizer(base=...)` did not load back from `model_dump_json()`; its `base` now loads through the family that registers its `variant`.
+- `replace` rebuilt a nested model from class defaults when given a partial dict (it now raises `TypeError` naming `cfg.replace({"x": cfg.x.replace({...})})`), and re-normalized untouched `UnitVec3` fields, changing their bits and the hash; untouched fields are now kept bit-identical.
+- Re-running a config class definition (a notebook cell) raised `ConfigRegistrationError`; it now replaces its earlier registration. Two different classes with one variant still raise.
+- `Aviary.set_armed`, `set_mode`, `set_setpoint` and `set_all_setpoints` accept any sequence, check the whole call before changing any drone, and raise errors naming the drone, the expected setpoint shape for its mode and what was received (a tuple no longer arms every drone).
+- Every env raises `TypeError` naming its config class when `config` is a dict or another env's config, instead of failing later or running the wrong task.
+- An env config rejects a spawn pose set on `drone_config` (the env overrode it silently) and a `flight_mode` the vehicle does not implement (it failed only at `reset`).
+- The Gymnasium envs report `metadata["render_fps"]` as their `agent_hz` instead of a fixed 30.
+- The PettingZoo envs pass PettingZoo's `parallel_api_test` unpatched: an unknown reset-option key is ignored at the PettingZoo boundary (the Gymnasium envs stay strict). Their `render_mode` type now admits `"human"` only, as the runtime does.
+- `FlattenWaypointEnv` validates `context_length` as a positive integer.
+- QuadX-Gates raised `IndexError` when the last gate was passed.
+- The dogfight `team_win` and `damage_per_hit` docstrings now describe what the code does.
+- The dogfight gave `team_win` per agent index: with two planes per team, one downed opponent won the episode for one agent. Each agent of a team now wins when every opponent is down.
+- The rocket environments read the fuel ratio as `throttle_state`; they now read the booster throttle.
+- The `target_deltas` space of the gates environment was a `Sequence` without `stack=True`, so `observation_space.contains(obs)` was false.
+- The QuadX action space ignored the flight mode for modes 1 to 7 (Gymnasium) and for every mode (PettingZoo).
+- The dogfight with `assisted_flight=False` took 6 action values but kept the aircraft in mode 0, which read 4 of them; it now sets mode -1, one command per actuator.
+- The ball-in-cup environment mounted a camera that nothing read.
+- The ball-in-cup success check compared `goal_reach_distance` and `goal_reach_velocity` with squared norms; it now compares distances. The dense reward is unchanged.
+- The first step of a dogfight episode reported the rewards of the reset's settling steps.
+- `render()` in `rgb_array` mode returned an RGBA frame.
+
+[2.0.0]: https://github.com/jjshoots/PyFlyt/compare/master...v2

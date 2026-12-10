@@ -1,0 +1,60 @@
+name: Bug report
+description: Something in PyFlyt does not behave as documented.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal config and script
+      description: >
+        The smallest config and script that shows the problem. Include the seed
+        if the behaviour depends on randomness.
+      render: python
+      placeholder: |
+        import numpy as np
+        from PyFlyt.core import AviaryConfig
+
+        config = AviaryConfig(...)
+        aviary = config.instantiate(np_random=np.random.default_rng(0))
+    validations:
+      required: true
+  - type: textarea
+    id: traceback
+    attributes:
+      label: Traceback or output
+      render: shell
+  - type: input
+    id: version
+    attributes:
+      label: PyFlyt version
+      description: >
+        Output of `python -c "from importlib.metadata import version; print(version('PyFlyt'))"`,
+        or the commit hash for a source install.
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      placeholder: "3.12.4"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and architecture
+      placeholder: "Ubuntu 24.04 x86_64, macOS 15 arm64, ..."
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Versions of pybullet, numpy and gymnasium if they may matter; rendering mode; etc.

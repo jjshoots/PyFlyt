@@ -5,6 +5,7 @@ Covers, for both boosters and gimbals:
 - config round-trips (``model_dump`` -> ``ComponentConfig.resolve``), stable
   content hashing, and auto-derived variant strings;
 - construction-time validation moved into pydantic;
+- elementwise ignition latching over an array of two boosters;
 - exact numerical regression against a captured GOLDEN fixture: the live 2.0
   boosters and gimbal (from :data:`ROCKET_DEFAULT`) are driven in lockstep with
   a fixed seeded ignition/throttle/gimbal sequence and their rotations, states,
@@ -17,14 +18,19 @@ from __future__ import annotations
 
 from typing import Any
 
+import numpy as np
 import pytest
 from golden import assert_matches_golden
 from golden.rollouts import rollout_rocket_components
 from pydantic import ValidationError
 
-from PyFlyt.core.components.base import ComponentConfig
+from PyFlyt.core.components.base import ComponentConfig, DroneContext
 from PyFlyt.core.components.boosters import BoostersConfig, BoosterSpec
 from PyFlyt.core.components.gimbals import GimbalsConfig, GimbalSpec
+from PyFlyt.core.simulation import AviaryConfig
+from PyFlyt.core.vehicles.presets import ROCKET_DEFAULT
+
+SEED = 42
 
 # ---------------------------------------------------------------------------
 # spec factories with valid defaults
@@ -119,10 +125,14 @@ def test_gimbals_config_hash_stable_and_content_sensitive():
     assert a.hash != c.hash
 
 
-def test_root_constructor_dispatches_to_component_variants():
-    """The family root dispatches to the correct component subclass by variant."""
-    boosters = ComponentConfig(variant="boosters", boosters=[_booster_spec()])
-    gimbals = ComponentConfig(variant="gimbals", gimbals=[_gimbal_spec()])
+def test_root_resolve_dispatches_to_component_variants():
+    """The family root's `resolve` dispatches to the component subclass by variant."""
+    boosters = ComponentConfig.resolve(
+        BoostersConfig(boosters=[_booster_spec()]).model_dump()
+    )
+    gimbals = ComponentConfig.resolve(
+        GimbalsConfig(gimbals=[_gimbal_spec()]).model_dump()
+    )
     assert type(boosters) is BoostersConfig
     assert type(gimbals) is GimbalsConfig
 
@@ -186,7 +196,100 @@ def test_empty_component_lists_rejected():
 
 
 # ---------------------------------------------------------------------------
-# 3. numerical regression against a captured golden fixture
+# 3. multi-booster ignition latching
+# ---------------------------------------------------------------------------
+
+
+def test_two_boosters_latch_ignition_elementwise():
+    """A two-booster array latches ignition per booster, by reignitability.
+
+    Both boosters are lit, then the ignition command is cut. The reignitable
+    booster follows the command and goes out; the non-reignitable (solid-fuel)
+    booster stays lit. The latch is elementwise over the array, so an array of
+    two or more boosters must not raise.
+    """
+    config = BoostersConfig(
+        boosters=[
+            _booster_spec(link_id=1, fueltank_id=None, reignitable=True),
+            _booster_spec(link_id=1, fueltank_id=None, reignitable=False),
+        ]
+    )
+    env = AviaryConfig(drones=[ROCKET_DEFAULT]).instantiate(
+        np_random=np.random.default_rng(SEED)
+    )
+    try:
+        ctx = DroneContext(
+            p=env,
+            uav_id=env.drones[0].Id,
+            physics_period=1.0 / env.physics_hz,
+            np_random=np.random.default_rng(SEED),
+        )
+        boosters = config.instantiate(ctx)
+        boosters.reset()
+
+        boosters.physics_update(ignition=np.ones(2), pwm=np.ones(2))
+        np.testing.assert_array_equal(boosters.ignition_state, [True, True])
+
+        boosters.physics_update(ignition=np.zeros(2), pwm=np.ones(2))
+        np.testing.assert_array_equal(boosters.ignition_state, [False, True])
+    finally:
+        env.disconnect()
+
+
+def _velocity_after_one_burn(config: BoostersConfig) -> np.ndarray:
+    """Burns a booster array at full throttle for one physics step.
+
+    Args:
+        config (BoostersConfig): the booster array, mounted on the default
+            rocket's airframe.
+
+    Returns:
+        np.ndarray: the (3,) world-frame base velocity after the step.
+    """
+    env = AviaryConfig(drones=[ROCKET_DEFAULT]).instantiate(
+        np_random=np.random.default_rng(SEED)
+    )
+    try:
+        uav_id = env.drones[0].Id
+        ctx = DroneContext(
+            p=env,
+            uav_id=uav_id,
+            physics_period=1.0 / env.physics_hz,
+            np_random=np.random.default_rng(SEED),
+        )
+        boosters = config.instantiate(ctx)
+        boosters.reset()
+        n = len(config.boosters)
+        boosters.physics_update(ignition=np.ones(n), pwm=np.ones(n))
+        env.client.stepSimulation()
+        return np.array(env.client.getBaseVelocity(uav_id)[0])
+    finally:
+        env.disconnect()
+
+
+def test_two_boosters_thrust_matches_one_booster_of_twice_the_thrust():
+    """Two half-thrust boosters on one link push exactly like one full booster.
+
+    Each booster's thrust magnitude scales its own thrust axis, so splitting one
+    booster into two of half the thrust leaves the net force, and therefore the
+    velocity after one step, unchanged.
+    """
+    period = 1.0 / AviaryConfig(drones=[ROCKET_DEFAULT]).physics_hz
+    # tau equal to the physics period makes the throttle ramp instantaneous
+    single = _booster_spec(fueltank_id=None, tau=period)
+    half = _booster_spec(
+        fueltank_id=None, tau=period, min_thrust=2966.7 / 2.0, max_thrust=7607.0 / 2.0
+    )
+
+    one = _velocity_after_one_burn(BoostersConfig(boosters=[single]))
+    two = _velocity_after_one_burn(BoostersConfig(boosters=[half, half]))
+
+    assert one[2] > 0.0
+    np.testing.assert_allclose(two, one, rtol=1e-9, atol=1e-12)
+
+
+# ---------------------------------------------------------------------------
+# 4. numerical regression against a captured golden fixture
 # ---------------------------------------------------------------------------
 
 

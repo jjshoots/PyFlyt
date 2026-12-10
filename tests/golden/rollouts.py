@@ -21,10 +21,10 @@ from typing import Any
 
 import numpy as np
 
-from PyFlyt.core.components.lifting_surfaces import LiftingSurfacesConfig
 from PyFlyt.core.components.motors import BatterySpec, RotorsConfig
 from PyFlyt.core.simulation import Aviary, AviaryConfig
 from PyFlyt.core.vehicles.base import DroneContext
+from PyFlyt.core.vehicles.multirotor import MultirotorConfig
 from PyFlyt.core.vehicles.presets import (
     AIRSHIP_DEFAULT,
     COAX_X8,
@@ -93,16 +93,26 @@ _QUADX_WP_CHANGE = 30
 
 # quadplane rollouts fly the preset with rotor noise zeroed so the trajectory is
 # deterministic and exact; the preset's lift/cruise rotors carry noise_ratio=0.02
-_QUADPLANE_QUIET = QUADPLANE_DEFAULT.model_copy(
-    update={
-        "lift_rotors": [
-            r.model_copy(update={"noise_ratio": 0.0})
-            for r in QUADPLANE_DEFAULT.lift_rotors
-        ],
-        "cruise_rotors": [
-            r.model_copy(update={"noise_ratio": 0.0})
-            for r in QUADPLANE_DEFAULT.cruise_rotors
-        ],
+
+
+def _quiet(rotors: RotorsConfig) -> RotorsConfig:
+    """Returns a rotor array with every rotor's noise zeroed.
+
+    Args:
+        rotors (RotorsConfig): the rotor array to silence.
+
+    Returns:
+        RotorsConfig: the same array with ``noise_ratio=0`` on every rotor.
+    """
+    return rotors.replace(
+        {"rotors": [r.replace({"noise_ratio": 0.0}) for r in rotors.rotors]}
+    )
+
+
+_QUADPLANE_QUIET = QUADPLANE_DEFAULT.replace(
+    {
+        "lift_rotors": _quiet(QUADPLANE_DEFAULT.lift_rotors),
+        "cruise_rotors": _quiet(QUADPLANE_DEFAULT.cruise_rotors),
     }
 )
 
@@ -621,9 +631,7 @@ def rollout_lifting_surfaces() -> dict[str, np.ndarray]:
     )
     try:
         drone: Any = env.drones[0]
-        surfaces = LiftingSurfacesConfig(
-            surfaces=FIXEDWING_DEFAULT.surfaces
-        ).instantiate(_component_ctx(env, drone.Id))
+        surfaces = FIXEDWING_DEFAULT.surfaces.instantiate(_component_ctx(env, drone.Id))
         _ACTIVE_SEED[id(surfaces)] = _LIFTING_SURFACE_SEED
         n = len(surfaces.surfaces)
 
@@ -657,11 +665,9 @@ def rollout_lifting_surfaces_state_update() -> dict[str, np.ndarray]:
     )
     try:
         drone: Any = env.drones[0]
-        surfaces = LiftingSurfacesConfig(
-            surfaces=FIXEDWING_DEFAULT.surfaces
-        ).instantiate(_component_ctx(env, drone.Id))
+        surfaces = FIXEDWING_DEFAULT.surfaces.instantiate(_component_ctx(env, drone.Id))
 
-        env.resetBaseVelocity(drone.Id, [12.0, 3.0, -4.0], [0.2, -0.1, 0.05])
+        env.client.resetBaseVelocity(drone.Id, [12.0, 3.0, -4.0], [0.2, -0.1, 0.05])
         orn = env.getBasePositionAndOrientation(drone.Id)[1]
         rotation = np.array(env.getMatrixFromQuaternion(orn)).reshape(3, 3).T
         surfaces.state_update(rotation)
@@ -718,7 +724,7 @@ def rollout_boring_bodies_state_update() -> dict[str, np.ndarray]:
         assert QUADX_CF2X.body is not None
         bodies = QUADX_CF2X.body.instantiate(_component_ctx(env, drone.Id))
 
-        env.resetBaseVelocity(drone.Id, [6.0, -2.0, 1.5], [0.1, 0.2, -0.3])
+        env.client.resetBaseVelocity(drone.Id, [6.0, -2.0, 1.5], [0.1, 0.2, -0.3])
         orn = env.getBasePositionAndOrientation(drone.Id)[1]
         rotation = np.array(env.getMatrixFromQuaternion(orn)).reshape(3, 3).T
         bodies.state_update(rotation)
@@ -739,9 +745,7 @@ def rollout_motors() -> dict[str, np.ndarray]:
     )
     try:
         drone: Any = env.drones[0]
-        motors = RotorsConfig(rotors=QUADX_CF2X.rotors).instantiate(
-            _component_ctx(env, drone.Id)
-        )
+        motors = QUADX_CF2X.rotors.instantiate(_component_ctx(env, drone.Id))
         # zero motor noise so the comparison is deterministic and exact
         motors.noise_ratio = np.zeros_like(motors.noise_ratio)
         _ACTIVE_SEED[id(motors)] = _MOTOR_SEED
@@ -822,36 +826,43 @@ def rollout_rocket_components() -> dict[str, np.ndarray]:
 # opt-in rotor fidelity rollouts
 # ===========================================================================
 # The three fidelity effects (ground effect, rotor drag, battery sag) are opt-in
-# fields on the rotor model, threaded through ``MultirotorConfig``, so a preset
+# fields of the ``RotorsConfig`` nested in ``MultirotorConfig``, so a preset
 # enables them by config alone. Each rollout flies a ``QUADX_CF2X`` variant with
 # one effect on, in mode 6 with a zero setpoint. Motor noise is zeroed so the
 # trajectory is deterministic and exact.
 
 
-def _quadx_fidelity_rotors() -> list:
-    """Builds the quadx rotor specs with radius set and noise zeroed.
+def _quadx_fidelity(effect: dict[str, object]) -> MultirotorConfig:
+    """Builds a quadx with one rotor fidelity effect on, radius set, noise zeroed.
 
     The radius is needed by ground effect and is harmless to the other effects;
     zeroing ``noise_ratio`` makes every fidelity rollout deterministic and exact.
 
+    Args:
+        effect (dict[str, object]): the ``RotorsConfig`` fields enabling the
+            effect under test.
+
     Returns:
-        list: the ``RotorSpec`` list, one per quadx rotor.
+        MultirotorConfig: the quadx preset with the effect enabled.
     """
-    return [
-        r.model_copy(update={"radius": 0.05, "noise_ratio": 0.0})
-        for r in QUADX_CF2X.rotors
+    rotors = [
+        r.replace({"radius": 0.05, "noise_ratio": 0.0})
+        for r in QUADX_CF2X.rotors.rotors
     ]
+    return QUADX_CF2X.replace(
+        {"rotors": QUADX_CF2X.rotors.replace({"rotors": rotors, **effect})}
+    )
 
 
 def _rollout_fidelity(
-    config: Any,
+    config: MultirotorConfig,
     pose: tuple[float, float, float],
     base_velocity: None | list[float] = None,
 ) -> dict[str, np.ndarray]:
     """Flies a fidelity-enabled quadx config in mode 6 with a zero setpoint.
 
     Args:
-        config (Any): the ``MultirotorConfig`` with a fidelity effect enabled.
+        config (MultirotorConfig): the quadx with a fidelity effect enabled.
         pose (tuple[float, float, float]): the spawn position.
         base_velocity (None | list[float]): optional initial base linear
             velocity applied before the loop; ``None`` leaves the drone at rest.
@@ -865,7 +876,7 @@ def _rollout_fidelity(
     try:
         drone: Any = env.drones[0]
         if base_velocity is not None:
-            env.resetBaseVelocity(drone.Id, base_velocity, [0.0, 0.0, 0.0])
+            env.client.resetBaseVelocity(drone.Id, base_velocity, [0.0, 0.0, 0.0])
 
         env.set_mode(6)
         env.set_setpoint(0, _FIDELITY_SETPOINT.copy())
@@ -889,9 +900,7 @@ def rollout_fidelity_ground_effect() -> dict[str, np.ndarray]:
     Returns:
         dict[str, np.ndarray]: ``state`` (n, 4, 3) and ``aux_state`` (n, k).
     """
-    config = QUADX_CF2X.model_copy(
-        update={"rotors": _quadx_fidelity_rotors(), "ground_effect": True}
-    )
+    config = _quadx_fidelity({"ground_effect": True})
     return _rollout_fidelity(config, (0.0, 0.0, 0.25))
 
 
@@ -904,12 +913,8 @@ def rollout_fidelity_rotor_drag() -> dict[str, np.ndarray]:
     Returns:
         dict[str, np.ndarray]: ``state`` (n, 4, 3) and ``aux_state`` (n, k).
     """
-    config = QUADX_CF2X.model_copy(
-        update={"rotors": _quadx_fidelity_rotors(), "rotor_drag_coef": 0.2}
-    )
-    return _rollout_fidelity(
-        config, _QUADX_POSE, base_velocity=_FIDELITY_DRAG_VELOCITY
-    )
+    config = _quadx_fidelity({"rotor_drag_coef": 0.2})
+    return _rollout_fidelity(config, _QUADX_POSE, base_velocity=_FIDELITY_DRAG_VELOCITY)
 
 
 def rollout_fidelity_battery_sag() -> dict[str, np.ndarray]:
@@ -921,12 +926,11 @@ def rollout_fidelity_battery_sag() -> dict[str, np.ndarray]:
     Returns:
         dict[str, np.ndarray]: ``state`` (n, 4, 3) and ``aux_state`` (n, k).
     """
-    config = QUADX_CF2X.model_copy(
-        update={
-            "rotors": _quadx_fidelity_rotors(),
+    config = _quadx_fidelity(
+        {
             "battery": BatterySpec(
                 internal_resistance=0.2, discharge_rate=0.1, min_voltage_ratio=0.4
-            ),
+            )
         }
     )
     return _rollout_fidelity(config, _QUADX_POSE)

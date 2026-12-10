@@ -1,5 +1,8 @@
 [build-system]
-requires = ["setuptools", "wheel"]
+# 77.0.3: the first release that reads an SPDX `license` expression and
+# `license-files` (PEP 639) and builds wheels without the `wheel` package.
+# The upper bound is the next untested major.
+requires = ["setuptools >= 77.0.3, < 85"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -13,25 +16,38 @@ readme = "readme.md"
 requires-python = ">=3.10"
 classifiers = [
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
+    "Typing :: Typed",
 ]
+# Each entry is imported by PyFlyt/ itself unless it says otherwise. A lower bound is the oldest release
+# whose API the code uses; the lock file holds what the tests actually run on.
 dependencies = [
-    "numba",
-    "numpy",
-    "scipy",
-    "gymnasium",
-    "pettingzoo",
-    "pybullet",
+    # pydantic's own floor; imported for the `Gt` / `Ge` field constraints
+    "annotated-types >= 0.6",
+    # 1.0: `Env` / `spaces` generics and the `seeding.np_random` generator API
+    "gymnasium >= 1.0",
+    # 0.60: the first release that runs on numpy 2
+    "numba >= 0.60",
+    # 2.0: the array aliases are typed against the numpy 2 stubs
+    "numpy >= 2.0",
+    # 1.25: the first release on gymnasium 1.0; `ParallelEnv` is generic
+    "pettingzoo >= 1.25",
+    "pybullet >= 3.2.5",
     "pydantic >= 2.10, < 3",
-    "pyyaml",
+    # not imported by PyFlyt: numba needs it to compile `np.linalg` calls in
+    # jitted code. 1.13: the first release built for numpy 2
+    "scipy >= 1.13",
+    # 4.12: pydantic 2.10's floor; `Self`, `ParamSpec`, `TypeIs`
+    "typing-extensions >= 4.12",
 ]
 keywords = ["Reinforcement Learning", "UAVs", "drones", "Quadcopter", "AI", "RL", "Gymnasium"]
-license = { file="./LICENSE.txt" }
+license = "MIT"
+license-files = ["LICENSE.txt"]
 
 [dependency-groups]
 dev = [
@@ -40,6 +56,9 @@ dev = [
   "pre-commit",
   "matplotlib",
   "ruff",
+  "pytest-xdist>=3.8.0",
+  "pyright==1.1.403",
+  "import-linter>=2.3",
 ]
 
 [tool.setuptools]
@@ -51,6 +70,7 @@ include = ["PyFlyt", "PyFlyt.*"]
 [tool.setuptools.package-data]
 PyFlyt = [
     "models/**",
+    "py.typed",
 ]
 
 [project.urls]
@@ -67,11 +87,73 @@ Documentation = "https://jjshoots.github.io/PyFlyt/documentation.html"
 pybullet = ["numpy"]
 
 #######################################################################################
+# pytest
+#######################################################################################
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers --strict-config"
+markers = [
+    "slow: long-running test, deselected by `--fast`",
+    "gui: opens a PyBullet GUI window and needs a display, deselected unless `--gui`",
+]
+
+#######################################################################################
 # linters
 #######################################################################################
 [tool.pyright]
-reportMissingImports = "none"
 include = ["PyFlyt", "tests"]
+pythonVersion = "3.10"
+typeCheckingMode = "standard"
+strict = ["PyFlyt/base"]
+# examples/core/custom_uavs is on sys.path for the custom-vehicle tests
+extraPaths = ["examples/core/custom_uavs"]
+
+#######################################################################################
+# import-linter: the layering contract (`uv run lint-imports`)
+#######################################################################################
+[tool.importlinter]
+root_package = "PyFlyt"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Package layers: base <- core <- gym_envs <- pz_envs"
+type = "layers"
+layers = [
+    "PyFlyt.pz_envs",
+    "PyFlyt.gym_envs",
+    "PyFlyt.core",
+    "PyFlyt.base",
+]
+
+[[tool.importlinter.contracts]]
+name = "Core layers: wind, components <- vehicles <- simulation"
+type = "layers"
+layers = [
+    "PyFlyt.core.utils.load_objs",
+    "PyFlyt.core.simulation",
+    "PyFlyt.core.vehicles",
+    "PyFlyt.core.components",
+    "PyFlyt.core.wind | PyFlyt.core.utils.compile_helpers",
+]
+
+[[tool.importlinter.contracts]]
+name = "The config kernel knows no simulator and no env API"
+type = "forbidden"
+source_modules = ["PyFlyt.base"]
+forbidden_modules = [
+    "pybullet",
+    "pybullet_data",
+    "pybullet_utils",
+    "numba",
+    "gymnasium",
+    "pettingzoo",
+]
+
+[[tool.importlinter.contracts]]
+name = "The simulator knows no multi-agent API"
+type = "forbidden"
+source_modules = ["PyFlyt.core"]
+forbidden_modules = ["pettingzoo"]
 
 [tool.ruff]
 extend-exclude = ["docs", "docs_source"]

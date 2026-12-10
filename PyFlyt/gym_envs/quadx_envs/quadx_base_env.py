@@ -1,381 +1,198 @@
-"""Base PyFlyt Environment for the QuadX model using the Gymnasim API."""
+"""Base PyFlyt Environment for the QuadX model using the Gymnasium API."""
 
 from __future__ import annotations
 
-from typing import Any, Literal
+import math
+from collections.abc import Mapping, Sequence
+from types import MappingProxyType
+from typing import TypeVar
 
-import gymnasium
 import numpy as np
-import pybullet as p
 from gymnasium import spaces
+from pydantic import model_validator
+from typing_extensions import Self
 
-from PyFlyt.base import Randomizer
-from PyFlyt.core.simulation import AviaryConfig
-from PyFlyt.core.utils.compile_helpers import check_numpy
-from PyFlyt.core.vehicles import CameraConfig, MultirotorConfig
+from PyFlyt.base import FrozenModel
+from PyFlyt.base.types import FrozenSequence, PositiveFloat, StrictInt
+from PyFlyt.core.vehicles import MultirotorConfig
 from PyFlyt.core.vehicles.presets import QUADX_CF2X
+from PyFlyt.gym_envs.base_env import Matrix, ObsT, PyFlytBaseEnv
+from PyFlyt.gym_envs.env_config import (
+    EnvConfig,
+    RenderMode,
+    check_flight_mode_supported,
+)
+from PyFlyt.gym_envs.env_payloads import AircraftEnvInfo
 
 
-class QuadXBaseEnv(gymnasium.Env):
+class ActionBounds(FrozenModel):
+    """The lower and upper bound of each action value of one flight mode.
+
+    Attributes:
+        low (FrozenSequence[float]): the lower bound of each action value.
+        high (FrozenSequence[float]): the upper bound of each action value.
+    """
+
+    low: FrozenSequence[float]
+    high: FrozenSequence[float]
+
+    def box(self) -> spaces.Box:
+        """The action space these bounds describe.
+
+        Returns:
+            spaces.Box: a float64 box from `low` to `high`.
+        """
+        return spaces.Box(
+            low=np.array(self.low), high=np.array(self.high), dtype=np.float64
+        )
+
+
+_RATE = (-math.pi, math.pi)  # an angular rate, rad/s
+_ANGLE = (-math.pi, math.pi)  # an angle, rad
+_THRUST = (0.0, 0.8)  # a normalized thrust or rotor pwm
+_SPEED = (-math.inf, math.inf)  # a linear velocity, m/s
+_HEIGHT = (0.0, math.inf)  # a height above the floor, m
+_POSITION = (-math.inf, math.inf)  # a horizontal position, m
+
+
+def _bounds(values: Sequence[tuple[float, float]]) -> ActionBounds:
+    """Builds the bounds of one flight mode from one (low, high) pair per value.
+
+    Args:
+        values (Sequence[tuple[float, float]]): the (low, high) pair of each
+            action value.
+
+    Returns:
+        ActionBounds: the bounds of the flight mode.
+    """
+    return ActionBounds(low=[v[0] for v in values], high=[v[1] for v in values])
+
+
+QUADX_ACTION_BOUNDS: Mapping[int, ActionBounds] = MappingProxyType(
+    {
+        -1: _bounds([_THRUST, _THRUST, _THRUST, _THRUST]),  # the pwm of each rotor
+        0: _bounds([_RATE, _RATE, _RATE, _THRUST]),  # vp, vq, vr, T
+        1: _bounds([_ANGLE, _ANGLE, _ANGLE, _SPEED]),  # p, q, r, vz
+        2: _bounds([_RATE, _RATE, _RATE, _HEIGHT]),  # vp, vq, vr, z
+        3: _bounds([_ANGLE, _ANGLE, _ANGLE, _HEIGHT]),  # p, q, r, z
+        4: _bounds([_SPEED, _SPEED, _RATE, _HEIGHT]),  # u, v, vr, z
+        5: _bounds([_SPEED, _SPEED, _RATE, _SPEED]),  # u, v, vr, vz
+        6: _bounds([_SPEED, _SPEED, _RATE, _SPEED]),  # vx, vy, vr, vz
+        7: _bounds([_POSITION, _POSITION, _ANGLE, _HEIGHT]),  # x, y, r, z
+    }
+)
+"""The action bounds of each built-in QuadX flight mode, shared by the
+Gymnasium and the PettingZoo QuadX envs. A custom flight mode (a
+`ModeControllerConfig` of the vehicle) is not in the table; its action is
+unbounded."""
+
+_UNBOUNDED = _bounds([_POSITION, _POSITION, _POSITION, _POSITION])
+
+
+def quadx_action_space(flight_mode: int) -> spaces.Box:
+    """The action space of a QuadX env flown in `flight_mode`.
+
+    Args:
+        flight_mode (int): the flight mode of the vehicle.
+
+    Returns:
+        spaces.Box: the bounds of `QUADX_ACTION_BOUNDS` for a built-in mode,
+            an unbounded box for a custom mode.
+    """
+    return QUADX_ACTION_BOUNDS.get(flight_mode, _UNBOUNDED).box()
+
+
+class QuadXEnvConfig(EnvConfig[MultirotorConfig]):
+    """What every QuadX env is built from.
+
+    Attributes:
+        drone_config (MultirotorConfig): the vehicle to fly; defaults to the
+            CrazyFlie quad-X (`QUADX_CF2X`). Any 4-actuator multirotor works,
+            enabling morphology studies.
+        flight_mode (StrictInt): the flight mode of the UAV; it fixes the
+            meaning and the bounds of the action.
+        flight_dome_size (PositiveFloat): radius of the allowable flying area
+            around the origin.
+    """
+
+    drone_config: MultirotorConfig = QUADX_CF2X
+    flight_mode: StrictInt = 0
+    flight_dome_size: PositiveFloat = np.inf
+
+    @model_validator(mode="after")
+    def _check_flight_mode_supported(self) -> Self:
+        """Rejects a `flight_mode` that the vehicle does not implement.
+
+        Returns:
+            Self: the validated config.
+        """
+        check_flight_mode_supported(self.vehicle, self.flight_mode)
+        return self
+
+
+QuadXConfigT = TypeVar("QuadXConfigT", bound=QuadXEnvConfig)
+QuadXInfoT = TypeVar("QuadXInfoT", bound=AircraftEnvInfo)
+
+
+class QuadXBaseEnv(PyFlytBaseEnv[ObsT, QuadXConfigT, QuadXInfoT]):
     """Base PyFlyt Environment for the QuadX model using the Gymnasium API."""
-
-    metadata = {"render_modes": ["human", "rgb_array"], "render_fps": 30}
 
     def __init__(
         self,
-        start_pos: np.ndarray = np.array([[0.0, 0.0, 1.0]]),
-        start_orn: np.ndarray = np.array([[0.0, 0.0, 0.0]]),
-        flight_mode: int = 0,
-        flight_dome_size: float = np.inf,
-        max_duration_seconds: float = 10.0,
-        angle_representation: Literal["euler", "quaternion"] = "quaternion",
-        agent_hz: int = 30,
-        render_mode: None | Literal["human", "rgb_array"] = None,
-        render_resolution: tuple[int, int] = (480, 480),
-        world_scale: int = 1,
-        drone_config: MultirotorConfig = QUADX_CF2X,
-        randomizer: None | Randomizer[MultirotorConfig] = None,
-    ):
-        """__init__.
-
-        Args:
-            start_pos (np.ndarray): start_pos
-            start_orn (np.ndarray): start_orn
-            flight_mode (int): flight_mode
-            flight_dome_size (float): flight_dome_size
-            max_duration_seconds (float): max_duration_seconds
-            angle_representation (Literal["euler", "quaternion"]): angle_representation
-            agent_hz (int): agent_hz
-            render_mode (None | Literal["human", "rgb_array"]): render_mode
-            render_resolution (tuple[int, int]): render_resolution
-            world_scale (int): scale of the world for the simulation
-            drone_config (MultirotorConfig): the vehicle config to fly; defaults
-                to the CrazyFlie quad-X (`QUADX_CF2X`). Any 4-actuator
-                multirotor works, enabling morphology studies.
-            randomizer (None | Randomizer[MultirotorConfig]): optional domain
-                randomizer; when set, a fresh vehicle is sampled every reset.
-
-        """
-        if 120 % agent_hz != 0:
-            lowest = int(120 / (int(120 / agent_hz) + 1))
-            highest = int(120 / int(120 / agent_hz))
-            raise ValueError(
-                f"`agent_hz` must be round denominator of 120, try {lowest} or {highest}."
-            )
-
-        if render_mode and render_mode not in self.metadata["render_modes"]:
-            raise ValueError(
-                f"Invalid render mode {render_mode}, only {self.metadata['render_modes']} allowed."
-            )
-        self.render_mode = render_mode
-        self.render_resolution = render_resolution
-
-        """GYMNASIUM STUFF"""
-        # attitude size increases by 1 for quaternion
-        if angle_representation == "euler":
-            attitude_shape = 12
-        elif angle_representation == "quaternion":
-            attitude_shape = 13
-        else:
-            raise ValueError(
-                f"angle_representation must be either `euler` or `quaternion`, not {angle_representation}"
-            )
-
-        self.attitude_space = spaces.Box(
-            low=-np.inf, high=np.inf, shape=(attitude_shape,), dtype=np.float64
-        )
-        self.auxiliary_space = spaces.Box(
-            low=-np.inf, high=np.inf, shape=(4,), dtype=np.float64
-        )
-
-        # define the action space
-        xyz_limit = np.pi
-        thrust_limit = 0.8
-        if flight_mode == -1:
-            high = np.ones((4,)) * thrust_limit
-            low = np.zeros((4,))
-        else:
-            high = np.array(
-                [
-                    xyz_limit,
-                    xyz_limit,
-                    xyz_limit,
-                    thrust_limit,
-                ]
-            )
-            low = np.array(
-                [
-                    -xyz_limit,
-                    -xyz_limit,
-                    -xyz_limit,
-                    0.0,
-                ]
-            )
-        self.action_space = spaces.Box(low=low, high=high, dtype=np.float64)
-
-        # the whole implicit state space = attitude + previous action + auxiliary information
-        self.combined_space = spaces.Box(
-            low=-np.inf,
-            high=np.inf,
-            shape=(
-                attitude_shape
-                + self.action_space.shape[0]
-                + self.auxiliary_space.shape[0],
-            ),
-            dtype=np.float64,
-        )
-
-        """ ENVIRONMENT CONSTANTS """
-        self.start_pos = start_pos
-        self.start_orn = start_orn
-        self.flight_mode = flight_mode
-        self.flight_dome_size = flight_dome_size
-        self.max_steps = int(agent_hz * max_duration_seconds)
-        self.env_step_ratio = int(120 / agent_hz)
-        if angle_representation == "euler":
-            self.angle_representation = 0
-        elif angle_representation == "quaternion":
-            self.angle_representation = 1
-
-        self.world_scale = world_scale
-        self.drone_config = drone_config
-        self.randomizer = randomizer
-
-    def close(self) -> None:
-        """Disconnects the internal Aviary."""
-        # if we already have an env, disconnect from it
-        if hasattr(self, "env"):
-            self.env.disconnect()
-
-    def reset(
-        self, *, seed: None | int = None, options: dict[str, Any] | None = dict()
-    ) -> tuple[Any, dict[str, Any]]:
-        """Reset.
-
-        Args:
-            seed (None | int): seed
-            options (dict[str, Any]): options
-
-        Returns:
-            tuple[Any, dict[str, Any]]:
-
-        """
-        raise NotImplementedError
-
-    def begin_reset(
-        self,
-        seed: None | int = None,
-        options: None | dict[str, Any] = dict(),
-        drone_options: None | dict[str, Any] = dict(),
+        config: QuadXConfigT,
+        render_mode: None | RenderMode,
+        info_type: type[QuadXInfoT],
     ) -> None:
-        """The first half of the reset function.
+        """Builds the QuadX action space for the configured flight mode.
 
         Args:
-            seed (None | int): seed
-            options (None | dict[str, Any]): options
-            drone_options (None | dict[str, Any]): legacy camera options for
-                vision envs (`use_camera`, `use_gimbal`, `camera_resolution`,
-                `camera_angle_degrees`, `camera_FOV_degrees`,
-                `camera_position_offset`); translated into a `CameraConfig` on
-                the drone. The vehicle itself is described by `drone_config`.
+            config (QuadXConfigT): the config describing this env.
+            render_mode (None | RenderMode): how to render, or ``None`` to
+                not render.
+            info_type (type[QuadXInfoT]): the info model this env reports.
         """
-        super().reset(seed=seed)
-
-        if drone_options is None:
-            drone_options = dict()
-
-        # if we already have an env, disconnect from it
-        if hasattr(self, "env"):
-            self.env.disconnect()
-
-        self.step_count = 0
-        self.termination = False
-        self.truncation = False
-        self.state = None
-        self.action = np.zeros((4,))
-        self.reward = 0.0
-        self.info = {}
-        self.info["out_of_bounds"] = False
-        self.info["collision"] = False
-        self.info["env_complete"] = False
-
-        # sample a fresh vehicle if domain-randomizing, else use the fixed one
-        drone_config = (
-            self.randomizer.sample(self.np_random)
-            if self.randomizer is not None
-            else self.drone_config
+        super().__init__(
+            config=config,
+            render_mode=render_mode,
+            info_type=info_type,
+            action_space=quadx_action_space(config.flight_mode),
+            auxiliary_dim=4,
+            flight_mode=config.flight_mode,
         )
-
-        # place the vehicle
-        drone_config = drone_config.with_pose(
-            start_pos=tuple(self.start_pos[0]),
-            start_orn_euler=tuple(self.start_orn[0]),
-        )
-
-        # attach a camera when a vision env requests one (via drone_options) or
-        # when rendering; translate the legacy camera drone_options into config
-        if bool(drone_options.get("use_camera", False)) or self.render_mode is not None:
-            camera_kwargs: dict[str, Any] = {"fps": int(120 / self.env_step_ratio)}
-            if "use_gimbal" in drone_options:
-                camera_kwargs["use_gimbal"] = drone_options["use_gimbal"]
-            if "camera_resolution" in drone_options:
-                camera_kwargs["resolution"] = tuple(drone_options["camera_resolution"])
-            if "camera_angle_degrees" in drone_options:
-                camera_kwargs["angle_degrees"] = drone_options["camera_angle_degrees"]
-            if "camera_FOV_degrees" in drone_options:
-                camera_kwargs["FOV_degrees"] = drone_options["camera_FOV_degrees"]
-            if "camera_position_offset" in drone_options:
-                camera_kwargs["position_offset"] = tuple(
-                    drone_options["camera_position_offset"]
-                )
-            drone_config = drone_config.model_copy(
-                update={"camera": CameraConfig(**camera_kwargs)}
-            )
-
-        # init env from the config tree
-        self.env = AviaryConfig(
-            drones=[drone_config],
-            render=self.render_mode == "human",
-            world_scale=self.world_scale,
-        ).instantiate(np_random=self.np_random)
-
-        if self.render_mode == "human":
-            self.camera_parameters = self.env.getDebugVisualizerCamera()
-
-    def end_reset(
-        self, seed: None | int = None, options: None | dict[str, Any] = dict()
-    ) -> None:
-        """The tailing half of the reset function."""
-        # register all new collision bodies
-        self.env.register_all_new_bodies()
-
-        # set flight mode
-        self.env.set_mode(self.flight_mode)
-
-        # wait for env to stabilize
-        for _ in range(10):
-            self.env.step()
-
-        self.compute_state()
-
-    def compute_state(self) -> None:
-        """Computes the state of the QuadX."""
-        raise NotImplementedError
-
-    def compute_auxiliary(self) -> np.ndarray:
-        """This returns the auxiliary state form the drone."""
-        return self.env.aux_state(0)
-
-    def compute_attitude(
-        self,
-    ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-        """State.
-
-        This returns the base attitude for the drone.
-        - ang_vel (vector of 3 values)
-        - ang_pos (vector of 3 values)
-        - lin_vel (vector of 3 values)
-        - lin_pos (vector of 3 values)
-        - quaternion (vector of 4 values)
-        """
-        raw_state = self.env.state(0)
-
-        # state breakdown
-        ang_vel = raw_state[0]
-        ang_pos = raw_state[1]
-        lin_vel = raw_state[2]
-        lin_pos = raw_state[3]
-
-        # quaternion angles
-        quaternion = p.getQuaternionFromEuler(ang_pos)
-
-        return ang_vel, ang_pos, lin_vel, lin_pos, quaternion
-
-    def compute_term_trunc_reward(self) -> None:
-        """compute_term_trunc_reward."""
-        raise NotImplementedError
 
     def compute_base_term_trunc_reward(self) -> None:
-        """compute_base_term_trunc_reward."""
+        """Applies the termination rules that every QuadX task shares."""
         # exceed step count
-        if self.step_count > self.max_steps:
-            self.truncation |= True
+        self.compute_step_limit()
 
         # if anything hits the floor, basically game over
-        if np.any(self.env.contact_array[self.env.planeId]):
+        if np.any(self.aviary.contact_array[self.aviary.planeId]):
             self.reward = -100.0
-            self.info["collision"] = True
+            self.info.collision = True
             self.termination |= True
 
         # exceed flight dome
-        if np.linalg.norm(self.env.state(0)[-1]) > self.flight_dome_size:
+        if np.linalg.norm(self.aviary.state(0)[-1]) > self.config.flight_dome_size:
             self.reward = -100.0
-            self.info["out_of_bounds"] = True
+            self.info.out_of_bounds = True
             self.termination |= True
 
-    def step(self, action: np.ndarray) -> tuple[Any, float, bool, bool, dict[str, Any]]:
-        """Steps the environment.
-
-        Args:
-            action (np.ndarray): action
+    def yaw_rate_penalty(self) -> float:
+        """The dense-reward penalty that discourages spinning about the yaw axis.
 
         Returns:
-            state, reward, termination, truncation, info
-
+            float: 0.01 times the squared yaw rate.
         """
-        # unsqueeze the action to be usable in aviary
-        self.action = action.copy()
+        yaw_rate = abs(self.aviary.state(0)[0][2])
+        return 0.01 * yaw_rate**2
 
-        # reset the reward and set the action
-        self.reward = -0.1
-        self.env.set_setpoint(0, action)
+    def render_matrices(self) -> tuple[Matrix, Matrix]:
+        """The view and projection matrices a frame is rendered with.
 
-        # step through env, the internal env updates a few steps before the outer env
-        for _ in range(self.env_step_ratio):
-            # if we've already ended, don't continue
-            if self.termination or self.truncation:
-                break
-
-            self.env.step()
-
-            # compute state and done
-            self.compute_state()
-            self.compute_term_trunc_reward()
-
-        # increment step count
-        self.step_count += 1
-
-        return self.state, self.reward, self.termination, self.truncation, self.info
-
-    def render(self) -> np.ndarray:
-        """Render."""
-        check_numpy()
-        if self.render_mode is None:
-            raise ValueError(
-                "Please set `render_mode='human'` or `render_mode='rgb_array'` in init to use this function."
-            )
-
+        Returns:
+            tuple[Matrix, Matrix]: those of the debug visualizer in human
+                mode, else those of the onboard camera.
+        """
         if self.render_mode == "human":
-            _, _, rgbaImg, _, _ = self.env.getCameraImage(
-                width=self.render_resolution[1],
-                height=self.render_resolution[0],
-                viewMatrix=self.camera_parameters[2],
-                projectionMatrix=self.camera_parameters[3],
-            )
-        elif self.render_mode == "rgb_array":
-            _, _, rgbaImg, _, _ = self.env.getCameraImage(
-                width=self.render_resolution[1],
-                height=self.render_resolution[0],
-                viewMatrix=self.env.drones[0].camera.view_mat,
-                projectionMatrix=self.env.drones[0].camera.proj_mat,
-            )
-        else:
-            raise ValueError(
-                f"Unknown render mode {self.render_mode}, should not have ended up here"
-            )
-
-        rgbaImg = np.asarray(rgbaImg, dtype=np.uint8).reshape(
-            self.render_resolution[0], self.render_resolution[1], -1
-        )
-
-        return rgbaImg
+            return self.camera_parameters[2], self.camera_parameters[3]
+        return super().render_matrices()
