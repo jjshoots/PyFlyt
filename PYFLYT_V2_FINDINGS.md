@@ -178,10 +178,8 @@ passed, 1 xfailed; `make format` 16 hooks pass.
 |---|---|---|
 | 1 | `ec5eef6` | all 4 workflows failed at the pybullet 3.2.7 source build (GCC 14, `incompatible-pointer-types`) |
 | 2 | `8616ae0` | build-publish pass; docs pass; lint fail (2 ruff errors in new test files that were untracked when the local gate ran); tests fail (31 golden mismatches, 1.2; 1349 passed) |
-
 | 3 | `d608dc6` | lint, docs, build-publish and the fast tier pass; the full suite fails on Python 3.11-3.13 with 2 of 1737 tests (`test_check_env` in two new files asked for the render-mode check on an env with no spec; only under `--gui`) |
 | 4 | `a6b6208` | lint, docs, build-publish, fast tier and the full suite on Python 3.10, 3.11, 3.12, 3.13 pass (run 48586242232, twice) |
-
 | 5 | `abceb77` | every job passes, macOS included: lint, docs, build-publish, fast tier, full suite on Linux Python 3.10-3.13 and on macOS arm64 Python 3.12 (run 48617236233, 2026-12-11) |
 
 macOS: on push 4 and one re-run GitHub assigned no macOS arm64 runner (capacity), so the
