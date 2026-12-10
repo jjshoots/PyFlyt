@@ -38,7 +38,8 @@ marked unverified.
 - In flight: nothing. The briefs, rulings and integration notes that drove the build are
   in `/private/tmp/claude-501/s/325235656535/scratchpad/` (`briefs/`, `integration/`,
   `gardener/`); a reboot deletes them and nothing in the repo depends on them.
-- CI: see `PYFLYT_V2_FINDINGS.md` section 1.9 for the result of each push.
+- CI at `a6b6208`: every Linux job passes (lint, docs, build, fast tier, full suite on
+  Python 3.10-3.13). The macOS job has never run: GitHub assigned no runner (findings 1.9).
 - Immediate next action: the owner rules on the seven `promote` findings of the drift
   review (Open decisions below). No code waits on anything else.
 
