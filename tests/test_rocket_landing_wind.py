@@ -116,17 +116,17 @@ def _wind(env: RocketLandingWindEnv) -> PowerLawWindConfig:
     return wind
 
 
-def _check_env(env: gym.Env, request: pytest.FixtureRequest) -> None:
+def _check_env(env: gym.Env) -> None:
     """Runs Gymnasium's ``check_env`` and fails on any unexpected warning.
+
+    The env is built from its config and has no spec, so ``check_env`` cannot test the
+    other render modes; the sweep in ``tests/test_gym_envs.py`` does that.
 
     Args:
         env (gym.Env): the env to check.
-        request (pytest.FixtureRequest): the test's request, for ``--gui``.
     """
     with warnings.catch_warnings(record=True) as caught_warnings:
-        check_env(
-            env.unwrapped, skip_render_check=not request.config.getoption("--gui")
-        )
+        check_env(env.unwrapped, skip_render_check=True)
 
     for warning_message in caught_warnings:
         assert isinstance(warning_message.message, Warning)
@@ -193,11 +193,11 @@ def test_env_rejects_a_config_of_the_wrong_type() -> None:
 # ===================================================================== #
 
 
-def test_check_env(request: pytest.FixtureRequest) -> None:
+def test_check_env() -> None:
     """The env passes Gymnasium's ``check_env`` with no unexpected warning."""
     env = _env()
     try:
-        _check_env(env, request)
+        _check_env(env)
     finally:
         env.close()
 
