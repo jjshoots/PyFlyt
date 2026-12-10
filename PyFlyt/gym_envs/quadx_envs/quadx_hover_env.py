@@ -80,7 +80,7 @@ class QuadXHoverEnv(QuadXBaseEnv):
         super().begin_reset(seed, options)
         super().end_reset(seed, options)
 
-        return self.state, self.info
+        return self.state, self.info.copy()
 
     def compute_state(self) -> None:
         """Computes the state of the current timestep.
