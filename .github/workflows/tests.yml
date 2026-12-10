@@ -17,6 +17,11 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # pybullet 3.2.7 has no wheel for these runners and builds from source; GCC 14
+  # makes its numpy pointer mismatch an error
+  CFLAGS: "-Wno-error=incompatible-pointer-types"
+
 jobs:
   fast:
     name: fast tier
@@ -84,7 +89,7 @@ jobs:
     continue-on-error: true
     env:
       # pybullet's bundled zlib redefines fdopen, which newer macOS SDKs reject
-      CFLAGS: "-Dfdopen=fdopen"
+      CFLAGS: "-Dfdopen=fdopen -Wno-error=incompatible-pointer-types"
     steps:
       - uses: actions/checkout@v7
       - name: Install uv

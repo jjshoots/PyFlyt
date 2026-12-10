@@ -16,6 +16,11 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # pybullet 3.2.7 has no wheel for these runners and builds from source; GCC 14
+  # makes its numpy pointer mismatch an error
+  CFLAGS: "-Wno-error=incompatible-pointer-types"
+
 jobs:
   pre-commit:
     name: make format

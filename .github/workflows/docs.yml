@@ -17,6 +17,11 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # pybullet 3.2.7 has no wheel for these runners and builds from source; GCC 14
+  # makes its numpy pointer mismatch an error
+  CFLAGS: "-Wno-error=incompatible-pointer-types"
+
 jobs:
   build:
     name: sphinx build
@@ -35,6 +40,9 @@ jobs:
       # the prose follows docs_source/STYLE.md (Simplified Technical English)
       - name: Check the style of the prose
         run: python3 tools/docs_style_check.py --quiet
+      # each unverified environment has a page with the unverified mark
+      - name: Check the unverified environment pages
+        run: python3 tools/docs_unverified_check.py
       # every Python snippet of the docs, readme.md and MIGRATION.md runs headless
       - name: Run the snippets
         run: uv run --locked python tools/docs_run_snippets.py
