@@ -17,6 +17,8 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering",
     "Operating System :: OS Independent",
 ]
 dependencies = ["numba", "numpy", "scipy", "gymnasium", "pettingzoo", "pybullet", "pyyaml"]
@@ -28,7 +30,6 @@ license-files = ["LICENSE.txt"]
 dev = [
   "pytest",
   "pytest-cov",
-  "codecov",
   "pre-commit",
   "matplotlib",
 ]
@@ -55,3 +56,6 @@ Documentation = "https://jjshoots.github.io/PyFlyt/documentation.html"
 [tool.pyright]
 reportMissingImports = "none"
 include = ["PyFlyt", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

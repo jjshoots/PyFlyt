@@ -34,9 +34,11 @@ jobs:
         run: |
           sudo apt-get install python3-opengl xvfb
           pip install .[dev]
+          pip check
+          python -c "import numpy; print(f'NumPy {numpy.__version__}')"
       - name: Release Test
         run: |
-          xvfb-run -s "-screen 0 1024x768x24" pytest --cov tests/*.py -vvv
+          xvfb-run -s "-screen 0 1024x768x24" pytest --cov=PyFlyt -vvv
       - name: Upload coverage reports to Codecov
         uses: codecov/codecov-action@v7
         with:
