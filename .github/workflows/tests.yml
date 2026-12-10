@@ -84,9 +84,6 @@ jobs:
     needs: fast
     runs-on: macos-latest
     timeout-minutes: 60
-    # Not yet proven on a GitHub runner (the pybullet source build depends on the
-    # runner's Xcode SDK). Drop this line once the job has gone green.
-    continue-on-error: true
     env:
       # pybullet's bundled zlib redefines fdopen, which newer macOS SDKs reject
       CFLAGS: "-Dfdopen=fdopen -Wno-error=incompatible-pointer-types"

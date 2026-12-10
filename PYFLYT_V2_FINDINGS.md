@@ -182,12 +182,11 @@ passed, 1 xfailed; `make format` 16 hooks pass.
 | 3 | `d608dc6` | lint, docs, build-publish and the fast tier pass; the full suite fails on Python 3.11-3.13 with 2 of 1737 tests (`test_check_env` in two new files asked for the render-mode check on an env with no spec; only under `--gui`) |
 | 4 | `a6b6208` | lint, docs, build-publish, fast tier and the full suite on Python 3.10, 3.11, 3.12, 3.13 pass (run 48586242232, twice) |
 
-**macOS CI is not verified.** On push 4 and on one re-run, GitHub did not assign a
-macOS arm64 runner ("The job was not acquired by Runner of type hosted even after multiple
-attempts"; GitHub reported capacity constraints), so the job was cancelled before any step
-ran. The `tests` workflow therefore shows as failed although every Linux job passed. The
-macOS job has never executed a step on any push. Check later: `gh run rerun 48586242232
---failed`, or read the next push.
+| 5 | `abceb77` | every job passes, macOS included: lint, docs, build-publish, fast tier, full suite on Linux Python 3.10-3.13 and on macOS arm64 Python 3.12 (run 48617236233, 2026-12-11) |
+
+macOS: on push 4 and one re-run GitHub assigned no macOS arm64 runner (capacity), so the
+job was cancelled before any step. On push 5 it ran and passed; that is the first macOS
+CI result. `continue-on-error` was then removed from the macOS job.
 
 ## 2. Hypotheses
 
