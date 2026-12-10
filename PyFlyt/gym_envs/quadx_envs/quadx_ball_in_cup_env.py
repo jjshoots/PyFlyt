@@ -274,9 +274,8 @@ class QuadXBallInCupEnv(
         if self.aviary.contact_array[self.pendulum_id, self.aviary.drones[0].Id]:
             # hitting self is bad
             if ball_rel_height < 0.0:
-                self.reward = -500.0
-                self.termination = True
                 self.info.self_collision = True
+                self.mark_failure()
                 return
 
             # if the ball is above us, we need to check the success criteria

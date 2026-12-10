@@ -24,6 +24,26 @@ The `QuadXCascadeConfig` flight controller supplies flight modes 0 to 7. Each mu
 A `v` before a name gives the rate of that value.
 If a `MultirotorConfig` has `controller=None`, it has flight mode `-1` only.
 
+### Action bounds of the QuadX environments
+
+In a QuadX environment, the action is the setpoint of the flight mode.
+`QUADX_SETPOINT_KINDS` in `PyFlyt.gym_envs.quadx_envs.quadx_base_env` gives the kind of each value.
+`quadx_action_bounds` changes each kind into a finite bound.
+The Gymnasium and the PettingZoo QuadX environments use the same table.
+
+| Kind | Low | High |
+| --- | --- | --- |
+| Angle or angular rate | `-pi` | `pi` |
+| Thrust or pwm | `0` | `0.8` |
+| Linear velocity | `-max_setpoint_velocity` | `max_setpoint_velocity` |
+| Horizontal position `x` or `y` | `-flight_dome_size` | `flight_dome_size` |
+| Height `z` | `0` | `flight_dome_size` |
+
+The default `max_setpoint_velocity` is `pi` m/s, the same bound as PyFlyt 1.0.
+If a flight mode has a position or a height, the Config must have a finite `flight_dome_size`.
+If not, the Config raises a `ValueError`.
+The environment does not clip an action to its bounds.
+
 ## Quadplane
 
 On the quadplane, flight modes 0 to 7 control the 4 lift rotors only.
@@ -63,6 +83,8 @@ The rocket has flight mode `0` only. The setpoint has 7 values.
 
 A mode controller adds one flight mode to a vehicle.
 The [controllers page](../concepts/controllers) explains mode controllers.
+In a QuadX environment, the action bounds of a custom flight mode come from `setpoint_bounds()` of its mode controller Config.
+If `setpoint_bounds()` returns `None`, the environment Config raises a `ValueError`.
 
 ## State
 

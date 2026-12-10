@@ -23,7 +23,7 @@ from PyFlyt.base.types import FloatArray, Vec3, Vec4
 from PyFlyt.core.simulation import Aviary, AviaryConfig
 from PyFlyt.core.utils.compile_helpers import check_numpy
 from PyFlyt.core.vehicles import DroneConfig
-from PyFlyt.gym_envs.env_config import EnvConfig, RenderMode
+from PyFlyt.gym_envs.env_config import FAILURE_PENALTY, EnvConfig, RenderMode
 from PyFlyt.gym_envs.env_payloads import (
     EnvInfo,
     InfoValue,
@@ -56,6 +56,10 @@ class PyFlytBaseEnv(
 
     step_reward: float = -0.1
     """The reward every agent step starts from, before the task adds to it."""
+
+    failure_penalty: float = FAILURE_PENALTY
+    """The reward of a step that ends in a failure (see :meth:`mark_failure`):
+    it replaces every other term of that step, bonuses included."""
 
     def __init__(
         self,
@@ -116,6 +120,7 @@ class PyFlytBaseEnv(
         self.step_count: int = 0
         self.termination: bool = False
         self.truncation: bool = False
+        self.failure: bool = False
         self.reward: float = 0.0
         self.action: FloatArray = np.zeros((self.action_dim,))
         self.info: InfoT = info_type()
@@ -178,6 +183,7 @@ class PyFlytBaseEnv(
         self.step_count = 0
         self.termination = False
         self.truncation = False
+        self.failure = False
         self.reward = 0.0
         self.action = np.zeros((self.action_dim,))
         self.info = self.info_type()
@@ -345,6 +351,17 @@ class PyFlytBaseEnv(
         """Computes the termination, truncation, and reward of the current timestep."""
         raise NotImplementedError
 
+    def mark_failure(self) -> None:
+        """Ends the episode as a failure: a crash, out of bounds, or another task failure.
+
+        The step then terminates and its reward is exactly
+        :attr:`failure_penalty`; ``step`` applies it last, over the dense
+        terms and any bonus of the same step. The caller sets the info flag
+        that says which failure it was.
+        """
+        self.failure = True
+        self.termination = True
+
     def compute_step_limit(self) -> None:
         """Truncates the episode once it has run for its maximum duration."""
         if self.step_count > self.max_steps:
@@ -393,6 +410,10 @@ class PyFlytBaseEnv(
             # compute state and done
             self.compute_state()
             self.compute_term_trunc_reward()
+
+        # a failure ends the step at exactly the failure penalty
+        if self.failure:
+            self.reward = self.failure_penalty
 
         # increment step count
         self.step_count += 1

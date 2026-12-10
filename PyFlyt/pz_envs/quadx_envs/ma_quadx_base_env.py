@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from typing import TypeVar
 
 import numpy as np
@@ -17,14 +18,17 @@ from PyFlyt.base.types import (
     Vec3,
     Vec4,
 )
-from PyFlyt.core.vehicles import MultirotorConfig
+from PyFlyt.core.vehicles import MultirotorConfig, SetpointBounds
 from PyFlyt.core.vehicles.presets import QUADX_CF2X
 from PyFlyt.gym_envs.env_config import (
     AngleRepresentation,
     check_flight_mode_supported,
 )
 from PyFlyt.gym_envs.env_payloads import AircraftEnvInfo
-from PyFlyt.gym_envs.quadx_envs.quadx_base_env import quadx_action_space
+from PyFlyt.gym_envs.quadx_envs.quadx_base_env import (
+    quadx_action_bounds,
+    quadx_action_space,
+)
 from PyFlyt.pz_envs.ma_base_env import MAEnvConfig, MAPyFlytBaseEnv, MARenderMode, ObsT
 
 
@@ -41,7 +45,11 @@ class MAQuadXEnvConfig(MAEnvConfig[MultirotorConfig]):
             angles (radians); one per entry of `start_pos`.
         flight_mode (StrictInt): the flight mode of all UAVs.
         flight_dome_size (PositiveFloat): radius of the allowable flying area
-            around the origin.
+            around the origin, m. A flight mode that commands a position
+            needs it finite: it bounds that action.
+        max_setpoint_velocity (PositiveFloat): the bound of a linear-velocity
+            action, m/s; the action is in [-`max_setpoint_velocity`,
+            `max_setpoint_velocity`].
         angle_representation (AngleRepresentation): whether the observation
             carries the orientation as Euler angles or as a quaternion.
         agent_hz (PositiveInt): looprate of the agent to environment
@@ -64,6 +72,7 @@ class MAQuadXEnvConfig(MAEnvConfig[MultirotorConfig]):
     )
     flight_mode: StrictInt = 0
     flight_dome_size: PositiveFloat = 10.0
+    max_setpoint_velocity: PositiveFloat = math.pi
     angle_representation: AngleRepresentation = "euler"
     agent_hz: PositiveInt = 40
 
@@ -76,6 +85,31 @@ class MAQuadXEnvConfig(MAEnvConfig[MultirotorConfig]):
         """
         check_flight_mode_supported(self.vehicle, self.flight_mode)
         return self
+
+    @model_validator(mode="after")
+    def _check_action_bounds_finite(self) -> Self:
+        """Rejects a config whose action space would have an infinite bound.
+
+        Returns:
+            Self: the validated config.
+        """
+        _ = self.action_bounds
+        return self
+
+    @property
+    def action_bounds(self) -> SetpointBounds:
+        """The bounds of the action of the configured flight mode.
+
+        Returns:
+            SetpointBounds: see
+                :func:`~PyFlyt.gym_envs.quadx_envs.quadx_base_env.quadx_action_bounds`.
+        """
+        return quadx_action_bounds(
+            self.flight_mode,
+            self.flight_dome_size,
+            self.max_setpoint_velocity,
+            self.vehicle.mode_controllers,
+        )
 
     @model_validator(mode="after")
     def _check_one_start_orn_per_start_pos(self) -> Self:
@@ -132,7 +166,7 @@ class MAQuadXBaseEnv(MAPyFlytBaseEnv[ObsT, MAQuadXConfigT, MAQuadXInfoT]):
             config=config,
             render_mode=render_mode,
             info_type=info_type,
-            action_space=quadx_action_space(config.flight_mode),
+            action_space=quadx_action_space(config.action_bounds),
             auxiliary_dim=4,
             flight_mode=config.flight_mode,
         )

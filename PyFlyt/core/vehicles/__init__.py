@@ -23,6 +23,7 @@ from PyFlyt.core.vehicles.controllers import (
     PIDConfig,
     QuadXCascade,
     QuadXCascadeConfig,
+    SetpointBounds,
 )
 from PyFlyt.core.vehicles.fixedwing import (
     Fixedwing,
@@ -87,5 +88,6 @@ __all__ = [
     "ROCKET_DEFAULT",
     "Rocket",
     "RocketConfig",
+    "SetpointBounds",
     "SignMixerConfig",
 ]

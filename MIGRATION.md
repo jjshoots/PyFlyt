@@ -110,8 +110,11 @@ The constructor arguments also changed.
 
 These items did not change: the action layouts and the observation layouts.
 These items changed: the QuadX action bounds in flight modes other than `0`, and the `render()` frame.
+Each QuadX action bound is finite. `max_setpoint_velocity` on the environment Config sets the bound of a linear velocity.
+If a flight mode has a position or a height, the environment Config must have a finite `flight_dome_size`.
 The frame is RGB, with 3 channels.
 Some rewards, success limits and `info` keys also changed. `CHANGELOG.md` gives each change.
+If an agent step ends in a failure, its reward is exactly the failure penalty: `-100`, or `-1000` in the dogfight.
 `FlattenWaypointEnv(env, context_length)` and the rocket reset options `randomize_drop` and `accelerate_drop` also did not change.
 
 ### PettingZoo environments (`PyFlyt.pz_envs`)

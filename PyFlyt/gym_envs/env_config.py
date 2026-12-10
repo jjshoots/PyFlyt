@@ -27,6 +27,10 @@ RenderMode = Literal["human", "rgb_array"]
 AngleRepresentation = Literal["euler", "quaternion"]
 """How the vehicle's orientation appears in the observation."""
 
+FAILURE_PENALTY: float = -100.0
+"""The reward of a step that ends in a failure (a crash, out of bounds), in
+every env that does not set its own; see `failure_penalty` on the env bases."""
+
 DroneT = TypeVar("DroneT", bound=DroneConfig, covariant=True)
 EnvConfigT = TypeVar("EnvConfigT", bound="BaseEnvConfig[DroneConfig]")
 

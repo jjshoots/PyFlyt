@@ -179,6 +179,10 @@ class MAFixedwingDogfightEnv(
 
     metadata = {"render_modes": ["human"], "name": "ma_fixedwing_team_dogfight_v3"}
 
+    failure_penalty = -1000.0
+    """The reward of an aircraft whose step ends in a collision or out of the
+    flight dome; the combat rewards (hits, a team win) stay as they are."""
+
     def __init__(
         self,
         config: None | MAFixedwingDogfightEnvConfig = None,
@@ -697,16 +701,14 @@ class MAFixedwingDogfightEnv(
         zero_healths = self.healths <= 1e-3
         self.accumulated_terminations |= zero_healths
 
-        # collision, override reward, not add
+        # collision; the step reward becomes the failure penalty when popped
         collisions = self.aviary.contact_array[self.drone_ids].sum(axis=-1) > 0
         self.accumulated_terminations |= collisions
-        self.accumulated_rewards[collisions] = -1000.0
         self.healths[collisions] = 0.0
 
-        # exceed flight dome, override reward, not add
+        # exceed flight dome; the step reward becomes the failure penalty when popped
         out_of_bounds = self.distances_from_origin > self.config.flight_dome_size
         self.accumulated_terminations |= out_of_bounds
-        self.accumulated_rewards[out_of_bounds] = -1000.0
         self.healths[out_of_bounds] = 0.0
 
         # all opponents deactivated, override reward, not add
@@ -772,6 +774,8 @@ class MAFixedwingDogfightEnv(
         """
         reward = float(self.accumulated_rewards[agent_id])
         self.infos[agent_id] = self.accumulated_infos[agent_id]
+        if self.infos[agent_id].collision or self.infos[agent_id].out_of_bounds:
+            self.mark_failure(agent_id)
 
         # reset reward and info since this is a pop operation
         self.accumulated_rewards[agent_id] = 0.0

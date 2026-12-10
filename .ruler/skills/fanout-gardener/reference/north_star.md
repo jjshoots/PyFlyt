@@ -324,7 +324,6 @@ Blemishes (do not copy):
 | site | shape | ruling |
 |---|---|---|
 | `self.truncation \|= self.waypoints.all_targets_reached` (`quadx_waypoints_env.py:129`) | success signalled through truncation | open, `patterns.md` Open 1 |
-| `self.reward = 100.0` in the waypoint-reached block (`quadx_waypoints_env.py:123`) | a reached waypoint overwrites the crash penalty of the same step | open, `patterns.md` Open 10 |
 | `EnvInfo(BaseModel)` (`env_payloads.py:27`) | a model that is not frozen | established exception, below |
 | `compute_state` (`quadx_waypoints_env.py:84-108`) | a near-copy of the fixedwing waypoints method (the census prints it as `DUP`) | counted |
 

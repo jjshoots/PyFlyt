@@ -98,16 +98,18 @@ The [flight modes](../reference/flight_modes) page gives the meaning of each fli
 | --- | --- | --- | --- |
 | `0` (default) | `vp, vq, vr, T`: angular velocities in rad/s, then thrust | `-pi, -pi, -pi, 0` | `pi, pi, pi, 0.8` |
 | `-1` | The pwm of each of the 4 rotors | `0, 0, 0, 0` | `0.8, 0.8, 0.8, 0.8` |
-| `1` | `p, q, r, vz`: angles in rad, then the vertical velocity in m/s | `-pi, -pi, -pi, -inf` | `pi, pi, pi, inf` |
-| `2` | `vp, vq, vr, z`: angular velocities in rad/s, then the height in m | `-pi, -pi, -pi, 0` | `pi, pi, pi, inf` |
-| `3` | `p, q, r, z`: angles in rad, then the height in m | `-pi, -pi, -pi, 0` | `pi, pi, pi, inf` |
-| `4` | `u, v, vr, z`: local velocities in m/s, the yaw rate in rad/s, the height in m | `-inf, -inf, -pi, 0` | `inf, inf, pi, inf` |
-| `5` | `u, v, vr, vz`: local velocities in m/s, the yaw rate in rad/s, the vertical velocity in m/s | `-inf, -inf, -pi, -inf` | `inf, inf, pi, inf` |
-| `6` | `vx, vy, vr, vz`: ground velocities in m/s, the yaw rate in rad/s, the vertical velocity in m/s | `-inf, -inf, -pi, -inf` | `inf, inf, pi, inf` |
-| `7` | `x, y, r, z`: the position in m, the yaw angle in rad, the height in m | `-inf, -inf, -pi, 0` | `inf, inf, pi, inf` |
+| `1` | `p, q, r, vz`: angles in rad, then the vertical velocity in m/s | `-pi, -pi, -pi, -V` | `pi, pi, pi, V` |
+| `2` | `vp, vq, vr, z`: angular velocities in rad/s, then the height in m | `-pi, -pi, -pi, 0` | `pi, pi, pi, D` |
+| `3` | `p, q, r, z`: angles in rad, then the height in m | `-pi, -pi, -pi, 0` | `pi, pi, pi, D` |
+| `4` | `u, v, vr, z`: local velocities in m/s, the yaw rate in rad/s, the height in m | `-V, -V, -pi, 0` | `V, V, pi, D` |
+| `5` | `u, v, vr, vz`: local velocities in m/s, the yaw rate in rad/s, the vertical velocity in m/s | `-V, -V, -pi, -V` | `V, V, pi, V` |
+| `6` | `vx, vy, vr, vz`: ground velocities in m/s, the yaw rate in rad/s, the vertical velocity in m/s | `-V, -V, -pi, -V` | `V, V, pi, V` |
+| `7` | `x, y, r, z`: the position in m, the yaw angle in rad, the height in m | `-D, -D, -pi, 0` | `D, D, pi, D` |
 
-Each flight mode has its own bounds.
-A value that has no physical limit has an infinite bound.
+Each flight mode has its own bounds, and each bound is finite.
+`D` is `flight_dome_size`, in m.
+`V` is `max_setpoint_velocity`, in m/s.
+If a flight mode has a position or a height, the Config must have a finite `flight_dome_size`.
 
 ## Reward
 
@@ -132,8 +134,8 @@ If `use_yaw_targets=True`, the yaw error must also be less than `goal_reach_angl
 
 | Event | Effect | Key of `info` that becomes `True` |
 | --- | --- | --- |
-| A body touches the floor. | Termination. The reward of the control step becomes `-100`. | `collision` |
-| The vehicle is more than `flight_dome_size` from the origin. | Termination. The reward of the control step becomes `-100`. | `out_of_bounds` |
+| A body touches the floor. | Termination and failure. The reward of the agent step is `-100`. | `collision` |
+| The vehicle is more than `flight_dome_size` from the origin. | Termination and failure. The reward of the agent step is `-100`. | `out_of_bounds` |
 | The count of agent steps is more than `max_duration_seconds * agent_hz`. | Truncation. | none |
 | The vehicle reaches the last waypoint. | Truncation. The reward of the control step becomes `100`. | `env_complete` |
 
@@ -147,8 +149,9 @@ If `use_yaw_targets=True`, the yaw error must also be less than `goal_reach_angl
 ## Notes
 
 - The environment samples new waypoints on each `reset`. Each waypoint is between 1 m and `0.9 * flight_dome_size` from the origin.
-- The environment replaces the reward with `-100` first. Then it adds the dense terms of that control step.
-- A reached waypoint replaces the reward last. Thus `100` also replaces a `-100` of the same control step.
+- A failure is a termination because of a crash or a limit. The reward of that agent step is exactly the failure penalty, `-100`.
+- The environment applies the failure penalty last. It replaces the dense terms and each bonus of that agent step.
+- If the vehicle reaches a waypoint in an agent step that ends in a failure, the reward is `-100`. `num_targets_reached` counts the waypoint.
 - `progress` is `0` in the first control step after a `reset`.
 - A `reset` makes a new simulation and runs 10 control steps before the first observation.
 - `env.unwrapped.aviary` is the Aviary of the current episode.

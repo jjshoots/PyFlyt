@@ -113,7 +113,9 @@ def capture(
     return np.asarray(rgba, dtype=np.uint8).reshape(HEIGHT, WIDTH, 4)[:, :, :3]
 
 
-def capture_from(aviary: Aviary, eye: FloatArray, target: FloatArray, fov: float = 50.0) -> Frame:
+def capture_from(
+    aviary: Aviary, eye: FloatArray, target: FloatArray, fov: float = 50.0
+) -> Frame:
     """Takes one frame from a camera at ``eye`` that looks at ``target``.
 
     Args:
@@ -317,7 +319,9 @@ def rocket() -> Iterator[Frame]:
 
     # the rocket is 5.7 m tall: at 13 m it fills about half the frame height,
     # and the camera looks down so that the ground is behind it
-    yield from preset_scene(config, 0, command, distance=13.0, pitch=-28.0, yaw_rate=0.8)
+    yield from preset_scene(
+        config, 0, command, distance=13.0, pitch=-28.0, yaw_rate=0.8
+    )
 
 
 def quadplane() -> Iterator[Frame]:

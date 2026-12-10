@@ -138,4 +138,6 @@ The position is near `(1, 1, 2)`. The yaw rate is near 1 rad/s.
 - The vehicle Config examines these rules when you make it. An error occurs before a simulation exists.
 - You select the shape of the setpoint of your flight mode.
 - The mode controller is in the vehicle Config. Thus it goes into the JSON and it changes the hash.
+- To fly the custom flight mode in a QuadX environment, override `setpoint_bounds()` on the Config. Return a `SetpointBounds` with a finite `low` and `high`.
+- The environment uses these bounds as its action space. If `setpoint_bounds()` returns `None`, the environment Config raises a `ValueError`.
 - Before you load a saved vehicle Config, import the module that defines the mode controller.

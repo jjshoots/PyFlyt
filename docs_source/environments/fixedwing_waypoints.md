@@ -108,8 +108,8 @@ The plane reaches a waypoint when the distance to the waypoint is less than `goa
 
 | Event | Effect | Key of `info` that becomes `True` |
 | --- | --- | --- |
-| A body touches a different body. | Termination. The reward of the control step becomes `-100`. | `collision` |
-| The plane is more than `flight_dome_size` from the origin. | Termination. The reward of the control step becomes `-100`. | `out_of_bounds` |
+| A body touches a different body. | Termination and failure. The reward of the agent step is `-100`. | `collision` |
+| The plane is more than `flight_dome_size` from the origin. | Termination and failure. The reward of the agent step is `-100`. | `out_of_bounds` |
 | The plane reaches the last waypoint. | Truncation. The reward of the control step becomes `100`. | `env_complete` |
 | The count of agent steps is more than `max_duration_seconds * agent_hz`. | Truncation. | none |
 
@@ -123,8 +123,10 @@ It counts the waypoints that the plane reached in the episode.
 
 ## Notes
 
-- The environment replaces the reward with `-100` first. Then it adds the dense terms of that control step.
-- The reward of `100` for a waypoint replaces all other terms of that control step.
+- A failure is a termination because of a crash or a limit. The reward of that agent step is exactly the failure penalty, `-100`.
+- The environment applies the failure penalty last. It replaces the dense terms and each bonus of that agent step.
+- The reward of `100` for a waypoint replaces all other terms of that control step, but not a failure penalty.
+- If the plane reaches a waypoint in an agent step that ends in a failure, the reward is `-100`. `num_targets_reached` counts the waypoint.
 - The plane starts at `start_pos`, 10 m above the floor. Its start velocity is 20 m/s forward.
 - The Config rejects `waypoints.use_yaw_targets=True`. This environment does not observe yaw targets.
 - The default `waypoints` field sets `goal_reach_distance=2.0` and `min_height=0.5`.

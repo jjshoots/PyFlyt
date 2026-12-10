@@ -142,26 +142,23 @@ class MAQuadXHoverEnv(
         Returns:
             tuple[bool, bool, float]: termination, truncation, reward.
         """
-        # initialize
+        # initialize; a failure terminates through `mark_failure`
         reward = 0.0
-        term = False
         trunc = self.step_limit_reached()
         info = self.infos[agent_id]
 
         # collision
         if np.any(self.aviary.contact_array[self.aviary.drones[agent_id].Id]):
-            reward -= 100.0
             info.collision = True
-            term |= True
+            self.mark_failure(agent_id)
 
         # exceed flight dome
         if (
             np.linalg.norm(self.aviary.state(agent_id)[-1])
             > self.config.flight_dome_size
         ):
-            reward -= 100.0
             info.out_of_bounds = True
-            term |= True
+            self.mark_failure(agent_id)
 
         # reward
         if not self.config.sparse_reward:
@@ -176,4 +173,4 @@ class MAQuadXHoverEnv(
             reward -= float(linear_distance + angular_distance * 0.1)
             reward += 1.0
 
-        return term, trunc, reward
+        return False, trunc, reward

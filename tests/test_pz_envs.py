@@ -29,6 +29,7 @@ from tiers import slow_except
 from PyFlyt.base import Randomizer, ScaledConfig
 from PyFlyt.core.vehicles import CameraConfig, DroneConfig
 from PyFlyt.core.vehicles.presets import QUADX_CF2X
+from PyFlyt.gym_envs import FAILURE_PENALTY
 from PyFlyt.pz_envs import (
     DogfightEnvInfo,
     MAEnvConfig,
@@ -525,7 +526,7 @@ def test_info_reports_a_collision() -> None:
                 "env_complete": False,
                 "collision": True,
             }
-            assert rewards[agent] <= -100.0
+            assert rewards[agent] == FAILURE_PENALTY
             assert agent not in env.agents
     finally:
         env.close()
@@ -692,10 +693,70 @@ def test_dogfight_unassisted_flight_sets_the_raw_actuator_mode() -> None:
 
 
 def test_quadx_action_bounds_follow_the_flight_mode() -> None:
-    """In mode -1 every action value is a motor command, bounded below by zero."""
-    env = MAQuadXHoverEnvConfig(flight_mode=-1).instantiate()
+    """The bounds come from the shared table: pwm in mode -1, finite in mode 7."""
+    pwm_mode = MAQuadXHoverEnvConfig(flight_mode=-1).instantiate()
+    position_mode = MAQuadXHoverEnvConfig(flight_mode=7).instantiate()
     try:
-        np.testing.assert_array_equal(env.action_space("uav_0").low, np.zeros(4))
+        np.testing.assert_array_equal(pwm_mode.action_space("uav_0").low, np.zeros(4))
+        # mode 7 is (x, y, yaw, z), bounded by the 10 m dome of the default config
+        np.testing.assert_array_equal(
+            position_mode.action_space("uav_0").high, [10.0, 10.0, np.pi, 10.0]
+        )
+    finally:
+        pwm_mode.close()
+        position_mode.close()
+
+
+@pytest.mark.parametrize("flight_mode", range(-1, 8))
+def test_quadx_action_space_is_finite(flight_mode: int) -> None:
+    """Every built-in mode of the QuadX env has a finite action space."""
+    env = MAQuadXHoverEnvConfig(flight_mode=flight_mode).instantiate()
+    try:
+        assert np.isfinite(env.action_space("uav_0").low).all()
+        assert np.isfinite(env.action_space("uav_0").high).all()
+    finally:
+        env.close()
+
+
+def test_quadx_config_validates_the_action_bounds() -> None:
+    """A position mode needs a finite dome; the velocity limit is finite and positive."""
+    with pytest.raises(ValueError, match="Set `flight_dome_size`"):
+        MAQuadXHoverEnvConfig(flight_mode=7, flight_dome_size=np.inf)
+    with pytest.raises(ValueError, match="greater than 0"):
+        MAQuadXHoverEnvConfig(max_setpoint_velocity=0.0)
+    with pytest.raises(ValueError, match="must be finite"):
+        MAQuadXHoverEnvConfig(max_setpoint_velocity=np.inf)
+
+
+@pytest.mark.parametrize(
+    "config, penalty",
+    [
+        (MAQuadXHoverEnvConfig(), FAILURE_PENALTY),
+        (MAFixedwingDogfightEnvConfig(), -1000.0),
+    ],
+)
+def test_failure_step_reward_is_the_failure_penalty(
+    config: MAEnvConfig[DroneConfig], penalty: float
+) -> None:
+    """An agent whose step ends in a crash gets exactly its env's failure penalty.
+
+    The vehicle of `uav_0` is put into the floor, so the agent step ends the
+    episode of that agent as a failure. The dogfight keeps its own penalty.
+    """
+    env = config.instantiate()
+    try:
+        env.reset(seed=SEED)
+        env.aviary.client.resetBasePositionAndOrientation(
+            env.aviary.drones[0].Id, [0.0, 0.0, -0.1], [0.0, 0.0, 0.0, 1.0]
+        )
+        actions = {
+            agent: np.zeros(env.action_space(agent).shape) for agent in env.agents
+        }
+        _, rewards, terminations, _, infos = env.step(actions)
+        assert terminations["uav_0"]
+        assert infos["uav_0"]["collision"]
+        assert env.failure_penalty == penalty
+        assert rewards["uav_0"] == penalty
     finally:
         env.close()
 

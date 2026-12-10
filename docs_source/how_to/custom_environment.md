@@ -30,7 +30,8 @@ Override the hooks. Do not write `reset` or `step` again.
 One agent step contains `control_hz / agent_hz` control steps.
 At the start of each agent step, `self.reward` is `step_reward`.
 `step_reward` is `-0.1` for the QuadX and fixed-wing bases. It is `0` for the rocket base.
-On an event that ends the episode, set the reward. In all other conditions, add to the reward.
+On a success that ends the episode, set the reward. In all other conditions, add to the reward.
+On a failure, call `self.mark_failure()`. The base then sets the reward to `failure_penalty` at the end of the agent step.
 
 The base classes also supply these helpers:
 
@@ -41,6 +42,7 @@ The base classes also supply these helpers:
 | `self.compute_auxiliary()` | The auxiliary state of the vehicle |
 | `self.attitude_observation(...)` | The observation vector that each task shares. It agrees with `self.combined_space`. |
 | `self.compute_base_term_trunc_reward()` | The step limit, the collisions and the flight dome. Only the vehicle-type bases have it. |
+| `self.mark_failure()` | Ends the episode as a failure. The reward of the agent step becomes `failure_penalty`. |
 | `self.np_random` | The seeded random generator of the environment |
 
 ## 1. Write the info model
@@ -231,6 +233,8 @@ In a package, give the entry point as a string: `"my_package.my_module:QuadXAlti
 - Each fact that describes the task is a field of the Config.
 - A rule across fields is a `model_validator(mode="after")` on the Config that raises `ValueError`.
 - The environment reports facts through the info model. Set `self.info.<field>`. Do not set a dict key.
+- To end an episode as a failure, set the info flag and call `self.mark_failure()`. Do not set the reward.
+- After a failure, the base sets the reward of the agent step to `failure_penalty`, `-100`. It applies this value last.
 - Use `self.np_random` for each random number. Then `reset(seed=...)` gives the same episode again.
 - Add the bodies of the task in `reset_task` through `self.aviary.client`.
 - The base registers those bodies for collision detection after `reset_task` returns.

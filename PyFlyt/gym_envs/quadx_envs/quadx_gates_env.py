@@ -87,7 +87,8 @@ class QuadXGatesEnv(QuadXBaseEnv[GatesObs, QuadXGatesEnvConfig, AircraftEnvInfo]
 
     The target is a set of `[x, y, z, yaw]` targets in space
 
-    Reward is -(distance from waypoint + angle error) for each timestep, and -100.0 for hitting the ground.
+    Reward is -0.1 for each step and +100 for each gate reached. A crash, leaving
+    the dome or losing the next gate ends the step at the failure penalty.
     """
 
     def __init__(
@@ -322,9 +323,8 @@ class QuadXGatesEnv(QuadXBaseEnv[GatesObs, QuadXGatesEnvConfig, AircraftEnvInfo]
 
         # out of range of next gate
         if self.dis_error_scalar > 2 * self.config.max_gate_distance:
-            self.reward += -100.0
             self.info.out_of_bounds = True
-            self.termination = True
+            self.mark_failure()
 
         # target reached
         if self.target_reached:

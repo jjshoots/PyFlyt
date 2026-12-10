@@ -31,12 +31,55 @@ edit is needed for a controller defined outside PyFlyt.
 
 from __future__ import annotations
 
+import math
 from abc import abstractmethod
 from collections.abc import Sequence
 from typing import TYPE_CHECKING
 
-from PyFlyt.base import AnyVariant, ClassConfig, ClassInstance
-from PyFlyt.base.types import FloatArray, StrictInt
+from pydantic import model_validator
+from typing_extensions import Self
+
+from PyFlyt.base import AnyVariant, ClassConfig, ClassInstance, FrozenModel
+from PyFlyt.base.types import FloatArray, FrozenSequence, StrictInt
+
+
+class SetpointBounds(FrozenModel):
+    """The lower and upper bound of each setpoint value of one flight mode.
+
+    An env whose action is the setpoint of that mode uses these as its action
+    space. Every bound is finite.
+
+    Attributes:
+        low (FrozenSequence[float]): the lower bound of each setpoint value.
+        high (FrozenSequence[float]): the upper bound of each setpoint value.
+    """
+
+    low: FrozenSequence[float]
+    high: FrozenSequence[float]
+
+    @model_validator(mode="after")
+    def _check_finite_and_ordered(self) -> Self:
+        """Rejects unpaired, infinite or inverted bounds.
+
+        Returns:
+            Self: the validated bounds.
+        """
+        if len(self.low) != len(self.high):
+            raise ValueError(
+                f"`low` ({len(self.low)} values) and `high` ({len(self.high)} "
+                f"values) must have one value per setpoint value."
+            )
+        if not all(math.isfinite(v) for v in (*self.low, *self.high)):
+            raise ValueError(
+                f"Every bound must be finite, got `low` {self.low} and `high` "
+                f"{self.high}."
+            )
+        if any(lo > hi for lo, hi in zip(self.low, self.high)):
+            raise ValueError(
+                f"Each `low` must not exceed its `high`, got `low` {self.low} "
+                f"and `high` {self.high}."
+            )
+        return self
 
 
 class FlightControllerConfig(ClassConfig):
@@ -150,6 +193,18 @@ class ModeControllerConfig(ClassConfig):
 
     mode: StrictInt
     base_mode: StrictInt
+
+    def setpoint_bounds(self) -> None | SetpointBounds:
+        """The bounds of this mode's setpoint, for an env whose action it is.
+
+        A QuadX env flown in this mode takes its action space from these
+        bounds, and refuses the mode when there are none. Override this to fly
+        the mode in such an env.
+
+        Returns:
+            None | SetpointBounds: ``None`` by default: no bounds declared.
+        """
+        return None
 
     @abstractmethod
     def instantiate(self, control_period: float) -> ModeController:

@@ -34,6 +34,9 @@ It breaks the 1.0 API throughout and ships no compatibility layer.
 - A `drone_config` field on every environment config, so a task runs on any vehicle of its family.
 - Typed info models (`EnvInfo`, `AircraftEnvInfo`, `WaypointEnvInfo`, `BallInCupEnvInfo`, `RocketEnvInfo`, `DogfightEnvInfo`) and typed reset options (`ResetOptions`, `RocketResetOptions`).
 - Common environment bases `PyFlytBaseEnv` (Gymnasium) and `MAPyFlytBaseEnv` (PettingZoo), which own the `reset` and `step` skeletons and expose hooks.
+- `max_setpoint_velocity` on the QuadX environment configs (Gymnasium and PettingZoo): the bound of a linear-velocity action, in m/s; default `pi`, the bound PyFlyt 1.0 gave every non-thrust action value.
+- `SetpointBounds` and `ModeControllerConfig.setpoint_bounds()`: a custom flight mode declares the finite bounds that a QuadX environment uses as its action space.
+- `FAILURE_PENALTY` (`-100`), the `failure_penalty` of both environment bases, and their `mark_failure()` hook, which ends a step as a failure.
 - `Aviary.client`, the explicit handle to the PyBullet client.
 - `PyFlyt.__version__`, and a `py.typed` marker: the package ships its type hints.
 - Support for Python 3.10 and for numpy 2.
@@ -57,7 +60,8 @@ It breaks the 1.0 API throughout and ships no compatibility layer.
   - `PyFlyt/Rocket-Landing-v4` -> `PyFlyt/Rocket-Landing-v5`: RGB render; `throttle_state` tracks the booster throttle; the spawn pose no longer leaks between resets; the bare env randomizes the drop on a `reset` without options.
   - PettingZoo `metadata["name"]`: `ma_quadx_hover` -> `ma_quadx_hover_v3` (action bounds per flight mode) and `ma_fixedwing_team_dogfight` -> `ma_fixedwing_team_dogfight_v3` (`team_win` per team, raw actuator commands without assisted flight, no reward from the `reset`). PyFlyt 1.0 exported these envs as `...EnvV2`.
 - `render()` in `rgb_array` mode returns an RGB `(height, width, 3)` `uint8` frame, as Gymnasium expects; it returned RGBA `(height, width, 4)`. The `rgba_cam` observation of the gates env keeps its 4 channels.
-- The action bounds of the QuadX environments (Gymnasium and PettingZoo) follow the flight mode, from one table, `QUADX_ACTION_BOUNDS`: angles and angular rates in `[-pi, pi]`, thrust and pwm in `[0, 0.8]`, a height in `[0, inf)`, and velocities and horizontal positions unbounded. Before, modes 1 to 7 used the mode-0 box (which capped a mode-7 height at 0.8 m), and the PettingZoo envs used it for mode -1 too.
+- The action bounds of the QuadX environments (Gymnasium and PettingZoo) follow the flight mode, from one table, `QUADX_SETPOINT_KINDS` with `quadx_action_bounds`, and every bound is finite: angles and angular rates in `[-pi, pi]`, thrust and pwm in `[0, 0.8]`, linear velocities in `[-max_setpoint_velocity, max_setpoint_velocity]`, x and y in `[-flight_dome_size, flight_dome_size]` and a height in `[0, flight_dome_size]`. A flight mode with a position or a height needs a finite `flight_dome_size`, or the config raises; a custom flight mode takes the bounds of its mode controller's `setpoint_bounds()`, or the config raises. Actions are not clipped. Before, modes 1 to 7 used the mode-0 box (which capped a mode-7 height at 0.8 m), and the PettingZoo envs used it for mode -1 too.
+- A step that ends in a failure (a crash, out of bounds, or another failure termination of the task) returns exactly the failure penalty, applied last over the dense terms and every bonus of that step: `-100` in every environment except the dogfight, which keeps `-1000` for a collision or leaving the dome. Per environment: the QuadX and fixed-wing tasks set `-100` and then added the dense terms of that control step, and a waypoint reached in the same step replaced it with the bonus; the gates env added `-100` for losing the next gate (`-200` with a crash); the ball-in-cup env gave `-500` when the ball hit the vehicle from below (now the failure penalty, `-100`); the rocket landing env had no penalty (now `-100` for a fatal collision, a hard landing or out of bounds); the PettingZoo QuadX hover added `-100` in every control step of the crash, and the dogfight set `-1000` but later control steps and a team win could change it. A waypoint or gate reached in a failing step still counts in the info, not in the reward.
 - The ball-in-cup environment mounts its onboard camera only when it renders.
 - The simulation of an environment is `env.aviary`; it was `env.env`.
 - The PettingZoo environments are named `MAQuadXHoverEnv` and `MAFixedwingDogfightEnv`, without the `V2` suffix.
@@ -114,6 +118,8 @@ It breaks the 1.0 API throughout and ships no compatibility layer.
 - The PettingZoo envs pass PettingZoo's `parallel_api_test` unpatched: an unknown reset-option key is ignored at the PettingZoo boundary (the Gymnasium envs stay strict). Their `render_mode` type now admits `"human"` only, as the runtime does.
 - `FlattenWaypointEnv` validates `context_length` as a positive integer.
 - QuadX-Gates raised `IndexError` when the last gate was passed.
+- In the three waypoint envs, a waypoint reached in the step that crashed replaced the crash penalty with the waypoint bonus.
+- The QuadX action spaces had infinite bounds for velocities, positions and heights, which breaks RL libraries that rescale actions.
 - The dogfight `team_win` and `damage_per_hit` docstrings now describe what the code does.
 - The dogfight gave `team_win` per agent index: with two planes per team, one downed opponent won the episode for one agent. Each agent of a team now wins when every opponent is down.
 - The rocket environments read the fuel ratio as `throttle_state`; they now read the booster throttle.

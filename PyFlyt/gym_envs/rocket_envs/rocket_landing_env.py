@@ -284,8 +284,8 @@ class RocketLandingEnv(
             np.linalg.norm(self.previous_ang_vel) > 0.35
             or np.linalg.norm(self.previous_lin_vel) > 1.0
         ):
-            self.termination |= True
             self.info.fatal_collision = True
+            self.mark_failure()
             return
 
         # if our both velocities are less than 0.02 m/s and we upright, we LANDED!

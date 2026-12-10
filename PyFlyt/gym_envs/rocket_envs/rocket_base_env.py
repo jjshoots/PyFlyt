@@ -209,7 +209,7 @@ class RocketBaseEnv(PyFlytBaseEnv[ObsT, RocketConfigT, RocketInfoT]):
         # fatal collision or below ground
         if np.any(collision_array) or self.aviary.state(0)[-1, -1] < 0.0:
             self.info.fatal_collision = True
-            self.termination |= True
+            self.mark_failure()
 
         # exceed flight dome
         if (
@@ -217,7 +217,7 @@ class RocketBaseEnv(PyFlytBaseEnv[ObsT, RocketConfigT, RocketInfoT]):
             or self.aviary.state(0)[-1, 2] > self.config.ceiling
         ):
             self.info.out_of_bounds = True
-            self.termination |= True
+            self.mark_failure()
 
     def post_step(self) -> None:
         """Colours the booster's flame when the ignition state has changed."""

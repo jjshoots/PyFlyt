@@ -15,6 +15,7 @@ render_mode="rgb_array")`` without the Gymnasium wrappers.
 from gymnasium.envs.registration import register
 
 from PyFlyt.gym_envs.env_config import (
+    FAILURE_PENALTY,
     AngleRepresentation,
     BaseEnvConfig,
     EnvConfig,
@@ -68,6 +69,7 @@ from PyFlyt.gym_envs.utils.waypoint_handler import (
 )
 
 __all__ = [
+    "FAILURE_PENALTY",
     "AircraftEnvInfo",
     "AngleRepresentation",
     "BallInCupEnvInfo",

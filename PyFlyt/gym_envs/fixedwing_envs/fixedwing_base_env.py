@@ -98,12 +98,10 @@ class FixedwingBaseEnv(PyFlytBaseEnv[ObsT, FixedwingConfigT, FixedwingInfoT]):
 
         # collision
         if np.any(self.aviary.contact_array):
-            self.reward = -100.0
             self.info.collision = True
-            self.termination |= True
+            self.mark_failure()
 
         # exceed flight dome
         if np.linalg.norm(self.aviary.state(0)[-1]) > self.config.flight_dome_size:
-            self.reward = -100.0
             self.info.out_of_bounds = True
-            self.termination |= True
+            self.mark_failure()

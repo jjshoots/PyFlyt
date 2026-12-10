@@ -138,18 +138,20 @@ If `sparse_reward=False`, the environment also adds:
 Then the environment applies these overrides, in this order.
 An override replaces the reward that the agent has in this agent step.
 
-1. `-1000` if the plane touches a body.
-2. `-1000` if the plane is more than `flight_dome_size` from the origin.
-3. `+300` if the agent has the winner mark.
+1. `+300` if the agent has the winner mark.
+2. `-1000` if the plane touches a body or is more than `flight_dome_size` from the origin. This is a failure.
+
+The environment applies the failure penalty of `-1000` last, at the end of the agent step.
+It replaces each other term of that agent step, also the `+300` of a win.
 
 ## Termination and truncation
 
 | Event | Effect | Key of `info` that becomes `True` |
 | --- | --- | --- |
 | The health of the plane is `0.001` or less. | Termination of that agent. | `dead` |
-| The plane touches a body. | Termination of that agent. Its reward becomes `-1000`. Its health becomes `0`. | `collision` |
-| The plane is more than `flight_dome_size` from the origin. | Termination of that agent. Its reward becomes `-1000`. Its health becomes `0`. | `out_of_bounds` |
-| The agent gets the winner mark. | Termination of that agent. Its reward becomes `300`. | `team_win` |
+| The plane touches a body. | Termination and failure of that agent. Its reward for the agent step is `-1000`. Its health becomes `0`. | `collision` |
+| The plane is more than `flight_dome_size` from the origin. | Termination and failure of that agent. Its reward for the agent step is `-1000`. Its health becomes `0`. | `out_of_bounds` |
+| The agent gets the winner mark. | Termination of that agent. Its reward becomes `300`, if the agent step has no failure of that agent. | `team_win` |
 | The count of agent steps is more than `max_duration_seconds * agent_hz`. | Truncation of each agent. | none |
 
 Each agent of a team gets the winner mark when all the opponents have no health.

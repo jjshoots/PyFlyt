@@ -27,7 +27,7 @@ from pettingzoo import ParallelEnv
 from PyFlyt.base.types import BoolArray, FloatArray, PositiveFloat, Vec3
 from PyFlyt.core.simulation import Aviary, AviaryConfig
 from PyFlyt.core.vehicles import DroneConfig
-from PyFlyt.gym_envs.env_config import BaseEnvConfig, DroneT
+from PyFlyt.gym_envs.env_config import FAILURE_PENALTY, BaseEnvConfig, DroneT
 from PyFlyt.gym_envs.env_payloads import (
     EnvInfo,
     InfoValue,
@@ -145,6 +145,11 @@ class MAPyFlytBaseEnv(
     """Whether per-agent results are computed after every simulation step of
     an agent step and accumulated, instead of once after the last."""
 
+    failure_penalty: float = FAILURE_PENALTY
+    """The reward of an agent whose step ends in a failure (see
+    :meth:`mark_failure`): it replaces every other term of that agent's step,
+    bonuses included."""
+
     def __init__(
         self,
         config: ConfigT,
@@ -219,6 +224,7 @@ class MAPyFlytBaseEnv(
         self.rewards: FloatArray = np.zeros((self.num_possible_agents,))
         self.terminations: BoolArray = np.zeros((self.num_possible_agents,), dtype=bool)
         self.truncations: BoolArray = np.zeros((self.num_possible_agents,), dtype=bool)
+        self.failures: BoolArray = np.zeros((self.num_possible_agents,), dtype=bool)
         self.infos: list[InfoT] = self.fresh_infos()
 
     # ------------------------------------------------------------------ #
@@ -460,6 +466,20 @@ class MAPyFlytBaseEnv(
         """
         raise NotImplementedError
 
+    def mark_failure(self, agent_id: int) -> None:
+        """Ends the episode of one agent as a failure: a crash or out of bounds.
+
+        The agent then terminates and its reward for the step is exactly
+        :attr:`failure_penalty`; ``step`` applies it last, over the dense
+        terms and any bonus of the same step. The caller sets the info flag
+        that says which failure it was.
+
+        Args:
+            agent_id (int): the agent id.
+        """
+        self.failures[agent_id] = True
+        self.terminations[agent_id] = True
+
     def step_limit_reached(self) -> bool:
         """Whether the episode has run for its maximum duration.
 
@@ -492,6 +512,7 @@ class MAPyFlytBaseEnv(
         self.rewards = np.zeros((self.num_possible_agents,))
         self.terminations = np.zeros((self.num_possible_agents,), dtype=bool)
         self.truncations = np.zeros((self.num_possible_agents,), dtype=bool)
+        self.failures = np.zeros((self.num_possible_agents,), dtype=bool)
         self.infos = self.fresh_infos()
 
     def accumulate_results(self) -> None:
@@ -566,6 +587,9 @@ class MAPyFlytBaseEnv(
                 self.accumulate_results()
         if not self.results_per_substep:
             self.accumulate_results()
+
+        # a failure ends the agent's step at exactly the failure penalty
+        self.rewards[self.failures] = self.failure_penalty
 
         # the one place where per-agent results become dicts keyed by agent name
         agent_ids = [(agent, self.agent_name_mapping[agent]) for agent in self.agents]

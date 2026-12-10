@@ -5,6 +5,7 @@ from PyFlyt.core.vehicles.controllers.base import (
     FlightControllerConfig,
     ModeController,
     ModeControllerConfig,
+    SetpointBounds,
 )
 from PyFlyt.core.vehicles.controllers.pid import (
     PID,
@@ -24,4 +25,5 @@ __all__ = [
     "PIDConfig",
     "QuadXCascade",
     "QuadXCascadeConfig",
+    "SetpointBounds",
 ]

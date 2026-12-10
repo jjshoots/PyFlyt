@@ -73,8 +73,10 @@ The observation of an agent is one vector with these parts, in this order:
 The action is the setpoint of the flight mode that `flight_mode` selects.
 With the default `flight_mode=0`, the action is `vp, vq, vr, T`: angular velocities in rad/s, then thrust.
 The [flight modes](../reference/flight_modes) page gives the meaning of each flight mode.
-Each flight mode has its own bounds, the same as in the Gymnasium QuadX environments.
+Each flight mode has its own finite bounds, the same as in the Gymnasium QuadX environments.
 The [QuadX-Hover](quadx_hover) page gives the bounds of each flight mode.
+A bound of a position or a height is `flight_dome_size`, in m.
+A bound of a linear velocity is `max_setpoint_velocity`, in m/s.
 
 ## Reward
 
@@ -83,12 +85,7 @@ With the default Config, that is 3 control steps.
 The reward of each agent starts at `0` in each agent step.
 After each control step, the environment adds the terms below for each agent.
 
-In the 2 reward modes:
-
-- `-100` if the quadrotor of the agent touches a body
-- `-100` if the quadrotor is more than `flight_dome_size` from the origin
-
-If `sparse_reward=False`, the environment also adds:
+If `sparse_reward=False`, the environment adds:
 
 - `+1.0`
 - `-` the distance to the hover point of the agent, in m
@@ -98,8 +95,8 @@ If `sparse_reward=False`, the environment also adds:
 
 | Event | Effect | Key of `info` that becomes `True` |
 | --- | --- | --- |
-| The quadrotor of the agent touches a body. | Termination of that agent. The environment adds `-100` to its reward. | `collision` |
-| The quadrotor of the agent is more than `flight_dome_size` from the origin. | Termination of that agent. The environment adds `-100` to its reward. | `out_of_bounds` |
+| The quadrotor of the agent touches a body. | Termination and failure of that agent. Its reward for the agent step is `-100`. | `collision` |
+| The quadrotor of the agent is more than `flight_dome_size` from the origin. | Termination and failure of that agent. Its reward for the agent step is `-100`. | `out_of_bounds` |
 | The count of agent steps is more than `max_duration_seconds * agent_hz`. | Truncation of each agent. | none |
 
 ## Info keys
@@ -113,7 +110,8 @@ This environment does not set `env_complete`.
 
 - The agent names are `uav_0`, `uav_1`, and so on.
 - The number of agents is the number of entries of `start_pos`. Give one entry of `start_orn` for each entry of `start_pos`.
-- A termination does not stop the control steps of that agent step. Thus the penalty of `-100` can occur 3 times.
+- If an agent step ends in a failure of an agent, the reward of that agent is exactly the failure penalty, `-100`.
+- The environment applies the failure penalty last. It replaces the dense terms of that agent step, from each control step.
 - The auxiliary state comes before the previous action. The Gymnasium environments use the opposite order.
 - An agent leaves `env.agents` after its termination or its truncation. The episode ends when the list is empty.
 - If the Config has a Randomizer, each agent gets a different sample of the vehicle.

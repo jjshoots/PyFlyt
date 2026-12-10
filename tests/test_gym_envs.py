@@ -8,13 +8,14 @@ Covers:
   rejection of bad fields (section 3)
 - typed payloads: the keys of the dumped info, and the parsing of reset
   options (section 4)
-- behaviours the owner ruled on (2026-12-10), one regression test each, and
-  one strict ``xfail`` that still waits for an owner decision (section 5)
+- behaviours the owner ruled on (2026-12-10), one regression test each
+  (section 5)
 """
 
 from __future__ import annotations
 
 import itertools
+import math
 import warnings
 
 import gymnasium as gym
@@ -26,16 +27,25 @@ from gymnasium.error import Error
 from gymnasium.utils.env_checker import check_env, data_equivalence
 from tiers import slow_except
 
-from PyFlyt.core.vehicles import CameraConfig, DroneConfig
+from PyFlyt.base.types import FloatArray
+from PyFlyt.core.vehicles import (
+    CameraConfig,
+    DroneConfig,
+    ModeController,
+    ModeControllerConfig,
+    SetpointBounds,
+)
 from PyFlyt.core.vehicles.presets import QUADX_CF2X
 from PyFlyt.core.vehicles.rocket import Rocket
 from PyFlyt.gym_envs import (
+    FAILURE_PENALTY,
     EnvConfig,
     FixedwingWaypointsEnv,
     FixedwingWaypointsEnvConfig,
     FlattenWaypointEnv,
     QuadXBallInCupEnv,
     QuadXBallInCupEnvConfig,
+    QuadXEnvConfig,
     QuadXGatesEnv,
     QuadXGatesEnvConfig,
     QuadXHoverEnv,
@@ -54,6 +64,7 @@ from PyFlyt.gym_envs import (
 )
 from PyFlyt.gym_envs.base_env import PyFlytBaseEnv
 from PyFlyt.gym_envs.env_payloads import parse_reset_options
+from PyFlyt.gym_envs.quadx_envs.quadx_base_env import QUADX_SETPOINT_KINDS
 
 SEED = 42
 
@@ -713,7 +724,7 @@ def test_info_reports_a_collision() -> None:
             "env_complete": False,
             "collision": True,
         }
-        assert reward == -100.0
+        assert reward == FAILURE_PENALTY
     finally:
         env.close()
 
@@ -831,19 +842,161 @@ def test_gates_observation_is_inside_its_space() -> None:
 
 
 def test_quadx_action_bounds_follow_the_flight_mode() -> None:
-    """A position mode does not get the bounds of the angular-rate mode."""
-    rate_mode = QuadXHoverEnvConfig(flight_mode=0).instantiate()
-    position_mode = QuadXHoverEnvConfig(flight_mode=7).instantiate()
+    """Each mode takes its bounds from the dome, the velocity limit and pi."""
+    config = QuadXHoverEnvConfig(flight_dome_size=3.0, max_setpoint_velocity=2.0)
+    rate_mode = config.replace({"flight_mode": 0}).instantiate()
+    velocity_mode = config.replace({"flight_mode": 6}).instantiate()
+    position_mode = config.replace({"flight_mode": 7}).instantiate()
     try:
+        # mode 0 is (roll rate, pitch rate, yaw rate, thrust)
         assert isinstance(rate_mode.action_space, spaces.Box)
+        np.testing.assert_array_equal(
+            rate_mode.action_space.high, [math.pi, math.pi, math.pi, 0.8]
+        )
+        # mode 6 is (vx, vy, yaw rate, vz)
+        assert isinstance(velocity_mode.action_space, spaces.Box)
+        np.testing.assert_array_equal(
+            velocity_mode.action_space.low, [-2.0, -2.0, -math.pi, -2.0]
+        )
+        # mode 7 is (x, y, yaw, z): x and y in the dome, z between floor and dome
         assert isinstance(position_mode.action_space, spaces.Box)
-        # mode 0 is (roll rate, pitch rate, yaw rate, thrust), mode 7 is (x, y, yaw, z)
-        assert not np.array_equal(
-            position_mode.action_space.high, rate_mode.action_space.high
+        np.testing.assert_array_equal(
+            position_mode.action_space.low, [-3.0, -3.0, -math.pi, 0.0]
+        )
+        np.testing.assert_array_equal(
+            position_mode.action_space.high, [3.0, 3.0, math.pi, 3.0]
         )
     finally:
         rate_mode.close()
+        velocity_mode.close()
         position_mode.close()
+
+
+_QUADX_ENV_IDS = [env_id for env_id in _ENVS if env_id.startswith("PyFlyt/QuadX")]
+
+
+@pytest.mark.parametrize("env_id", _QUADX_ENV_IDS)
+@pytest.mark.parametrize("flight_mode", list(QUADX_SETPOINT_KINDS))
+def test_quadx_action_space_is_finite(env_id: str, flight_mode: int) -> None:
+    """Every built-in mode of every QuadX env has a finite action space.
+
+    A config with an infinite dome (the gates env) gets a finite one, which a
+    position mode needs.
+    """
+    config = _ENVS[env_id][0]
+    assert isinstance(config, QuadXEnvConfig)
+    dome = config.flight_dome_size if math.isfinite(config.flight_dome_size) else 10.0
+    env = config.replace({"flight_mode": flight_mode, "flight_dome_size": dome})
+    env = env.instantiate()
+    try:
+        assert isinstance(env.action_space, spaces.Box)
+        assert np.isfinite(env.action_space.low).all()
+        assert np.isfinite(env.action_space.high).all()
+    finally:
+        env.close()
+
+
+@pytest.mark.parametrize("flight_mode", [2, 3, 4, 7])
+def test_quadx_position_mode_needs_a_finite_dome(flight_mode: int) -> None:
+    """A mode that commands a position or a height is refused with no dome."""
+    with pytest.raises(ValueError, match="Set `flight_dome_size`"):
+        QuadXGatesEnvConfig(flight_mode=flight_mode)
+
+
+@pytest.mark.parametrize("flight_mode", [-1, 0, 1, 5, 6])
+def test_quadx_mode_without_a_position_needs_no_dome(flight_mode: int) -> None:
+    """A mode that commands no position builds with an infinite dome."""
+    config = QuadXGatesEnvConfig(flight_mode=flight_mode)
+    assert math.isinf(config.flight_dome_size)
+    assert all(math.isfinite(v) for v in config.action_bounds.high)
+
+
+@pytest.mark.parametrize(
+    "value, match",
+    [
+        (0.0, "greater than 0"),
+        (-1.0, "greater than 0"),
+        (math.inf, "`max_setpoint_velocity` .* must be finite"),
+    ],
+)
+def test_quadx_config_validates_max_setpoint_velocity(value: float, match: str) -> None:
+    """The velocity limit is a finite positive speed."""
+    with pytest.raises(ValueError, match=match):
+        QuadXHoverEnvConfig(max_setpoint_velocity=value)
+
+
+class _SpinConfig(ModeControllerConfig):
+    """Config of a custom mode that declares no action bounds."""
+
+    def instantiate(self, control_period: float) -> _Spin:
+        """Instantiates the live controller.
+
+        Args:
+            control_period (float): seconds per control step.
+
+        Returns:
+            _Spin: the live controller.
+        """
+        return _Spin(self, control_period)
+
+
+class _BoundedSpinConfig(_SpinConfig):
+    """Config of a custom mode that declares its action bounds."""
+
+    def setpoint_bounds(self) -> SetpointBounds:
+        """The bounds of the yaw-rate setpoint of this mode.
+
+        Returns:
+            SetpointBounds: one value in [-1, 1].
+        """
+        return SetpointBounds(low=[-1.0], high=[1.0])
+
+
+class _Spin(ModeController):
+    """A custom mode that turns one yaw-rate setpoint into a mode-0 setpoint."""
+
+    def reset(self) -> None:
+        """Holds no state."""
+
+    def step(self, state: FloatArray, setpoint: FloatArray) -> FloatArray:
+        """Spins at the yaw rate of the setpoint with no thrust.
+
+        Args:
+            state (FloatArray): the vehicle state, unused.
+            setpoint (FloatArray): (1,) the yaw rate.
+
+        Returns:
+            FloatArray: the mode-0 setpoint.
+        """
+        return np.array([0.0, 0.0, setpoint[0], 0.0])
+
+
+def test_quadx_custom_mode_takes_the_bounds_its_controller_declares() -> None:
+    """A custom mode gets the bounds of `setpoint_bounds()`, or is refused."""
+    unbounded = QUADX_CF2X.replace(
+        {"mode_controllers": [_SpinConfig(mode=8, base_mode=0)]}
+    )
+    with pytest.raises(ValueError, match=r"Override `setpoint_bounds\(\)`"):
+        QuadXHoverEnvConfig(drone_config=unbounded, flight_mode=8)
+
+    bounded = QUADX_CF2X.replace(
+        {"mode_controllers": [_BoundedSpinConfig(mode=8, base_mode=0)]}
+    )
+    env = QuadXHoverEnvConfig(drone_config=bounded, flight_mode=8).instantiate()
+    try:
+        assert env.action_space == spaces.Box(-1.0, 1.0, (1,), np.float64)
+    finally:
+        env.close()
+
+
+def test_setpoint_bounds_must_be_finite_and_ordered() -> None:
+    """Bounds are paired, finite, and each low is at most its high."""
+    with pytest.raises(ValueError, match="one value per setpoint value"):
+        SetpointBounds(low=[0.0], high=[1.0, 1.0])
+    with pytest.raises(ValueError, match="must be finite"):
+        SetpointBounds(low=[-math.inf], high=[1.0])
+    with pytest.raises(ValueError, match="must not exceed"):
+        SetpointBounds(low=[2.0], high=[1.0])
 
 
 def test_ball_in_cup_mounts_no_camera_without_rendering() -> None:
@@ -873,16 +1026,11 @@ def test_ball_in_cup_goal_error_is_a_distance() -> None:
         env.close()
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="owner decision: in the three waypoint envs a waypoint reached in the "
-    "step that crashes sets the reward to the waypoint bonus, overwriting the "
-    "-100 crash penalty. Not overwriting it is not enough: the dense terms are "
-    "added after the penalty, and `0.1 / distance` is large on a waypoint, so "
-    "whether a crash penalty is final in every crash step is the owner's call",
-)
 def test_waypoints_crash_penalty_survives_a_reached_waypoint() -> None:
-    """A crash keeps its penalty even when a waypoint is reached in the same step."""
+    """A crash keeps its penalty even when a waypoint is reached in the same step.
+
+    The waypoint counts in the info, but not in the reward.
+    """
     env = QuadXWaypointsEnvConfig().instantiate()
     try:
         env.reset(seed=SEED)
@@ -894,7 +1042,28 @@ def test_waypoints_crash_penalty_survives_a_reached_waypoint() -> None:
         _, reward, termination, _, info = env.step(np.zeros(4))
         assert termination and info["collision"]
         assert info["num_targets_reached"] == 1
-        assert reward <= -100.0
+        assert reward == FAILURE_PENALTY
+    finally:
+        env.close()
+
+
+@pytest.mark.parametrize("env_id", list(_ENVS))
+def test_failure_step_reward_is_the_failure_penalty(env_id: str) -> None:
+    """A step that ends in a crash returns exactly the failure penalty.
+
+    The vehicle is put into the floor, so the first simulation step of the
+    agent step ends the episode as a failure.
+    """
+    env = _ENVS[env_id][0].instantiate()
+    try:
+        env.reset(seed=SEED)
+        env.aviary.client.resetBasePositionAndOrientation(
+            env.aviary.drones[0].Id, [0.0, 0.0, -0.1], [0.0, 0.0, 0.0, 1.0]
+        )
+        _, reward, termination, _, _ = env.step(np.zeros(env.action_space.shape))
+        assert termination
+        assert env.failure_penalty == FAILURE_PENALTY
+        assert reward == FAILURE_PENALTY
     finally:
         env.close()
 

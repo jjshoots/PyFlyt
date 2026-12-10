@@ -133,6 +133,7 @@ Implement these hooks in your environment class:
 | `compute_observation_by_id(agent_id)` | Return the observation of one agent. |
 | `compute_term_trunc_reward_by_id(agent_id)` | Return `(termination, truncation, reward)` of one agent. Set the fields of `self.infos[agent_id]`. |
 
+On a failure of an agent, call `self.mark_failure(agent_id)`. The base then sets the reward of that agent to `failure_penalty` at the end of the agent step.
 These hooks are optional: `configure_drone`, `uses_camera`, `post_spawn`, `reset_task`, `update_states`, `actions_to_setpoints` and `post_step`.
 `MAQuadXHoverEnv` is the smallest complete example.
 The [PettingZoo reference](../reference/pz_envs) describes each hook.
