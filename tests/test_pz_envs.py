@@ -11,6 +11,9 @@ Covers:
   (section 4)
 - behaviours the owner ruled on (2026-12-10), one regression test each
   (section 5)
+- the shared hooks and sizes of the base: env wind, any rotor count, per-agent
+  action spaces, auxiliary sizes and flight modes, powered fixed-wings only
+  (section 6)
 """
 
 from __future__ import annotations
@@ -22,27 +25,50 @@ from typing import get_args
 import numpy as np
 import pydantic
 import pytest
+from gymnasium import spaces
 from pettingzoo.test import parallel_api_test
 from pettingzoo.test.seed_test import check_environment_deterministic_parallel
 from tiers import slow_except
 
 from PyFlyt.base import Randomizer, ScaledConfig
-from PyFlyt.core.vehicles import CameraConfig, DroneConfig
-from PyFlyt.core.vehicles.presets import QUADX_CF2X
+from PyFlyt.base.types import FloatArray
+from PyFlyt.core.vehicles import CameraConfig, DroneConfig, MultirotorConfig
+from PyFlyt.core.vehicles.presets import AIRSHIP_DEFAULT, GLIDER, HEX_X, QUADX_CF2X
+from PyFlyt.core.wind import ConstantWindConfig
 from PyFlyt.gym_envs import FAILURE_PENALTY
+from PyFlyt.gym_envs.env_payloads import AircraftEnvInfo
+from PyFlyt.gym_envs.quadx_envs.quadx_base_env import (
+    quadx_action_bounds,
+    quadx_action_space,
+)
 from PyFlyt.pz_envs import (
     DogfightEnvInfo,
     MAEnvConfig,
     MAFixedwingDogfightEnv,
     MAFixedwingDogfightEnvConfig,
+    MAQuadXFormationEnv,
+    MAQuadXFormationEnvConfig,
     MAQuadXHoverEnv,
     MAQuadXHoverEnvConfig,
+    MAQuadXPursuitEvasionEnv,
+    MAQuadXPursuitEvasionEnvConfig,
+    MAQuadXSlungLoadEnv,
+    MAQuadXSlungLoadEnvConfig,
+    MARelayScoutEnv,
+    MARelayScoutEnvConfig,
 )
 from PyFlyt.pz_envs.ma_base_env import MAPyFlytBaseEnv, MARenderMode
 
 SEED = 42
 
-AnyMAEnv = MAQuadXHoverEnv | MAFixedwingDogfightEnv
+AnyMAEnv = (
+    MAQuadXHoverEnv
+    | MAFixedwingDogfightEnv
+    | MAQuadXFormationEnv
+    | MAQuadXPursuitEvasionEnv
+    | MAQuadXSlungLoadEnv
+    | MARelayScoutEnv
+)
 
 _QUADX_HOVER_CONFIGS: list[MAEnvConfig[DroneConfig]] = [
     MAQuadXHoverEnvConfig(
@@ -93,7 +119,29 @@ _ENVS: list[tuple[MAEnvConfig[DroneConfig], type[AnyMAEnv], set[str]]] = [
         MAFixedwingDogfightEnv,
         _BASE_INFO_KEYS | {"health", "received_hits", "dead", "team_win"},
     ),
+    # the unverified envs (`UNVERIFIED_ENVS`)
+    (
+        MAQuadXFormationEnvConfig(),
+        MAQuadXFormationEnv,
+        _BASE_INFO_KEYS | {"centre_distance", "num_targets_reached", "slot_error"},
+    ),
+    (
+        MAQuadXPursuitEvasionEnvConfig(),
+        MAQuadXPursuitEvasionEnv,
+        _BASE_INFO_KEYS | {"captured", "evader_distance", "opponents_down"},
+    ),
+    (
+        MAQuadXSlungLoadEnvConfig(),
+        MAQuadXSlungLoadEnv,
+        _BASE_INFO_KEYS | {"distance_to_goal", "payload_collision"},
+    ),
+    (
+        MARelayScoutEnvConfig(),
+        MARelayScoutEnv,
+        _BASE_INFO_KEYS | {"num_linked_scouts", "num_targets_reached", "team_lost"},
+    ),
 ]
+_ENV_INDICES = list(range(len(_ENVS)))
 
 # can be edited depending on gymnasium version
 CHECK_ENV_IGNORE_WARNINGS = [
@@ -112,7 +160,7 @@ def _make_env(config: MAEnvConfig[DroneConfig]) -> AnyMAEnv:
         AnyMAEnv: the env.
     """
     env = config.instantiate()
-    assert isinstance(env, (MAQuadXHoverEnv, MAFixedwingDogfightEnv))
+    assert isinstance(env, get_args(AnyMAEnv))
     return env
 
 
@@ -239,7 +287,7 @@ def test_observation_action_space(config: MAEnvConfig[DroneConfig]) -> None:
         env.close()
 
 
-@pytest.mark.parametrize("env_index", [0, 1])
+@pytest.mark.parametrize("env_index", _ENV_INDICES)
 def test_reseeding_one_env_repeats_the_episode(env_index: int) -> None:
     """A reset under the same seed replays the episode, whatever came before.
 
@@ -307,7 +355,7 @@ def test_actions_of_finished_agents_are_ignored() -> None:
 # ===================================================================== #
 
 
-@pytest.mark.parametrize("env_index", [0, 1])
+@pytest.mark.parametrize("env_index", _ENV_INDICES)
 def test_default_config_construction(env_index: int) -> None:
     """Without a config an env builds itself from its default config."""
     default, env_type, _ = _ENVS[env_index]
@@ -316,13 +364,16 @@ def test_default_config_construction(env_index: int) -> None:
         assert env.config == default
         assert env.config is not default
         assert env.render_mode is None
-        assert env.possible_agents == [f"uav_{i}" for i in range(4)]
+        assert env.possible_agents == [
+            f"uav_{i}" for i in range(env.num_possible_agents)
+        ]
+        assert env.num_possible_agents >= 2
         assert env.agents == []
     finally:
         env.close()
 
 
-@pytest.mark.parametrize("env_index", [0, 1])
+@pytest.mark.parametrize("env_index", _ENV_INDICES)
 def test_config_instantiate(env_index: int) -> None:
     """`config.instantiate()` returns the env of the config, built from it."""
     default, env_type, _ = _ENVS[env_index]
@@ -346,7 +397,7 @@ def test_config_instantiate(env_index: int) -> None:
         env.close()
 
 
-@pytest.mark.parametrize("env_index", [0, 1])
+@pytest.mark.parametrize("env_index", _ENV_INDICES)
 def test_config_round_trip(env_index: int) -> None:
     """An env config survives a dump and a reload, hash included."""
     default = _ENVS[env_index][0]
@@ -360,7 +411,7 @@ def test_config_round_trip(env_index: int) -> None:
     assert restored.hash != default.hash
 
 
-@pytest.mark.parametrize("env_index", [0, 1])
+@pytest.mark.parametrize("env_index", _ENV_INDICES)
 def test_config_rejects_an_unknown_field(env_index: int) -> None:
     """A field the config does not declare raises instead of being dropped."""
     with pytest.raises(pydantic.ValidationError, match="render_mode"):
@@ -479,7 +530,7 @@ def test_render_mode_type_matches_the_runtime_check() -> None:
 # ===================================================================== #
 
 
-@pytest.mark.parametrize("env_index", [0, 1])
+@pytest.mark.parametrize("env_index", _ENV_INDICES)
 def test_info_dump_shape(env_index: int) -> None:
     """`reset` and `step` return one plain info dict per agent, dumped from the model."""
     config, _, info_keys = _ENVS[env_index]
@@ -494,7 +545,9 @@ def test_info_dump_shape(env_index: int) -> None:
             reset_info, step_info = reset_infos[agent], step_infos[agent]
             assert type(reset_info) is dict and type(step_info) is dict
             assert set(reset_info) == set(step_info) == info_keys
-            assert reset_info == env.info_type().to_info()
+            # the model declares every key; a task may measure some at reset
+            assert set(env.info_type().to_info()) == info_keys
+            assert all(type(v) in (bool, int, float) for v in reset_info.values())
             # each call dumps a new dict: a caller's copy is never mutated later
             assert step_info is not reset_info
             # results cross the boundary as plain Python values
@@ -572,7 +625,7 @@ def test_info_rejects_an_unknown_field() -> None:
         info.dead = 1  # pyright: ignore[reportAttributeAccessIssue]
 
 
-@pytest.mark.parametrize("env_index", [0, 1])
+@pytest.mark.parametrize("env_index", _ENV_INDICES)
 def test_reset_ignores_an_unknown_option(env_index: int) -> None:
     """At the PettingZoo boundary an undeclared reset option is ignored."""
     env = _make_env(_ENVS[env_index][0])
@@ -771,3 +824,216 @@ def test_dogfight_first_step_carries_no_reward_from_the_reset() -> None:
         )
     finally:
         env.close()
+
+
+# ===================================================================== #
+# 6. shared hooks and sizes of the base
+# ===================================================================== #
+
+
+class _MixedFleetConfig(MAEnvConfig[MultirotorConfig]):
+    """Config of a two-agent test fleet: an airship and a quad."""
+
+    drone_config: MultirotorConfig = QUADX_CF2X
+    flight_dome_size: float = 10.0
+
+    @property
+    def num_agents(self) -> int:
+        """Number of agents.
+
+        Returns:
+            int: two.
+        """
+        return 2
+
+    def instantiate(self) -> _MixedFleetEnv:
+        """Builds the fleet with the airship and the quad action spaces.
+
+        Returns:
+            _MixedFleetEnv: the env.
+        """
+        return _MixedFleetEnv(_mixed_action_spaces())
+
+
+class _MixedFleetEnv(MAPyFlytBaseEnv[FloatArray, _MixedFleetConfig, AircraftEnvInfo]):
+    """A test fleet: agent 0 flies the airship, agent 1 the quad."""
+
+    def __init__(self, action_spaces: list[spaces.Box]) -> None:
+        """Builds the fleet with one action space per agent given.
+
+        Args:
+            action_spaces (list[spaces.Box]): the action space of each agent.
+        """
+        super().__init__(
+            config=_MixedFleetConfig(),
+            render_mode=None,
+            info_type=AircraftEnvInfo,
+            action_spaces=action_spaces,
+            auxiliary_dims=[6, 4],
+            flight_modes=[0, 0],
+        )
+
+    def observation_space(self, agent: str) -> spaces.Box:
+        """The combined space of the agent.
+
+        Args:
+            agent (str): the agent name.
+
+        Returns:
+            spaces.Box: the space.
+        """
+        return self.combined_spaces[self.agent_name_mapping[agent]]
+
+    def spawn_poses(self) -> tuple[FloatArray, FloatArray]:
+        """Two vehicles side by side.
+
+        Returns:
+            tuple[FloatArray, FloatArray]: positions and orientations.
+        """
+        return np.array([[0.0, 0.0, 2.0], [2.0, 0.0, 1.0]]), np.zeros((2, 3))
+
+    def sample_drone_config(self, agent_id: int) -> DroneConfig:
+        """The airship for agent 0, the quad for agent 1.
+
+        Args:
+            agent_id (int): the agent id.
+
+        Returns:
+            DroneConfig: the vehicle.
+        """
+        return AIRSHIP_DEFAULT if agent_id == 0 else self.config.drone_config
+
+    def compute_observation_by_id(self, agent_id: int) -> FloatArray:
+        """A zero observation.
+
+        Args:
+            agent_id (int): the agent id.
+
+        Returns:
+            FloatArray: zeros of the agent's combined size.
+        """
+        return np.zeros(self.combined_spaces[agent_id].shape)
+
+    def compute_term_trunc_reward_by_id(
+        self, agent_id: int
+    ) -> tuple[bool, bool, float]:
+        """Nothing ends and nothing is rewarded.
+
+        Args:
+            agent_id (int): the agent id.
+
+        Returns:
+            tuple[bool, bool, float]: no termination, no truncation, zero.
+        """
+        return False, False, 0.0
+
+
+def _mixed_action_spaces() -> list[spaces.Box]:
+    """The airship mode-0 space and the quad mode-0 space.
+
+    Returns:
+        list[spaces.Box]: one action space per agent.
+    """
+    quad = quadx_action_space(quadx_action_bounds(0, 10.0, 3.0, (), 4))
+    return [spaces.Box(low=-1.0, high=1.0, shape=(3,), dtype=np.float64), quad]
+
+
+def test_ma_env_config_wind_reaches_the_aviary() -> None:
+    """A fixed `wind` blows on the whole fleet."""
+    wind = ConstantWindConfig(velocity=(1.0, 0.0, 0.0))
+    env = MAQuadXHoverEnvConfig(wind=wind).instantiate()
+    try:
+        env.reset(seed=SEED)
+        assert env.aviary.config.wind == wind
+        assert env.aviary.wind_field is not None
+    finally:
+        env.close()
+
+
+def test_ma_env_config_defaults_to_still_air() -> None:
+    """With no wind configured, the fleet's simulation has no wind field."""
+    env = MAQuadXHoverEnvConfig().instantiate()
+    try:
+        env.reset(seed=SEED)
+        assert env.aviary.config.wind is None
+        assert env.aviary.wind_field is None
+    finally:
+        env.close()
+
+
+@pytest.mark.slow
+def test_ma_quadx_env_takes_any_multirotor() -> None:
+    """A hexacopter fleet has six auxiliary values per agent and passes the API test."""
+    config = MAQuadXHoverEnvConfig(
+        drone_config=HEX_X,
+        start_pos=((-1.0, 0.0, 1.0), (1.0, 0.0, 1.0)),
+        start_orn=((0.0, 0.0, 0.0),) * 2,
+    )
+    assert config.auxiliary_dim == 6
+    env = config.instantiate()
+    try:
+        assert env.auxiliary_spaces[0].shape == (6,)
+        parallel_api_test(env, num_cycles=50)
+    finally:
+        env.close()
+
+
+def test_ma_quadx_mode_minus_one_has_one_pwm_per_rotor() -> None:
+    """In flight mode -1, a hexacopter agent commands six rotors."""
+    config = MAQuadXHoverEnvConfig(
+        drone_config=HEX_X,
+        flight_mode=-1,
+        start_pos=((0.0, 0.0, 1.0),),
+        start_orn=((0.0, 0.0, 0.0),),
+    )
+    env = config.instantiate()
+    try:
+        observations, _ = env.reset(seed=SEED)
+        assert env.action_space("uav_0").shape == (6,)
+        assert env.observation_space("uav_0").contains(observations["uav_0"])
+        env.step({"uav_0": np.zeros(6)})
+    finally:
+        env.close()
+
+
+def test_base_rejects_per_agent_lists_of_the_wrong_length() -> None:
+    """Every per-agent sequence must hold one entry per agent."""
+    with pytest.raises(ValueError, match="action_spaces"):
+        _MixedFleetEnv(_mixed_action_spaces()[:1])
+
+
+def test_uniform_fleet_keeps_one_action_size() -> None:
+    """A uniform fleet has one action size, one flight mode, equal spaces."""
+    env = MAQuadXHoverEnvConfig().instantiate()
+    try:
+        assert env.action_dims == [4] * 4
+        assert env.action_dim == 4
+        assert env.flight_modes == [0] * 4
+        first = env.action_space(env.possible_agents[0])
+        assert all(env.action_space(a) == first for a in env.possible_agents)
+    finally:
+        env.close()
+
+
+def test_mixed_fleet_takes_one_action_shape_per_agent() -> None:
+    """Each agent of a mixed fleet gets exactly its own action size."""
+    env = _MixedFleetEnv(_mixed_action_spaces())
+    try:
+        env.reset(seed=SEED)
+        assert env.action_space("uav_0").shape == (3,)
+        assert env.action_space("uav_1").shape == (4,)
+        env.step({"uav_0": np.full(3, 0.5), "uav_1": np.zeros(4)})
+        env.step({"uav_0": np.full(3, 0.5), "uav_1": np.zeros(4)})
+        assert env.current_actions.shape == (2, 4)
+        assert env.current_actions[0, 3] == 0.0
+        assert env.aviary.drones[0].setpoint.shape == (3,)
+        assert env.past_action_by_id(0).shape == (3,)
+        np.testing.assert_array_equal(env.past_action_by_id(0), np.full(3, 0.5))
+    finally:
+        env.close()
+
+
+def test_dogfight_rejects_a_glider() -> None:
+    """The dogfight flies powered aircraft only."""
+    with pytest.raises(pydantic.ValidationError, match="rotors"):
+        MAFixedwingDogfightEnvConfig(drone_config=GLIDER)

@@ -1,6 +1,7 @@
 # Environments
 
-PyFlyt supplies 8 Gymnasium environments and 2 PettingZoo environments.
+PyFlyt supplies 16 Gymnasium environments and 6 PettingZoo environments.
+12 of them are unverified environments. Each unverified environment has the mark Unverified on its card and on its page.
 Each environment page has the same sections: Config, observation space, action space, reward, termination and info keys.
 
 ```{toctree}
@@ -13,8 +14,20 @@ environments/quadx_pole_waypoints
 environments/quadx_ball_in_cup
 environments/fixedwing_waypoints
 environments/rocket_landing
+environments/quadx_obstacle_avoidance
+environments/quadx_platform_landing
+environments/multirotor_waypoints
+environments/multirotor_rotor_fault
+environments/fixedwing_thermal_soaring
+environments/quadplane_transition
+environments/rocket_landing_wind
+environments/airship_station_keeping
 environments/ma_quadx_hover
 environments/ma_fixedwing_dogfight
+environments/ma_quadx_formation
+environments/ma_quadx_pursuit_evasion
+environments/ma_quadx_slung_load
+environments/ma_relay_scout
 ```
 
 ## Gymnasium environments
@@ -98,6 +111,105 @@ Land a rocket on a pad.
 
 ::::
 
+### Unverified Gymnasium environments
+
+The environments below are unverified environments.
+No trained policy confirms that an agent can learn their tasks.
+A later release can change the task of an unverified environment.
+
+::::{grid} 1 2 3 3
+:gutter: 3
+
+:::{grid-item-card} PyFlyt/QuadX-Obstacle-Avoidance-v0
+:link: environments/quadx_obstacle_avoidance
+:link-type: doc
+:img-top: _static/clips/quadx_obstacle_avoidance.jpg
+:img-alt: A quadrotor that flies between grey pillars, seen from above
+:footer: Unverified
+:class-footer: pyflyt-card-unverified
+
+Fly a quadrotor to a goal through pillars, with a depth image from the onboard camera.
+:::
+
+:::{grid-item-card} PyFlyt/QuadX-Platform-Landing-v0
+:link: environments/quadx_platform_landing
+:link-type: doc
+:img-top: _static/clips/quadx_platform_landing.jpg
+:img-alt: A quadrotor above a grey platform that moves
+:footer: Unverified
+:class-footer: pyflyt-card-unverified
+
+Land a quadrotor on a platform that moves.
+:::
+
+:::{grid-item-card} PyFlyt/Multirotor-Waypoints-v0
+:link: environments/multirotor_waypoints
+:link-type: doc
+:img-top: _static/clips/multirotor_waypoints.jpg
+:img-alt: An octorotor that flies above a checkered floor
+:footer: Unverified
+:class-footer: pyflyt-card-unverified
+
+Fly a different multirotor to waypoints in each episode.
+:::
+
+:::{grid-item-card} PyFlyt/Multirotor-Rotor-Fault-v0
+:link: environments/multirotor_rotor_fault
+:link-type: doc
+:img-top: _static/clips/multirotor_rotor_fault.jpg
+:img-alt: A hexarotor above the floor
+:footer: Unverified
+:class-footer: pyflyt-card-unverified
+
+Hold a hexarotor at its spawn point. One rotor stops at a random time.
+:::
+
+:::{grid-item-card} PyFlyt/Fixedwing-Thermal-Soaring-v0
+:link: environments/fixedwing_thermal_soaring
+:link-type: doc
+:img-top: _static/clips/fixedwing_thermal_soaring.jpg
+:img-alt: A glider with blue wing tips in a banked turn
+:footer: Unverified
+:class-footer: pyflyt-card-unverified
+
+Fly a glider that has no motor. Find thermals and climb in them to stay in the air.
+:::
+
+:::{grid-item-card} PyFlyt/Quadplane-Transition-v0
+:link: environments/quadplane_transition
+:link-type: doc
+:img-top: _static/clips/quadplane.jpg
+:img-alt: A quadplane that hovers on its lift rotors
+:footer: Unverified
+:class-footer: pyflyt-card-unverified
+
+Take off from a pad, fly 2 waypoints on the wing, and land on the pad.
+:::
+
+:::{grid-item-card} PyFlyt/Rocket-Landing-Wind-v0
+:link: environments/rocket_landing_wind
+:link-type: doc
+:img-top: _static/clips/rocket_landing_wind.jpg
+:img-alt: A yellow rocket that descends in wind toward a grey pad
+:footer: Unverified
+:class-footer: pyflyt-card-unverified
+
+Land a rocket on a pad at the origin. A new wind field blows in each episode.
+:::
+
+:::{grid-item-card} PyFlyt/Airship-Station-Keeping-v0
+:link: environments/airship_station_keeping
+:link-type: doc
+:img-top: _static/clips/airship_station_keeping.jpg
+:img-alt: An airship that turns into the wind and holds a point above the floor
+:footer: Unverified
+:class-footer: pyflyt-card-unverified
+
+Hold an airship near a fixed point in a gusty wind.
+:::
+
+::::
+
 ```python
 import gymnasium
 
@@ -138,6 +250,61 @@ Many quadrotors each hold a point.
 :img-alt: Two teams of fixed-wing planes in flight
 
 Two teams of fixed-wing planes fight.
+:::
+
+::::
+
+### Unverified PettingZoo environments
+
+The environments below are unverified environments.
+No trained policy confirms that an agent can learn their tasks.
+A later release can change the task of an unverified environment.
+
+::::{grid} 1 2 3 3
+:gutter: 3
+
+:::{grid-item-card} MAQuadXFormationEnv
+:link: environments/ma_quadx_formation
+:link-type: doc
+:img-top: _static/clips/ma_quadx_formation.jpg
+:img-alt: Four quadrotors in a square that fly together
+:footer: Unverified
+:class-footer: pyflyt-card-unverified
+
+The quadrotors keep the shape of their spawn positions while the centre flies to waypoints.
+:::
+
+:::{grid-item-card} MAQuadXPursuitEvasionEnv
+:link: environments/ma_quadx_pursuit_evasion
+:link-type: doc
+:img-top: _static/clips/ma_quadx_pursuit_evasion.jpg
+:img-alt: Two quadrotors that fly toward a third quadrotor
+:footer: Unverified
+:class-footer: pyflyt-card-unverified
+
+Pursuer quadrotors try to come near one evader quadrotor.
+:::
+
+:::{grid-item-card} MAQuadXSlungLoadEnv
+:link: environments/ma_quadx_slung_load
+:link-type: doc
+:img-top: _static/clips/ma_quadx_slung_load.jpg
+:img-alt: Two quadrotors that carry a ball on ropes to a green sphere
+:footer: Unverified
+:class-footer: pyflyt-card-unverified
+
+A team of quadrotors carries one payload on tethers to a goal.
+:::
+
+:::{grid-item-card} MARelayScoutEnv
+:link: environments/ma_relay_scout
+:link-type: doc
+:img-top: _static/clips/ma_relay_scout.jpg
+:img-alt: An airship and two small quadrotors that fly to targets
+:footer: Unverified
+:class-footer: pyflyt-card-unverified
+
+An airship relay and quadrotor scouts go to targets as one team.
 :::
 
 ::::

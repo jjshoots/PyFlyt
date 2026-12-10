@@ -6,6 +6,8 @@ from typing import TypeVar
 
 import numpy as np
 from gymnasium import spaces
+from pydantic import model_validator
+from typing_extensions import Self
 
 from PyFlyt.base.types import FloatArray, PositiveFloat, PositiveInt, StrictBool
 from PyFlyt.core.utils.compile_helpers import jitter
@@ -21,10 +23,11 @@ class MAFixedwingEnvConfig(MAEnvConfig[FixedwingConfig]):
 
     Attributes:
         drone_config (FixedwingConfig): the vehicle every agent flies;
-            defaults to the aerobatic `ACROWING`. Any fixed-wing works.
+            defaults to the aerobatic `ACROWING`. Any powered fixed-wing
+            works (`rotors` set).
         assisted_flight (StrictBool): whether the action is the compact
             roll, pitch, yaw, thrust command (4 values) instead of one
-            command per actuator (6 values).
+            command per actuator (`num_actuators` values, 6 for `ACROWING`).
         flight_dome_size (PositiveFloat): radius of the allowable flying area
             around the origin.
         max_duration_seconds (PositiveFloat): maximum simulation time of the
@@ -44,6 +47,20 @@ class MAFixedwingEnvConfig(MAEnvConfig[FixedwingConfig]):
     agent_hz: PositiveInt = 30
     world_scale: PositiveFloat = 5.0
 
+    @model_validator(mode="after")
+    def _check_vehicle_powered(self) -> Self:
+        """Rejects an unpowered vehicle: the fleet flies powered aircraft.
+
+        Returns:
+            Self: the validated config.
+        """
+        if self.vehicle.rotors is None:
+            raise ValueError(
+                "`drone_config.rotors` must be set: the multi-agent fixed-wing "
+                "envs fly powered aircraft."
+            )
+        return self
+
 
 MAFixedwingConfigT = TypeVar("MAFixedwingConfigT", bound=MAFixedwingEnvConfig)
 MAFixedwingInfoT = TypeVar("MAFixedwingInfoT", bound=AircraftEnvInfo)
@@ -58,7 +75,7 @@ class MAFixedwingBaseEnv(MAPyFlytBaseEnv[ObsT, MAFixedwingConfigT, MAFixedwingIn
         render_mode: None | MARenderMode,
         info_type: type[MAFixedwingInfoT],
     ) -> None:
-        """Builds the Fixedwing action space.
+        """Builds the Fixedwing action space, sized from the vehicle.
 
         Args:
             config (MAFixedwingConfigT): the config describing this env.
@@ -67,14 +84,17 @@ class MAFixedwingBaseEnv(MAPyFlytBaseEnv[ObsT, MAFixedwingConfigT, MAFixedwingIn
             info_type (type[MAFixedwingInfoT]): the info model this env
                 reports for every agent.
         """
-        high = np.ones(4 if config.assisted_flight else 6)
+        num_actuators = config.vehicle.num_actuators
+        high = np.ones(4 if config.assisted_flight else num_actuators)
+        num_agents = config.num_agents
         super().__init__(
             config=config,
             render_mode=render_mode,
             info_type=info_type,
-            action_space=spaces.Box(low=-high, high=high, dtype=np.float64),
-            auxiliary_dim=6,
-            flight_mode=0 if config.assisted_flight else -1,
+            action_spaces=[spaces.Box(low=-high, high=high, dtype=np.float64)]
+            * num_agents,
+            auxiliary_dims=[num_actuators] * num_agents,
+            flight_modes=[0 if config.assisted_flight else -1] * num_agents,
         )
 
     def uses_camera(self, agent_id: int) -> bool:

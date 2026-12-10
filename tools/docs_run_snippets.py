@@ -196,6 +196,8 @@ def default_files() -> list[Path]:
         path
         for path in DOCS.rglob("*.md")
         if "build" not in path.relative_to(DOCS).parts
+        # a page template, such as environments/_template.md, has placeholders
+        and not path.name.startswith("_")
     )
     return [*files, ROOT / "readme.md", ROOT / "MIGRATION.md"]
 

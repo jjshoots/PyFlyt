@@ -24,9 +24,13 @@ It breaks the 1.0 API throughout and ships no compatibility layer.
 - **Generic multirotor**: `MultirotorConfig` / `Multirotor` for any rotor count and layout, with the mixer family `SignMixerConfig` and `GeometryMixerConfig`. The geometry mixer derives the allocation from the rotor positions in the URDF and rejects a layout that is not controllable.
 - Multirotor presets `HEX_X`, `OCT_X`, `COAX_X8` and `Y6`.
 - **Quadplane VTOL**: `QuadplaneConfig` / `Quadplane` and the preset `QUADPLANE_DEFAULT`.
-- **Airship**: `AirshipConfig` / `Airship`, the preset `AIRSHIP_DEFAULT`, and the new `Buoyancy` component (`BuoyancySpec`, `BuoyancyConfig`).
+- **Airship**: `AirshipConfig` / `Airship`, the preset `AIRSHIP_DEFAULT` (at the default spawn pose, like every preset: set one with `with_pose(...)`), and the new `Buoyancy` component (`BuoyancySpec`, `BuoyancyConfig`).
 - Opt-in rotor fidelity on `RotorsConfig`, all off by default: ground effect (`ground_effect`), rotor drag (`rotor_drag_coef`) and battery voltage sag (`BatterySpec`).
+- Rotor faults: `RotorSpec.fault` takes a `RotorFaultSpec` that, from its `onset` time on, scales the rotor's thrust, torque and rotor drag by `effectiveness`, or holds its pwm at `stuck_pwm`. The mixer and the flight controller do not see the fault. `UnitInterval`, a float in `[0, 1]`, joins `PyFlyt.base.types`.
+- Static obstacles: `ObstacleSpec` and `AviaryConfig.obstacles`, boxes, cylinders and spheres that drones collide with, part of the config and its hash. They spawn after the drones, so drone body ids do not change; `Aviary.obstacle_ids` holds their body ids.
+- `GLIDER`, an unpowered fixed-wing preset: `FixedwingConfig.rotors` may be `None`, and `FixedwingConfig.num_actuators` gives the length of the mode -1 command and of the auxiliary state.
 - Built-in wind models as configs: `ConstantWindConfig`, `PowerLawWindConfig` and `GustWindConfig`.
+- `ThermalWindConfig` (`ThermalSpec`), a static field of thermal updrafts with sink rings, below a cloud-base ceiling.
 - **Controllers as config**: `QuadXCascadeConfig` (the cascaded PID controller of the quadrotor, with its gains as data), `PIDConfig`, and `ModeControllerConfig` / `ModeController` for custom flight modes listed in `DroneConfig.mode_controllers`.
 - `CameraConfig` as a field of every vehicle config.
 - Preset builder functions in `PyFlyt.core.vehicles.presets` (`quadx_cf2x()`, `fixedwing_default()`, ...) beside the preset constants.
@@ -34,6 +38,11 @@ It breaks the 1.0 API throughout and ships no compatibility layer.
 - A `drone_config` field on every environment config, so a task runs on any vehicle of its family.
 - Typed info models (`EnvInfo`, `AircraftEnvInfo`, `WaypointEnvInfo`, `BallInCupEnvInfo`, `RocketEnvInfo`, `DogfightEnvInfo`) and typed reset options (`ResetOptions`, `RocketResetOptions`).
 - Common environment bases `PyFlytBaseEnv` (Gymnasium) and `MAPyFlytBaseEnv` (PettingZoo), which own the `reset` and `step` skeletons and expose hooks.
+- `wind` and `wind_randomizer` fields on every environment config, and the `sample_wind_config` hook of the env bases: a fixed wind, or a new wind sampled each episode.
+- The `scene_obstacles` hook of `PyFlytBaseEnv`: a task returns the static obstacles of each episode.
+- The QuadX environments take any multirotor: `num_rotors` and `auxiliary_dim` on the QuadX env configs size the auxiliary state and the flight mode -1 action from the vehicle (Gymnasium and PettingZoo).
+- The Fixedwing environment bases size their spaces from the vehicle: an unpowered vehicle such as `GLIDER` flies with a 3-value action (roll, pitch, yaw), and the auxiliary state has one value per actuator. The PettingZoo fixed-wing envs reject an unpowered vehicle.
+- `MAPyFlytBaseEnv` takes one action space, auxiliary size and flight mode per agent, so a fleet can mix vehicles: `action_spaces`, `auxiliary_dims` and `flight_modes`, `sample_drone_config(agent_id)` and `past_action_by_id(agent_id)`.
 - `max_setpoint_velocity` on the QuadX environment configs (Gymnasium and PettingZoo): the bound of a linear-velocity action, in m/s; default `pi`, the bound PyFlyt 1.0 gave every non-thrust action value.
 - `SetpointBounds` and `ModeControllerConfig.setpoint_bounds()`: a custom flight mode declares the finite bounds that a QuadX environment uses as its action space.
 - `FAILURE_PENALTY` (`-100`), the `failure_penalty` of both environment bases, and their `mark_failure()` hook, which ends a step as a failure.
@@ -44,6 +53,19 @@ It breaks the 1.0 API throughout and ships no compatibility layer.
 - Generator scripts for the bundled airframes: `tools/generate_multirotor_frames.py` and `tools/generate_airship.py`.
 - Golden regression fixtures (`tests/golden/`), a fast test tier (`pytest --fast`), and headless-by-default tests (`pytest --gui` opts in to the PyBullet window).
 - Documentation for 2.0: getting started, concepts, how-to guides, a page per environment, API reference, and a migration guide.
+- Unverified environments: `PyFlyt.gym_envs.UNVERIFIED_ENV_IDS` and `PyFlyt.pz_envs.UNVERIFIED_ENVS` list the environments whose task no trained policy has yet confirmed as learnable; each one's docs page carries an "Unverified environment" mark (the `pyflyt-unverified` directive), and the task of such an environment can still change. The `pyflyt-space` and `pyflyt-info` docs directives take an `:agent:` option for PettingZoo environments whose agents differ.
+- `PyFlyt/QuadX-Obstacle-Avoidance-v0` (unverified): fly a quadrotor to a goal through a random field of pillars, observing a depth image from the onboard camera.
+- `PyFlyt/QuadX-Platform-Landing-v0` (unverified): land a quadrotor on a platform that translates, heaves, pitches and rolls; `MovingPlatformHandlerConfig` scripts a kinematic body from config.
+- `PyFlyt/Multirotor-Waypoints-v0` (unverified): waypoints with a different multirotor each episode, drawn from a pool of Randomizers over the quad-X, hex-X, oct-X, coaxial X8 and Y6 presets.
+- `PyFlyt/Multirotor-Rotor-Fault-v0` (unverified): hold a hexarotor at a point after a rotor fault in mid-episode; `MultirotorRotorFaultEnvConfig`, `RotorFaultSampler`.
+- `PyFlyt/Fixedwing-Thermal-Soaring-v0` (unverified): an unpowered glider must find thermals and climb to stay in the air.
+- `PyFlyt/Quadplane-Transition-v0` (unverified): take off from a pad, fly 2 waypoints wing-borne, land on the pad (`QuadplaneTransitionEnv`, `QuadplaneTransitionEnvConfig`, `QuadplaneTransitionEnvInfo`), and the family base `QuadplaneEnvConfig`.
+- `PyFlyt/Rocket-Landing-Wind-v0` (unverified): rocket landing in a power-law shear wind that is drawn again for each episode.
+- `PyFlyt/Airship-Station-Keeping-v0` (unverified): hold a thrust-vectored airship at a point in a seeded gusty wind. New airship env family (`AirshipEnvConfig`).
+- `MAQuadXFormationEnv` (`ma_quadx_formation_v0`, PettingZoo, unverified): N quadrotors keep the shape of their spawn positions while the formation centre flies through seeded waypoints; shared progress and waypoint terms, a per-agent slot-error term.
+- `MAQuadXPursuitEvasionEnv` (`ma_quadx_pursuit_evasion_v0`, PettingZoo, unverified): pursuer quadrotors try to come within a capture radius of one evader quadrotor inside the flight dome.
+- `MAQuadXSlungLoadEnv` (`ma_quadx_slung_load_v0`, PettingZoo, unverified): a team of quadrotors carries one payload on rope tethers to a goal; `TetherHandlerConfig`, a rope tether between two bodies, in `PyFlyt.gym_envs`.
+- `MARelayScoutEnv` (`ma_relay_scout_v0`, PettingZoo, unverified): an airship relay and quadrotor scouts score targets only inside the relay's link range.
 
 ### Changed
 
@@ -101,6 +123,7 @@ It breaks the 1.0 API throughout and ships no compatibility layer.
 - A `Boosters` component with more than one booster failed to broadcast its ignition and thrust arrays; arrays of boosters now work elementwise.
 - `Motors.physics_update(rotation=...)`, the gimballed-thrust path, could not be compiled by numba and never ran; the airship is the first vehicle that uses it.
 - The height PID loops of the quadrotor kept their integrators across `set_mode`; they are now reset.
+- The Gymnasium fixed-wing environments gave flight mode -1 the 4-value action of mode 0, which the vehicle rejected; mode -1 now takes one command per actuator (each surface, then each rotor, with each rotor command mapped from [-1, 1] to [0, 1]).
 - The dogfight environment drew the spawn height from the spawn radius bounds, so `spawn_min_height` and `spawn_max_height` had no effect.
 - The PettingZoo environments did not zero their action buffers on `reset`, so the first observation of an episode could carry the last action of the previous one.
 - In the rocket environments a `reset` with `randomize_drop` overwrote the stored spawn pose, which leaked into later resets without it.

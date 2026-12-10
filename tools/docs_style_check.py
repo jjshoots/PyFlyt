@@ -81,7 +81,8 @@ PASSIVE_RE = re.compile(
 NOT_PASSIVE = {
     "required", "allowed", "seeded", "fixed", "based", "needed", "frozen",
     "installed", "armed", "disarmed", "bounded", "unseeded", "limited",
-    "related", "nested", "closed", "supposed", "typed", "shared", "red", "speed",
+    "related", "nested", "closed", "supposed", "typed", "shared", "unverified",
+    "red", "speed",
     "need", "feed", "indeed", "embed", "exceed", "proceed", "succeed",
 }  # fmt: skip
 

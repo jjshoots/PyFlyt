@@ -83,6 +83,9 @@ from PyFlyt.base.types import (
     StrictStr as StrictStr,
 )
 from PyFlyt.base.types import (
+    UnitInterval as UnitInterval,
+)
+from PyFlyt.base.types import (
     UnitVec3 as UnitVec3,
 )
 from PyFlyt.base.types import (

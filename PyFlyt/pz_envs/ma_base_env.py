@@ -16,7 +16,7 @@ Gymnasium layer (:mod:`PyFlyt.gym_envs.env_config`,
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from typing import Generic, Literal, TypeVar
 
 import numpy as np
@@ -24,9 +24,10 @@ from gymnasium import spaces
 from gymnasium.utils import seeding
 from pettingzoo import ParallelEnv
 
-from PyFlyt.base.types import BoolArray, FloatArray, PositiveFloat, Vec3
+from PyFlyt.base.types import BoolArray, FloatArray, PositiveFloat, Vec3, Vec4
 from PyFlyt.core.simulation import Aviary, AviaryConfig
 from PyFlyt.core.vehicles import DroneConfig
+from PyFlyt.core.wind import WindFieldConfig
 from PyFlyt.gym_envs.env_config import FAILURE_PENALTY, BaseEnvConfig, DroneT
 from PyFlyt.gym_envs.env_payloads import (
     EnvInfo,
@@ -65,6 +66,12 @@ class MAEnvConfig(BaseEnvConfig[DroneT], Generic[DroneT]):
         camera (CameraConfig): the onboard camera of the agents that carry
             one. Its `fps` must be left unset: the env captures one image per
             agent step.
+        wind (None | AnyWindFieldConfig): the wind field of every episode;
+            ``None`` is still air.
+        wind_randomizer (None | Randomizer[AnyWindFieldConfig]): when set, a
+            new wind is sampled from it on every reset (one wind for the
+            whole fleet), from the env's generator. Set at most one of `wind`
+            and `wind_randomizer`.
         flight_dome_size (PositiveFloat): radius of the allowable flying area
             around the origin.
     """
@@ -127,9 +134,10 @@ class MAPyFlytBaseEnv(
     """Base of all PyFlyt PettingZoo environments: one vehicle per agent.
 
     Hooks, in the order a ``reset`` calls them: :meth:`parse_reset_options`,
-    :meth:`spawn_poses`, :meth:`sample_drone_config`, :meth:`configure_drone`,
-    :meth:`post_spawn`, :meth:`reset_task`, :meth:`update_states`, then
-    :meth:`compute_observation_by_id`. On a ``step``: :meth:`update_states`
+    :meth:`spawn_poses`, :meth:`sample_drone_config` and
+    :meth:`configure_drone` (once per agent, in agent order),
+    :meth:`sample_wind_config`, :meth:`post_spawn`, :meth:`reset_task`,
+    :meth:`update_states`, then :meth:`compute_observation_by_id`. On a ``step``: :meth:`update_states`
     after every simulation step, :meth:`compute_term_trunc_reward_by_id` and
     :meth:`compute_observation_by_id` for every live agent, then
     :meth:`post_step`.
@@ -137,6 +145,11 @@ class MAPyFlytBaseEnv(
     Per-agent results are held as arrays indexed by agent id and as one info
     model per agent; they become dicts keyed by agent name only in the return
     of ``reset`` and ``step``.
+
+    Every agent has its own action space, auxiliary size and flight mode; a
+    uniform fleet passes the same value for each agent. The fleet's action
+    buffers are `action_dim` (the largest action size) wide: agent ``i``'s
+    action fills the first `action_dims[i]` columns, the rest stay zero.
     """
 
     metadata = {"render_modes": ["human"], "name": "ma_pyflyt_base"}
@@ -155,9 +168,9 @@ class MAPyFlytBaseEnv(
         config: ConfigT,
         render_mode: None | MARenderMode,
         info_type: type[InfoT],
-        action_space: spaces.Box,
-        auxiliary_dim: int,
-        flight_mode: int,
+        action_spaces: Sequence[spaces.Box],
+        auxiliary_dims: Sequence[int],
+        flight_modes: Sequence[int],
     ) -> None:
         """Stores the config and builds the spaces shared by every task.
 
@@ -167,10 +180,16 @@ class MAPyFlytBaseEnv(
                 not render.
             info_type (type[InfoT]): the info model this env reports for
                 every agent.
-            action_space (spaces.Box): the action space of one agent.
-            auxiliary_dim (int): size of the vehicle's auxiliary state.
-            flight_mode (int): the flight mode every vehicle is set to after
-                every reset.
+            action_spaces (Sequence[spaces.Box]): the action space of each
+                agent, in agent-id order.
+            auxiliary_dims (Sequence[int]): the size of the auxiliary state of
+                each agent's vehicle, in agent-id order.
+            flight_modes (Sequence[int]): the flight mode each agent's vehicle
+                is set to after every reset, in agent-id order.
+
+        Raises:
+            ValueError: if a per-agent sequence does not hold one entry per
+                agent.
         """
         if render_mode is not None and render_mode not in self.metadata["render_modes"]:
             raise ValueError(
@@ -188,22 +207,39 @@ class MAPyFlytBaseEnv(
         }
         self.agents: list[str] = []
 
-        # spaces: the task env builds its observation space from these
-        self.agent_action_space = action_space
-        self.action_dim: int = action_space.shape[0]
-        self.auxiliary_space = spaces.Box(
-            low=-np.inf, high=np.inf, shape=(auxiliary_dim,), dtype=np.float64
-        )
+        # one action space, auxiliary size and flight mode per agent
+        for name, values in (
+            ("action_spaces", action_spaces),
+            ("auxiliary_dims", auxiliary_dims),
+            ("flight_modes", flight_modes),
+        ):
+            if len(values) != self.num_possible_agents:
+                raise ValueError(
+                    f"`{name}` must hold one entry per agent "
+                    f"({self.num_possible_agents}), got {len(values)}."
+                )
+
+        # spaces: the task env builds its observation spaces from these
+        self.agent_action_spaces: list[spaces.Box] = list(action_spaces)
+        self.action_dims: list[int] = [space.shape[0] for space in action_spaces]
+        self.action_dim: int = max(self.action_dims)  # width of the action buffers
+        self.auxiliary_spaces: list[spaces.Box] = [
+            spaces.Box(low=-np.inf, high=np.inf, shape=(dim,), dtype=np.float64)
+            for dim in auxiliary_dims
+        ]
         # the whole implicit state space = attitude + auxiliary information + previous action
-        self.combined_space = spaces.Box(
-            low=-np.inf,
-            high=np.inf,
-            shape=(config.attitude_dim + auxiliary_dim + self.action_dim,),
-            dtype=np.float64,
-        )
+        self.combined_spaces: list[spaces.Box] = [
+            spaces.Box(
+                low=-np.inf,
+                high=np.inf,
+                shape=(config.attitude_dim + aux_dim + action_dim,),
+                dtype=np.float64,
+            )
+            for aux_dim, action_dim in zip(auxiliary_dims, self.action_dims)
+        ]
 
         # constants
-        self.flight_mode: int = flight_mode
+        self.flight_modes: list[int] = list(flight_modes)
         self.max_steps: int = config.max_steps
         self.env_step_ratio: int = config.env_step_ratio
         self.observe_quaternion: bool = config.angle_representation == "quaternion"
@@ -252,7 +288,7 @@ class MAPyFlytBaseEnv(
             self.live_aviary = None
 
     def action_space(self, agent: str) -> spaces.Box:
-        """The action space of an agent; every agent has the same.
+        """The action space of an agent.
 
         Args:
             agent (str): the agent name.
@@ -260,11 +296,11 @@ class MAPyFlytBaseEnv(
         Returns:
             spaces.Box: the action space.
         """
-        return self.agent_action_space
+        return self.agent_action_spaces[self.agent_name_mapping[agent]]
 
     @abstractmethod
     def observation_space(self, agent: str) -> spaces.Space[ObsT]:
-        """The observation space of an agent; every agent has the same.
+        """The observation space of an agent.
 
         Args:
             agent (str): the agent name.
@@ -278,7 +314,8 @@ class MAPyFlytBaseEnv(
         """A zeroed action buffer for the whole fleet.
 
         Returns:
-            FloatArray: (num_possible_agents, action_dim) zeros.
+            FloatArray: (num_possible_agents, action_dim) zeros, `action_dim`
+                being the largest action size of the fleet.
         """
         return np.zeros((self.num_possible_agents, self.action_dim), dtype=np.float64)
 
@@ -333,7 +370,7 @@ class MAPyFlytBaseEnv(
         self.start_pos, self.start_orn = self.spawn_poses()
         drones: list[DroneConfig] = []
         for agent_id in range(self.num_possible_agents):
-            drone_config = self.sample_drone_config().with_pose(
+            drone_config = self.sample_drone_config(agent_id).with_pose(
                 start_pos=as_vec3(self.start_pos[agent_id]),
                 start_orn_euler=as_vec3(self.start_orn[agent_id]),
             )
@@ -344,11 +381,15 @@ class MAPyFlytBaseEnv(
                 )
             drones.append(drone_config)
 
+        # one wind for the whole fleet, drawn after every vehicle
+        wind = self.sample_wind_config()
+
         # init the simulation from the config tree
         self.live_aviary = AviaryConfig(
             drones=drones,
             render=self.render_mode == "human",
             world_scale=self.config.world_scale,
+            wind=wind,
         ).instantiate(np_random=self.np_random)
         self.post_spawn()
 
@@ -358,7 +399,7 @@ class MAPyFlytBaseEnv(
         self.aviary.register_all_new_bodies()
 
         # set flight mode
-        self.aviary.set_mode(self.flight_mode)
+        self.aviary.set_mode(self.flight_modes)
 
         # wait for env to stabilize
         for _ in range(10):
@@ -390,10 +431,15 @@ class MAPyFlytBaseEnv(
         """
         raise NotImplementedError
 
-    def sample_drone_config(self) -> DroneConfig:
+    def sample_drone_config(self, agent_id: int) -> DroneConfig:
         """The vehicle of one agent: a fresh sample if domain-randomizing.
 
-        Called once per agent, so every agent gets an independent draw.
+        Called once per agent, in agent order, so every agent gets an
+        independent draw and a seeded reset is deterministic.
+
+        Args:
+            agent_id (int): the agent id; the default ignores it, a mixed
+                fleet picks the vehicle by it.
 
         Returns:
             DroneConfig: the vehicle config, before it is posed.
@@ -401,6 +447,20 @@ class MAPyFlytBaseEnv(
         if self.config.randomizer is not None:
             return self.config.randomizer.sample(self.np_random)
         return self.config.drone_config
+
+    def sample_wind_config(self) -> None | WindFieldConfig:
+        """The wind of this episode: a fresh sample if wind-randomizing.
+
+        Called once per reset, after every agent's vehicle is sampled; one
+        wind blows on the whole fleet.
+
+        Returns:
+            None | WindFieldConfig: `wind_randomizer.sample(self.np_random)`
+                when set, else `wind` (``None`` is still air).
+        """
+        if self.config.wind_randomizer is not None:
+            return self.config.wind_randomizer.sample(self.np_random)
+        return self.config.wind
 
     def configure_drone(self, agent_id: int, drone_config: DroneConfig) -> DroneConfig:
         """Adapts the posed vehicle of one agent to the task.
@@ -437,6 +497,44 @@ class MAPyFlytBaseEnv(
 
     def update_states(self) -> None:
         """Updates task state shared by all agents, after each simulation step."""
+
+    def compute_attitude_by_id(
+        self, agent_id: int
+    ) -> tuple[FloatArray, FloatArray, FloatArray, FloatArray, Vec4]:
+        """Returns the base attitude of the vehicle of one agent.
+
+        Args:
+            agent_id (int): the agent id.
+
+        Returns:
+            tuple[FloatArray, FloatArray, FloatArray, FloatArray, Vec4]:
+                ang_vel (3 values), ang_pos (3 values), lin_vel (3 values),
+                lin_pos (3 values) and the quaternion (4 values).
+        """
+        raw_state = self.aviary.state(agent_id)
+
+        # state breakdown
+        ang_vel = raw_state[0]
+        ang_pos = raw_state[1]
+        lin_vel = raw_state[2]
+        lin_pos = raw_state[3]
+
+        # quaternion angles
+        quaternion: Vec4 = self.aviary.client.getQuaternionFromEuler(ang_pos)
+
+        return ang_vel, ang_pos, lin_vel, lin_pos, quaternion
+
+    def past_action_by_id(self, agent_id: int) -> FloatArray:
+        """The previous action of one agent, without the padding of the buffer.
+
+        Args:
+            agent_id (int): the agent id.
+
+        Returns:
+            FloatArray: the agent's previous action, `action_dims[agent_id]`
+                values.
+        """
+        return self.past_actions[agent_id, : self.action_dims[agent_id]]
 
     @abstractmethod
     def compute_observation_by_id(self, agent_id: int) -> ObsT:
@@ -488,17 +586,23 @@ class MAPyFlytBaseEnv(
         """
         return self.step_count > self.max_steps
 
-    def actions_to_setpoints(self, actions: FloatArray) -> FloatArray:
+    def actions_to_setpoints(
+        self, actions: FloatArray
+    ) -> FloatArray | list[FloatArray]:
         """Maps the agents' actions to the setpoints of the vehicles.
+
+        A family override must keep the per-agent shape: drone ``i`` takes
+        a setpoint of the shape its flight mode expects.
 
         Args:
             actions (FloatArray): (num_possible_agents, action_dim) actions;
                 zeros for agents that are done.
 
         Returns:
-            FloatArray: the setpoints; by default the actions themselves.
+            FloatArray | list[FloatArray]: the setpoints; by default drone
+                ``i`` gets the first `action_dims[i]` values of its row.
         """
-        return actions
+        return [actions[i, :dim] for i, dim in enumerate(self.action_dims)]
 
     def post_step(self) -> None:
         """Acts after the simulation steps of one agent step, e.g. render effects."""
@@ -575,7 +679,8 @@ class MAPyFlytBaseEnv(
         self.current_actions = self.zero_actions()
         for agent, action in actions.items():
             if agent in self.agents:
-                self.current_actions[self.agent_name_mapping[agent]] = action
+                agent_id = self.agent_name_mapping[agent]
+                self.current_actions[agent_id, : self.action_dims[agent_id]] = action
         self.aviary.set_all_setpoints(self.actions_to_setpoints(self.current_actions))
 
         # step enough times for one RL step

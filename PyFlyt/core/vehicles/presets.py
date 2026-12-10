@@ -460,7 +460,6 @@ def airship_default() -> AirshipConfig:
     return AirshipConfig(
         urdf_path="vehicles/airship/airship.urdf",
         control_hz=120,
-        start_pos=(0.0, 0.0, 5.0),
         # the buoyant envelope (link 0): static lift from displaced sea-level air
         envelope=BuoyancyConfig(
             bodies=[BuoyancySpec(link_id=0, volume=_AIRSHIP_VOLUME)],
@@ -654,8 +653,31 @@ def acrowing() -> FixedwingConfig:
 FIXEDWING_DEFAULT: FixedwingConfig = fixedwing_default()
 """The default fixed-wing plane — 2.0 twin of 1.0's ``fixedwing``."""
 
+
+def glider() -> FixedwingConfig:
+    """Builds an unpowered glider: the default airframe with its motor removed.
+
+    Same URDF and surfaces as ``fixedwing_default``; no rotors, so the
+    actuation map drops the motor entry. It starts at 15 m/s, near the speed
+    of minimum sink of this airframe (about 1.5 m/s).
+
+    Returns:
+        FixedwingConfig: the preset.
+    """
+    return fixedwing_default().replace(
+        {
+            "rotors": None,
+            "actuation_map": _FW_ACTUATION_MAP[:5],
+            "starting_velocity": (15.0, 0.0, 0.0),
+        }
+    )
+
+
 ACROWING: FixedwingConfig = acrowing()
 """The aerobatic ``acrowing`` plane — same class and layout, different params."""
+
+GLIDER: FixedwingConfig = glider()
+"""An unpowered glider — the default airframe without its motor."""
 
 
 # ===========================================================================

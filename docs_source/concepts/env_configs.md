@@ -57,6 +57,8 @@ The layers of the environments. The Gymnasium bases and the PettingZoo bases hav
 | `QuadXEnvConfig` | Gymnasium | `flight_mode`, `flight_dome_size` |
 | `FixedwingEnvConfig` | Gymnasium | `flight_mode`, `flight_dome_size` |
 | `RocketEnvConfig` | Gymnasium | `ceiling`, `max_displacement` |
+| `QuadplaneEnvConfig` | Gymnasium | `flight_dome_size` |
+| `AirshipEnvConfig` | Gymnasium | `flight_mode` |
 | `MAEnvConfig` | PettingZoo, many vehicles | `flight_dome_size` |
 | `MAQuadXEnvConfig` | PettingZoo | `start_pos`, `start_orn`, `flight_mode` |
 | `MAFixedwingEnvConfig` | PettingZoo | `assisted_flight` |
@@ -99,6 +101,39 @@ env.close()
 ```
 
 The QuadX environments accept each multirotor that takes a command of 4 values.
+
+## Wind
+
+Each environment Config has 2 wind fields.
+Set one of them, or neither of them.
+If you set the two fields, the Config raises `ValidationError`.
+
+| Field | Wind of each episode |
+| --- | --- |
+| `wind` | The same wind field for each episode. `None` gives still air. |
+| `wind_randomizer` | A new wind field for each episode. The environment samples the Randomizer with its random generator on each `reset`. |
+
+All the vehicles of one episode fly in the same wind field.
+
+```python
+from PyFlyt.base import Randomizer, UniformConfig
+from PyFlyt.core.wind import ConstantWindConfig, GustWindConfig
+
+steady = QuadXHoverEnvConfig(wind=ConstantWindConfig(velocity=(1.0, 0.0, 0.0)))
+
+gusts = Randomizer(
+    base=GustWindConfig(intensity=(0.5, 0.5, 0.1), mean_velocity=(1.0, 0.0, 0.0)),
+    rules={"mean_velocity.0": UniformConfig(low=-1.0, high=1.0)},
+)
+env = QuadXHoverEnvConfig(wind_randomizer=gusts).instantiate()
+env.reset(seed=0)
+print(type(env.aviary.config.wind).__name__)  # GustWindConfig
+env.close()
+```
+
+A task Config can set a default for one of the 2 fields.
+For example, `RocketLandingWindEnvConfig` sets a `wind_randomizer`.
+The [wind page](wind) explains the wind fields.
 
 ## The live simulation: `env.aviary`
 
@@ -145,7 +180,7 @@ env.close()
 
 The environment also converts the `options` of `reset` into a model.
 An unknown key raises an error.
-Only the rocket environments take options.
+The rocket environments take options. Some other environments also take options. Each environment page lists its options.
 
 ```{pyflyt-config} PyFlyt.gym_envs.RocketResetOptions
 ```

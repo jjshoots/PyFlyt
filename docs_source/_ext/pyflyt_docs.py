@@ -6,6 +6,7 @@
 - ``pyflyt-presets``: the table of the vehicle presets.
 - ``pyflyt-diagram``: an inline SVG from ``_diagrams/`` with a caption.
 - ``pyflyt-clip``: a looping video from ``_static/clips/`` with a poster.
+- ``pyflyt-unverified``: the standard mark of an unverified env page.
 
 The env directives build the env without a display (PyBullet ``DIRECT``).
 """
@@ -339,7 +340,11 @@ _ENV_CACHE: dict[tuple[str, str], dict[str, Any]] = {}
 
 
 def probe_env(path: str, config_json: str) -> dict[str, Any]:
-    """Builds an env without a display and records its spaces and info."""
+    """Builds an env without a display and records its spaces and info.
+
+    For a PettingZoo env, ``observation``, ``action`` and ``info`` are dicts
+    keyed by agent name, one entry for each of ``possible_agents``.
+    """
     key = (path, config_json)
     if key in _ENV_CACHE:
         return _ENV_CACHE[key]
@@ -355,13 +360,13 @@ def probe_env(path: str, config_json: str) -> dict[str, Any]:
     env = env_class(config, None)
     try:
         if hasattr(env, "possible_agents"):
-            agent = env.possible_agents[0]
+            agents = list(env.possible_agents)
             _, infos = env.reset(seed=0)
             record = {
-                "observation": env.observation_space(agent),
-                "action": env.action_space(agent),
-                "info": infos[agent],
-                "agents": list(env.possible_agents),
+                "observation": {a: env.observation_space(a) for a in agents},
+                "action": {a: env.action_space(a) for a in agents},
+                "info": {a: infos[a] for a in agents},
+                "agents": agents,
             }
         else:
             _, info = env.reset(seed=0)
@@ -376,6 +381,34 @@ def probe_env(path: str, config_json: str) -> dict[str, Any]:
         env.close()
     _ENV_CACHE[key] = record
     return record
+
+
+def agent_entry(
+    directive: Directive, record: dict[str, Any], key: str
+) -> tuple[Any, None | str]:
+    """Selects one entry of a probed env, for the agent of the ``:agent:`` option.
+
+    A Gymnasium env has one entry. A PettingZoo env has one entry for each
+    agent; without ``:agent:`` the first of ``possible_agents`` is used.
+
+    Returns ``(entry, agent name or None)``.
+    """
+    agent = directive.options.get("agent")
+    agents = record["agents"]
+    if agents is None:
+        if agent is not None:
+            raise directive.error(
+                f"{directive.arguments[0]} is not a PettingZoo env: remove :agent:"
+            )
+        return record[key], None
+    if agent is None:
+        return record[key][agents[0]], None
+    if agent not in agents:
+        raise directive.error(
+            f"{directive.arguments[0]} has no agent {agent!r}; "
+            f"the agents are {', '.join(agents)}"
+        )
+    return record[key][agent], agent
 
 
 def number(value: float) -> str:
@@ -450,6 +483,7 @@ class SpaceDirective(Directive):
     option_spec = {
         "kind": lambda arg: directives.choice(arg, ("observation", "action")),
         "config": directives.unchanged,
+        "agent": directives.unchanged_required,
     }
 
     def run(self) -> list[nodes.Node]:
@@ -460,14 +494,19 @@ class SpaceDirective(Directive):
             record = probe_env(self.arguments[0], config_json)
         except Exception as error:  # noqa: BLE001
             raise self.error(f"cannot build {self.arguments[0]}: {error!r}") from error
-        rows = space_rows("", record[kind])
+        space, agent = agent_entry(self, record, kind)
+        rows = space_rows("", space)
         headers = ["Key", "Space", "Shape", "Dtype", "Low", "High"]
         if len(rows) == 1 and not isinstance(rows[0][0][0], nodes.literal):
             headers = headers[1:]
             rows = [rows[0][1:]]
         caption = nodes.paragraph(classes=["pyflyt-table-caption"])
         label = f"{kind.capitalize()} space"
-        if record["agents"]:
+        if agent is not None:
+            caption += nodes.Text(f"{label} of agent ")
+            caption += nodes.literal(agent, agent)
+            label = f" ({len(record['agents'])} agents)"
+        elif record["agents"]:
             label += f" of one agent ({len(record['agents'])} agents)"
         if config_json:
             label += " with "
@@ -485,7 +524,10 @@ class InfoDirective(Directive):
     """Renders the info keys of an env from its info model and a real reset."""
 
     required_arguments = 1
-    option_spec = {"config": directives.unchanged}
+    option_spec = {
+        "config": directives.unchanged,
+        "agent": directives.unchanged_required,
+    }
 
     def run(self) -> list[nodes.Node]:
         """Builds the env, resets it and lists the keys of its info."""
@@ -493,12 +535,13 @@ class InfoDirective(Directive):
             record = probe_env(self.arguments[0], self.options.get("config", ""))
         except Exception as error:  # noqa: BLE001
             raise self.error(f"cannot build {self.arguments[0]}: {error!r}") from error
+        info, agent = agent_entry(self, record, "info")
         info_type = record["info_type"]
         docs: dict[str, tuple[str, str]] = {}
         for klass in reversed(model_lineage(info_type)):
             docs.update(parse_attributes(klass.__doc__))
         rows = []
-        for key, value in record["info"].items():
+        for key, value in info.items():
             description = docs.get(key, ("", ""))[1]
             if description:
                 description = description[0].upper() + description[1:]
@@ -513,7 +556,10 @@ class InfoDirective(Directive):
         caption = nodes.paragraph(classes=["pyflyt-table-caption"])
         caption += nodes.Text("Keys of ")
         caption += nodes.literal("info", "info")
-        if record["agents"]:
+        if agent is not None:
+            caption += nodes.Text(" of agent ")
+            caption += nodes.literal(agent, agent)
+        elif record["agents"]:
             caption += nodes.Text(" of one agent")
         caption += nodes.Text(", from the info model ")
         caption += class_xref(info_type)
@@ -659,6 +705,38 @@ class ClipDirective(Directive):
 
 
 # --------------------------------------------------------------------------- #
+# pyflyt-unverified
+# --------------------------------------------------------------------------- #
+
+# the one text of the mark; `PyFlyt.gym_envs.UNVERIFIED_ENV_IDS` and
+# `PyFlyt.pz_envs.UNVERIFIED_ENVS` list the environments that carry it, and
+# `tools/docs_unverified_check.py` checks that each one has a page with it
+UNVERIFIED_TITLE = "Unverified environment"
+UNVERIFIED_TEXT = (
+    "No trained policy confirms that an agent can learn this task.",
+    "A later release can change the task: the reward, the spaces and the "
+    "termination.",
+)
+
+
+class UnverifiedDirective(Directive):
+    """Marks an environment page as unverified.
+
+    The directive has no argument and no content. Put it directly below the
+    title of the page. It renders one admonition with a fixed text, so that
+    each unverified page shows the same mark.
+    """
+
+    def run(self) -> list[nodes.Node]:
+        """Builds the admonition."""
+        admonition = nodes.admonition(classes=["pyflyt-unverified"])
+        admonition += nodes.title(UNVERIFIED_TITLE, UNVERIFIED_TITLE)
+        for sentence in UNVERIFIED_TEXT:
+            admonition += nodes.paragraph(sentence, sentence)
+        return [admonition]
+
+
+# --------------------------------------------------------------------------- #
 # pyflyt-glossary
 # --------------------------------------------------------------------------- #
 
@@ -736,6 +814,7 @@ def setup(app: Sphinx) -> dict[str, Any]:
     app.add_directive("pyflyt-presets", PresetsDirective)
     app.add_directive("pyflyt-diagram", DiagramDirective)
     app.add_directive("pyflyt-clip", ClipDirective)
+    app.add_directive("pyflyt-unverified", UnverifiedDirective)
     app.add_directive("pyflyt-glossary", GlossaryDirective)
     # before napoleon (priority 500), which would turn the section into fields
     app.connect("autodoc-process-docstring", strip_model_attributes, priority=400)

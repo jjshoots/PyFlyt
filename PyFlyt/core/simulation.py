@@ -19,23 +19,31 @@ from __future__ import annotations
 import time
 from collections.abc import Callable, Sequence
 from pprint import pprint
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Literal
 
 import numpy as np
 import pybullet
 import pybullet_data
 from pybullet_utils import bullet_client
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from PyFlyt.base import (
     AnyVariant,
     ClassConfig,
     ClassInstance,
+    FrozenModel,
     PositiveFloat,
     PositiveInt,
     StrictBool,
 )
-from PyFlyt.base.types import BoolArray, FloatArray, FrozenSequence, IntArray
+from PyFlyt.base.types import (
+    BoolArray,
+    FloatArray,
+    FrozenSequence,
+    IntArray,
+    Vec3,
+    Vec4,
+)
 from PyFlyt.core.vehicles.base import AviaryContext, DroneConfig, DroneInstance
 from PyFlyt.core.wind.base import (
     WindFieldConfig,
@@ -58,6 +66,59 @@ return are unchecked here; ``SimulationHandle`` types the subset components use.
 """
 
 
+ObstacleShape = Literal["box", "cylinder", "sphere"]
+"""The geometry of a static obstacle."""
+
+# module-local alias for the one field that needs three positive sizes
+_HalfExtents = tuple[PositiveFloat, PositiveFloat, PositiveFloat]
+
+
+class ObstacleSpec(FrozenModel):
+    """One static obstacle: a fixed body that drones collide with.
+
+    Attributes:
+        shape (ObstacleShape): the geometry.
+        position (Vec3): the centre of the body in the ground frame, m.
+        orientation (Vec3): Euler angles of the body, rad.
+        half_extents (_HalfExtents): half the size of the body along its own
+            x, y and z axes, m. A box uses all three. A cylinder (axis along
+            z) has radius ``half_extents[0]``, which must equal
+            ``half_extents[1]``, and height ``2 * half_extents[2]``. A sphere
+            has radius ``half_extents[0]``, and all three must be equal.
+        rgba (Vec4): colour of the visual shape.
+    """
+
+    shape: ObstacleShape
+    position: Vec3
+    orientation: Vec3 = (0.0, 0.0, 0.0)
+    half_extents: _HalfExtents = (0.5, 0.5, 0.5)
+    rgba: Vec4 = (0.5, 0.5, 0.5, 1.0)
+
+    @model_validator(mode="after")
+    def _check_half_extents_fit_shape(self) -> ObstacleSpec:
+        """Requires the half extents that the shape's geometry can express.
+
+        Returns:
+            ObstacleSpec: the validated spec.
+
+        Raises:
+            ValueError: if a cylinder has unequal x and y half extents, or a
+                sphere has unequal half extents.
+        """
+        hx, hy, hz = self.half_extents
+        if self.shape == "cylinder" and hx != hy:
+            raise ValueError(
+                "`half_extents` of a `shape='cylinder'` obstacle must have equal x "
+                f"and y entries (the radius), got {self.half_extents}."
+            )
+        if self.shape == "sphere" and not hx == hy == hz:
+            raise ValueError(
+                "`half_extents` of a `shape='sphere'` obstacle must have three "
+                f"equal entries (the radius), got {self.half_extents}."
+            )
+        return self
+
+
 class AviaryConfig(ClassConfig):
     """The complete description of a simulation: the top of the config tree.
 
@@ -69,6 +130,8 @@ class AviaryConfig(ClassConfig):
         render (StrictBool): whether to run the GUI client.
         wind (None | AnyWindFieldConfig): optional wind field; ``None`` is
             still air.
+        obstacles (tuple[ObstacleSpec, ...]): static bodies that drones
+            collide with, spawned after the drones; empty by default.
     """
 
     drones: FrozenSequence[AnyDroneConfig] = Field(min_length=1)
@@ -76,6 +139,8 @@ class AviaryConfig(ClassConfig):
     world_scale: PositiveFloat = 1.0
     render: StrictBool = False
     wind: None | AnyWindFieldConfig = None
+    # `tuple[T, ...]`, not `FrozenSequence[T]`: the field needs a `()` default
+    obstacles: tuple[ObstacleSpec, ...] = ()
 
     def instantiate(self, np_random: None | np.random.Generator = None) -> Aviary:
         """Instantiates the live simulation.
@@ -193,6 +258,11 @@ class Aviary(ClassInstance):
             drone_config.instantiate(ctx) for drone_config in self.config.drones
         ]
 
+        # static obstacles AFTER the drones, so the drone body ids stay 1..n
+        self.obstacle_ids: list[int] = [
+            self._spawn_obstacle(spec) for spec in self.config.obstacles
+        ]
+
         # constants for tracking how many times to step depending on control hz
         all_control_hz = [int(1.0 / drone.control_period) for drone in self.drones]
         self.updates_per_step = int(self.physics_hz / np.min(all_control_hz))
@@ -221,6 +291,47 @@ class Aviary(ClassInstance):
             drone.update_state()
         for drone in self.drones:
             drone.update_last(0)
+
+    def _spawn_obstacle(self, spec: ObstacleSpec) -> int:
+        """Spawns one static obstacle as a massless (fixed) multibody.
+
+        Args:
+            spec (ObstacleSpec): the obstacle to spawn.
+
+        Returns:
+            int: the PyBullet body id of the obstacle.
+        """
+        hx, _, hz = spec.half_extents
+        if spec.shape == "box":
+            collision = self.client.createCollisionShape(
+                pybullet.GEOM_BOX, halfExtents=spec.half_extents
+            )
+            visual = self.client.createVisualShape(
+                pybullet.GEOM_BOX, halfExtents=spec.half_extents, rgbaColor=spec.rgba
+            )
+        elif spec.shape == "cylinder":
+            # pybullet names the cylinder height `height` for collision shapes
+            # and `length` for visual shapes
+            collision = self.client.createCollisionShape(
+                pybullet.GEOM_CYLINDER, radius=hx, height=2.0 * hz
+            )
+            visual = self.client.createVisualShape(
+                pybullet.GEOM_CYLINDER, radius=hx, length=2.0 * hz, rgbaColor=spec.rgba
+            )
+        else:
+            collision = self.client.createCollisionShape(
+                pybullet.GEOM_SPHERE, radius=hx
+            )
+            visual = self.client.createVisualShape(
+                pybullet.GEOM_SPHERE, radius=hx, rgbaColor=spec.rgba
+            )
+        return self.client.createMultiBody(
+            baseMass=0.0,
+            baseCollisionShapeIndex=collision,
+            baseVisualShapeIndex=visual,
+            basePosition=spec.position,
+            baseOrientation=self.client.getQuaternionFromEuler(spec.orientation),
+        )
 
     def register_all_new_bodies(self) -> None:
         """Registers all bodies in the environment for collision tracking.

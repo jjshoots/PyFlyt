@@ -26,7 +26,7 @@ from typing import TYPE_CHECKING, Annotated, Generic, TypeVar
 
 import numpy as np
 import numpy.typing as npt
-from annotated_types import Ge, Gt
+from annotated_types import Ge, Gt, Le
 from pydantic import AfterValidator, Strict
 
 # defined locally (identically to pydantic's own aliases) rather than
@@ -36,6 +36,7 @@ PositiveFloat = Annotated[float, Gt(0)]
 NonNegativeFloat = Annotated[float, Ge(0)]
 PositiveInt = Annotated[int, Gt(0)]
 NonNegativeInt = Annotated[int, Ge(0)]
+UnitInterval = Annotated[float, Ge(0), Le(1)]
 StrictStr = Annotated[str, Strict()]
 StrictInt = Annotated[int, Strict()]
 StrictBool = Annotated[bool, Strict()]
@@ -146,6 +147,7 @@ __all__ = [
     "StrictBool",
     "StrictInt",
     "StrictStr",
+    "UnitInterval",
     "UnitVec3",
     "Vec2",
     "Vec3",

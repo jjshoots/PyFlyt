@@ -1,4 +1,4 @@
-"""Wind fields for PyFlyt 2.0: config-driven, plus the custom-model ABC."""
+"""Wind fields for PyFlyt 2.0: config-driven (constant, shear, gust, thermals), plus the custom-model ABC."""
 
 from PyFlyt.core.wind.base import (
     WindField,
@@ -15,6 +15,7 @@ from PyFlyt.core.wind.models import (
     PowerLawWind,
     PowerLawWindConfig,
 )
+from PyFlyt.core.wind.thermal import ThermalSpec, ThermalWind, ThermalWindConfig
 
 __all__ = [
     "ConstantWind",
@@ -23,6 +24,9 @@ __all__ = [
     "GustWindConfig",
     "PowerLawWind",
     "PowerLawWindConfig",
+    "ThermalSpec",
+    "ThermalWind",
+    "ThermalWindConfig",
     "WindField",
     "WindFieldClass",
     "WindFieldConfig",

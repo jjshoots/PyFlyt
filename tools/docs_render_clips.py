@@ -25,6 +25,7 @@ It adds no dependency to the project.
 from __future__ import annotations
 
 import argparse
+import math
 import shutil
 import subprocess
 import sys
@@ -45,16 +46,32 @@ from PyFlyt.core.vehicles import (
 )
 from PyFlyt.core.vehicles.presets import HEX_X
 from PyFlyt.gym_envs import (
+    AirshipStationKeepingEnvConfig,
+    FixedwingThermalSoaringEnvConfig,
     FixedwingWaypointsEnvConfig,
+    MultirotorRotorFaultEnvConfig,
+    MultirotorWaypointsEnvConfig,
     QuadXBallInCupEnvConfig,
     QuadXGatesEnvConfig,
     QuadXHoverEnvConfig,
+    QuadXObstacleAvoidanceEnvConfig,
+    QuadXPlatformLandingEnvConfig,
     QuadXPoleBalanceEnvConfig,
     QuadXPoleWaypointsEnvConfig,
     QuadXWaypointsEnvConfig,
     RocketLandingEnvConfig,
+    RocketLandingWindEnvConfig,
+    RotorFaultSampler,
 )
-from PyFlyt.pz_envs import MAFixedwingDogfightEnvConfig, MAQuadXHoverEnvConfig
+from PyFlyt.pz_envs import (
+    MAFixedwingDogfightEnvConfig,
+    MAQuadXFormationEnvConfig,
+    MAQuadXHoverEnvConfig,
+    MAQuadXPursuitEvasionEnvConfig,
+    MAQuadXSlungLoadEnvConfig,
+    MARelayScoutEnvConfig,
+)
+from PyFlyt.pz_envs.mixed_envs.ma_relay_scout_env import RELAY_ID
 
 ROOT = Path(__file__).resolve().parent.parent
 CLIPS = ROOT / "docs_source" / "_static" / "clips"
@@ -638,6 +655,455 @@ def ma_fixedwing_dogfight() -> Iterator[Frame]:
     env.close()
 
 
+# --------------------------------------------------------------------------- #
+# scenes of the unverified environments
+# --------------------------------------------------------------------------- #
+
+
+def avoid_pillars(env: object, index: int) -> FloatArray:
+    """An action for flight mode 6 that flies to the goal around the pillars.
+
+    It reads the simulation: an attraction to the goal, plus a push away from
+    and around each pillar closer than 1 m, toward the side of the goal.
+
+    Args:
+        env (object): a ``QuadXObstacleAvoidanceEnv`` in flight mode 6.
+        index (int): the index of the frame.
+
+    Returns:
+        FloatArray: the ground-frame velocity setpoint ``vx, vy, vr, vz``.
+    """
+    speed, repel_range, repel_gain = 1.0, 1.0, 1.5
+    aviary: Aviary = env.aviary  # pyright: ignore[reportAttributeAccessIssue]
+    goal = env.goal  # pyright: ignore[reportAttributeAccessIssue]
+    position = aviary.state(0)[-1]
+    to_goal = goal[:2] - position[:2]
+    velocity = speed * to_goal / max(float(np.linalg.norm(to_goal)), 1e-6)
+    for spec in aviary.config.obstacles:
+        offset = position[:2] - np.array(spec.position[:2])
+        surface = float(np.linalg.norm(offset)) - spec.half_extents[0]
+        if surface < repel_range:
+            away = offset / np.linalg.norm(offset)
+            push = repel_gain * (1.0 / max(surface, 0.05) - 1.0 / repel_range)
+            around = np.array([-away[1], away[0]])
+            if around @ to_goal < 0.0:
+                around = -around
+            velocity += push * (away + around)
+    norm = float(np.linalg.norm(velocity))
+    if norm > speed:
+        velocity *= speed / norm
+    start_height = env.config.start_pos[2]  # pyright: ignore[reportAttributeAccessIssue]
+    climb = 2.0 * (start_height - position[2])
+    return np.array([velocity[0], velocity[1], 0.0, climb])
+
+
+def quadx_obstacle_avoidance() -> Iterator[Frame]:
+    """``PyFlyt/QuadX-Obstacle-Avoidance-v0``: the quadrotor flies between the pillars.
+
+    Yields:
+        Frame: the frames of the clip.
+    """
+    env = QuadXObstacleAvoidanceEnvConfig(flight_mode=6).instantiate()
+    yield from gym_scene(env, avoid_pillars, distance=4.0, pitch=-60.0)
+
+
+def land_on_platform(env: object, index: int) -> FloatArray:
+    """An action for flight mode 6 that matches the platform velocity, then descends.
+
+    Args:
+        env (object): a ``QuadXPlatformLandingEnv`` in flight mode 6.
+        index (int): the index of the frame.
+
+    Returns:
+        FloatArray: the action ``vx, vy, vr, vz``.
+    """
+    platform = env.platform  # pyright: ignore[reportAttributeAccessIssue]
+    rel_pos = env.rel_pos  # pyright: ignore[reportAttributeAccessIssue]
+    space = env.action_space  # pyright: ignore[reportAttributeAccessIssue]
+    platform_vel = platform.point_velocity(platform.landing_point)
+    action = np.zeros(4)
+    action[:2] = platform_vel[:2] + 1.5 * rel_pos[:2]
+    if np.linalg.norm(rel_pos[:2]) < 0.1:
+        action[3] = platform_vel[2] - 0.5 * min(1.0, -2.0 * rel_pos[2] + 0.3)
+    else:
+        action[3] = 0.2
+    return np.clip(action, space.low, space.high)
+
+
+def quadx_platform_landing() -> Iterator[Frame]:
+    """``PyFlyt/QuadX-Platform-Landing-v0``: the quadrotor lands on the moving platform.
+
+    Yields:
+        Frame: the frames of the clip.
+    """
+    env = QuadXPlatformLandingEnvConfig().instantiate()
+    yield from gym_scene(
+        env,
+        land_on_platform,
+        distance=2.5,
+        pitch=-20.0,
+        look_at=lambda env: 0.5 * (env.platform.landing_point + env.aviary.state(0)[3]),  # pyright: ignore[reportAttributeAccessIssue]
+    )
+
+
+def multirotor_waypoints() -> Iterator[Frame]:
+    """``PyFlyt/Multirotor-Waypoints-v0``: an octorotor flies to each waypoint.
+
+    Yields:
+        Frame: the frames of the clip.
+    """
+    env = MultirotorWaypointsEnvConfig(
+        flight_mode=7, flight_dome_size=3.0
+    ).instantiate()
+    yield from gym_scene(
+        env, to_waypoint, distance=1.5, pitch=-24.0, options={"frame_index": 2}
+    )
+
+
+def multirotor_rotor_fault() -> Iterator[Frame]:
+    """``PyFlyt/Multirotor-Rotor-Fault-v0``: a rotor stops at 2 s; the stock controller fails.
+
+    Yields:
+        Frame: the frames of the clip.
+    """
+    env = MultirotorRotorFaultEnvConfig(
+        flight_mode=7, faults=RotorFaultSampler(onset_range=(2.0, 2.0))
+    ).instantiate()
+    yield from gym_scene(env, hold((0.0, 0.0, 1.0)), distance=1.0, pitch=-20.0)
+
+
+def fixedwing_thermal_soaring() -> Iterator[Frame]:
+    """``PyFlyt/Fixedwing-Thermal-Soaring-v0``: the glider flies a constant-bank circle.
+
+    Yields:
+        Frame: the frames of the clip.
+    """
+    env = FixedwingThermalSoaringEnvConfig().instantiate()
+    env.reset(seed=0)
+    per_frame = steps_per_frame(env.config.agent_hz)
+    camera = ChaseCamera(back=4.2, side=1.6, up=1.1)
+    for _ in range(FRAMES):
+        for _ in range(per_frame):
+            ang_vel, ang_pos, _, _ = env.aviary.state(0)
+            roll = np.clip(2.0 * (0.5 - ang_pos[0]) - 0.3 * ang_vel[0], -1.0, 1.0)
+            env.step(np.array([roll, -0.45, 0.0]))
+        state = env.aviary.state(0)
+        yield camera.frame(env.aviary, state[3], state[1][2])
+    env.close()
+
+
+def rocket_landing_wind() -> Iterator[Frame]:
+    """``PyFlyt/Rocket-Landing-Wind-v0``: the landing burn of the v5 clip, in wind.
+
+    The scripted burn does not correct for the wind, so the rocket drifts off
+    the pad. After the episode ends, the last frame stays until the clip ends.
+
+    Yields:
+        Frame: the frames of the clip.
+    """
+    env = RocketLandingWindEnvConfig(start_pos=(0.0, 0.0, 30.0)).instantiate()
+    env.reset(seed=0, options={"randomize_drop": False, "accelerate_drop": False})
+    per_frame = steps_per_frame(env.config.agent_hz)
+    ended = False
+    for index in range(FRAMES):
+        for _ in range(per_frame):
+            if ended:
+                break
+            ignition = landing_burn(env.aviary.state(0))
+            action = np.array([0.0, 0.0, 0.0, ignition, 0.0, 0.0, 0.0])
+            _, _, termination, truncation, _ = env.step(action)
+            ended = termination or truncation
+        target = env.aviary.state(0)[3]
+        yield capture(env.aviary, target, 15.0, 35.0 + 0.5 * index, -26.0)
+    env.close()
+
+
+def wrap_angle(angle: float) -> float:
+    """Wraps an angle to [-pi, pi).
+
+    Args:
+        angle (float): the angle, in rad.
+
+    Returns:
+        float: the wrapped angle, in rad.
+    """
+    return (angle + math.pi) % (2.0 * math.pi) - math.pi
+
+
+class StationKeeper:
+    """A scripted force-vectoring pilot for the airship in flight mode 0.
+
+    A PD law on the position gives a desired force. The airship turns its nose
+    along the horizontal force and tilts its thrusters to split the force
+    between forward and up.
+    """
+
+    tilt_limit = math.pi / 3.0
+
+    def __init__(self) -> None:
+        """Starts with forward thrust and no heading target."""
+        self.thrust_sign = 1.0
+        self.heading: None | float = None
+
+    def __call__(self, env: object, index: int) -> FloatArray:
+        """The ``forward, yaw, climb`` action for the current state.
+
+        Args:
+            env (object): an ``AirshipStationKeepingEnv``.
+            index (int): the index of the frame.
+
+        Returns:
+            FloatArray: the action.
+        """
+        aviary: Aviary = env.aviary  # pyright: ignore[reportAttributeAccessIssue]
+        station = env.station  # pyright: ignore[reportAttributeAccessIssue]
+        ang_vel, ang_pos, lin_vel_body, lin_pos = aviary.state(0)
+        rotation = np.array(
+            aviary.client.getMatrixFromQuaternion(
+                aviary.client.getQuaternionFromEuler(ang_pos)
+            )
+        ).reshape(3, 3)
+        lin_vel = rotation @ lin_vel_body
+        error = station - lin_pos
+        force_h = 0.6 * error[:2] - 2.0 * lin_vel[:2]
+        force_z = 1.0 * error[2] - 2.0 * lin_vel[2]
+        yaw = float(ang_pos[2])
+        if self.heading is None:
+            self.heading = yaw
+        if np.linalg.norm(force_h) > 0.15:
+            self.heading = math.atan2(force_h[1], force_h[0])
+        force_x = float(force_h[0] * math.cos(yaw) + force_h[1] * math.sin(yaw))
+        yaw_cmd = float(
+            np.clip(0.8 * wrap_angle(self.heading - yaw) - 0.6 * ang_vel[2], -1.0, 1.0)
+        )
+        if abs(force_x) > 0.2:
+            self.thrust_sign = 1.0 if force_x > 0.0 else -1.0
+        sign = self.thrust_sign
+        tilt = float(
+            np.clip(
+                math.atan2(sign * force_z, sign * force_x),
+                -self.tilt_limit,
+                self.tilt_limit,
+            )
+        )
+        pwm = sign * math.sqrt(min(math.hypot(force_x, force_z), 10.0) / 10.0)
+        return np.array([pwm, yaw_cmd, tilt / self.tilt_limit])
+
+
+def airship_station_keeping() -> Iterator[Frame]:
+    """``PyFlyt/Airship-Station-Keeping-v0``: the airship turns into the wind and holds.
+
+    Yields:
+        Frame: the frames of the clip.
+    """
+    env = AirshipStationKeepingEnvConfig().instantiate()
+    yield from gym_scene(env, StationKeeper(), distance=9.0, pitch=-12.0)
+
+
+def ma_quadx_formation() -> Iterator[Frame]:
+    """``MAQuadXFormationEnv``: the square flies its centre to the waypoints.
+
+    Yields:
+        Frame: the frames of the clip.
+    """
+    config = MAQuadXFormationEnvConfig(flight_mode=7)
+    env = config.instantiate()
+    env.reset(seed=0)
+    offsets = np.array(config.slot_offsets)
+    command = env.centre.copy()
+    per_frame = steps_per_frame(config.agent_hz)
+    for index in range(FRAMES):
+        for _ in range(per_frame):
+            if not env.agents:
+                break
+            delta = env.waypoints.targets[0] - command
+            step = (1.5 / config.agent_hz) / max(float(np.linalg.norm(delta)), 1e-9)
+            command = command + delta * min(1.0, step)
+            actions = {}
+            for agent in env.agents:
+                slot = command + offsets[env.agent_name_mapping[agent]]
+                actions[agent] = np.array([slot[0], slot[1], 0.0, slot[2]])
+            env.step(actions)
+        yield capture(env.aviary, env.centre, 3.5, 30.0 + 0.5 * index, -24.0)
+    env.close()
+
+
+def ma_quadx_pursuit_evasion() -> Iterator[Frame]:
+    """``MAQuadXPursuitEvasionEnv``: two pursuers fly to a hovering evader.
+
+    Yields:
+        Frame: the frames of the clip.
+    """
+    config = MAQuadXPursuitEvasionEnvConfig()
+    env = config.instantiate()
+    env.reset(seed=0)
+    env.aviary.client.changeVisualShape(
+        env.aviary.drones[0].Id, -1, rgbaColor=(1.0, 0.2, 0.2, 1.0)
+    )
+    per_frame = steps_per_frame(config.agent_hz)
+    for index in range(FRAMES):
+        for _ in range(per_frame):
+            if not env.agents:
+                break
+            positions = [env.aviary.state(i)[3] for i in range(env.num_possible_agents)]
+            actions = {}
+            for agent in env.agents:
+                i = env.agent_name_mapping[agent]
+                if i == 0:
+                    climb = np.clip(1.5 * (2.0 - positions[0][2]), -2.0, 2.0)
+                    actions[agent] = np.array([0.0, 0.0, 0.0, climb])
+                else:
+                    offset = positions[0] - positions[i]
+                    v = 1.2 * offset / max(np.linalg.norm(offset), 1e-6)
+                    actions[agent] = np.array([v[0], v[1], 0.0, v[2]])
+            env.step(actions)
+        centroid = np.mean(
+            [env.aviary.state(i)[3] for i in range(env.num_possible_agents)], axis=0
+        )
+        yield capture(env.aviary, centroid, 3.5, 30.0 + 0.5 * index, -24.0)
+    env.close()
+
+
+def ma_quadx_slung_load() -> Iterator[Frame]:
+    """``MAQuadXSlungLoadEnv``: two quadrotors carry the payload to the goal.
+
+    Each vehicle flies in flight mode 6 to its slot above the goal. After the
+    episode ends, the last state stays until the clip ends.
+
+    Yields:
+        Frame: the frames of the clip.
+    """
+    config = MAQuadXSlungLoadEnvConfig(flight_mode=6)
+    env = config.instantiate()
+    env.reset(seed=0, options={"goal": (1.5, 0.5, 1.0)})
+    starts = np.array(config.start_pos)
+    centroid = starts.mean(axis=0)
+    drop = centroid[2] - config.payload_start_pos[2]
+    per_frame = steps_per_frame(config.agent_hz)
+    for index in range(FRAMES):
+        for _ in range(per_frame):
+            if not env.agents:
+                break
+            actions = {}
+            for agent in env.agents:
+                i = env.agent_name_mapping[agent]
+                target = (
+                    env.goal
+                    + (starts[i] - centroid) * np.array([1.0, 1.0, 0.0])
+                    + np.array([0.0, 0.0, drop])
+                )
+                error = target - env.aviary.state(i)[3]
+                vx, vy = np.clip(error[:2] - 0.3 * env.payload_vel[:2], -1.0, 1.0)
+                # a bias for the sag of the vertical velocity under the load
+                vz = np.clip(error[2] + 0.3, -1.0, 1.0)
+                actions[agent] = np.array([vx, vy, 0.0, vz])
+            env.step(actions)
+        yield capture(
+            env.aviary, np.array([0.75, 0.25, 1.2]), 3.2, 30.0 + 0.5 * index, -22.0
+        )
+    env.close()
+
+
+def relay_scout(env: object) -> dict[str, FloatArray]:
+    """The scripted team: the relay flies to the nearest open target.
+
+    Scout ``uav_1`` flies to that target once the target is within
+    ``link_range - 1`` m of the relay. Else both scouts hold 2 m beside the
+    relay. The scouts use the default flight mode 4.
+
+    Args:
+        env (object): a ``MARelayScoutEnv``.
+
+    Returns:
+        dict[str, FloatArray]: the action of each agent that is alive.
+    """
+    cfg = env.config  # pyright: ignore[reportAttributeAccessIssue]
+    aviary: Aviary = env.aviary  # pyright: ignore[reportAttributeAccessIssue]
+    agents: list[str] = env.agents  # pyright: ignore[reportAttributeAccessIssue]
+    mapping: dict[str, int] = env.agent_name_mapping  # pyright: ignore[reportAttributeAccessIssue]
+    targets = env.targets  # pyright: ignore[reportAttributeAccessIssue]
+    states = [aviary.state(i) for i in range(len(mapping))]
+    relay_pos = states[RELAY_ID][3]
+    relay_yaw = states[RELAY_ID][1][2]
+    open_ids = np.flatnonzero(~env.visited)  # pyright: ignore[reportAttributeAccessIssue]
+    if open_ids.size == 0:
+        return {
+            agent: np.zeros(3)
+            if mapping[agent] == RELAY_ID
+            else np.array([0.0, 0.0, 0.0, cfg.scout_spawn_height])
+            for agent in agents
+        }
+    distances = np.linalg.norm(targets[open_ids, :2] - relay_pos[:2], axis=1)
+    target = targets[open_ids[np.argmin(distances)]]
+
+    delta = target[:2] - relay_pos[:2]
+    distance = float(np.linalg.norm(delta))
+    heading_error = wrap_angle(math.atan2(delta[1], delta[0]) - relay_yaw)
+    forward = float(np.clip(0.08 * distance, 0, 0.3) * max(math.cos(heading_error), 0))
+    yaw = float(np.clip(0.8 * heading_error - 0.5 * states[RELAY_ID][0][2], -0.5, 0.5))
+    climb = float(
+        np.clip(
+            0.6 * (cfg.relay_spawn_height - relay_pos[2])
+            - 1.0 * states[RELAY_ID][2][2],
+            -1,
+            1,
+        )
+    )
+    if forward < 0.05:
+        forward = max(forward, 0.1 * abs(climb))
+
+    actions: dict[str, FloatArray] = {}
+    for agent in agents:
+        agent_id = mapping[agent]
+        if agent_id == RELAY_ID:
+            actions[agent] = np.array([forward, yaw, climb])
+            continue
+        scout_pos = states[agent_id][3]
+        scout_yaw = states[agent_id][1][2]
+        in_reach = np.linalg.norm(target - relay_pos) < cfg.link_range - 1.0
+        if agent_id == 1 and in_reach:
+            goal = target[:2]
+        else:
+            side = 2.0 if agent_id == 1 else -2.0
+            goal = relay_pos[:2] + np.array([0.0, side])
+        velocity = goal - scout_pos[:2]
+        speed = float(np.linalg.norm(velocity))
+        velocity = velocity * (min(1.0, 2.0 / speed) if speed > 0.3 else 1.5)
+        c, s = math.cos(scout_yaw), math.sin(scout_yaw)
+        bound = cfg.max_setpoint_velocity
+        actions[agent] = np.array(
+            [
+                float(np.clip(c * velocity[0] + s * velocity[1], -bound, bound)),
+                float(np.clip(-s * velocity[0] + c * velocity[1], -bound, bound)),
+                float(np.clip(-0.5 * scout_yaw, -math.pi, math.pi)),
+                cfg.target_height,
+            ]
+        )
+    return actions
+
+
+def ma_relay_scout() -> Iterator[Frame]:
+    """``MARelayScoutEnv``: the airship relay and the scouts go to the targets.
+
+    Yields:
+        Frame: the frames of the clip.
+    """
+    config = MARelayScoutEnvConfig()
+    env = config.instantiate()
+    env.reset(seed=0)
+    per_frame = steps_per_frame(config.agent_hz)
+    for index in range(FRAMES):
+        for _ in range(per_frame):
+            if not env.agents:
+                break
+            env.step(relay_scout(env))
+        centroid = np.mean(
+            [env.aviary.state(i)[3] for i in range(env.num_possible_agents)], axis=0
+        )
+        yield capture(env.aviary, centroid, 9.0, 30.0 + 0.5 * index, -30.0)
+    env.close()
+
+
 SCENES: dict[str, Scene] = {
     "multirotor": multirotor,
     "fixedwing": fixedwing,
@@ -654,10 +1120,26 @@ SCENES: dict[str, Scene] = {
     "rocket_landing": rocket_landing,
     "ma_quadx_hover": ma_quadx_hover,
     "ma_fixedwing_dogfight": ma_fixedwing_dogfight,
+    "quadx_obstacle_avoidance": quadx_obstacle_avoidance,
+    "quadx_platform_landing": quadx_platform_landing,
+    "multirotor_waypoints": multirotor_waypoints,
+    "multirotor_rotor_fault": multirotor_rotor_fault,
+    "fixedwing_thermal_soaring": fixedwing_thermal_soaring,
+    "rocket_landing_wind": rocket_landing_wind,
+    "airship_station_keeping": airship_station_keeping,
+    "ma_quadx_formation": ma_quadx_formation,
+    "ma_quadx_pursuit_evasion": ma_quadx_pursuit_evasion,
+    "ma_quadx_slung_load": ma_quadx_slung_load,
+    "ma_relay_scout": ma_relay_scout,
 }
 ENVIRONMENT_SCENES = [name for name in SCENES if name.startswith(("quadx_", "ma_"))] + [
     "fixedwing_waypoints",
     "rocket_landing",
+    "multirotor_waypoints",
+    "multirotor_rotor_fault",
+    "fixedwing_thermal_soaring",
+    "rocket_landing_wind",
+    "airship_station_keeping",
 ]
 
 

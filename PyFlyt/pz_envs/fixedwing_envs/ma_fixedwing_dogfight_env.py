@@ -2,11 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Annotated
-
 import numpy as np
 import numpy.typing as npt
-from annotated_types import Ge, Le
 from gymnasium import spaces
 from pydantic import model_validator
 from typing_extensions import Self
@@ -20,6 +17,7 @@ from PyFlyt.base.types import (
     PositiveInt,
     StrictBool,
     StrictInt,
+    UnitInterval,
 )
 from PyFlyt.core.vehicles import DroneConfig
 from PyFlyt.gym_envs.env_config import checked_env_config
@@ -29,9 +27,6 @@ from PyFlyt.pz_envs.fixedwing_envs.ma_fixedwing_base_env import (
     MAFixedwingEnvConfig,
 )
 from PyFlyt.pz_envs.ma_base_env import MARenderMode, as_vec3
-
-UnitInterval = Annotated[float, Ge(0), Le(1)]
-"""A weight between 0 and 1, both included."""
 
 Float32Array = npt.NDArray[np.float32]
 """A float32 array: the healths and the accumulated rewards, kept in single
@@ -224,7 +219,7 @@ class MAFixedwingDogfightEnv(
         )
 
         # observation_space
-        self_space_shape = self.combined_space.shape[0] + 1
+        self_space_shape = self.combined_spaces[0].shape[0] + 1
         others_space_shape = 12 + 1 + 1
         self.flat_observation_dim: int = (
             self_space_shape + (num_agents - 1) * others_space_shape
@@ -578,7 +573,7 @@ class MAFixedwingDogfightEnv(
                             flat_attitudes[i],
                             self.aviary.aux_state(i),
                             flat_healths[i],
-                            self.past_actions[i],
+                            self.past_action_by_id(i),
                         ),
                         axis=-1,
                     ),

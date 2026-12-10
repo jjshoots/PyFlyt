@@ -14,6 +14,12 @@ render_mode="rgb_array")`` without the Gymnasium wrappers.
 
 from gymnasium.envs.registration import register
 
+from PyFlyt.gym_envs.airship_envs.airship_base_env import AirshipEnvConfig
+from PyFlyt.gym_envs.airship_envs.airship_station_keeping_env import (
+    AirshipStationKeepingEnv,
+    AirshipStationKeepingEnvConfig,
+    AirshipStationKeepingEnvInfo,
+)
 from PyFlyt.gym_envs.env_config import (
     FAILURE_PENALTY,
     AngleRepresentation,
@@ -23,9 +29,32 @@ from PyFlyt.gym_envs.env_config import (
 )
 from PyFlyt.gym_envs.env_payloads import AircraftEnvInfo, EnvInfo, ResetOptions
 from PyFlyt.gym_envs.fixedwing_envs.fixedwing_base_env import FixedwingEnvConfig
+from PyFlyt.gym_envs.fixedwing_envs.fixedwing_thermal_soaring_env import (
+    FixedwingThermalSoaringEnv,
+    FixedwingThermalSoaringEnvConfig,
+    ThermalSoaringEnvInfo,
+)
 from PyFlyt.gym_envs.fixedwing_envs.fixedwing_waypoints_env import (
     FixedwingWaypointsEnv,
     FixedwingWaypointsEnvConfig,
+)
+from PyFlyt.gym_envs.quadplane_envs.quadplane_base_env import QuadplaneEnvConfig
+from PyFlyt.gym_envs.quadplane_envs.quadplane_transition_env import (
+    QuadplaneTransitionEnv,
+    QuadplaneTransitionEnvConfig,
+    QuadplaneTransitionEnvInfo,
+)
+from PyFlyt.gym_envs.quadx_envs.multirotor_rotor_fault_env import (
+    MultirotorRotorFaultEnv,
+    MultirotorRotorFaultEnvConfig,
+    RotorFaultEnvInfo,
+)
+from PyFlyt.gym_envs.quadx_envs.multirotor_waypoints_env import (
+    MORPHOLOGY_FRAMES,
+    MultirotorWaypointsEnv,
+    MultirotorWaypointsEnvConfig,
+    MultirotorWaypointsEnvInfo,
+    MultirotorWaypointsResetOptions,
 )
 from PyFlyt.gym_envs.quadx_envs.quadx_ball_in_cup_env import (
     BallInCupEnvInfo,
@@ -40,6 +69,16 @@ from PyFlyt.gym_envs.quadx_envs.quadx_gates_env import (
 from PyFlyt.gym_envs.quadx_envs.quadx_hover_env import (
     QuadXHoverEnv,
     QuadXHoverEnvConfig,
+)
+from PyFlyt.gym_envs.quadx_envs.quadx_obstacle_avoidance_env import (
+    ObstacleAvoidanceEnvInfo,
+    QuadXObstacleAvoidanceEnv,
+    QuadXObstacleAvoidanceEnvConfig,
+)
+from PyFlyt.gym_envs.quadx_envs.quadx_platform_landing_env import (
+    PlatformLandingEnvInfo,
+    QuadXPlatformLandingEnv,
+    QuadXPlatformLandingEnvConfig,
 )
 from PyFlyt.gym_envs.quadx_envs.quadx_pole_balance_env import (
     QuadXPoleBalanceEnv,
@@ -62,7 +101,17 @@ from PyFlyt.gym_envs.rocket_envs.rocket_landing_env import (
     RocketLandingEnv,
     RocketLandingEnvConfig,
 )
+from PyFlyt.gym_envs.rocket_envs.rocket_landing_wind_env import (
+    RocketLandingWindEnv,
+    RocketLandingWindEnvConfig,
+)
 from PyFlyt.gym_envs.utils.flatten_waypoint_env import FlattenWaypointEnv
+from PyFlyt.gym_envs.utils.moving_platform_handler import (
+    MovingPlatformHandlerConfig,
+    PlatformOscillationSpec,
+)
+from PyFlyt.gym_envs.utils.rotor_fault_sampler import RotorFaultSampler
+from PyFlyt.gym_envs.utils.tether_handler import TetherHandlerConfig
 from PyFlyt.gym_envs.utils.waypoint_handler import (
     WaypointEnvInfo,
     WaypointHandlerConfig,
@@ -70,16 +119,34 @@ from PyFlyt.gym_envs.utils.waypoint_handler import (
 
 __all__ = [
     "FAILURE_PENALTY",
+    "MORPHOLOGY_FRAMES",
+    "UNVERIFIED_ENV_IDS",
     "AircraftEnvInfo",
+    "AirshipEnvConfig",
+    "AirshipStationKeepingEnv",
+    "AirshipStationKeepingEnvConfig",
+    "AirshipStationKeepingEnvInfo",
     "AngleRepresentation",
     "BallInCupEnvInfo",
     "BaseEnvConfig",
     "EnvConfig",
     "EnvInfo",
     "FixedwingEnvConfig",
+    "FixedwingThermalSoaringEnv",
+    "FixedwingThermalSoaringEnvConfig",
     "FixedwingWaypointsEnv",
     "FixedwingWaypointsEnvConfig",
     "FlattenWaypointEnv",
+    "MovingPlatformHandlerConfig",
+    "MultirotorRotorFaultEnv",
+    "MultirotorRotorFaultEnvConfig",
+    "MultirotorWaypointsEnv",
+    "MultirotorWaypointsEnvConfig",
+    "MultirotorWaypointsEnvInfo",
+    "MultirotorWaypointsResetOptions",
+    "ObstacleAvoidanceEnvInfo",
+    "PlatformLandingEnvInfo",
+    "PlatformOscillationSpec",
     "QuadXBallInCupEnv",
     "QuadXBallInCupEnvConfig",
     "QuadXEnvConfig",
@@ -87,22 +154,51 @@ __all__ = [
     "QuadXGatesEnvConfig",
     "QuadXHoverEnv",
     "QuadXHoverEnvConfig",
+    "QuadXObstacleAvoidanceEnv",
+    "QuadXObstacleAvoidanceEnvConfig",
+    "QuadXPlatformLandingEnv",
+    "QuadXPlatformLandingEnvConfig",
     "QuadXPoleBalanceEnv",
     "QuadXPoleBalanceEnvConfig",
     "QuadXPoleWaypointsEnv",
     "QuadXPoleWaypointsEnvConfig",
     "QuadXWaypointsEnv",
     "QuadXWaypointsEnvConfig",
+    "QuadplaneEnvConfig",
+    "QuadplaneTransitionEnv",
+    "QuadplaneTransitionEnvConfig",
+    "QuadplaneTransitionEnvInfo",
     "RenderMode",
     "ResetOptions",
     "RocketEnvConfig",
     "RocketEnvInfo",
     "RocketLandingEnv",
     "RocketLandingEnvConfig",
+    "RocketLandingWindEnv",
+    "RocketLandingWindEnvConfig",
     "RocketResetOptions",
+    "RotorFaultEnvInfo",
+    "RotorFaultSampler",
+    "TetherHandlerConfig",
+    "ThermalSoaringEnvInfo",
     "WaypointEnvInfo",
     "WaypointHandlerConfig",
 ]
+
+# The ids of the unverified envs: no trained policy confirms that an agent can
+# learn the task, so the task can still change. Each id here must have a docs
+# page that carries the `pyflyt-unverified` directive directly below its title
+# (`tools/docs_unverified_check.py`, run by `tests/test_docs_unverified.py`).
+UNVERIFIED_ENV_IDS: tuple[str, ...] = (
+    "PyFlyt/QuadX-Obstacle-Avoidance-v0",
+    "PyFlyt/QuadX-Platform-Landing-v0",
+    "PyFlyt/Multirotor-Waypoints-v0",
+    "PyFlyt/Multirotor-Rotor-Fault-v0",
+    "PyFlyt/Fixedwing-Thermal-Soaring-v0",
+    "PyFlyt/Quadplane-Transition-v0",
+    "PyFlyt/Rocket-Landing-Wind-v0",
+    "PyFlyt/Airship-Station-Keeping-v0",
+)
 
 # QuadX Envs
 register(
@@ -129,15 +225,53 @@ register(
     id="PyFlyt/QuadX-Ball-In-Cup-v5",
     entry_point="PyFlyt.gym_envs.quadx_envs.quadx_ball_in_cup_env:QuadXBallInCupEnv",
 )
+register(
+    id="PyFlyt/QuadX-Obstacle-Avoidance-v0",
+    entry_point="PyFlyt.gym_envs.quadx_envs.quadx_obstacle_avoidance_env:QuadXObstacleAvoidanceEnv",
+)
+register(
+    id="PyFlyt/QuadX-Platform-Landing-v0",
+    entry_point="PyFlyt.gym_envs.quadx_envs.quadx_platform_landing_env:QuadXPlatformLandingEnv",
+)
+
+# Multirotor Envs
+register(
+    id="PyFlyt/Multirotor-Waypoints-v0",
+    entry_point="PyFlyt.gym_envs.quadx_envs.multirotor_waypoints_env:MultirotorWaypointsEnv",
+)
+register(
+    id="PyFlyt/Multirotor-Rotor-Fault-v0",
+    entry_point="PyFlyt.gym_envs.quadx_envs.multirotor_rotor_fault_env:MultirotorRotorFaultEnv",
+)
 
 # Fixedwing Envs
 register(
     id="PyFlyt/Fixedwing-Waypoints-v5",
     entry_point="PyFlyt.gym_envs.fixedwing_envs.fixedwing_waypoints_env:FixedwingWaypointsEnv",
 )
+register(
+    id="PyFlyt/Fixedwing-Thermal-Soaring-v0",
+    entry_point="PyFlyt.gym_envs.fixedwing_envs.fixedwing_thermal_soaring_env:FixedwingThermalSoaringEnv",
+)
+
+# Quadplane Envs
+register(
+    id="PyFlyt/Quadplane-Transition-v0",
+    entry_point="PyFlyt.gym_envs.quadplane_envs.quadplane_transition_env:QuadplaneTransitionEnv",
+)
 
 # Rocket Envs
 register(
     id="PyFlyt/Rocket-Landing-v5",
     entry_point="PyFlyt.gym_envs.rocket_envs.rocket_landing_env:RocketLandingEnv",
+)
+register(
+    id="PyFlyt/Rocket-Landing-Wind-v0",
+    entry_point="PyFlyt.gym_envs.rocket_envs.rocket_landing_wind_env:RocketLandingWindEnv",
+)
+
+# Airship Envs
+register(
+    id="PyFlyt/Airship-Station-Keeping-v0",
+    entry_point="PyFlyt.gym_envs.airship_envs.airship_station_keeping_env:AirshipStationKeepingEnv",
 )

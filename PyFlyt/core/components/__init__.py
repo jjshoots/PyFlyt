@@ -34,6 +34,7 @@ from PyFlyt.core.components.lifting_surfaces import (
 from PyFlyt.core.components.motors import (
     BatterySpec,
     Motors,
+    RotorFaultSpec,
     RotorsConfig,
     RotorSpec,
 )
@@ -59,6 +60,7 @@ __all__ = [
     "LiftingSurfaces",
     "LiftingSurfacesConfig",
     "Motors",
+    "RotorFaultSpec",
     "RotorSpec",
     "RotorsConfig",
     "SimulationHandle",

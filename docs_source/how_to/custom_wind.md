@@ -1,6 +1,7 @@
 # Add a wind field
 
 This guide adds a thermal to PyFlyt: a column of air that moves up.
+PyFlyt has a full thermal model, `ThermalWindConfig`. This guide writes a smaller model with the name `ColumnWindConfig`.
 The updraft is strongest on the axis of the column.
 
 A wind field in the config tree is 2 classes.
@@ -24,7 +25,7 @@ from PyFlyt.core.vehicles import QUADX_CF2X
 from PyFlyt.core.wind import WindField, WindFieldConfig
 
 
-class ThermalWindConfig(WindFieldConfig):
+class ColumnWindConfig(WindFieldConfig):
     """A Gaussian column of rising air.
 
     Attributes:
@@ -41,20 +42,20 @@ class ThermalWindConfig(WindFieldConfig):
     peak_updraft: float = 2.0
     turbulence: NonNegativeFloat = 0.0
 
-    def instantiate(self, np_random: np.random.Generator) -> ThermalWind:
+    def instantiate(self, np_random: np.random.Generator) -> ColumnWind:
         """Instantiates the live wind field.
 
         Args:
             np_random (np.random.Generator): the random generator of the simulation.
 
         Returns:
-            ThermalWind: the live wind field.
+            ColumnWind: the live wind field.
         """
-        return ThermalWind(self, np_random)
+        return ColumnWind(self, np_random)
 ```
 
 Python registers the class in the `WindFieldConfig` variant family when it defines the class.
-The variant is `thermal_wind`.
+The variant is `column_wind`.
 
 ## 2. Write the Instance class
 
@@ -66,18 +67,18 @@ The base class stores `self.config` and `self.np_random`.
 Use `self.np_random` for each random number. Then a seeded simulation gives the same wind again.
 
 ```python
-class ThermalWind(WindField):
+class ColumnWind(WindField):
     """The live thermal."""
 
-    def __init__(self, config: ThermalWindConfig, np_random: np.random.Generator) -> None:
+    def __init__(self, config: ColumnWindConfig, np_random: np.random.Generator) -> None:
         """Stacks the centre into an array.
 
         Args:
-            config (ThermalWindConfig): the Config of this wind field.
+            config (ColumnWindConfig): the Config of this wind field.
             np_random (np.random.Generator): the random generator of the simulation.
         """
         super().__init__(config, np_random)
-        self.config: ThermalWindConfig = config
+        self.config: ColumnWindConfig = config
         self.centre: FloatArray = np.array(config.centre, dtype=np.float64)
 
     def __call__(self, time: float, position: FloatArray) -> FloatArray:
@@ -112,7 +113,7 @@ Set the Config as the `wind` field of an `AviaryConfig`.
 ```python
 config = AviaryConfig(
     drones=[QUADX_CF2X],
-    wind=ThermalWindConfig(peak_updraft=3.0, turbulence=0.1),
+    wind=ColumnWindConfig(peak_updraft=3.0, turbulence=0.1),
 )
 aviary = config.instantiate(np_random=np.random.default_rng(0))
 
@@ -136,7 +137,7 @@ Make sure that the wind field goes to JSON and back again with the same hash.
 ```python
 print(config.model_dump()["wind"])
 loaded = AviaryConfig.model_validate_json(config.model_dump_json())
-print(type(loaded.wind).__name__, loaded.hash == config.hash)  # ThermalWindConfig True
+print(type(loaded.wind).__name__, loaded.hash == config.hash)  # ColumnWindConfig True
 ```
 
 ## Notes

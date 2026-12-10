@@ -1,0 +1,156 @@
+# PyFlyt 2.0 — Findings and Rulings
+
+This file holds the measured results and the owner's rulings for the 2.0 work.
+`PYFLYT_V2_PLAN.md` is the pickup document and points here. A result lives in this file
+once. When a result is overturned, rewrite it in place with a dated pointer.
+
+Machine for every number below, unless a row says otherwise: macOS arm64 (Apple M-series),
+Python 3.12.11, uv 0.13.10, pybullet 3.2.7 built with `CFLAGS="-Dfdopen=fdopen"`.
+
+## 1. Measured results
+
+### 1.1 Test suite
+
+| Result | Value | Date | Commit | Command |
+|---|---|---|---|---|
+| Full suite | 998 passed, 1 xfailed, 38 s wall (xdist) | 2026-12-10 | `ec5eef6` | `make test` |
+| Fast tier | 702 passed, 7.5 s wall (xdist) | 2026-12-10 | tree before `97c373c` | `make test-fast` |
+| Lint gate | 16 hooks pass | 2026-12-10 | `ec5eef6` | `make format` |
+| Full suite, serial, headless, before any refactor | 60.6 s; 304 passed, 87 failed, 28 deselected | 2026-12-10 | `6518f58` + headless guard | `uv run pytest -q --durations=0` |
+
+The 87 failures in the last row were 52 GUI-guard hits (`check_env` re-made each env in
+`human` mode) and 35 golden mismatches (see 1.2). Both causes are fixed.
+
+The one remaining expected failure is
+`test_mode_controller_output_cascades_into_its_base_mode` (rocket `base_mode` is checked,
+then ignored). The owner left it as is on 2026-12-10.
+
+### 1.2 Golden fixtures across platforms
+
+- Fixtures in `tests/golden/data/*.npz` were captured on Linux x86-64.
+- On macOS arm64, 35 of the golden tests differ from the fixtures. Max abs diff
+  2.3e-13 (`comp_lifting_surfaces`); most are near 1e-15. Measured 2026-12-10 at
+  `6518f58`. Reproduce: `PYFLYT_GOLDEN_EXACT=1 make test-fast` (35 fail).
+- Policy now in `tests/golden/__init__.py`: bitwise on Linux x86-64; `rtol = atol = 1e-11`
+  elsewhere (3 of 3 `make test` runs pass at 1e-11); `PYFLYT_GOLDEN_EXACT=1` forces
+  bitwise.
+- **Not measured:** the bitwise comparison on Linux after this work. CI will be the first
+  run.
+
+### 1.3 Type checking
+
+- Before this work, the pyright pre-commit hook ran outside the project environment with
+  `reportMissingImports = "none"`. It resolved no dependencies and reported 0 errors.
+- Run inside the environment (`uv run pyright`, 1.1.403, basic mode) at `6518f58`: 52
+  errors, all real, all fixed.
+- Now: `standard` for the project, `strict` for `PyFlyt/base`. `PyFlyt/core` at strict
+  gives 85 errors (39 UnknownMemberType, 30 UnknownArgumentType, 9 UnknownVariableType,
+  3 ConstantRedefinition, 3 MissingTypeStubs, 1 UnnecessaryIsInstance), caused by numpy
+  2.4 stubs under `pythonVersion = 3.10`. Left at `standard`.
+
+### 1.4 Drift census in `PyFlyt/`
+
+Command: `uv run python .ruler/skills/fanout-gardener/scripts/measure_drift.py --census PyFlyt`
+
+| Fingerprint | First census (15:57, mid-migration) | After migration |
+|---|---|---|
+| `type:dict-str-any` (sites) | 48 | 0 |
+| `sig:mutable-default` (sites) | 32 | 0 |
+| `env:info-key-write` (sites) | 38 | 0 |
+| `type:any-annotation` (sites) | 35 | 3 files (config.py, randomize.py, simulation.py) |
+| `type:bare-ndarray` (sites) | 30 (before the PettingZoo step) | 0 |
+
+The ratchet baselines are in `precommit/drift_allowlist.json`; `make drift` prints the
+live counts.
+
+### 1.5 Behaviour equivalence of the env refactor
+
+- Gymnasium layer: 73 configurations × 2 seeds × 150 steps, all 8 env ids, max abs diff
+  0.0 against the pre-refactor code, apart from the listed deliberate deviations.
+- PettingZoo layer: 34 configurations × 2 seeds; 1,833 hover records and 7,554 dogfight
+  records match the old logic with the listed deviations applied (max abs diff 0.0).
+- Independent review (2026-12-10): rollouts from the tree were bit-identical to
+  `6518f58` on macOS.
+- **Not reproducible from the repo:** the baseline scripts lived in the session
+  scratchpad and are gone. The deviations are recorded in `CHANGELOG.md`.
+
+### 1.6 Simulation speed
+
+Measured 2026-12-10 on the working tree just before `97c373c`.
+Command: `uv run python tools/benchmark.py --steps 1000 --repeats 5`
+(add `--json PATH` to save, `--compare PATH` to compare, `--profile` to profile a row).
+
+| Row | Steps/s | × realtime |
+|---|---|---|
+| aviary/quadx x1 | 11,537 | 96.1 |
+| aviary/quadx x16 | 792 | 6.6 |
+| vehicle/multirotor (quadx_cf2x) | 11,361 | 94.7 |
+| vehicle/quadplane | 7,882 | 65.7 |
+| vehicle/airship | 11,828 | 98.6 |
+| vehicle/fixedwing | 11,586 | 96.5 |
+| vehicle/rocket | 7,390 | 61.6 |
+| gym/QuadX-Hover | 2,149 | 53.7 |
+| pz/MAQuadX-Hover | 756 | 18.9 |
+
+Profiler observations (one row each, not a study): cost is linear in the vehicle count
+(16 quadrotors are 14.6× slower than 1) because the per-vehicle update is Python; an env
+reset reloads the URDF (about 6 ms, about 25 % of the Gymnasium row under random
+actions); one agent step is 6 to 8 Python physics iterations.
+
+### 1.7 Documentation
+
+- Style check: 58 files, 3,204 sentences, 0 errors (2026-12-10).
+  Command: `uv run python tools/docs_style_check.py`.
+- Snippets: 150 blocks, 139 run, 0 failed, 11 opted out (1.0 code in the migration
+  guide). Command: `uv run python tools/docs_run_snippets.py`.
+- Sphinx: builds with `-W`. Command in section 3 of the plan's reproduction map.
+- Overflow: 58 pages × 2 widths, 0 offending views. The check runs in an open browser
+  tab; see `tools/docs_overflow_check.py`.
+- Old site assets: three GIFs of 36 to 55 MB; the new clips are 43 to 361 KB each.
+
+## 2. Hypotheses
+
+| Hypothesis | Verdict | Evidence |
+|---|---|---|
+| The test suite is slow on this machine | REFUTED | 60.6 s serial once headless. The delay was pybullet GUI windows. |
+| The golden failure on macOS is a regression | REFUTED | Float noise, max 2.3e-13 (1.2). |
+| The refactor changed simulation behaviour | REFUTED for macOS | 1.5. OPEN for Linux bitwise: the first CI run decides it. |
+| `PyFlyt/core` can be pyright-strict cheaply | REFUTED | 85 errors; about 11 ignores plus about 45 rewrites (1.3). |
+| CI workflows work on GitHub | OPEN | Never run. Push `v2` and read the Actions tab. |
+
+## 3. Owner rulings (2026-12-10)
+
+Each ruling closes a question. Do not raise it again without new evidence.
+
+1. **Roles.** The main session plans and orchestrates. Subagents implement.
+2. **Subagent models.** Opus or Sonnet by complexity. Fable only for extremely complex
+   work. Always set the model explicitly.
+3. **Tests run headless.** No pybullet GUI window opens in a test run. `--gui` is the
+   opt-in. Linux uses Xvfb through the make targets.
+4. **A fast test tier exists behind a flag** (`--fast`, `make test-fast`).
+5. **Design rulings R1 to R17** in
+   `.ruler/skills/fanout-gardener/reference/patterns.md` are confirmed.
+6. **Behaviour bugs.** Eleven of twelve confirmed env bugs are fixed. The rocket
+   `base_mode` issue is left as is.
+7. **Env versions were bumped once** for those fixes (every Gymnasium id by one;
+   PettingZoo envs are `ma_quadx_hover_v3` and `ma_fixedwing_team_dogfight_v3`). They are
+   unreleased, so later fixes do not bump them again.
+8. **Action bounds are finite.** Positions use `flight_dome_size`; velocities use
+   `max_setpoint_velocity`.
+9. **A failure ends the step at exactly the failure penalty**, one rule for every env.
+10. **Docs use ASD-STE100** with a controlled vocabulary. "episode" is the term for an
+    environment run. Animations are a nice-to-have.
+11. **Commit only on request. Do not push without a request.**
+12. **New environments (next phase).** Build all twelve proposed envs, one agent each:
+    architect first, then implement, then run `/fanout-gardener`. They ship as
+    **unverified** envs (no trained policy confirms the task), and each has a docs page
+    that carries an "unverified" tag.
+
+Rulings the main session made that the owner has **not** confirmed are in the plan under
+"Open decisions".
+13. **`v2` is pushed** (2026-12-10, owner request). A later push still needs a request.
+14. **The two reward changes are accepted**: ball-in-cup self-collision −500 to −100; a
+    rocket crash from no penalty to −100. They follow from ruling 9.
+15. **`CameraConfig.resolution` stays (height, width)** (owner delegated the choice to the
+    architect, 2026-12-10). Reason: it is the shape of the image array that the camera
+    returns, and a flip would change rendering for every user with no gain.

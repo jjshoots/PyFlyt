@@ -27,6 +27,7 @@ The documentation uses Simplified Technical English, in the style of ASD-STE100.
 - Do not write a field table by hand. Use the `pyflyt-config`, `pyflyt-space` and `pyflyt-info` directives.
 - Each Python snippet runs in the docs build. The snippets of one page run in order as one script.
 - Each environment page has the same sections in the same order. Copy `environments/quadx_hover.md`.
+- A new environment starts as an unverified environment. Copy `environments/_template.md`. Put the `pyflyt-unverified` directive directly below the title.
 
 ## Controlled vocabulary
 
@@ -51,12 +52,14 @@ This table is the source of the glossary page. A word in double quotes matches e
 | flight mode | An integer that selects the meaning of the setpoint. | control mode, mode id, mode number |
 | setpoint | The command vector that a vehicle follows in its flight mode. | set point, target command, reference command |
 | auxiliary state | The joined state of the components of a vehicle, such as each throttle. | aux state, extra state, internal state |
+| rotor fault | A scheduled change of one rotor: a loss of thrust or a stuck command. | rotor failure, motor failure, engine out |
 | spawn pose | The position and the orientation of a vehicle at the start. | start pose, initial pose, starting pose |
 | ground frame | The fixed reference frame: X is East, Y is North, Z is Up. | world frame, inertial frame, global frame |
 | body frame | The reference frame that moves with the vehicle. | local frame, vehicle frame |
 | wind field | A function from a time and positions to wind velocities. | wind model, wind function |
 | Randomizer | A base Config together with rules. It samples new Configs for domain randomization. | "randomizer", sampler, perturber |
 | environment | A task with the Gymnasium API or the PettingZoo API. | "env", "envs", gym, task environment |
+| unverified environment | An environment that no trained policy confirms: no result shows that an agent can learn its task. A later release can change the task. | untested environment, experimental environment, unvalidated environment |
 | episode | The agent steps of an environment from one `reset` to termination or truncation. Gymnasium and PettingZoo use the same word. | playthrough, run of the environment |
 | rollout | A recorded or sampled trajectory of a simulation, such as the saved states of one flight. Do not use it for the run of an environment: that is an episode. | - |
 | agent step | One call of `step` on an environment. It occurs at `agent_hz`. | env step, environment step, policy step |

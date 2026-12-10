@@ -16,38 +16,167 @@
 
 ## 0. Current state — resume here
 
-- **Branch:** `v2`, 35 commits ahead of `master` (`git rev-list --count master..v2` is
-  authoritative). The last commit is `6518f58` (2026-08-16). `master` stays 1.0 and
-  releasable until the 2.0 release. Version `2.0.0.dev0`.
-- **Working tree:** on 2026-12-10 the tree holds a large body of **uncommitted** work on
-  top of `6518f58` (about 90 modified, 30 deleted and 55 new paths in `git status`). The
-  status below describes that tree, not the last commit. Committing it is the first step
-  of any resume.
-- **What works today:** the whole codebase is one config-driven 2.0 stack; the 1.0 stack
-  is deleted. Kernel → components → vehicles → composed `Aviary` → 8 Gymnasium and 2
-  PettingZoo envs → domain randomization → custom-vehicle path → the examples in
-  `examples/core`.
-- **Done since the last committed plan (2026-08-16), all in the working tree:**
-  - The env layer is on the config pattern: one typed config per env, typed info models
-    and reset options, and common base envs for both APIs ([§2](#2-architecture-map-as-built)).
-  - Configs are frozen and strict (`FrozenModel`); `replace()` is the one way to change one.
-  - Custom controllers are a config family (`ModeControllerConfig`); `PIDGains` and
-    `ControlClass` are gone.
-  - Built-in wind models exist (`ConstantWindConfig`, `PowerLawWindConfig`,
-    `GustWindConfig`).
-  - `Aviary` forwards no PyBullet attribute; raw calls go through `aviary.client`.
-  - Presets are builder functions in `presets.py`.
-  - Tooling: `Makefile` gates, two test tiers, headless-by-default tests, platform-aware
-    golden comparison, Ruler-generated agent instructions, the pattern library and the
-    `fanout-gardener` skill, an import-layer contract and a drift ratchet in pre-commit.
-  - The docs are rewritten for 2.0, with `MIGRATION.md` and `CHANGELOG.md`
-    ([§6.4](#64-cleanup)).
-- **Tests:** see [§5](#5-testing--the-golden-fixtures) for the counts and how to run them.
-- **Every layer was verified bit-exact against 1.0 before 1.0 was deleted** (that proof
-  lives in git history; golden fixtures now guard against drift).
-- **What remains** ([§6](#6-part-c--the-remaining-work-paper-novelty)): the rotor-failure
-  quadcopter, the glider, task generalisation across morphologies, the benchmark with
-  baselines, and physics validation. None of these has code in the tree yet.
+**Why this work exists.** PyFlyt 2.0 turns a UAV experiment into one serializable,
+hashable config tree: vehicles, components, controllers, wind, randomization and
+environments are all typed, frozen pydantic configs that build their runtime objects with
+`instantiate`. The work decides whether that design can carry the whole library (it now
+does) and whether it makes new vehicles and tasks cheap to add (the next phase tests
+this with twelve new environments). Success is a released 2.0 with green gates on Linux
+and macOS, a published 2.0 docs site, and new envs that are built from config with no
+new core machinery beyond one small primitive each. Failure is a new env that needs to
+break the pattern library to exist.
+
+**Status, 2026-12-10.** Phase: migration complete, committed and pushed; new-environment
+phase at step 3 (shared prerequisites).
+- Done: `v2` is pushed (2026-12-10) and level with `origin/v2` — `97c373c` (the 2.0 migration, tooling,
+  docs rewrite, env bug fixes, env version bumps) and `ec5eef6` (finite QuadX action
+  bounds; single failure-reward rule). CI ran for the first time on that push; see `PYFLYT_V2_FINDINGS.md` for its result.
+- Gates at `ec5eef6`: `make format` 16 hooks pass; `make test` 998 passed, 1 xfailed.
+- In flight (2026-12-10): forward-plan step 1 is done — the twelve briefs and my rulings
+  on shared parts are in `/private/tmp/claude-501/s/325235656535/scratchpad/briefs/`
+  (`RULINGS.md` overrides the briefs; a reboot deletes this directory, and then step 1
+  must run again). Step 3 (shared prerequisites) is running as two background Opus
+  agents: core (rotor fault, obstacles, glider, airship preset pose) and docs (the
+  `pyflyt-unverified` directive, `UNVERIFIED_ENV_IDS` / `UNVERIFIED_ENVS`, the env page
+  template). Next: one agent for the env-layer bases (wind fields and hook, any-rotor
+  QuadX bases, `scene_obstacles()` hook, fixed-wing bases sized from the vehicle,
+  per-agent spaces in `MAPyFlytBaseEnv`), then the twelve implementers. Check: `git
+  status --short` shows their edits; no agent commits.
+- CI: the first push failed in all four workflows at the pybullet source build (GCC 14,
+  `incompatible-pointer-types`). A fix (`CFLAGS` in the four workflow files) is in the
+  working tree, untested until the next push.
+- Uncommitted: this file and `PYFLYT_V2_FINDINGS.md` (the handoff documents). Ready to
+  commit; the owner decides.
+- Immediate next action: when the two prerequisite agents report, start the env-layer
+  bases agent; then step 4 of the forward plan (the twelve implementers).
+
+Measured results and owner rulings are in
+[`PYFLYT_V2_FINDINGS.md`](PYFLYT_V2_FINDINGS.md). This document points; that one holds.
+
+### Reproduction map
+
+All commands run from the repository root. None of them costs money. None is
+destructive unless marked.
+
+| Action | Command | Cost / notes |
+|---|---|---|
+| Build the environment | `CFLAGS="-Dfdopen=fdopen" uv sync` | About 3 min the first time on macOS (pybullet compiles; the flag is required on this SDK). Plain `uv sync` on Linux. Safe to repeat. |
+| Lint, format, type-check, layering, drift | `make format` | About 30 s. **Rewrites files** (ruff-format); safe, review with `git diff`. |
+| Inner-loop tests | `make test-fast` | About 8 s. Headless. |
+| Full tests | `make test` | About 40 s. Headless. Add `PYTEST_ARGS=--gui` only on a machine with a display or Xvfb. |
+| Bitwise goldens off Linux | `PYFLYT_GOLDEN_EXACT=1 make test-fast` | 35 failures are expected on macOS (float noise). |
+| Recapture goldens | `uv run python tests/golden/capture_golden.py` | **Destructive: overwrites `tests/golden/data/*.npz`.** Run only on Linux x86-64 and only for an intended physics change. Recovery: `git checkout tests/golden/data`. |
+| Regenerate agent files | `make ruler` | Needs node (npx). Rewrites `AGENTS.md`, `CLAUDE.md`, `.agents/`, `.claude/skills/`, `.cursor/`, `.gemini/`, `.github/copilot-instructions.md`, `.github/skills/` from `.ruler/`. Edit only `.ruler/`. |
+| Drift census | `uv run python .ruler/skills/fanout-gardener/scripts/measure_drift.py --census PyFlyt` | Seconds. Read-only. |
+| Speed benchmark | `uv run python tools/benchmark.py --steps 1000 --repeats 5` | About 1 min. Read-only. |
+| Docs build (scratch output) | `cd docs_source && uv run --with-requirements requirements.txt sphinx-build -b html -W --keep-going . /tmp/pyflyt_docs` | About 1 min. Instantiates envs headless. |
+| Docs checks | `uv run python tools/docs_style_check.py` ; `uv run python tools/docs_run_snippets.py` | Seconds; about 1 min. |
+| Re-render docs clips | `uv run python tools/docs_render_clips.py --help` | Minutes. Overwrites `docs_source/_static/clips/` and `readme_assets/posters/`; regenerable. |
+| Rebuild the published site | `docs_source/build_docs.sh` | **Overwrites `docs/`**, which GitHub Pages serves. Do it only at release. Recovery: `git checkout docs`. |
+| Regenerate the JSON example | `uv run python tools/generate_example_experiment.py` | Needed when a preset or config field changes; `tests/test_config_driven.py` fails until it is rerun. |
+
+Paths safe to change freely: anything under the session scratchpad; `build/`,
+`.venv/`, `PyFlyt.egg-info/` (ignored, regenerable).
+
+### What rots while unattended
+
+- **Session scratchpad** (gone at reboot): the env baseline scripts, review probes and
+  screenshots lived there. Nothing in the repo depends on them.
+- **Branch drift.** `master` has commits that `v2` does not (24 at the start of this
+  session). Symptom: conflicts at the release merge. Check:
+  `git rev-list --left-right --count master...v2`.
+- **Upstream drift.** `uv.lock` pins the tested set; Dependabot is configured but has
+  never run. numpy stub changes can move pyright results.
+- **macOS SDK.** A new SDK can break or fix the pybullet build flag above.
+
+### Resume checklist
+
+1. Read this section, then `PYFLYT_V2_FINDINGS.md` section 3 (owner rulings), then
+   `.ruler/skills/fanout-gardener/reference/patterns.md` (the design contract and its
+   Open list) and `AGENTS.md`.
+2. `git status -sb` — expect `## v2...origin/v2 [ahead 2]` (or `[ahead 0]` if pushed) and
+   a clean tree. `git log --oneline -2` — expect `ec5eef6` then `97c373c`.
+3. `make test-fast` — expect about 700 passed in under 15 s and no window on screen. If
+   the environment is missing, build it first (reproduction map, row 1).
+4. `make format` — expect every hook to pass and no file to change.
+5. Go to the immediate next action in the status line above.
+
+### Forward plan — twelve new environments (owner ruling 12)
+
+The owner asked for all twelve, one agent each, architect then implement then
+`/fanout-gardener`. They ship as **unverified** environments: no trained policy confirms
+the task is learnable. Each has a docs page that carries an "unverified" tag.
+
+The twelve:
+
+| # | Environment | New primitive it needs |
+|---|---|---|
+| 1 | Quadplane VTOL transition (hover → cruise → waypoints → land) | none |
+| 2 | Morphology-general waypoints (any multirotor frame, randomized) | none |
+| 3 | Airship station-keeping in gusts | none |
+| 4 | Rocket landing in wind | none |
+| 5 | Rotor failure (hexa/octo loses a rotor mid-episode) | fault schedule as config |
+| 6 | Thermal soaring glider | thermal wind config; unpowered fixed-wing preset |
+| 7 | Moving-platform landing | scripted moving body in the Aviary |
+| 8 | Depth-camera obstacle avoidance | static obstacles (check whether `master`'s obstacle support is on `v2`) |
+| 9 | Multi-agent formation flight | none beyond the PettingZoo base |
+| 10 | Cooperative slung load | tether constraint helper (ball-in-cup has a starting point) |
+| 11 | Quadrotor pursuit–evasion | none beyond the PettingZoo base |
+| 12 | Heterogeneous team (airship relay with quadrotor scouts) | mixed-family PettingZoo base |
+
+Protocol:
+
+1. **Architect, in parallel, read-only.** One Opus agent per environment runs
+   `/jet-skills:architect` and writes a build brief. It edits no repository file. Each
+   brief names: the env id and version, the config class and its fields, observation,
+   action, reward, termination, the new primitive (if any) with its config shape, every
+   file it will create, and every shared file it needs a line in.
+2. **Main session reads the twelve briefs** and rules on: shared primitives (who builds
+   which, once), the "unverified" mechanism (one shared way to mark an env in its
+   registration metadata and on its docs page), naming, and conflicts between briefs.
+3. **Shared prerequisites first**, by one or two Opus agents: the unverified tag, and the
+   primitives more than one env needs. Gate: `make format`, `make test`.
+4. **Implement, in parallel.** One Opus agent per environment runs
+   `/jet-skills:implement` on its brief. Each agent owns only its new files (env module,
+   config, tests, docs page, example). It does not edit shared files; it returns the
+   exact lines for them.
+5. **Integrate.** One agent applies every shared-file line (package `__init__` exports,
+   Gymnasium registration, `tests/tiers.py`, docs toctrees and the environments index,
+   `CHANGELOG.md`, the clip renderer). Gate: `make format`, `make test`, the three docs
+   checks.
+6. **`/fanout-gardener`** over the new code, then fix what it confirms and refresh the
+   pattern library.
+7. **Main session re-runs the gates** and reports. Commit only when the owner asks.
+
+Model rule for every agent: Opus by default, Sonnet for mechanical work, Fable only for
+extremely complex work; always set the model explicitly.
+
+### Open decisions — waiting on the owner
+
+- **Rename `PyFlyt/gym_envs`** to match Gymnasium. It is a user-visible import path.
+  Recommendation: leave it.
+- **Trusted publishing on PyPI** needs owner-side settings. Steps: add a PyPI trusted
+  publisher for this repository and `build-publish.yml`; set `id-token: write` on the
+  publish job; drop the `password` input; delete the `PYPI_API_TOKEN` secret. Until
+  then the token publish stays as it was.
+- **Docs deploy from CI** needs owner-side settings. Steps: set the Pages source to
+  "GitHub Actions"; add `upload-pages-artifact` and `deploy-pages` to `docs.yml`; stop
+  committing `docs/`. Until then `docs.yml` only builds.
+- **Published docs.** `docs/` is still the 1.0 build. Recommendation: rebuild at release.
+- Items still on the pattern library's Open list (success by truncation, QuadX PettingZoo
+  per-substep results, `Randomizer.rules` mutability, `drone_config` beside `randomizer`,
+  and others) — see `patterns.md`.
+
+### Deliberately skipped
+
+- **`PyFlyt/core` at pyright strict.** Not done: 85 errors from numpy stub gaps. The
+  consequence is a limitation; core stays at `standard`.
+- **Trusted publishing and docs deploy.** Not done: they change things outside the
+  repository. The consequence is the two open decisions above.
+- **Two cold-reader findings on the docs**: inherited config fields repeat on env pages,
+  and the install line is git-only until 2.0 is on PyPI. Follow-up at release.
+- **Linux verification.** Not done on this machine. The consequence is an accepted risk
+  until the first CI run.
 
 ---
 
@@ -295,7 +424,7 @@ underwater, flapping wing.
       updated with it.
 - [ ] **Published docs.** `docs/` (the HTML that GitHub Pages serves) is still the 1.0
       build. Rebuild it with `docs_source/build_docs.sh` at the 2.0 release.
-- [ ] **Commit the working tree** ([§0](#0-current-state--resume-here)).
+- [x] **Commit the working tree**: `97c373c` and `ec5eef6` (2026-12-10).
 - [ ] **Release.** Merge `v2` into `master` and tag `2.0.0` (decision D3). Date: owner
       decision pending.
 
@@ -343,9 +472,13 @@ replaces it is an open decision.
   (rolling), IROS 2027 (~March). *Owner decision pending.*
 - **Rotor-failure design.** Static randomization over `RotorSpec`, or runtime fault
   injection from a config-described schedule ([§6.2](#62-tier-2--one-new-physics-primitive-each)).
-  *Owner decision pending.*
-- **Glider in or out.** It is the designated first scope cut and is not started.
-  *Owner decision pending.*
+  On 2026-12-10 the owner ruled that the rotor-failure environment is built
+  ([§0](#0-current-state--resume-here), forward plan, env 5). The main session
+  recommends runtime injection; the architect step of that env proposes the design, and
+  the owner has not confirmed the choice. *Owner confirmation pending.*
+- **Glider in or out.** Superseded 2026-12-10: the owner ruled that the thermal-soaring
+  glider environment is built ([§0](#0-current-state--resume-here), forward plan, env 6;
+  ruling 12 in `PYFLYT_V2_FINDINGS.md`).
 - **Scope of the benchmark**: which morphologies, which tasks, which baselines
   ([§6.3](#63-environments--experiments)). *Owner decision pending.*
 - **2.0 release date** and the rebuild of the published docs. *Owner decision pending.*

@@ -45,12 +45,15 @@ from PyFlyt.base import (
     ShiftedConfig,
     UniformConfig,
 )
-from PyFlyt.core import AviaryConfig
+from PyFlyt.core import AviaryConfig, ObstacleSpec
+from PyFlyt.core.simulation import AnyWindFieldConfig
 from PyFlyt.core.vehicles import DroneConfig, MultirotorConfig, presets
 from PyFlyt.core.wind import (
     ConstantWindConfig,
     GustWindConfig,
     PowerLawWindConfig,
+    ThermalSpec,
+    ThermalWindConfig,
     WindFieldConfig,
 )
 from PyFlyt.gym_envs import QuadXHoverEnvConfig
@@ -63,16 +66,24 @@ Path = tuple[str | int, ...]
 _MIN_FAMILY_ROOTS = 7
 _MIN_PRESET_COVERED_VARIANTS = 14
 _MIN_PRESET_BUILDERS = 10
-_MIN_WIND_CONFIGS = 3
+_MIN_WIND_CONFIGS = 4
 _MIN_DISTRIBUTION_CONFIGS = 5
-_MIN_GYM_ENV_CONFIGS = 8
-_MIN_PZ_ENV_CONFIGS = 2
+_MIN_GYM_ENV_CONFIGS = 16
+_MIN_PZ_ENV_CONFIGS = 6
 
 # one sample of every family member that has required fields and no preset
 _FAMILY_SAMPLES: list[ClassConfig] = [
     ConstantWindConfig(velocity=(1.0, -2.0, 0.5)),
     PowerLawWindConfig(reference_velocity=(3.0, 1.0, 0.0), reference_height=8.0),
     GustWindConfig(intensity=(0.5, 0.25, 0.125), mean_velocity=(1.0, 0.0, 0.0)),
+    ThermalWindConfig(
+        thermals=(
+            ThermalSpec(center=(10.0, -5.0), radius=60.0, core_velocity=3.0),
+            ThermalSpec(center=(-40.0, 20.0), radius=90.0, core_velocity=5.0),
+        ),
+        ceiling=250.0,
+        fade_depth=20.0,
+    ),
     UniformConfig(low=-1.0, high=2.0),
     NormalConfig(mean=0.5, std=2.0),
     ScaledConfig(low=0.5, high=2.0),
@@ -174,10 +185,11 @@ def _env_config_classes(module_prefix: str) -> list[type[ClassConfig]]:
 
 
 def _fleet() -> AviaryConfig:
-    """Builds an aviary that holds every preset at once, in a wind.
+    """Builds an aviary that holds every preset at once, in a wind, among obstacles.
 
     Returns:
-        AviaryConfig: one vehicle per preset builder, spaced along x.
+        AviaryConfig: one vehicle per preset builder, spaced along x, and one
+            obstacle of each shape.
     """
     return AviaryConfig(
         drones=tuple(
@@ -185,6 +197,20 @@ def _fleet() -> AviaryConfig:
             for index, build in enumerate(_preset_builders().values())
         ),
         wind=GustWindConfig(intensity=(0.5, 0.5, 0.2), mean_velocity=(1.0, 0.0, 0.0)),
+        obstacles=(
+            ObstacleSpec(shape="box", position=(0.0, 5.0, 1.0)),
+            ObstacleSpec(
+                shape="cylinder",
+                position=(5.0, 5.0, 1.5),
+                half_extents=(0.2, 0.2, 1.5),
+            ),
+            ObstacleSpec(
+                shape="sphere",
+                position=(10.0, 5.0, 1.0),
+                half_extents=(0.3, 0.3, 0.3),
+                rgba=(1.0, 0.0, 0.0, 1.0),
+            ),
+        ),
     )
 
 
@@ -216,6 +242,20 @@ def _randomized_env() -> QuadXHoverEnvConfig:
         randomizer=Randomizer[MultirotorConfig](
             base=presets.quadx_cf2x(),
             rules={"rotors.rotors.*.max_rpm": ScaledConfig(low=0.9, high=1.1)},
+        )
+    )
+
+
+def _wind_randomized_env() -> QuadXHoverEnvConfig:
+    """Builds an env config that carries a wind randomizer.
+
+    Returns:
+        QuadXHoverEnvConfig: the hover task with a new gust every episode.
+    """
+    return QuadXHoverEnvConfig(
+        wind_randomizer=Randomizer[AnyWindFieldConfig](
+            base=GustWindConfig(intensity=(1.0, 1.0, 0.0)),
+            rules={"intensity.0": ScaledConfig(low=0.5, high=1.5)},
         )
     )
 
@@ -255,6 +295,7 @@ def _discover() -> dict[str, Callable[[], FrozenModel]]:
     cases["aviary:fleet"] = _fleet
     cases["randomizer:fleet"] = _randomized_fleet
     cases["gym_env:randomized"] = _randomized_env
+    cases["gym_env:wind_randomized"] = _wind_randomized_env
     return cases
 
 

@@ -12,6 +12,7 @@ build on it.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import Generic, Literal, TypeVar
 
 from pydantic import model_validator
@@ -19,7 +20,13 @@ from typing_extensions import Self
 
 from PyFlyt.base import ClassConfig, Randomizer
 from PyFlyt.base.types import PositiveFloat, PositiveInt, Vec3
-from PyFlyt.core.vehicles import CameraConfig, DroneConfig
+from PyFlyt.core.simulation import AnyWindFieldConfig
+from PyFlyt.core.vehicles import (
+    CameraConfig,
+    DroneConfig,
+    ModeControllerConfig,
+    SetpointBounds,
+)
 
 RenderMode = Literal["human", "rgb_array"]
 """How an env renders: a GUI window, or frames returned by ``render()``."""
@@ -83,6 +90,44 @@ def check_flight_mode_supported(vehicle: DroneConfig, flight_mode: int) -> None:
         )
 
 
+def custom_mode_bounds(
+    flight_mode: int,
+    mode_controllers: Sequence[ModeControllerConfig],
+    family: str,
+) -> SetpointBounds:
+    """The bounds that the mode controller of a custom flight mode declares.
+
+    Args:
+        flight_mode (int): the custom flight mode.
+        mode_controllers (Sequence[ModeControllerConfig]): the custom modes of
+            the vehicle.
+        family (str): the vehicle family of the env, for the error message
+            (for example ``"QuadX"``).
+
+    Returns:
+        SetpointBounds: the bounds of the mode controller's setpoint.
+
+    Raises:
+        ValueError: if no mode controller declares bounds for `flight_mode`.
+    """
+    for controller in mode_controllers:
+        if controller.mode != flight_mode:
+            continue
+        bounds = controller.setpoint_bounds()
+        if bounds is None:
+            raise ValueError(
+                f"`flight_mode` ({flight_mode}) is the custom mode of "
+                f"{type(controller).__name__}, which declares no action bounds. "
+                f"Override `setpoint_bounds()` on {type(controller).__name__} "
+                f"to return a `SetpointBounds` with a finite `low` and `high`."
+            )
+        return bounds
+    raise ValueError(
+        f"`flight_mode` ({flight_mode}) is neither a built-in {family} flight "
+        f"mode nor a mode of the vehicle's `mode_controllers`."
+    )
+
+
 class BaseEnvConfig(ClassConfig, Generic[DroneT]):
     """What every PyFlyt env is built from, however many vehicles it flies.
 
@@ -106,6 +151,11 @@ class BaseEnvConfig(ClassConfig, Generic[DroneT]):
         camera (CameraConfig): the onboard camera, mounted when the env
             renders or when the task observes images. Its `fps` must be left
             unset: the env captures one image per agent step.
+        wind (None | AnyWindFieldConfig): the wind field of every episode;
+            ``None`` is still air.
+        wind_randomizer (None | Randomizer[AnyWindFieldConfig]): when set, a
+            new wind is sampled from it on every reset, from the env's
+            generator. Set at most one of `wind` and `wind_randomizer`.
     """
 
     drone_config: DroneT
@@ -115,6 +165,22 @@ class BaseEnvConfig(ClassConfig, Generic[DroneT]):
     agent_hz: PositiveInt = 30
     world_scale: PositiveFloat = 1.0
     camera: CameraConfig = CameraConfig()
+    wind: None | AnyWindFieldConfig = None
+    wind_randomizer: None | Randomizer[AnyWindFieldConfig] = None
+
+    @model_validator(mode="after")
+    def _check_single_wind_source(self) -> Self:
+        """Rejects a fixed wind beside a wind randomizer: only one can apply.
+
+        Returns:
+            Self: the validated config.
+        """
+        if self.wind is not None and self.wind_randomizer is not None:
+            raise ValueError(
+                "Set `wind` (one wind for every episode) or `wind_randomizer` "
+                "(a new wind each episode), not both."
+            )
+        return self
 
     @model_validator(mode="after")
     def _check_agent_hz_divides_control_hz(self) -> Self:
@@ -239,6 +305,11 @@ class EnvConfig(BaseEnvConfig[DroneT], Generic[DroneT]):
         camera (CameraConfig): the onboard camera, mounted when the env
             renders or when the task observes images. Its `fps` must be left
             unset: the env captures one image per agent step.
+        wind (None | AnyWindFieldConfig): the wind field of every episode;
+            ``None`` is still air.
+        wind_randomizer (None | Randomizer[AnyWindFieldConfig]): when set, a
+            new wind is sampled from it on every reset, from the env's
+            generator. Set at most one of `wind` and `wind_randomizer`.
         start_pos (Vec3): spawn position of the vehicle.
         start_orn (Vec3): spawn orientation of the vehicle, in Euler angles
             (radians).

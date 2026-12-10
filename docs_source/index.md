@@ -150,7 +150,8 @@ Find a fact.
 
 ## Environments
 
-PyFlyt supplies 8 Gymnasium environments and 2 PettingZoo environments.
+PyFlyt supplies 16 Gymnasium environments and 6 PettingZoo environments.
+12 of them are unverified environments: no trained policy confirms their tasks yet.
 The [environments page](environments) gives the full list.
 
 ```{raw} html
@@ -165,6 +166,18 @@ The [environments page](environments) gives the full list.
 <a role="listitem" href="environments/rocket_landing.html"><img src="_static/clips/rocket_landing.jpg" alt="A yellow rocket that descends high above the floor" loading="lazy" width="208" height="156"><span>Rocket-Landing</span></a>
 <a role="listitem" href="environments/ma_quadx_hover.html"><img src="_static/clips/ma_quadx_hover.jpg" alt="Four quadrotors that each hold a point" loading="lazy" width="208" height="156"><span>MAQuadXHover</span></a>
 <a role="listitem" href="environments/ma_fixedwing_dogfight.html"><img src="_static/clips/ma_fixedwing_dogfight.jpg" alt="Two teams of fixed-wing planes in flight" loading="lazy" width="208" height="156"><span>MAFixedwingDogfight</span></a>
+<a role="listitem" href="environments/quadx_obstacle_avoidance.html"><img src="_static/clips/quadx_obstacle_avoidance.jpg" alt="A quadrotor that flies between grey pillars, seen from above" loading="lazy" width="208" height="156"><span>QuadX-Obstacle-Avoidance (unverified)</span></a>
+<a role="listitem" href="environments/quadx_platform_landing.html"><img src="_static/clips/quadx_platform_landing.jpg" alt="A quadrotor above a grey platform that moves" loading="lazy" width="208" height="156"><span>QuadX-Platform-Landing (unverified)</span></a>
+<a role="listitem" href="environments/multirotor_waypoints.html"><img src="_static/clips/multirotor_waypoints.jpg" alt="An octorotor that flies above a checkered floor" loading="lazy" width="208" height="156"><span>Multirotor-Waypoints (unverified)</span></a>
+<a role="listitem" href="environments/multirotor_rotor_fault.html"><img src="_static/clips/multirotor_rotor_fault.jpg" alt="A hexarotor above the floor" loading="lazy" width="208" height="156"><span>Multirotor-Rotor-Fault (unverified)</span></a>
+<a role="listitem" href="environments/fixedwing_thermal_soaring.html"><img src="_static/clips/fixedwing_thermal_soaring.jpg" alt="A glider with blue wing tips in a banked turn" loading="lazy" width="208" height="156"><span>Fixedwing-Thermal-Soaring (unverified)</span></a>
+<a role="listitem" href="environments/quadplane_transition.html"><img src="_static/clips/quadplane.jpg" alt="A quadplane that hovers on its lift rotors" loading="lazy" width="208" height="156"><span>Quadplane-Transition (unverified)</span></a>
+<a role="listitem" href="environments/rocket_landing_wind.html"><img src="_static/clips/rocket_landing_wind.jpg" alt="A yellow rocket that descends in wind toward a grey pad" loading="lazy" width="208" height="156"><span>Rocket-Landing-Wind (unverified)</span></a>
+<a role="listitem" href="environments/airship_station_keeping.html"><img src="_static/clips/airship_station_keeping.jpg" alt="An airship that holds a point above the floor" loading="lazy" width="208" height="156"><span>Airship-Station-Keeping (unverified)</span></a>
+<a role="listitem" href="environments/ma_quadx_formation.html"><img src="_static/clips/ma_quadx_formation.jpg" alt="Four quadrotors in a square that fly together" loading="lazy" width="208" height="156"><span>MAQuadXFormation (unverified)</span></a>
+<a role="listitem" href="environments/ma_quadx_pursuit_evasion.html"><img src="_static/clips/ma_quadx_pursuit_evasion.jpg" alt="Two quadrotors that fly toward a third quadrotor" loading="lazy" width="208" height="156"><span>MAQuadXPursuitEvasion (unverified)</span></a>
+<a role="listitem" href="environments/ma_quadx_slung_load.html"><img src="_static/clips/ma_quadx_slung_load.jpg" alt="Two quadrotors that carry a ball on ropes" loading="lazy" width="208" height="156"><span>MAQuadXSlungLoad (unverified)</span></a>
+<a role="listitem" href="environments/ma_relay_scout.html"><img src="_static/clips/ma_relay_scout.jpg" alt="An airship and two small quadrotors that fly to targets" loading="lazy" width="208" height="156"><span>MARelayScout (unverified)</span></a>
 </div>
 ```
 

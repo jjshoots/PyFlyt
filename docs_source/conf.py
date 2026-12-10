@@ -44,9 +44,16 @@ extensions = [
 
 source_suffix = [".rst", ".md"]
 templates_path = ["_templates"]
-# readme.md and STYLE.md are for writers; _diagrams holds SVG sources that the
-# `pyflyt-diagram` directive puts inline
-exclude_patterns = ["readme.md", "STYLE.md", "build", "_diagrams", "_ext"]
+# readme.md, STYLE.md and the environment page template are for writers;
+# _diagrams holds SVG sources that the `pyflyt-diagram` directive puts inline
+exclude_patterns = [
+    "readme.md",
+    "STYLE.md",
+    "environments/_template.md",
+    "build",
+    "_diagrams",
+    "_ext",
+]
 linkcheck_ignore = []
 linkcheck_timeout = 5
 

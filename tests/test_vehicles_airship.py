@@ -82,7 +82,7 @@ def test_airship_actuator_counts():
     The standard airship has two vectored thrusters, so the live vehicle must
     report two thrusters and four actuators (two pwms + two gimbal tilts).
     """
-    env = _make_env(AIRSHIP_DEFAULT)
+    env = _make_env(AIRSHIP_DEFAULT.with_pose((0.0, 0.0, 5.0)))
     try:
         drone: Any = env.drones[0]
         assert drone.num_thrusters == 2
@@ -235,7 +235,7 @@ def test_airship_rejects_invalid_mode():
     Mode 99 is neither the raw mode (-1), the compact mixer mode (0), nor a
     registered custom-controller id, so ``set_mode`` must reject it.
     """
-    env = _make_env(AIRSHIP_DEFAULT)
+    env = _make_env(AIRSHIP_DEFAULT.with_pose((0.0, 0.0, 5.0)))
     try:
         drone: Any = env.drones[0]
         with pytest.raises(ValueError):

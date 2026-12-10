@@ -20,9 +20,10 @@ import numpy.typing as npt
 from gymnasium import spaces
 
 from PyFlyt.base.types import FloatArray, Vec3, Vec4
-from PyFlyt.core.simulation import Aviary, AviaryConfig
+from PyFlyt.core.simulation import Aviary, AviaryConfig, ObstacleSpec
 from PyFlyt.core.utils.compile_helpers import check_numpy
 from PyFlyt.core.vehicles import DroneConfig
+from PyFlyt.core.wind import WindFieldConfig
 from PyFlyt.gym_envs.env_config import FAILURE_PENALTY, EnvConfig, RenderMode
 from PyFlyt.gym_envs.env_payloads import (
     EnvInfo,
@@ -45,7 +46,8 @@ class PyFlytBaseEnv(
     """Base of all PyFlyt Gymnasium environments: one vehicle, one task.
 
     Hooks, in the order a ``reset`` calls them: :meth:`parse_reset_options`,
-    :meth:`spawn_pose`, :meth:`sample_drone_config`, :meth:`post_spawn`,
+    :meth:`spawn_pose`, :meth:`sample_drone_config`,
+    :meth:`sample_wind_config`, :meth:`scene_obstacles`, :meth:`post_spawn`,
     :meth:`reset_task`, then :meth:`compute_state`. On every simulation step
     of a ``step``: :meth:`compute_state` and
     :meth:`compute_term_trunc_reward`; :meth:`post_step` closes it.
@@ -196,11 +198,17 @@ class PyFlytBaseEnv(
         if self.uses_camera():
             drone_config = drone_config.replace({"camera": self.config.onboard_camera})
 
+        # the wind and the static obstacles, drawn after the vehicle
+        wind = self.sample_wind_config()
+        obstacles = self.scene_obstacles()
+
         # init the simulation from the config tree
         self.live_aviary = AviaryConfig(
             drones=[drone_config],
             render=self.render_mode == "human",
             world_scale=self.config.world_scale,
+            wind=wind,
+            obstacles=obstacles,
         ).instantiate(np_random=self.np_random)
         self.post_spawn()
 
@@ -251,6 +259,31 @@ class PyFlytBaseEnv(
         if self.config.randomizer is not None:
             return self.config.randomizer.sample(self.np_random)
         return self.config.drone_config
+
+    def sample_wind_config(self) -> None | WindFieldConfig:
+        """The wind of this episode: a fresh sample if wind-randomizing.
+
+        Called once per reset, after :meth:`sample_drone_config`, so a wind
+        draw comes after the vehicle draw.
+
+        Returns:
+            None | WindFieldConfig: `wind_randomizer.sample(self.np_random)`
+                when set, else `wind` (``None`` is still air).
+        """
+        if self.config.wind_randomizer is not None:
+            return self.config.wind_randomizer.sample(self.np_random)
+        return self.config.wind
+
+    def scene_obstacles(self) -> tuple[ObstacleSpec, ...]:
+        """The static obstacles of this episode, sampled from the env's generator.
+
+        Called once per reset, after :meth:`sample_wind_config`. The obstacles
+        spawn after the vehicle, so the vehicle keeps body id 1.
+
+        Returns:
+            tuple[ObstacleSpec, ...]: by default, none.
+        """
+        return ()
 
     def uses_camera(self) -> bool:
         """Whether the vehicle carries its onboard camera this episode.

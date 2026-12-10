@@ -10,6 +10,9 @@ Covers:
   options (section 4)
 - behaviours the owner ruled on (2026-12-10), one regression test each
   (section 5)
+- the shared hooks and sizes of the env bases: env wind, scene obstacles, the
+  QuadX bases for any rotor count, the fixed-wing bases for any actuator
+  count (section 6)
 """
 
 from __future__ import annotations
@@ -27,22 +30,44 @@ from gymnasium.error import Error
 from gymnasium.utils.env_checker import check_env, data_equivalence
 from tiers import slow_except
 
+from PyFlyt.base import Randomizer, ScaledConfig
 from PyFlyt.base.types import FloatArray
+from PyFlyt.core.simulation import AnyWindFieldConfig, ObstacleSpec
 from PyFlyt.core.vehicles import (
     CameraConfig,
     DroneConfig,
+    FixedwingConfig,
     ModeController,
     ModeControllerConfig,
+    MultirotorConfig,
     SetpointBounds,
 )
-from PyFlyt.core.vehicles.presets import QUADX_CF2X
+from PyFlyt.core.vehicles.presets import (
+    FIXEDWING_DEFAULT,
+    GLIDER,
+    HEX_X,
+    OCT_X,
+    QUADX_CF2X,
+    Y6,
+)
 from PyFlyt.core.vehicles.rocket import Rocket
+from PyFlyt.core.wind import ConstantWindConfig, GustWindConfig
 from PyFlyt.gym_envs import (
     FAILURE_PENALTY,
+    AirshipStationKeepingEnv,
+    AirshipStationKeepingEnvConfig,
     EnvConfig,
+    FixedwingThermalSoaringEnv,
+    FixedwingThermalSoaringEnvConfig,
     FixedwingWaypointsEnv,
     FixedwingWaypointsEnvConfig,
     FlattenWaypointEnv,
+    MultirotorRotorFaultEnv,
+    MultirotorRotorFaultEnvConfig,
+    MultirotorWaypointsEnv,
+    MultirotorWaypointsEnvConfig,
+    QuadplaneTransitionEnv,
+    QuadplaneTransitionEnvConfig,
     QuadXBallInCupEnv,
     QuadXBallInCupEnvConfig,
     QuadXEnvConfig,
@@ -50,6 +75,10 @@ from PyFlyt.gym_envs import (
     QuadXGatesEnvConfig,
     QuadXHoverEnv,
     QuadXHoverEnvConfig,
+    QuadXObstacleAvoidanceEnv,
+    QuadXObstacleAvoidanceEnvConfig,
+    QuadXPlatformLandingEnv,
+    QuadXPlatformLandingEnvConfig,
     QuadXPoleBalanceEnv,
     QuadXPoleBalanceEnvConfig,
     QuadXPoleWaypointsEnv,
@@ -59,12 +88,17 @@ from PyFlyt.gym_envs import (
     RenderMode,
     RocketLandingEnv,
     RocketLandingEnvConfig,
+    RocketLandingWindEnv,
+    RocketLandingWindEnvConfig,
     RocketResetOptions,
     WaypointHandlerConfig,
 )
 from PyFlyt.gym_envs.base_env import PyFlytBaseEnv
 from PyFlyt.gym_envs.env_payloads import parse_reset_options
-from PyFlyt.gym_envs.quadx_envs.quadx_base_env import QUADX_SETPOINT_KINDS
+from PyFlyt.gym_envs.quadx_envs.quadx_base_env import (
+    QUADX_SETPOINT_KINDS,
+    quadx_action_bounds,
+)
 
 SEED = 42
 
@@ -103,17 +137,63 @@ _ENVS: dict[str, tuple[EnvConfig[DroneConfig], type[PyFlytBaseEnv], set[str]]] =
         _BASE_INFO_KEYS | {"num_targets_reached"},
     ),
     "PyFlyt/QuadX-Gates-v4": (QuadXGatesEnvConfig(), QuadXGatesEnv, _BASE_INFO_KEYS),
+    # the unverified envs (`UNVERIFIED_ENV_IDS`)
+    "PyFlyt/QuadX-Obstacle-Avoidance-v0": (
+        QuadXObstacleAvoidanceEnvConfig(),
+        QuadXObstacleAvoidanceEnv,
+        _BASE_INFO_KEYS | {"obstacle_collision", "distance_to_goal"},
+    ),
+    "PyFlyt/QuadX-Platform-Landing-v0": (
+        QuadXPlatformLandingEnvConfig(),
+        QuadXPlatformLandingEnv,
+        _BASE_INFO_KEYS | {"platform_contact", "hard_landing"},
+    ),
+    "PyFlyt/Multirotor-Waypoints-v0": (
+        MultirotorWaypointsEnvConfig(),
+        MultirotorWaypointsEnv,
+        _BASE_INFO_KEYS | {"num_targets_reached", "frame_index"},
+    ),
+    "PyFlyt/Multirotor-Rotor-Fault-v0": (
+        MultirotorRotorFaultEnvConfig(),
+        MultirotorRotorFaultEnv,
+        _BASE_INFO_KEYS | {"fault_active", "num_faults_active"},
+    ),
+    "PyFlyt/Fixedwing-Thermal-Soaring-v0": (
+        FixedwingThermalSoaringEnvConfig(),
+        FixedwingThermalSoaringEnv,
+        _BASE_INFO_KEYS | {"ground_strike", "altitude_gain"},
+    ),
+    "PyFlyt/Quadplane-Transition-v0": (
+        QuadplaneTransitionEnvConfig(),
+        QuadplaneTransitionEnv,
+        _BASE_INFO_KEYS | {"num_targets_reached", "transitioned", "wing_borne"},
+    ),
+    "PyFlyt/Rocket-Landing-Wind-v0": (
+        RocketLandingWindEnvConfig(),
+        RocketLandingWindEnv,
+        {"out_of_bounds", "env_complete", "fatal_collision"},
+    ),
+    "PyFlyt/Airship-Station-Keeping-v0": (
+        AirshipStationKeepingEnvConfig(),
+        AirshipStationKeepingEnv,
+        _BASE_INFO_KEYS
+        | {"distance_to_station", "heading_error", "on_station", "time_on_station"},
+    ),
 }
 _WAYPOINT_ENV_IDS = [
     "PyFlyt/QuadX-Waypoints-v5",
     "PyFlyt/QuadX-Pole-Waypoints-v5",
     "PyFlyt/Fixedwing-Waypoints-v5",
+    "PyFlyt/Multirotor-Waypoints-v0",
 ]
 _NORMAL_ENV_IDS = [
     "PyFlyt/QuadX-Hover-v5",
     "PyFlyt/QuadX-Pole-Balance-v5",
     "PyFlyt/QuadX-Ball-In-Cup-v5",
     "PyFlyt/Rocket-Landing-v5",
+    "PyFlyt/QuadX-Platform-Landing-v0",
+    "PyFlyt/Rocket-Landing-Wind-v0",
+    "PyFlyt/Airship-Station-Keeping-v0",
 ]
 
 
@@ -163,6 +243,7 @@ _ENV_ID_PARAMS = slow_except(
             "PyFlyt/QuadX-Hover-v5",
             "PyFlyt/Rocket-Landing-v5",
             "PyFlyt/Fixedwing-Waypoints-v5",
+            "PyFlyt/Airship-Station-Keeping-v0",
         )
     ],
 )
@@ -340,7 +421,12 @@ def test_flatten_env(
         waypoint_env = env.unwrapped
         assert isinstance(
             waypoint_env,
-            (QuadXWaypointsEnv, QuadXPoleWaypointsEnv, FixedwingWaypointsEnv),
+            (
+                QuadXWaypointsEnv,
+                QuadXPoleWaypointsEnv,
+                FixedwingWaypointsEnv,
+                MultirotorWaypointsEnv,
+            ),
         )
         num_present = min(context_length, len(waypoint_env.waypoints.targets))
         attitude_dim = obs.shape[0] - 3 * context_length
@@ -495,7 +581,8 @@ def test_config_instantiate(env_id: str) -> None:
     """`config.instantiate(render_mode)` returns the env the id is registered to."""
     default, env_type, _ = _ENVS[env_id]
     config = default.replace(
-        {"angle_representation": "euler", "max_duration_seconds": 1.0}
+        # 5 s: longer than the latest rotor fault onset of the fault env
+        {"angle_representation": "euler", "max_duration_seconds": 5.0}
     )
     env = config.instantiate(render_mode="rgb_array")
     try:
@@ -665,7 +752,13 @@ def test_packages_export_the_configs_a_user_edits() -> None:
     import PyFlyt.pz_envs as pz_envs
 
     expected = {
-        components: ["BuoyancyConfig", "BuoyancySpec", "BatterySpec", "RotorSpec"],
+        components: [
+            "BuoyancyConfig",
+            "BuoyancySpec",
+            "BatterySpec",
+            "RotorSpec",
+            "RotorFaultSpec",
+        ],
         vehicles: [
             "PIDConfig",
             "QuadXCascadeConfig",
@@ -673,8 +766,21 @@ def test_packages_export_the_configs_a_user_edits() -> None:
             "SignMixerConfig",
             "ModeControllerConfig",
         ],
-        wind: ["ConstantWindConfig", "GustWindConfig", "PowerLawWindConfig"],
-        gym_envs: ["WaypointHandlerConfig", "BaseEnvConfig", "QuadXHoverEnvConfig"],
+        wind: [
+            "ConstantWindConfig",
+            "GustWindConfig",
+            "PowerLawWindConfig",
+            "ThermalWindConfig",
+        ],
+        gym_envs: [
+            "WaypointHandlerConfig",
+            "BaseEnvConfig",
+            "QuadXHoverEnvConfig",
+            "MultirotorRotorFaultEnvConfig",
+            "RotorFaultSampler",
+            "MovingPlatformHandlerConfig",
+            "TetherHandlerConfig",
+        ],
         pz_envs: ["MAQuadXHoverEnvConfig", "MAFixedwingDogfightEnvConfig"],
     }
     for package, names in expected.items():
@@ -700,7 +806,8 @@ def test_info_dump_keys(env_id: str) -> None:
 
         assert type(reset_info) is dict and type(step_info) is dict
         assert set(reset_info) == set(step_info) == info_keys
-        assert not any(reset_info.values())
+        # no flag is up at reset; a task may measure a distance at reset
+        assert not any(v for v in reset_info.values() if type(v) is bool)
         # each call dumps a new dict: a caller's copy is never mutated later
         assert step_info is not reset_info
         assert set(_unwrapped(env).info.to_info()) == info_keys
@@ -1078,5 +1185,231 @@ def test_rgb_array_render_is_rgb() -> None:
         frame = env.render()
         assert frame.dtype == np.uint8
         assert frame.shape == (32, 48, 3)
+    finally:
+        env.close()
+
+
+# ===================================================================== #
+# 6. shared hooks and sizes of the env bases
+# ===================================================================== #
+
+
+def _gust_randomizer() -> Randomizer[AnyWindFieldConfig]:
+    """Builds a wind randomizer over a gust.
+
+    Returns:
+        Randomizer[AnyWindFieldConfig]: a gust whose x intensity is scaled.
+    """
+    return Randomizer[AnyWindFieldConfig](
+        base=GustWindConfig(intensity=(1.0, 1.0, 0.0)),
+        rules={"intensity.0": ScaledConfig(low=0.5, high=1.5)},
+    )
+
+
+def _episode_wind(config: QuadXHoverEnvConfig, seed: int) -> object:
+    """Resets a hover env once and returns the wind its simulation got.
+
+    Args:
+        config (QuadXHoverEnvConfig): the env config.
+        seed (int): the reset seed.
+
+    Returns:
+        object: the `wind` of the episode's `AviaryConfig`.
+    """
+    env = config.instantiate()
+    try:
+        env.reset(seed=seed)
+        return env.aviary.config.wind
+    finally:
+        env.close()
+
+
+def test_env_config_defaults_to_still_air() -> None:
+    """With no wind configured, the simulation has no wind field."""
+    env = QuadXHoverEnvConfig().instantiate()
+    try:
+        env.reset(seed=SEED)
+        assert env.aviary.config.wind is None
+        assert env.aviary.wind_field is None
+    finally:
+        env.close()
+
+
+def test_env_config_wind_reaches_the_aviary() -> None:
+    """A fixed `wind` is the wind of every episode."""
+    wind = ConstantWindConfig(velocity=(1.0, 0.0, 0.0))
+    env = QuadXHoverEnvConfig(wind=wind).instantiate()
+    try:
+        for seed in (0, 1):
+            env.reset(seed=seed)
+            assert env.aviary.config.wind == wind
+            assert env.aviary.wind_field is not None
+    finally:
+        env.close()
+
+
+def test_env_config_wind_randomizer_draws_per_episode() -> None:
+    """A wind randomizer draws a new wind per seed, the same wind per seed."""
+    config = QuadXHoverEnvConfig(wind_randomizer=_gust_randomizer())
+    first = _episode_wind(config, 0)
+    assert isinstance(first, GustWindConfig)
+    assert first != _episode_wind(config, 1)
+    assert first == _episode_wind(config, 0)
+
+
+def test_env_config_rejects_wind_beside_wind_randomizer() -> None:
+    """Only one wind source may be set."""
+    with pytest.raises(pydantic.ValidationError, match="wind_randomizer"):
+        QuadXHoverEnvConfig(
+            wind=ConstantWindConfig(velocity=(1.0, 0.0, 0.0)),
+            wind_randomizer=_gust_randomizer(),
+        )
+
+
+def test_task_wind_hook_sets_the_aviary_wind() -> None:
+    """A task that overrides `sample_wind_config` sets the episode's wind."""
+    wind = ConstantWindConfig(velocity=(0.0, 2.0, 0.0))
+
+    class _WindyHover(QuadXHoverEnv):
+        """A hover task in a fixed crosswind."""
+
+        def sample_wind_config(self) -> ConstantWindConfig:
+            """The crosswind.
+
+            Returns:
+                ConstantWindConfig: the wind.
+            """
+            return wind
+
+    env = _WindyHover()
+    try:
+        env.reset(seed=SEED)
+        assert env.aviary.config.wind == wind
+        assert env.aviary.wind_field is not None
+    finally:
+        env.close()
+
+
+def test_task_obstacle_hook_spawns_obstacles() -> None:
+    """A task that overrides `scene_obstacles` spawns them after the vehicle."""
+    obstacle = ObstacleSpec(
+        shape="box", position=(3.0, 0.0, 1.0), half_extents=(0.2, 0.2, 1.0)
+    )
+
+    class _PillarHover(QuadXHoverEnv):
+        """A hover task beside one pillar."""
+
+        def scene_obstacles(self) -> tuple[ObstacleSpec, ...]:
+            """The pillar.
+
+            Returns:
+                tuple[ObstacleSpec, ...]: one box.
+            """
+            return (obstacle,)
+
+    env = _PillarHover()
+    try:
+        env.reset(seed=SEED)
+        assert env.aviary.config.obstacles == (obstacle,)
+        assert env.aviary.drones[0].Id == 1
+        assert len(env.aviary.obstacle_ids) == 1
+    finally:
+        env.close()
+
+
+@pytest.mark.parametrize(
+    ("frame", "num_rotors"), [(QUADX_CF2X, 4), (HEX_X, 6), (OCT_X, 8)]
+)
+def test_quadx_auxiliary_dim_follows_the_rotor_count(
+    frame: MultirotorConfig, num_rotors: int
+) -> None:
+    """The auxiliary size and the rotor count come from the vehicle."""
+    config = QuadXHoverEnvConfig(drone_config=frame)
+    assert config.num_rotors == num_rotors
+    assert config.auxiliary_dim == num_rotors
+
+
+def test_quadx_mode_minus_one_bounds_have_one_pwm_per_rotor() -> None:
+    """Flight mode -1 has one pwm bound per rotor."""
+    bounds = quadx_action_bounds(-1, 5.0, 3.0, (), 6)
+    assert tuple(bounds.low) == (0.0,) * 6
+    assert tuple(bounds.high) == (0.8,) * 6
+
+
+@pytest.mark.parametrize(
+    ("frame", "flight_mode"),
+    [
+        pytest.param(frame, mode, marks=() if frame is HEX_X else pytest.mark.slow)
+        for frame, mode in itertools.product([HEX_X, OCT_X, Y6], [0, -1])
+    ],
+)
+def test_quadx_env_takes_any_multirotor(
+    frame: MultirotorConfig, flight_mode: int
+) -> None:
+    """A non-quad frame has its own action and observation sizes, and flies."""
+    num_rotors = len(frame.rotors.rotors)
+    env = QuadXHoverEnvConfig(drone_config=frame, flight_mode=flight_mode).instantiate()
+    try:
+        obs, _ = env.reset(seed=SEED)
+        expected = num_rotors if flight_mode == -1 else 4
+        assert env.action_space.shape == (expected,)
+        assert env.observation_space.contains(obs)
+        obs, *_ = env.step(np.zeros(expected))
+        assert env.observation_space.contains(obs)
+    finally:
+        env.close()
+
+
+def test_fixedwing_env_with_glider_has_three_actions() -> None:
+    """An unpowered vehicle flies roll, pitch and yaw, with five actuators."""
+    env = FixedwingWaypointsEnvConfig(drone_config=GLIDER).instantiate()
+    try:
+        obs, _ = env.reset(seed=SEED)
+        assert env.action_space.shape == (3,)
+        assert env.auxiliary_space.shape == (5,)
+        assert env.observation_space.contains(obs)
+        obs, *_ = env.step(np.zeros(3))
+        assert env.observation_space.contains(obs)
+        np.testing.assert_array_equal(env.aviary.drones[0].setpoint[-1], 0.0)
+    finally:
+        env.close()
+
+
+def test_fixedwing_env_default_keeps_four_actions() -> None:
+    """The powered default keeps its four actions and six auxiliary values."""
+    env = FixedwingWaypointsEnvConfig().instantiate()
+    try:
+        assert env.action_space.shape == (4,)
+        assert env.auxiliary_space.shape == (6,)
+    finally:
+        env.close()
+
+
+@pytest.mark.parametrize(
+    ("vehicle", "num_actuators", "num_rotors"),
+    [(FIXEDWING_DEFAULT, 6, 1), (GLIDER, 5, 0)],
+    ids=["powered", "glider"],
+)
+def test_fixedwing_env_mode_minus_one_has_one_action_per_actuator(
+    vehicle: FixedwingConfig, num_actuators: int, num_rotors: int
+) -> None:
+    """Flight mode -1 takes one command per actuator; each rotor command maps to [0, 1].
+
+    Regression guard: the env used to give mode -1 the 4-value action of mode
+    0, which the vehicle rejected on the first control step.
+    """
+    env = FixedwingWaypointsEnvConfig(
+        drone_config=vehicle, flight_mode=-1
+    ).instantiate()
+    try:
+        obs, _ = env.reset(seed=SEED)
+        assert env.action_space.shape == (num_actuators,)
+        obs, *_ = env.step(-np.ones(num_actuators))
+        assert env.observation_space.contains(obs)
+        setpoint = env.aviary.drones[0].setpoint
+        assert setpoint.shape == (num_actuators,)
+        surfaces = num_actuators - num_rotors
+        np.testing.assert_array_equal(setpoint[:surfaces], -1.0)
+        np.testing.assert_array_equal(setpoint[surfaces:], 0.0)
     finally:
         env.close()

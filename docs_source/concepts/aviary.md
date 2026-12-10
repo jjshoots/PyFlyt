@@ -101,6 +101,35 @@ In each physics step, the Aviary does these operations in this order:
 5. It calls `update_last` on each armed vehicle. The camera takes an image if one is due.
 6. It records the contacts in `contact_array`.
 
+## Obstacles
+
+The `obstacles` field of `AviaryConfig` holds static obstacles.
+Each obstacle is an `ObstacleSpec`: a box, a cylinder or a sphere.
+An obstacle is a fixed body. It does not move, and a vehicle can hit it.
+
+```{pyflyt-config} PyFlyt.core.ObstacleSpec
+```
+
+The Aviary spawns the obstacles after the vehicles.
+Thus the vehicles keep the body ids 1 to N.
+`aviary.obstacle_ids` holds the body ids of the obstacles, in the order of `config.obstacles`.
+
+```python
+from PyFlyt.core import ObstacleSpec
+
+pillar = ObstacleSpec(
+    shape="cylinder", position=(2.0, 0.0, 1.5), half_extents=(0.15, 0.15, 1.5)
+)
+aviary = AviaryConfig(drones=[QUADX_CF2X], obstacles=(pillar,)).instantiate(
+    np_random=np.random.default_rng(0)
+)
+print(aviary.obstacle_ids)  # [2]
+aviary.disconnect()
+```
+
+An obstacle is part of the config tree, thus `config.hash` includes it.
+A Gymnasium environment sets the obstacles of each episode with its `scene_obstacles` hook.
+
 ## What the config tree does not contain
 
 You can add bodies to a live Aviary through `aviary.client`.

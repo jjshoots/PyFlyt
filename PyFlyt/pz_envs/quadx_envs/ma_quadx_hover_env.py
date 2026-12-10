@@ -80,7 +80,7 @@ class MAQuadXHoverEnv(
         self.agent_observation_space = spaces.Box(
             low=-np.inf,
             high=np.inf,
-            shape=(self.combined_space.shape[0] + 3,),
+            shape=(self.combined_spaces[0].shape[0] + 3,),
             dtype=np.float64,
         )
 
@@ -103,8 +103,8 @@ class MAQuadXHoverEnv(
         - ang_pos (vector of 3/4 values)
         - lin_vel (vector of 3 values)
         - lin_pos (vector of 3 values)
-        - auxiliary information (vector of 4 values)
-        - previous_action (vector of 4 values)
+        - auxiliary information (one value per rotor)
+        - previous_action (vector of 4 values, or one per rotor in mode -1)
         - the agent's start position, its hover point (vector of 3 values)
 
         Args:
@@ -125,7 +125,7 @@ class MAQuadXHoverEnv(
                 lin_vel,
                 lin_pos,
                 aux_state,
-                self.past_actions[agent_id],
+                self.past_action_by_id(agent_id),
                 self.start_pos[agent_id],
             ],
             axis=-1,

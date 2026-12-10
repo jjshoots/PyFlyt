@@ -12,6 +12,15 @@ The observations, the rewards and the flags are dicts with the agent name as the
 | [`MAQuadXHoverEnv`](../environments/ma_quadx_hover) | `MAQuadXHoverEnvConfig` | Each quadrotor stays at its own point. |
 | [`MAFixedwingDogfightEnv`](../environments/ma_fixedwing_dogfight) | `MAFixedwingDogfightEnvConfig` | 2 teams of fixed-wing vehicles fight. |
 
+The environments in the next table are unverified environments. No trained policy confirms that an agent can learn their tasks.
+
+| Environment | Config | Task |
+| --- | --- | --- |
+| [`MAQuadXFormationEnv`](../environments/ma_quadx_formation) | `MAQuadXFormationEnvConfig` | The quadrotors keep a shape and fly it through waypoints. |
+| [`MAQuadXPursuitEvasionEnv`](../environments/ma_quadx_pursuit_evasion) | `MAQuadXPursuitEvasionEnvConfig` | Pursuer quadrotors try to come near one evader quadrotor. |
+| [`MAQuadXSlungLoadEnv`](../environments/ma_quadx_slung_load) | `MAQuadXSlungLoadEnvConfig` | A team of quadrotors carries one payload on tethers to a goal. |
+| [`MARelayScoutEnv`](../environments/ma_relay_scout) | `MARelayScoutEnvConfig` | An airship relay and quadrotor scouts go to targets as one team. |
+
 ## Run one episode
 
 1. Make the environment from its Config and a render mode.

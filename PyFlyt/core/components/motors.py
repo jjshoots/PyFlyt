@@ -1,7 +1,7 @@
 """An array of brushless-motor-driven propellers at arbitrary drone links.
 
 Beyond the base first-order-lag thrust model (ported verbatim from PyFlyt 1.0),
-the array carries three *opt-in* higher-fidelity effects, each off by default so
+the array carries four *opt-in* higher-fidelity effects, each off by default so
 a default rotor array is bit-identical to 1.0:
 
 - **ground effect** (Cheeseman & Bennett, 1955): thrust augmentation as a rotor
@@ -11,7 +11,9 @@ a default rotor array is bit-identical to 1.0:
   rotor hub's velocity, proportional to rotor speed;
 - **battery voltage sag**: a shared bus whose terminal voltage droops under
   current load and as state-of-charge depletes, scaling every rotor's effective
-  maximum RPM.
+  maximum RPM;
+- **rotor faults**: a per-rotor ``RotorFaultSpec`` that, from its onset time on,
+  scales the rotor's output or holds its pwm.
 """
 
 from __future__ import annotations
@@ -27,6 +29,7 @@ from PyFlyt.base.types import (
     PositiveFloat,
     StrictBool,
     StrictInt,
+    UnitInterval,
     UnitVec3,
 )
 from PyFlyt.core.components.base import (
@@ -35,6 +38,44 @@ from PyFlyt.core.components.base import (
     DroneContext,
 )
 from PyFlyt.core.utils.compile_helpers import jitter
+
+
+class RotorFaultSpec(FrozenModel):
+    """A scheduled fault of one rotor: from `onset` on, the rotor loses thrust or sticks.
+
+    The fault is active at a physics step if the simulation time at the start
+    of that step is at least `onset`. A full loss is `effectiveness=0`; a
+    partial loss is `0 < effectiveness < 1`; a stuck motor sets `stuck_pwm`.
+    The mixer and the flight controller do not see the fault.
+
+    Attributes:
+        onset (NonNegativeFloat): simulation time at which the fault starts, s.
+        effectiveness (UnitInterval): multiplier on the rotor's thrust, torque
+            and rotor drag while the fault is active; 0 is a lost rotor.
+        stuck_pwm (None | UnitInterval): if set, the pwm the rotor holds while
+            the fault is active, whatever its command.
+    """
+
+    onset: NonNegativeFloat
+    effectiveness: UnitInterval = 0.0
+    stuck_pwm: None | UnitInterval = None
+
+    @model_validator(mode="after")
+    def _check_fault_has_effect(self) -> RotorFaultSpec:
+        """Rejects a fault that changes nothing.
+
+        Returns:
+            RotorFaultSpec: the validated spec.
+
+        Raises:
+            ValueError: if ``effectiveness`` is 1 and ``stuck_pwm`` is unset.
+        """
+        if self.effectiveness == 1.0 and self.stuck_pwm is None:
+            raise ValueError(
+                "`effectiveness` is 1 and `stuck_pwm` is unset: the fault changes "
+                "nothing; lower `effectiveness` or set `stuck_pwm`."
+            )
+        return self
 
 
 class RotorSpec(FrozenModel):
@@ -58,6 +99,8 @@ class RotorSpec(FrozenModel):
             link frame.
         radius (None | PositiveFloat): rotor disc radius, meters; required only
             when the owning array enables ``ground_effect``.
+        fault (None | RotorFaultSpec): an optional scheduled fault of this
+            rotor; ``None`` is a healthy rotor.
     """
 
     link_id: StrictInt
@@ -68,6 +111,7 @@ class RotorSpec(FrozenModel):
     noise_ratio: NonNegativeFloat = 0.0
     thrust_unit: UnitVec3 = (0.0, 0.0, 1.0)
     radius: None | PositiveFloat = None
+    fault: None | RotorFaultSpec = None
 
 
 class BatterySpec(FrozenModel):
@@ -203,6 +247,20 @@ class Motors(ComponentInstance):
         # unit thrust axis in the flat (num_motors, 3) shape rotor drag needs
         self.thrust_axis = self.thrust_unit[..., 0]
 
+        # opt-in rotor faults: constants stacked once; a healthy rotor never activates
+        faults = [r.fault for r in rotors]
+        self.has_faults = any(f is not None for f in faults)
+        self.fault_onset = np.array([np.inf if f is None else f.onset for f in faults])
+        self.fault_effectiveness = np.array(
+            [1.0 if f is None else f.effectiveness for f in faults]
+        )
+        self.fault_stuck = np.array(
+            [f is not None and f.stuck_pwm is not None for f in faults]
+        )
+        self.fault_stuck_pwm = np.array(
+            [0.0 if f is None or f.stuck_pwm is None else f.stuck_pwm for f in faults]
+        )
+
     def reset(self) -> None:
         """Reset the motors (and, if present, the battery to full charge)."""
         self.throttle = np.zeros((self.num_motors,))
@@ -240,6 +298,16 @@ class Motors(ComponentInstance):
                 3,
             ), f"`rotation` should be of shape (num_motors, 3, 3), got {rotation.shape}"
 
+        # rotor faults: a stuck rotor ignores its command once its fault is
+        # active, and an active fault scales the rotor's output below
+        fault_scale: None | FloatArray = None
+        if self.has_faults:
+            fault_active = self.ctx.p.elapsed_time >= self.fault_onset
+            pwm = np.where(fault_active & self.fault_stuck, self.fault_stuck_pwm, pwm)
+            fault_scale = np.where(fault_active, self.fault_effectiveness, 1.0)[
+                ..., None
+            ]
+
         # model the motor using first order ODE, y' = T/tau * (setpoint - y)
         self.throttle += (self.ctx.physics_period / self.tau) * (pwm - self.throttle)
 
@@ -274,6 +342,10 @@ class Motors(ComponentInstance):
         if self.ground_effect:
             thrust = thrust * self._ground_effect_factors()[..., None]
 
+        # an active rotor fault scales that rotor's thrust and torque
+        if fault_scale is not None:
+            thrust, torque = thrust * fault_scale, torque * fault_scale
+
         # apply the forces
         for idx, thr, tor in zip(self.motor_ids, thrust, torque):
             self.ctx.p.applyExternalForce(
@@ -286,6 +358,8 @@ class Motors(ComponentInstance):
         # Faessler linear rotor drag: an in-plane force opposing hub motion
         if self.rotor_drag_coef > 0.0:
             drag = self._rotor_drag_forces()
+            if fault_scale is not None:
+                drag = drag * fault_scale
             for idx, force in zip(self.motor_ids, drag):
                 self.ctx.p.applyExternalForce(
                     self.ctx.uav_id, idx, force, [0.0, 0.0, 0.0], self.ctx.p.LINK_FRAME

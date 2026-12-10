@@ -34,9 +34,9 @@ def _spawn_env():
     Returns:
         Aviary: the running 2.0 simulation with one airship spawned.
     """
-    return AviaryConfig(drones=[AIRSHIP_DEFAULT]).instantiate(
-        np_random=np.random.default_rng(SEED)
-    )
+    return AviaryConfig(
+        drones=[AIRSHIP_DEFAULT.with_pose((0.0, 0.0, 5.0))]
+    ).instantiate(np_random=np.random.default_rng(SEED))
 
 
 def _ctx(env, uav_id: int) -> DroneContext:

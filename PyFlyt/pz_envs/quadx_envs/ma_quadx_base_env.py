@@ -16,7 +16,6 @@ from PyFlyt.base.types import (
     PositiveInt,
     StrictInt,
     Vec3,
-    Vec4,
 )
 from PyFlyt.core.vehicles import MultirotorConfig, SetpointBounds
 from PyFlyt.core.vehicles.presets import QUADX_CF2X
@@ -37,8 +36,9 @@ class MAQuadXEnvConfig(MAEnvConfig[MultirotorConfig]):
 
     Attributes:
         drone_config (MultirotorConfig): the vehicle every agent flies;
-            defaults to the CrazyFlie quad-X (`QUADX_CF2X`). Any 4-actuator
-            multirotor works, enabling morphology studies.
+            defaults to the CrazyFlie quad-X (`QUADX_CF2X`). Any multirotor
+            works: the auxiliary state and a flight mode -1 action have one
+            value per rotor.
         start_pos (FrozenSequence[Vec3]): spawn position of every agent; its length is
             the number of agents.
         start_orn (FrozenSequence[Vec3]): spawn orientation of every agent, in Euler
@@ -109,7 +109,29 @@ class MAQuadXEnvConfig(MAEnvConfig[MultirotorConfig]):
             self.flight_dome_size,
             self.max_setpoint_velocity,
             self.vehicle.mode_controllers,
+            self.num_rotors,
         )
+
+    @property
+    def num_rotors(self) -> int:
+        """Number of rotors of the vehicle: the size of a flight mode -1 action.
+
+        Returns:
+            int: the length of `vehicle.rotors.rotors`.
+        """
+        return len(self.vehicle.rotors.rotors)
+
+    @property
+    def auxiliary_dim(self) -> int:
+        """Size of the auxiliary state in the observation.
+
+        A task that flies several frames overrides this to the largest rotor
+        count and zero-pads the smaller frames in `compute_auxiliary`.
+
+        Returns:
+            int: one throttle per rotor of the vehicle, `num_rotors`.
+        """
+        return self.num_rotors
 
     @model_validator(mode="after")
     def _check_one_start_orn_per_start_pos(self) -> Self:
@@ -166,9 +188,10 @@ class MAQuadXBaseEnv(MAPyFlytBaseEnv[ObsT, MAQuadXConfigT, MAQuadXInfoT]):
             config=config,
             render_mode=render_mode,
             info_type=info_type,
-            action_space=quadx_action_space(config.action_bounds),
-            auxiliary_dim=4,
-            flight_mode=config.flight_mode,
+            action_spaces=[quadx_action_space(config.action_bounds)]
+            * config.num_agents,
+            auxiliary_dims=[config.auxiliary_dim] * config.num_agents,
+            flight_modes=[config.flight_mode] * config.num_agents,
         )
 
     def spawn_poses(self) -> tuple[FloatArray, FloatArray]:
@@ -182,29 +205,3 @@ class MAQuadXBaseEnv(MAPyFlytBaseEnv[ObsT, MAQuadXConfigT, MAQuadXInfoT]):
             np.array(self.config.start_pos, dtype=np.float64),
             np.array(self.config.start_orn, dtype=np.float64),
         )
-
-    def compute_attitude_by_id(
-        self, agent_id: int
-    ) -> tuple[FloatArray, FloatArray, FloatArray, FloatArray, Vec4]:
-        """Returns the base attitude of the vehicle of one agent.
-
-        Args:
-            agent_id (int): the agent id.
-
-        Returns:
-            tuple[FloatArray, FloatArray, FloatArray, FloatArray, Vec4]:
-                ang_vel (3 values), ang_pos (3 values), lin_vel (3 values),
-                lin_pos (3 values) and the quaternion (4 values).
-        """
-        raw_state = self.aviary.state(agent_id)
-
-        # state breakdown
-        ang_vel = raw_state[0]
-        ang_pos = raw_state[1]
-        lin_vel = raw_state[2]
-        lin_pos = raw_state[3]
-
-        # quaternion angles
-        quaternion: Vec4 = self.aviary.client.getQuaternionFromEuler(ang_pos)
-
-        return ang_vel, ang_pos, lin_vel, lin_pos, quaternion

@@ -165,8 +165,10 @@ body {
   margin-bottom: var(--pf-space-2);
 }
 
-/* the first paragraph of a page says what the page is for */
-.bd-article > section > h1 + p {
+/* the first paragraph of a page says what the page is for; on an unverified
+ * environment page it comes after the `pyflyt-unverified` mark */
+.bd-article > section > h1 + p,
+.bd-article > section > h1 + .pyflyt-unverified + p {
   font-size: 1.15rem;
   color: var(--pf-ink-muted);
   margin-bottom: var(--pf-space-4);
@@ -580,6 +582,32 @@ body {
 
 .pyflyt-clip .pyflyt-diagram-caption {
   border-top: 1px solid var(--pf-line);
+}
+
+/* the `pyflyt-unverified` mark below the title of an environment page */
+.bd-article div.admonition.pyflyt-unverified {
+  border-color: var(--pf-accent-line);
+  border-left-color: var(--pf-accent);
+  max-width: 100%;
+}
+
+.bd-article div.admonition.pyflyt-unverified > .admonition-title {
+  background-color: var(--pf-accent-soft);
+  color: var(--pf-ink);
+  overflow-wrap: anywhere;
+}
+
+.bd-article div.admonition.pyflyt-unverified > .admonition-title::after {
+  color: var(--pf-accent);
+  content: var(--pst-icon-admonition-caution);
+}
+
+/* the status line of an unverified environment in the environment grid */
+.bd-article .sd-card .sd-card-footer.pyflyt-card-unverified {
+  color: var(--pf-accent);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .bd-article img {

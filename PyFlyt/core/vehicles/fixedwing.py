@@ -2,9 +2,9 @@
 
 A fixed-wing plane is described entirely by data: an array of aerodynamic
 surfaces (:class:`~PyFlyt.core.components.lifting_surfaces.LiftingSurfacesConfig`)
-and an array of one (or more) rotors
-(:class:`~PyFlyt.core.components.motors.RotorsConfig`), plus a mode-0 actuation
-map turning a compact ``[roll, pitch, yaw, thrust]`` command into per-actuator
+and an optional array of one (or more) rotors
+(:class:`~PyFlyt.core.components.motors.RotorsConfig`; none for a glider),
+plus a mode-0 actuation map turning a compact ``[roll, pitch, yaw, thrust]`` command into per-actuator
 deflections. The physics and control laws are a verbatim port of 1.0's
 ``Fixedwing`` (modes -1 and 0 only, plus configured mode controllers); the
 2.0 change is construction — config-driven, no YAML/path conventions — with URDF
@@ -18,6 +18,8 @@ The bundled 1.0 planes are reproduced as presets in
   1.0's ``drone_type="fixedwing"``.
 - :data:`~PyFlyt.core.vehicles.presets.ACROWING` — the aerobatic ``acrowing``
   model: the same class and surface layout with different parameters.
+- :data:`~PyFlyt.core.vehicles.presets.GLIDER` — an unpowered glider: the
+  default airframe without its motor.
 """
 
 from __future__ import annotations
@@ -44,9 +46,10 @@ class FixedwingConfig(DroneConfig):
             of its ``surfaces`` list *is* the actuation order — the first
             entries of the actuator command vector, in this order, feed these
             surfaces.
-        rotors (RotorsConfig): the propelling rotors; appended after the
-            surfaces in the actuator command vector (motors last). The standard
-            plane has exactly one.
+        rotors (None | RotorsConfig): the propelling rotors, appended after the
+            surfaces in the actuator command vector (motors last); ``None`` for
+            an unpowered glider, whose mode-0 thrust channel then drives
+            nothing. The standard plane has exactly one.
         actuation_map (FrozenSequence[tuple[StrictInt, float]]): the mode-0 mapping, one
             ``(source_channel, sign)`` pair per actuator in actuation order
             (surfaces first, motors last). Under mode 0 the actuator command is
@@ -59,7 +62,7 @@ class FixedwingConfig(DroneConfig):
     """
 
     surfaces: LiftingSurfacesConfig
-    rotors: RotorsConfig
+    rotors: None | RotorsConfig = None
     actuation_map: FrozenSequence[tuple[StrictInt, float]]
     starting_velocity: Vec3 = (20.0, 0.0, 0.0)
 
@@ -72,11 +75,11 @@ class FixedwingConfig(DroneConfig):
 
         Raises:
             ValueError: if ``actuation_map`` does not have exactly
-                ``len(surfaces) + len(rotors)`` entries.
+                ``num_actuators`` entries.
         """
         n_surfaces = len(self.surfaces.surfaces)
-        n_rotors = len(self.rotors.rotors)
-        expected = n_surfaces + n_rotors
+        n_rotors = 0 if self.rotors is None else len(self.rotors.rotors)
+        expected = self.num_actuators
         if len(self.actuation_map) != expected:
             raise ValueError(
                 f"`actuation_map` must have one entry per actuator "
@@ -84,6 +87,16 @@ class FixedwingConfig(DroneConfig):
                 f"{n_rotors} rotors), got {len(self.actuation_map)}."
             )
         return self
+
+    @property
+    def num_actuators(self) -> int:
+        """Surfaces plus rotors: the length of the mode -1 command and of the auxiliary state.
+
+        Returns:
+            int: the number of actuators.
+        """
+        n_rotors = 0 if self.rotors is None else len(self.rotors.rotors)
+        return len(self.surfaces.surfaces) + n_rotors
 
     def builtin_modes(self) -> Sequence[int]:
         """The flight modes this vehicle implements itself.
@@ -132,15 +145,20 @@ class Fixedwing(DroneInstance):
         self.lifting_surfaces: LiftingSurfaces = config.surfaces.instantiate(
             self.drone_ctx
         )
-        self.motors: Motors = config.rotors.instantiate(self.drone_ctx)
+        self.motors: None | Motors = (
+            config.rotors.instantiate(self.drone_ctx)
+            if config.rotors is not None
+            else None
+        )
 
         # aux-state order: lifting surfaces first, then motors (mirrors 1.0's
         # `concatenate((lifting_surfaces.get_states(), motors.get_states()))`)
         self.components.append(self.lifting_surfaces)
-        self.components.append(self.motors)
+        if self.motors is not None:
+            self.components.append(self.motors)
 
         self.num_surfaces = len(config.surfaces.surfaces)
-        self.num_actuators = self.num_surfaces + len(config.rotors.rotors)
+        self.num_actuators = config.num_actuators
 
         # mode-0 actuation map, split into vectorized source/sign arrays
         self.actuation_source = np.array([m[0] for m in config.actuation_map])
@@ -209,7 +227,8 @@ class Fixedwing(DroneInstance):
     def update_physics(self) -> None:
         """Updates the physics of the vehicle: surfaces first, then motors."""
         self.lifting_surfaces.physics_update(self.cmd[: self.num_surfaces])
-        self.motors.physics_update(self.cmd[self.num_surfaces :])
+        if self.motors is not None:
+            self.motors.physics_update(self.cmd[self.num_surfaces :])
 
     def _component_state_update(self, rotation: FloatArray) -> None:
         """Feeds the current rotation to the lifting surfaces.

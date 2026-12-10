@@ -24,6 +24,7 @@ from PyFlyt.gym_envs.env_config import (
     EnvConfig,
     RenderMode,
     check_flight_mode_supported,
+    custom_mode_bounds,
 )
 from PyFlyt.gym_envs.env_payloads import AircraftEnvInfo
 
@@ -33,7 +34,7 @@ bounds of the value (see :func:`quadx_action_bounds`)."""
 
 QUADX_SETPOINT_KINDS: Mapping[int, tuple[SetpointKind, ...]] = MappingProxyType(
     {
-        -1: ("thrust", "thrust", "thrust", "thrust"),  # the pwm of each rotor
+        -1: ("thrust", "thrust", "thrust", "thrust"),  # pwm per rotor; 4 for a quad
         0: ("rate", "rate", "rate", "thrust"),  # vp, vq, vr, T
         1: ("angle", "angle", "angle", "velocity"),  # p, q, r, vz
         2: ("rate", "rate", "rate", "height"),  # vp, vq, vr, z
@@ -75,45 +76,12 @@ def _kind_bounds(
     return (-flight_dome_size, flight_dome_size)
 
 
-def _custom_mode_bounds(
-    flight_mode: int, mode_controllers: Sequence[ModeControllerConfig]
-) -> SetpointBounds:
-    """The bounds that the mode controller of a custom flight mode declares.
-
-    Args:
-        flight_mode (int): the custom flight mode.
-        mode_controllers (Sequence[ModeControllerConfig]): the custom modes of
-            the vehicle.
-
-    Returns:
-        SetpointBounds: the bounds of the mode controller's setpoint.
-
-    Raises:
-        ValueError: if no mode controller declares bounds for `flight_mode`.
-    """
-    for controller in mode_controllers:
-        if controller.mode != flight_mode:
-            continue
-        bounds = controller.setpoint_bounds()
-        if bounds is None:
-            raise ValueError(
-                f"`flight_mode` ({flight_mode}) is the custom mode of "
-                f"{type(controller).__name__}, which declares no action bounds. "
-                f"Override `setpoint_bounds()` on {type(controller).__name__} "
-                f"to return a `SetpointBounds` with a finite `low` and `high`."
-            )
-        return bounds
-    raise ValueError(
-        f"`flight_mode` ({flight_mode}) is neither a built-in QuadX flight mode "
-        f"nor a mode of the vehicle's `mode_controllers`."
-    )
-
-
 def quadx_action_bounds(
     flight_mode: int,
     flight_dome_size: float,
     max_setpoint_velocity: float,
     mode_controllers: Sequence[ModeControllerConfig],
+    num_rotors: int,
 ) -> SetpointBounds:
     """The finite action bounds of a QuadX env flown in `flight_mode`.
 
@@ -129,6 +97,8 @@ def quadx_action_bounds(
         max_setpoint_velocity (float): largest linear-velocity setpoint, m/s.
         mode_controllers (Sequence[ModeControllerConfig]): the custom modes of
             the vehicle.
+        num_rotors (int): the rotor count of the vehicle; flight mode -1 has
+            one pwm bound per rotor.
 
     Returns:
         SetpointBounds: the bounds of each action value.
@@ -141,9 +111,13 @@ def quadx_action_bounds(
         raise ValueError(
             f"`max_setpoint_velocity` ({max_setpoint_velocity}) must be finite."
         )
-    kinds = QUADX_SETPOINT_KINDS.get(flight_mode)
+    kinds = (
+        ("thrust",) * num_rotors
+        if flight_mode == -1
+        else QUADX_SETPOINT_KINDS.get(flight_mode)
+    )
     if kinds is None:
-        return _custom_mode_bounds(flight_mode, mode_controllers)
+        return custom_mode_bounds(flight_mode, mode_controllers, "QuadX")
     if not math.isfinite(flight_dome_size) and _POSITION_KINDS.intersection(kinds):
         raise ValueError(
             f"`flight_mode` ({flight_mode}) commands a position, so its action "
@@ -173,8 +147,9 @@ class QuadXEnvConfig(EnvConfig[MultirotorConfig]):
 
     Attributes:
         drone_config (MultirotorConfig): the vehicle to fly; defaults to the
-            CrazyFlie quad-X (`QUADX_CF2X`). Any 4-actuator multirotor works,
-            enabling morphology studies.
+            CrazyFlie quad-X (`QUADX_CF2X`). Any multirotor works: the
+            auxiliary state and a flight mode -1 action have one value per
+            rotor.
         flight_mode (StrictInt): the flight mode of the UAV; it fixes the
             meaning and the bounds of the action.
         flight_dome_size (PositiveFloat): radius of the allowable flying area
@@ -222,7 +197,29 @@ class QuadXEnvConfig(EnvConfig[MultirotorConfig]):
             self.flight_dome_size,
             self.max_setpoint_velocity,
             self.vehicle.mode_controllers,
+            self.num_rotors,
         )
+
+    @property
+    def num_rotors(self) -> int:
+        """Number of rotors of the vehicle: the size of a flight mode -1 action.
+
+        Returns:
+            int: the length of `vehicle.rotors.rotors`.
+        """
+        return len(self.vehicle.rotors.rotors)
+
+    @property
+    def auxiliary_dim(self) -> int:
+        """Size of the auxiliary state in the observation.
+
+        A task that flies several frames overrides this to the largest rotor
+        count and zero-pads the smaller frames in `compute_auxiliary`.
+
+        Returns:
+            int: one throttle per rotor of the vehicle, `num_rotors`.
+        """
+        return self.num_rotors
 
 
 QuadXConfigT = TypeVar("QuadXConfigT", bound=QuadXEnvConfig)
@@ -251,7 +248,7 @@ class QuadXBaseEnv(PyFlytBaseEnv[ObsT, QuadXConfigT, QuadXInfoT]):
             render_mode=render_mode,
             info_type=info_type,
             action_space=quadx_action_space(config.action_bounds),
-            auxiliary_dim=4,
+            auxiliary_dim=config.auxiliary_dim,
             flight_mode=config.flight_mode,
         )
 
