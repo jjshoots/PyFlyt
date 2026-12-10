@@ -352,9 +352,15 @@ class Aviary(bullet_client.BulletClient):
         """Spawns a static obstacle in the simulation that drones may collide with.
 
         The obstacle is loaded from a URDF and pinned in place with `useFixedBase=True`.
-        The obstacle is also remembered by the `Aviary`, so subsequent calls to `reset()`
+        The obstacle is also remembered by the `Aviary`, so later calls to `reset()`
         will respawn it at the same pose. After spawning, collision tracking for the new
         body is automatically (re-)registered via `register_all_new_bodies()`.
+
+        Obstacles persist for the lifetime of the `Aviary` and are respawned on every
+        `reset()` as new `Obstacle` objects. The `Obstacle` returned here is therefore
+        stale after a `reset()`: it is no longer in `env.obstacles` and its `.Id` may
+        not refer to the obstacle anymore. After a reset, use `env.obstacles` for the
+        current handles, which keep the order in which obstacles were added.
 
         Args:
             urdf (str): either the name of a built-in obstacle
@@ -368,11 +374,12 @@ class Aviary(bullet_client.BulletClient):
             Obstacle: the spawned obstacle. Its PyBullet body ID is available as `.Id`.
 
         """
+        # copy the arrays so later mutation by the caller does not move the respawn pose
         spec: dict[str, Any] = dict(
             urdf=urdf,
-            position=np.asarray(position, dtype=np.float64),
+            position=np.array(position, dtype=np.float64),
             orientation=(
-                None if orientation is None else np.asarray(orientation, dtype=np.float64)
+                None if orientation is None else np.array(orientation, dtype=np.float64)
             ),
             scale=float(scale),
         )

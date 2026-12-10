@@ -89,31 +89,29 @@ class Obstacle:
                 f"or a path to an existing URDF file."
             )
 
-        # validate the position shape
-        position = np.asarray(position, dtype=np.float64)
+        # copy and validate the position shape
+        position = np.array(position, dtype=np.float64)
         if position.shape != (3,):
-            raise ValueError(
-                f"`position` must be shape (3,), got {position.shape}."
-            )
+            raise ValueError(f"`position` must be shape (3,), got {position.shape}.")
 
         # default orientation is no rotation
-        if orientation is None:
-            orientation = np.zeros(3, dtype=np.float64)
-        orientation = np.asarray(orientation, dtype=np.float64)
-        if orientation.shape != (3,):
-            raise ValueError(
-                f"`orientation` must be shape (3,), got {orientation.shape}."
-            )
+        orn: np.ndarray = (
+            np.zeros(3, dtype=np.float64)
+            if orientation is None
+            else np.array(orientation, dtype=np.float64)
+        )
+        if orn.shape != (3,):
+            raise ValueError(f"`orientation` must be shape (3,), got {orn.shape}.")
 
         # store handles
         self.p = p
         self.urdf_path = urdf_path
         self.start_pos = position
-        self.start_orn = orientation
+        self.start_orn = orn
         self.scale = float(scale)
 
         # convert euler to quaternion for pybullet
-        quat = self.p.getQuaternionFromEuler(orientation.tolist())
+        quat = self.p.getQuaternionFromEuler(orn.tolist())
 
         # spawn the obstacle as a fixed-base body
         self.Id: int = self.p.loadURDF(

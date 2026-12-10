@@ -90,9 +90,7 @@ def test_unknown_obstacle_raises():
     """A bogus URDF name (not built-in, not a file) raises FileNotFoundError."""
     env = _make_env()
     with pytest.raises(FileNotFoundError):
-        env.add_obstacle(
-            "not_a_real_obstacle_name", position=np.array([0.0, 0.0, 1.0])
-        )
+        env.add_obstacle("not_a_real_obstacle_name", position=np.array([0.0, 0.0, 1.0]))
     env.disconnect()
 
 
@@ -121,6 +119,27 @@ def test_obstacle_persists_across_reset():
     env.disconnect()
 
 
+def test_mutating_caller_arrays_does_not_move_respawned_obstacle():
+    """Mutating the arrays passed to add_obstacle() does not change the respawn pose."""
+    env = _make_env()
+    pos = np.array([2.0, 0.0, 0.5])
+    orn = np.array([0.0, 0.0, np.pi / 4])
+    expected_pos = pos.copy()
+    expected_quat = env.getQuaternionFromEuler(orn.tolist())
+
+    env.add_obstacle("cube", position=pos, orientation=orn)
+    pos[:] = [10.0, 10.0, 10.0]
+    orn[:] = [0.0, 0.0, 0.0]
+
+    env.reset()
+
+    pb_pos, pb_quat = env.getBasePositionAndOrientation(env.obstacles[0].Id)
+    np.testing.assert_allclose(np.asarray(pb_pos), expected_pos, atol=1e-6)
+    np.testing.assert_allclose(np.asarray(pb_quat), expected_quat, atol=1e-6)
+
+    env.disconnect()
+
+
 def test_collision_with_obstacle_is_tracked():
     """Driving a quadrotor straight down into a cube should register a contact."""
     start_pos = np.array([[0.0, 0.0, 1.0]])
@@ -133,9 +152,7 @@ def test_collision_with_obstacle_is_tracked():
     )
 
     # drop a large flat slab directly under the drone
-    obstacle = env.add_obstacle(
-        "cube", position=np.array([0.0, 0.0, 0.0]), scale=2.0
-    )
+    obstacle = env.add_obstacle("cube", position=np.array([0.0, 0.0, 0.0]), scale=2.0)
 
     # disarm so the drone falls under gravity onto the slab
     env.set_armed(False)
@@ -144,9 +161,10 @@ def test_collision_with_obstacle_is_tracked():
 
     # the contact_array entry between the drone body and the obstacle must be True
     drone_id = env.drones[0].Id
-    assert env.contact_array[drone_id, obstacle.Id] or env.contact_array[
-        obstacle.Id, drone_id
-    ]
+    assert (
+        env.contact_array[drone_id, obstacle.Id]
+        or env.contact_array[obstacle.Id, drone_id]
+    )
 
     env.disconnect()
 

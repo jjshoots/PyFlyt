@@ -12,7 +12,7 @@ Obstacles are always spawned with `useFixedBase=True`, so the URDF's mass is ign
 
 ## Usage
 
-Obstacles are most commonly added through the [`Aviary.add_obstacle`](aviary) helper, which constructs the `Obstacle`, tracks it for collision bookkeeping, and respawns it after every `reset()`:
+Obstacles are most commonly added through the [`Aviary.add_obstacle`](../aviary) helper, which constructs the `Obstacle`, tracks it for collision bookkeeping, and respawns it after every `reset()`:
 
 ```python
 import numpy as np
@@ -37,6 +37,15 @@ env.add_obstacle(
 ```
 
 Collisions between drones and obstacles are reflected in `env.contact_array` just like any other contact.
+
+### Obstacles Across Resets
+
+Obstacles persist for the lifetime of the `Aviary` and are respawned on every `reset()`.
+Each respawn creates new `Obstacle` objects, so an `Obstacle` returned by `add_obstacle` before a reset is stale afterwards: it is no longer in `env.obstacles` and its `.Id` may no longer refer to the obstacle.
+After a reset, use `env.obstacles` for the current handles; they keep the order in which the obstacles were added.
+
+The bundled Gymnasium and PettingZoo environments construct a fresh `Aviary` on every `reset()`.
+Obstacles added to their underlying `Aviary` (`env.env` or `env.aviary`) therefore do not persist across episodes.
 
 ## Class Description
 ```{eval-rst}
