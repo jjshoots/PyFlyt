@@ -23,9 +23,9 @@ from pettingzoo.test import parallel_api_test
 from pettingzoo.test.seed_test import check_environment_deterministic_parallel
 
 from PyFlyt.base.types import FloatArray
-from PyFlyt.gym_envs import FAILURE_PENALTY
-from PyFlyt.pz_envs import MAQuadXHoverEnvConfig
-from PyFlyt.pz_envs.quadx_envs.ma_quadx_pursuit_evasion_env import (
+from PyFlyt.env_base import FAILURE_PENALTY
+from PyFlyt.pettingzoo_envs import MAQuadXHoverEnvConfig
+from PyFlyt.pettingzoo_envs.quadx_envs.ma_quadx_pursuit_evasion_env import (
     EVADER_ID,
     MAQuadXPursuitEvasionEnv,
     MAQuadXPursuitEvasionEnvConfig,

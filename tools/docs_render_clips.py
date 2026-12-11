@@ -46,7 +46,7 @@ from PyFlyt.core.vehicles import (
     ROCKET_DEFAULT,
 )
 from PyFlyt.core.vehicles.presets import HEX_X
-from PyFlyt.gym_envs import (
+from PyFlyt.gymnasium_envs import (
     AirshipStationKeepingEnvConfig,
     FixedwingThermalSoaringEnvConfig,
     FixedwingWaypointsEnvConfig,
@@ -63,7 +63,7 @@ from PyFlyt.gym_envs import (
     RocketLandingEnvConfig,
     RotorFaultSampler,
 )
-from PyFlyt.pz_envs import (
+from PyFlyt.pettingzoo_envs import (
     MAFixedwingDogfightEnvConfig,
     MAQuadXFormationEnvConfig,
     MAQuadXHoverEnvConfig,
@@ -71,7 +71,7 @@ from PyFlyt.pz_envs import (
     MAQuadXSlungLoadEnvConfig,
     MARelayScoutEnvConfig,
 )
-from PyFlyt.pz_envs.mixed_envs.ma_relay_scout_env import RELAY_ID
+from PyFlyt.pettingzoo_envs.mixed_envs.ma_relay_scout_env import RELAY_ID
 
 ROOT = Path(__file__).resolve().parent.parent
 CLIPS = ROOT / "docs_source" / "_static" / "clips"

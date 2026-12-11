@@ -33,21 +33,21 @@ from pydantic import ValidationError
 from PyFlyt.base.types import FloatArray
 from PyFlyt.core.vehicles.presets import QUADPLANE_DEFAULT
 from PyFlyt.core.vehicles.quadplane import QuadplaneConfig
-from PyFlyt.gym_envs.env_config import (
+from PyFlyt.env_base.env_config import (
     FAILURE_PENALTY,
     AngleRepresentation,
     RenderMode,
 )
-from PyFlyt.gym_envs.env_payloads import InfoValue
-from PyFlyt.gym_envs.fixedwing_envs.fixedwing_waypoints_env import (
+from PyFlyt.env_base.env_payloads import InfoValue
+from PyFlyt.env_base.utils.waypoint_handler import WaypointHandlerConfig
+from PyFlyt.gymnasium_envs.fixedwing_envs.fixedwing_waypoints_env import (
     FixedwingWaypointsEnvConfig,
 )
-from PyFlyt.gym_envs.quadplane_envs.quadplane_transition_env import (
+from PyFlyt.gymnasium_envs.quadplane_envs.quadplane_transition_env import (
     QuadplaneTransitionEnv,
     QuadplaneTransitionEnvConfig,
 )
-from PyFlyt.gym_envs.utils.flatten_waypoint_env import FlattenWaypointEnv
-from PyFlyt.gym_envs.utils.waypoint_handler import WaypointHandlerConfig
+from PyFlyt.gymnasium_envs.utils.flatten_waypoint_env import FlattenWaypointEnv
 
 SEED = 42
 

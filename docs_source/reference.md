@@ -14,8 +14,9 @@ reference/components
 reference/vehicles
 reference/controllers
 reference/wind
-reference/gym_envs
-reference/pz_envs
+reference/env_base
+reference/gymnasium_envs
+reference/pettingzoo_envs
 reference/glossary
 ```
 
@@ -67,5 +68,6 @@ The constructor of a Config class accepts those fields as keyword arguments.
 | [Vehicles](reference/vehicles) | `PyFlyt.core.vehicles` | `DroneConfig`, each vehicle class, the camera, the presets |
 | [Controllers](reference/controllers) | `PyFlyt.core.vehicles.controllers` | Flight controllers, mode controllers, PID |
 | [Wind](reference/wind) | `PyFlyt.core.wind` | `WindFieldConfig` and the wind fields |
-| [Gymnasium environments](reference/gym_envs) | `PyFlyt.gym_envs` | Environment Configs, info models, base classes, each environment |
-| [PettingZoo environments](reference/pz_envs) | `PyFlyt.pz_envs` | The multi-agent base classes and environments |
+| [Shared environment parts](reference/env_base) | `PyFlyt.env_base` | Root environment Configs, info models, reset options, action bounds, task handlers |
+| [Gymnasium environments](reference/gymnasium_envs) | `PyFlyt.gymnasium_envs` | Base classes, registration, each environment |
+| [PettingZoo environments](reference/pettingzoo_envs) | `PyFlyt.pettingzoo_envs` | The multi-agent base classes and environments |

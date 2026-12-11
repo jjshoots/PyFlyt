@@ -88,7 +88,7 @@ An environment Config uses the same methods.
 The JSON text includes the vehicle and the Randomizer.
 
 ```python
-from PyFlyt.gym_envs import QuadXHoverEnvConfig
+from PyFlyt.gymnasium_envs import QuadXHoverEnvConfig
 
 env_config = QuadXHoverEnvConfig(sparse_reward=True)
 text = env_config.model_dump_json()
@@ -102,7 +102,7 @@ PyFlyt and the Python `json` module read `Infinity`. A strict JSON parser in a d
 ```
 
 ```python
-from PyFlyt.gym_envs import QuadXGatesEnvConfig
+from PyFlyt.gymnasium_envs import QuadXGatesEnvConfig
 
 gates = QuadXGatesEnvConfig()
 text = gates.model_dump_json()

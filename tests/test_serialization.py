@@ -67,9 +67,9 @@ from PyFlyt.core.wind import (
     ThermalWindConfig,
     WindFieldConfig,
 )
-from PyFlyt.gym_envs import QuadXHoverEnvConfig, _rocket_landing_wind_config
-from PyFlyt.gym_envs.base_env import PyFlytBaseEnv
-from PyFlyt.gym_envs.env_config import BaseEnvConfig, EnvConfig
+from PyFlyt.env_base.env_config import BaseEnvConfig, EnvConfig
+from PyFlyt.gymnasium_envs import QuadXHoverEnvConfig, _rocket_landing_wind_config
+from PyFlyt.gymnasium_envs.base_env import PyFlytBaseEnv
 
 Path = tuple[str | int, ...]
 """Where a value sits in a ``model_dump()`` payload: dict keys and sequence indices."""
@@ -247,7 +247,7 @@ def _env_config_classes(module_prefix: str) -> list[type[ClassConfig]]:
     """Finds every concrete env config class of one env layer.
 
     Args:
-        module_prefix (str): the package of the layer, e.g. ``PyFlyt.gym_envs``.
+        module_prefix (str): the package of the layer, e.g. ``PyFlyt.gymnasium_envs``.
 
     Returns:
         list[type[ClassConfig]]: the env configs that can be instantiated.
@@ -387,9 +387,9 @@ def _discover() -> dict[str, Callable[[], FrozenModel]]:
     for sample in _FAMILY_SAMPLES:
         kind = "wind" if isinstance(sample, WindFieldConfig) else "distribution"
         cases[f"{kind}:{sample.variant}"] = _sample_factory(sample)
-    for cls in _env_config_classes("PyFlyt.gym_envs"):
+    for cls in _env_config_classes("PyFlyt.gymnasium_envs"):
         cases[f"gym_env:{cls.__name__}"] = cls
-    for cls in _env_config_classes("PyFlyt.pz_envs"):
+    for cls in _env_config_classes("PyFlyt.pettingzoo_envs"):
         cases[f"pz_env:{cls.__name__}"] = cls
     cases["aviary:fleet"] = _fleet
     cases["randomizer:fleet"] = _randomized_fleet
@@ -1081,7 +1081,7 @@ def test_gymnasium_make_runs_in_a_spawned_async_vector_env(
     env_id: str, config: None | EnvConfig[DroneConfig]
 ):
     """Two envs from ``gymnasium.make`` step in ``spawn`` workers; the configs come back."""
-    make = functools.partial(gym.make, f"PyFlyt.gym_envs:{env_id}", config=config)
+    make = functools.partial(gym.make, f"PyFlyt.gymnasium_envs:{env_id}", config=config)
     made = gym.make(env_id, config=config)
     assert isinstance(made.unwrapped, PyFlytBaseEnv)
     expected = made.unwrapped.config

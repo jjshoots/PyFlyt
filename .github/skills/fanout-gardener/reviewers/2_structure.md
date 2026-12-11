@@ -75,7 +75,7 @@ judge whether it matches.
    - A new env: one config class on the `EnvConfig` tree with a one-line
      `instantiate(render_mode)`, an env that takes `config` and `render_mode`
      only, task hooks overridden and never `reset` or `step`, registered in
-     `gym_envs/__init__.py` or exported from `pz_envs/__init__.py`.
+     `gymnasium_envs/__init__.py` or exported from `pettingzoo_envs/__init__.py`.
 5. **Layout.**
    - A preset outside `presets.py`; a preset built from repeated literals
      where a private builder exists (R8).

@@ -1,7 +1,7 @@
 """Tests the rocket landing env in a wind drawn again for each episode.
 
 Covers the registered id `PyFlyt/Rocket-Landing-Wind-v0`: the plain
-:class:`~PyFlyt.gym_envs.RocketLandingEnv` with a registered default config that
+:class:`~PyFlyt.gymnasium_envs.RocketLandingEnv` with a registered default config that
 sets the wind randomizer (owner ruling R20, 2026-12-11). The envs are built
 through ``gymnasium.make``.
 
@@ -40,9 +40,9 @@ from PyFlyt.core.wind.models import (
     GustWindConfig,
     PowerLawWindConfig,
 )
-from PyFlyt.gym_envs import QuadXHoverEnvConfig, _rocket_landing_wind_config
-from PyFlyt.gym_envs.env_config import FAILURE_PENALTY, RenderMode
-from PyFlyt.gym_envs.rocket_envs.rocket_landing_env import (
+from PyFlyt.env_base.env_config import FAILURE_PENALTY, RenderMode
+from PyFlyt.gymnasium_envs import QuadXHoverEnvConfig, _rocket_landing_wind_config
+from PyFlyt.gymnasium_envs.rocket_envs.rocket_landing_env import (
     RocketLandingEnv,
     RocketLandingEnvConfig,
 )
@@ -155,7 +155,7 @@ def _check_env(env: gym.Env) -> None:
     """Runs Gymnasium's ``check_env`` and fails on any unexpected warning.
 
     The render modes are not checked here; the sweep in
-    ``tests/test_gym_envs.py`` does that.
+    ``tests/test_gymnasium_envs.py`` does that.
 
     Args:
         env (gym.Env): the env to check.

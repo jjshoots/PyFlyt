@@ -29,8 +29,8 @@ from gymnasium.utils.env_checker import check_env, data_equivalence
 
 from PyFlyt.base.types import FloatArray, Vec3
 from PyFlyt.core.vehicles import CameraConfig
-from PyFlyt.gym_envs.env_config import FAILURE_PENALTY
-from PyFlyt.gym_envs.quadx_envs.quadx_obstacle_avoidance_env import (
+from PyFlyt.env_base.env_config import FAILURE_PENALTY
+from PyFlyt.gymnasium_envs.quadx_envs.quadx_obstacle_avoidance_env import (
     QuadXObstacleAvoidanceEnv,
     QuadXObstacleAvoidanceEnvConfig,
     depth_to_normalized,
@@ -78,7 +78,7 @@ def _check_env(env: gym.Env) -> None:
     """Runs Gymnasium's ``check_env`` and fails on any unexpected warning.
 
     The env is built from its config and has no spec, so ``check_env`` cannot test the
-    other render modes; the sweep in ``tests/test_gym_envs.py`` does that.
+    other render modes; the sweep in ``tests/test_gymnasium_envs.py`` does that.
 
     Args:
         env (gym.Env): the env to check.
@@ -447,7 +447,7 @@ def test_info_keys_exist_from_reset() -> None:
 
 def test_registered_id_makes_the_env_and_is_unverified() -> None:
     """The registered id makes this env, and the id is marked unverified."""
-    from PyFlyt.gym_envs import UNVERIFIED_ENV_IDS
+    from PyFlyt.gymnasium_envs import UNVERIFIED_ENV_IDS
 
     env_id = "PyFlyt/QuadX-Obstacle-Avoidance-v0"
     env = gym.make(env_id, config=_config())

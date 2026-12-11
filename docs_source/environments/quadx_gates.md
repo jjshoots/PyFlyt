@@ -11,8 +11,8 @@ A scripted policy in `PyFlyt/QuadX-Gates-v4`.
 | Item | Value |
 | --- | --- |
 | API | Gymnasium, 1 agent |
-| Environment class | `PyFlyt.gym_envs.QuadXGatesEnv` |
-| Config class | `PyFlyt.gym_envs.QuadXGatesEnvConfig` |
+| Environment class | `PyFlyt.gymnasium_envs.QuadXGatesEnv` |
+| Config class | `PyFlyt.gymnasium_envs.QuadXGatesEnvConfig` |
 | Default vehicle | `QUADX_CF2X`, a quadrotor. Each multirotor preset works: set `vehicle_pool`, for example `vehicle_pool=(HEX_X,)`. |
 
 ## Quick start
@@ -20,7 +20,7 @@ A scripted policy in `PyFlyt/QuadX-Gates-v4`.
 ```python
 import gymnasium
 
-from PyFlyt.gym_envs import QuadXGatesEnvConfig
+from PyFlyt.gymnasium_envs import QuadXGatesEnvConfig
 
 config = QuadXGatesEnvConfig(num_targets=3)
 env = gymnasium.make("PyFlyt/QuadX-Gates-v4", config=config)
@@ -36,12 +36,12 @@ The [rules for each environment](../environments.md#rules-for-each-environment) 
 
 ## Config
 
-```{pyflyt-config} PyFlyt.gym_envs.QuadXGatesEnvConfig
+```{pyflyt-config} PyFlyt.gymnasium_envs.QuadXGatesEnvConfig
 ```
 
 ## Observation space
 
-```{pyflyt-space} PyFlyt.gym_envs.QuadXGatesEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.QuadXGatesEnv
 :kind: observation
 ```
 
@@ -68,7 +68,7 @@ The first row is the next gate.
 
 ## Action space
 
-```{pyflyt-space} PyFlyt.gym_envs.QuadXGatesEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.QuadXGatesEnv
 :kind: action
 ```
 
@@ -112,7 +112,7 @@ This environment has no dense reward and no `sparse_reward` field.
 
 ## Info keys
 
-```{pyflyt-info} PyFlyt.gym_envs.QuadXGatesEnv
+```{pyflyt-info} PyFlyt.gymnasium_envs.QuadXGatesEnv
 ```
 
 ## Notes

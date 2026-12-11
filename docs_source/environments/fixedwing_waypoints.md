@@ -11,8 +11,8 @@ A scripted policy in `PyFlyt/Fixedwing-Waypoints-v5`.
 | Item | Value |
 | --- | --- |
 | API | Gymnasium, 1 agent |
-| Environment class | `PyFlyt.gym_envs.FixedwingWaypointsEnv` |
-| Config class | `PyFlyt.gym_envs.FixedwingWaypointsEnvConfig` |
+| Environment class | `PyFlyt.gymnasium_envs.FixedwingWaypointsEnv` |
+| Config class | `PyFlyt.gymnasium_envs.FixedwingWaypointsEnvConfig` |
 | Default vehicle | `FIXEDWING_DEFAULT` |
 
 ## Quick start
@@ -20,7 +20,7 @@ A scripted policy in `PyFlyt/Fixedwing-Waypoints-v5`.
 ```python
 import gymnasium
 
-from PyFlyt.gym_envs import FixedwingWaypointsEnvConfig
+from PyFlyt.gymnasium_envs import FixedwingWaypointsEnvConfig
 
 config = FixedwingWaypointsEnvConfig(sparse_reward=False)
 env = gymnasium.make("PyFlyt/Fixedwing-Waypoints-v5", config=config)
@@ -31,17 +31,17 @@ The [rules for each environment](../environments.md#rules-for-each-environment) 
 
 ## Config
 
-```{pyflyt-config} PyFlyt.gym_envs.FixedwingWaypointsEnvConfig
+```{pyflyt-config} PyFlyt.gymnasium_envs.FixedwingWaypointsEnvConfig
 ```
 
 The `waypoints` field is a `WaypointHandlerConfig`:
 
-```{pyflyt-config} PyFlyt.gym_envs.WaypointHandlerConfig
+```{pyflyt-config} PyFlyt.env_base.WaypointHandlerConfig
 ```
 
 ## Observation space
 
-```{pyflyt-space} PyFlyt.gym_envs.FixedwingWaypointsEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.FixedwingWaypointsEnv
 :kind: observation
 ```
 
@@ -67,7 +67,7 @@ The array becomes shorter when the plane reaches a waypoint.
 
 ## Action space
 
-```{pyflyt-space} PyFlyt.gym_envs.FixedwingWaypointsEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.FixedwingWaypointsEnv
 :kind: action
 ```
 
@@ -104,7 +104,7 @@ The plane reaches a waypoint when the distance to the waypoint is less than `goa
 
 ## Info keys
 
-```{pyflyt-info} PyFlyt.gym_envs.FixedwingWaypointsEnv
+```{pyflyt-info} PyFlyt.gymnasium_envs.FixedwingWaypointsEnv
 ```
 
 The key `num_targets_reached` is an integer.
@@ -118,4 +118,4 @@ It counts the waypoints that the plane reached in the episode.
 - The plane starts at `start_pos`, 10 m above the floor. Its start velocity is 20 m/s forward.
 - The Config rejects `waypoints.use_yaw_targets=True`. This environment does not observe yaw targets.
 - The default `waypoints` field sets `goal_reach_distance=2.0` and `min_height=0.5`.
-- `FlattenWaypointEnv` in `PyFlyt.gym_envs` changes the observation into one vector of fixed size.
+- `FlattenWaypointEnv` in `PyFlyt.gymnasium_envs` changes the observation into one vector of fixed size.

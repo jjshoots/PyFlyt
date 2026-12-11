@@ -62,7 +62,7 @@ Each snippet runs as it is, with no display.
 
 ```python
 import gymnasium
-import PyFlyt.gym_envs  # noqa: F401, registers the environments
+import PyFlyt.gymnasium_envs  # noqa: F401, registers the environments
 
 env = gymnasium.make("PyFlyt/QuadX-Hover-v5")
 observation, info = env.reset(seed=0)
@@ -78,7 +78,7 @@ env.close()
 :::{tab-item} Change the task
 
 ```python
-from PyFlyt.gym_envs import QuadXHoverEnvConfig
+from PyFlyt.gymnasium_envs import QuadXHoverEnvConfig
 
 # the Config of the environment: each field is one parameter of the task
 config = QuadXHoverEnvConfig(sparse_reward=True, max_duration_seconds=20.0)

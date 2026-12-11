@@ -28,7 +28,7 @@ from PyFlyt.core import AviaryConfig
 from PyFlyt.core.vehicles import FixedwingConfig, MultirotorConfig
 from PyFlyt.core.vehicles.presets import QUADX_CF2X
 from PyFlyt.core.wind import GustWindConfig
-from PyFlyt.gym_envs import QuadXHoverEnvConfig
+from PyFlyt.gymnasium_envs import QuadXHoverEnvConfig
 
 SEED = 42
 AVIARY_STEPS = 60

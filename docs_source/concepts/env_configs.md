@@ -15,7 +15,8 @@ The environment takes the Config and a render mode, and no other argument.
 ```python
 import gymnasium
 
-from PyFlyt.gym_envs import QuadXWaypointsEnvConfig, WaypointHandlerConfig
+from PyFlyt.env_base import WaypointHandlerConfig
+from PyFlyt.gymnasium_envs import QuadXWaypointsEnvConfig
 
 config = QuadXWaypointsEnvConfig(
     sparse_reward=True,
@@ -27,7 +28,7 @@ config = QuadXWaypointsEnvConfig(
 env_a = gymnasium.make("PyFlyt/QuadX-Waypoints-v5", config=config)
 env_b = config.instantiate(render_mode=None)
 
-from PyFlyt.gym_envs import QuadXWaypointsEnv
+from PyFlyt.gymnasium_envs import QuadXWaypointsEnv
 
 env_c = QuadXWaypointsEnv(config, render_mode=None)
 
@@ -47,7 +48,7 @@ This is the same division as Config and context in the simulation.
 ```{pyflyt-diagram} environment_layers
 :alt: Two columns of three layers each. The Gymnasium column has the task environment, the family base and PyFlytBaseEnv. The PettingZoo column has the task environment, the family base and MAPyFlytBaseEnv. Each layer has a Config class. The two columns share BaseEnvConfig, and each reset builds a new Aviary below it.
 
-The layers of the environments. The Gymnasium bases and the PettingZoo bases have the same three layers, and each layer has its own Config class. The two APIs share `BaseEnvConfig` and the Aviary.
+The layers of the environments. The Gymnasium bases and the PettingZoo bases have the same three layers, and each layer has its own Config class. The two APIs share `BaseEnvConfig` and the Aviary. `BaseEnvConfig` is in `PyFlyt.env_base`.
 ```
 
 | Class | API | Fields that the class adds |
@@ -69,12 +70,12 @@ For example, `QuadXHoverEnvConfig` derives from `QuadXEnvConfig`.
 
 Each environment Config has the fields of `BaseEnvConfig`.
 
-```{pyflyt-config} PyFlyt.gym_envs.env_config.BaseEnvConfig
+```{pyflyt-config} PyFlyt.env_base.env_config.BaseEnvConfig
 ```
 
 A Gymnasium environment Config also has the fields of `EnvConfig`.
 
-```{pyflyt-config} PyFlyt.gym_envs.EnvConfig
+```{pyflyt-config} PyFlyt.env_base.EnvConfig
 :no-inherited:
 ```
 
@@ -97,7 +98,7 @@ The entries of a pool must give the same spaces. A QuadX pool can mix rotor coun
 
 ```python
 from PyFlyt.core.vehicles import QUADX_CF2X
-from PyFlyt.gym_envs import QuadXHoverEnvConfig
+from PyFlyt.gymnasium_envs import QuadXHoverEnvConfig
 
 heavy = QUADX_CF2X.replace({"rotational_drag_coef": 5e-4})
 env = QuadXHoverEnvConfig(vehicle_pool=(heavy,)).instantiate()
@@ -173,7 +174,7 @@ Thus each environment has a fixed set of info keys, and each key is always prese
 | `DogfightEnvInfo` | Dogfight | Adds `health`, `received_hits`, `dead`, `team_win` to `AircraftEnvInfo` |
 
 ```python
-from PyFlyt.gym_envs import AircraftEnvInfo
+from PyFlyt.env_base import AircraftEnvInfo
 
 env = QuadXHoverEnvConfig().instantiate()
 _, info = env.reset(seed=0)
@@ -188,7 +189,7 @@ The environment also converts the `options` of `reset` into a model.
 An unknown key raises an error.
 The rocket environments take options. Some other environments also take options. Each environment page lists its options.
 
-```{pyflyt-config} PyFlyt.gym_envs.RocketResetOptions
+```{pyflyt-config} PyFlyt.gymnasium_envs.RocketResetOptions
 ```
 
 ```python
@@ -207,6 +208,8 @@ env.close()
 Two base classes own the structure of `reset` and `step`.
 `PyFlytBaseEnv` is the base class for Gymnasium.
 `MAPyFlytBaseEnv` is the base class for PettingZoo.
+`PyFlyt.env_base` holds the parts that the two APIs share: the root Configs, the info models, the reset options, the action bounds and the task handlers.
+`PyFlyt.env_base` imports neither Gymnasium nor PettingZoo.
 
 A subclass changes the behavior through hook methods:
 

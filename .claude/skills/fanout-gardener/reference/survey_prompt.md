@@ -9,8 +9,8 @@ The seven areas (one agent each):
 2. components — PyFlyt/core/components/ + tests/test_components_*.py
 3. vehicles — PyFlyt/core/vehicles/ (incl. controllers/, presets.py, camera) + tests/test_vehicles_*.py + tests/test_custom_uav_v2.py
 4. sim — PyFlyt/core/simulation.py, PyFlyt/core/wind/, PyFlyt/core/utils/, PyFlyt/core/__init__.py, PyFlyt/__init__.py + tests/test_simulation.py
-5. gym — PyFlyt/gym_envs/ + tests/test_gym_envs.py
-6. pz — PyFlyt/pz_envs/ + tests/test_pz_envs.py
+5. gym — PyFlyt/gymnasium_envs/ + tests/test_gymnasium_envs.py
+6. pz — PyFlyt/pettingzoo_envs/ + tests/test_pettingzoo_envs.py
 7. tests_tools — tests/ (incl. tests/golden/, conftest.py), tools/, examples/core/, PyFlyt/models/ (layout only)
 
 Survey these four axes inside your area:

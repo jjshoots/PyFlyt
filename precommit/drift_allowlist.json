@@ -31,7 +31,7 @@
       "count": 1,
       "reason": "FrozenModel itself: the one class that derives BaseModel and sets frozen=True, extra='forbid' for all config data."
     },
-    "PyFlyt/gym_envs/env_payloads.py": {
+    "PyFlyt/env_base/env_payloads.py": {
       "count": 1,
       "reason": "EnvInfo is live per-episode state, not config data: the env sets its fields as events occur (validate_assignment, extra='forbid')."
     }

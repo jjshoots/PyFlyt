@@ -33,8 +33,8 @@ from PyFlyt.core.wind import (
     ThermalWindConfig,
     WindFieldConfig,
 )
-from PyFlyt.gym_envs.env_config import FAILURE_PENALTY
-from PyFlyt.gym_envs.fixedwing_envs.fixedwing_thermal_soaring_env import (
+from PyFlyt.env_base.env_config import FAILURE_PENALTY
+from PyFlyt.gymnasium_envs.fixedwing_envs.fixedwing_thermal_soaring_env import (
     FixedwingThermalSoaringEnv,
     FixedwingThermalSoaringEnvConfig,
 )

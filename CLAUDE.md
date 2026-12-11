@@ -68,14 +68,14 @@ rand = Randomizer(base=QUADX_CF2X, rules={"rotors.rotors.*.max_rpm": ScaledConfi
 sampled = rand.sample(np_random)  # a new MultirotorConfig
 ```
 
-**Envs** (`PyFlyt/gym_envs/`, `PyFlyt/pz_envs/`; exemplars `quadx_envs/quadx_waypoints_env.py` and `pz_envs/ma_base_env.py`).
+**Envs** (`PyFlyt/env_base/`, `PyFlyt/gymnasium_envs/`, `PyFlyt/pettingzoo_envs/`; exemplars `gymnasium_envs/quadx_envs/quadx_waypoints_env.py` and `pettingzoo_envs/ma_base_env.py`). `PyFlyt.env_base` holds what both env packages share and imports neither env API: `BaseEnvConfig` and `EnvConfig` (`env_config.py`), the info models and reset options (`env_payloads.py`), the QuadX and airship action bounds (`action_bounds.py`) and the task handlers (`utils/`). Import shared names from `PyFlyt.env_base`; the env packages do not re-export them.
 
 - Every env has one config class on the tree `BaseEnvConfig` -> `EnvConfig` (Gymnasium) or `MAEnvConfig` (PettingZoo) -> family config -> task config, with one vehicle slot, `vehicle_pool`: a non-empty tuple of vehicle configs and `Randomizer`s. Each episode flies one entry (no random draw for a one-entry pool), and a `Randomizer` entry is sampled. Write one vehicle as `vehicle_pool=(HEX_X,)`. An env takes `config` and `render_mode` and nothing else; `XEnvConfig().instantiate(render_mode)` builds it. The env passes `config` through `checked_env_config(config, XEnvConfig)`, which raises `TypeError` on any other type. The env sets the spawn pose: every vehicle of `vehicle_pool` keeps the default pose.
 - The common bases `PyFlytBaseEnv` and `MAPyFlytBaseEnv` own `reset` and `step`. A task env overrides hooks (`reset_task`, `compute_state`, `compute_term_trunc_reward`, or the `*_by_id` hooks), never `reset` or `step`.
-- A task env never imports or subclasses another task env (R20); shared logic goes in the family base or a `*_base_env.py` module, and an id with other defaults registers a private entry point in `gym_envs/__init__.py` that builds its env with the id's default config when `config is None` (no `kwargs` in `register`). A hook that returns config (`sample_drone_config`, `scene_obstacles`, ...) writes no task state; set that in `reset_task` (R21). A non-trivial default is a preset in `presets.py` (a vehicle or a vehicle pool) or a private `_default_<field>()` builder in the config's module (R22).
-- Info is a typed model (`EnvInfo` and its subclasses, `gym_envs/env_payloads.py`) set through attributes and dumped to a `dict` only at the env API boundary. Reset options are a `ResetOptions` subclass; an unknown key raises in a Gymnasium env and is ignored in a PettingZoo env (`parse_known_reset_options`; PettingZoo's `parallel_api_test` requires it).
+- A task env never imports or subclasses another task env (R20); shared logic goes in the family base or a `*_base_env.py` module, and an id with other defaults registers a private entry point in `gymnasium_envs/__init__.py` that builds its env with the id's default config when `config is None` (no `kwargs` in `register`). A hook that returns config (`sample_drone_config`, `scene_obstacles`, ...) writes no task state; set that in `reset_task` (R21). A non-trivial default is a preset in `presets.py` (a vehicle or a vehicle pool) or a private `_default_<field>()` builder in the config's module (R22).
+- Info is a typed model (`EnvInfo` and its subclasses, `env_base/env_payloads.py`) set through attributes and dumped to a `dict` only at the env API boundary. Reset options are a `ResetOptions` subclass; an unknown key raises in a Gymnasium env and is ignored in a PettingZoo env (`parse_known_reset_options`; PettingZoo's `parallel_api_test` requires it).
 
-**Layers.** Imports go one way: `PyFlyt.base` <- `PyFlyt.core` <- `PyFlyt.gym_envs` <- `PyFlyt.pz_envs`; inside `core`: wind and components <- vehicles <- simulation. `PyFlyt.base` imports no simulator and no env API. The contracts are in `pyproject.toml` under `[tool.importlinter]`.
+**Layers.** Imports go one way: `PyFlyt.base` <- `PyFlyt.core` <- `PyFlyt.env_base` <- {`PyFlyt.gymnasium_envs`, `PyFlyt.pettingzoo_envs`}; the two env packages are independent siblings and never import each other, and `PyFlyt.env_base` imports neither Gymnasium nor PettingZoo. Inside `core`: wind and components <- vehicles <- simulation. `PyFlyt.base` imports no simulator and no env API. The contracts are in `pyproject.toml` under `[tool.importlinter]`.
 
 ## Repository Map
 
@@ -86,8 +86,9 @@ sampled = rand.sample(np_random)  # a new MultirotorConfig
 | `PyFlyt/core/vehicles/` | Vehicle configs and instances (multirotor, fixedwing, quadplane, rocket, airship), `presets.py`, `camera.py`, `controllers/` |
 | `PyFlyt/core/wind/` | Wind field family: `base.py`, `models.py` |
 | `PyFlyt/core/simulation.py` | `AviaryConfig`, `Aviary` |
-| `PyFlyt/gym_envs/` | `env_config.py`, `env_payloads.py`, `base_env.py`, one package per vehicle family, `utils/` (handlers, `FlattenWaypointEnv`) |
-| `PyFlyt/pz_envs/` | `ma_base_env.py`, one package per vehicle family |
+| `PyFlyt/env_base/` | What both env packages share: `env_config.py`, `env_payloads.py`, `action_bounds.py`, `utils/` (waypoint, moving platform, tether, rotor fault handlers) |
+| `PyFlyt/gymnasium_envs/` | `base_env.py`, one package per vehicle family, registration in `__init__.py`, `utils/` (pole handler, waypoint space, `FlattenWaypointEnv`) |
+| `PyFlyt/pettingzoo_envs/` | `ma_base_env.py`, one package per vehicle family |
 | `PyFlyt/models/` | URDFs and meshes, shipped as package data |
 | `tests/` | `test_*.py`, `conftest.py` (tiers, headless guard), `tiers.py`, the golden fixtures in `tests/golden/` |
 | `examples/core/` | Numbered example scripts; `tests/test_examples.py` runs each one |

@@ -60,7 +60,8 @@ generated skill copies (`.agents/`, `.claude/`, `.cursor/`, `.gemini/`,
 Chunk the rest **by package**, merging small neighbours down to at most 4
 groups for a diff: `PyFlyt/base`, `PyFlyt/core/components`,
 `PyFlyt/core/vehicles`, `PyFlyt/core` (rest: simulation, wind, utils),
-`PyFlyt/gym_envs`, `PyFlyt/pz_envs`, `tests` + `tools` + `examples`.
+`PyFlyt/env_base`, `PyFlyt/gymnasium_envs`, `PyFlyt/pettingzoo_envs`, `tests` +
+`tools` + `examples`.
 
 ### 2. Lint — `make format` to green
 

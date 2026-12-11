@@ -11,8 +11,8 @@ A scripted policy in `PyFlyt/QuadX-Waypoints-v5`.
 | Item | Value |
 | --- | --- |
 | API | Gymnasium, 1 agent |
-| Environment class | `PyFlyt.gym_envs.QuadXWaypointsEnv` |
-| Config class | `PyFlyt.gym_envs.QuadXWaypointsEnvConfig` |
+| Environment class | `PyFlyt.gymnasium_envs.QuadXWaypointsEnv` |
+| Config class | `PyFlyt.gymnasium_envs.QuadXWaypointsEnvConfig` |
 | Default vehicle | `QUADX_CF2X`, a quadrotor. Each multirotor preset works: set `vehicle_pool`, for example `vehicle_pool=(HEX_X,)`. |
 
 ## Quick start
@@ -20,7 +20,7 @@ A scripted policy in `PyFlyt/QuadX-Waypoints-v5`.
 ```python
 import gymnasium
 
-from PyFlyt.gym_envs import QuadXWaypointsEnvConfig
+from PyFlyt.gymnasium_envs import QuadXWaypointsEnvConfig
 
 config = QuadXWaypointsEnvConfig(sparse_reward=False)
 env = gymnasium.make("PyFlyt/QuadX-Waypoints-v5", config=config)
@@ -31,23 +31,23 @@ The [rules for each environment](../environments.md#rules-for-each-environment) 
 
 ## Config
 
-```{pyflyt-config} PyFlyt.gym_envs.QuadXWaypointsEnvConfig
+```{pyflyt-config} PyFlyt.gymnasium_envs.QuadXWaypointsEnvConfig
 ```
 
 The `waypoints` field is a `WaypointHandlerConfig`:
 
-```{pyflyt-config} PyFlyt.gym_envs.WaypointHandlerConfig
+```{pyflyt-config} PyFlyt.env_base.WaypointHandlerConfig
 ```
 
 ## Observation space
 
-```{pyflyt-space} PyFlyt.gym_envs.QuadXWaypointsEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.QuadXWaypointsEnv
 :kind: observation
 ```
 
 With `angle_representation="euler"`, the orientation has 3 Euler angles in place of the 4 values of the quaternion: 1 value less.
 
-```{pyflyt-space} PyFlyt.gym_envs.QuadXWaypointsEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.QuadXWaypointsEnv
 :kind: observation
 :config: {"waypoints": {"use_yaw_targets": true}}
 ```
@@ -76,7 +76,7 @@ The bounds of `target_deltas` are `-2 * flight_dome_size` and `2 * flight_dome_s
 
 ## Action space
 
-```{pyflyt-space} PyFlyt.gym_envs.QuadXWaypointsEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.QuadXWaypointsEnv
 :kind: action
 ```
 
@@ -123,7 +123,7 @@ If `use_yaw_targets=True`, the yaw error must also be less than `goal_reach_angl
 
 ## Info keys
 
-```{pyflyt-info} PyFlyt.gym_envs.QuadXWaypointsEnv
+```{pyflyt-info} PyFlyt.gymnasium_envs.QuadXWaypointsEnv
 ```
 
 `num_targets_reached` is the count of waypoints that the vehicle reached in the episode.
@@ -137,7 +137,7 @@ If `use_yaw_targets=True`, the yaw error must also be less than `goal_reach_angl
 - The observation does not have a fixed size. For a fixed size, wrap the environment in `FlattenWaypointEnv`.
 
 ```python
-from PyFlyt.gym_envs import FlattenWaypointEnv
+from PyFlyt.gymnasium_envs import FlattenWaypointEnv
 
 env = FlattenWaypointEnv(gymnasium.make("PyFlyt/QuadX-Waypoints-v5"), context_length=2)
 observation, info = env.reset(seed=0)
@@ -151,7 +151,7 @@ If fewer waypoints remain, the wrapper fills the other rows with zeros.
 This snippet sets the number of waypoints and adds yaw targets:
 
 ```python
-from PyFlyt.gym_envs import WaypointHandlerConfig
+from PyFlyt.env_base import WaypointHandlerConfig
 
 config = QuadXWaypointsEnvConfig(
     waypoints=WaypointHandlerConfig(num_targets=2, use_yaw_targets=True)

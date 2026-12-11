@@ -1,7 +1,7 @@
 """Tests the moving platform handler and the QuadX platform landing env.
 
-Covers :class:`~PyFlyt.gym_envs.utils.moving_platform_handler.MovingPlatformHandler`
-and :class:`~PyFlyt.gym_envs.quadx_envs.quadx_platform_landing_env.QuadXPlatformLandingEnv`.
+Covers :class:`~PyFlyt.env_base.utils.moving_platform_handler.MovingPlatformHandler`
+and :class:`~PyFlyt.gymnasium_envs.quadx_envs.quadx_platform_landing_env.QuadXPlatformLandingEnv`.
 
 Covers:
 
@@ -36,16 +36,16 @@ from tiers import slow_except
 from PyFlyt.base.types import FloatArray
 from PyFlyt.core.simulation import Aviary, AviaryConfig
 from PyFlyt.core.vehicles.presets import QUADX_CF2X
-from PyFlyt.gym_envs.env_config import FAILURE_PENALTY
-from PyFlyt.gym_envs.quadx_envs.quadx_hover_env import QuadXHoverEnvConfig
-from PyFlyt.gym_envs.quadx_envs.quadx_platform_landing_env import (
-    QuadXPlatformLandingEnv,
-    QuadXPlatformLandingEnvConfig,
-)
-from PyFlyt.gym_envs.utils.moving_platform_handler import (
+from PyFlyt.env_base.env_config import FAILURE_PENALTY
+from PyFlyt.env_base.utils.moving_platform_handler import (
     MovingPlatformHandler,
     MovingPlatformHandlerConfig,
     PlatformOscillationSpec,
+)
+from PyFlyt.gymnasium_envs.quadx_envs.quadx_hover_env import QuadXHoverEnvConfig
+from PyFlyt.gymnasium_envs.quadx_envs.quadx_platform_landing_env import (
+    QuadXPlatformLandingEnv,
+    QuadXPlatformLandingEnvConfig,
 )
 
 SEED = 42

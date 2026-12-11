@@ -15,15 +15,15 @@ A scripted policy in `MARelayScoutEnv` with 3 agents.
 | --- | --- |
 | API | PettingZoo parallel, `1 + num_scouts` agents (default 3) |
 | PettingZoo name | `ma_relay_scout_v0` |
-| Environment class | `PyFlyt.pz_envs.MARelayScoutEnv` |
-| Config class | `PyFlyt.pz_envs.MARelayScoutEnvConfig` |
+| Environment class | `PyFlyt.pettingzoo_envs.MARelayScoutEnv` |
+| Config class | `PyFlyt.pettingzoo_envs.MARelayScoutEnvConfig` |
 | Default vehicles | `AIRSHIP_DEFAULT` (relay), `QUADX_CF2X` (scouts) |
 | Status | Unverified |
 
 ## Quick start
 
 ```python
-from PyFlyt.pz_envs import MARelayScoutEnv, MARelayScoutEnvConfig
+from PyFlyt.pettingzoo_envs import MARelayScoutEnv, MARelayScoutEnvConfig
 
 config = MARelayScoutEnvConfig(num_scouts=2, num_targets=4)
 env = MARelayScoutEnv(config)
@@ -34,19 +34,19 @@ The [rules for each environment](../environments.md#rules-for-each-environment) 
 
 ## Config
 
-```{pyflyt-config} PyFlyt.pz_envs.MARelayScoutEnvConfig
+```{pyflyt-config} PyFlyt.pettingzoo_envs.MARelayScoutEnvConfig
 ```
 
 ## Observation space
 
 The relay and the scouts have different observation spaces.
 
-```{pyflyt-space} PyFlyt.pz_envs.MARelayScoutEnv
+```{pyflyt-space} PyFlyt.pettingzoo_envs.MARelayScoutEnv
 :kind: observation
 :agent: uav_0
 ```
 
-```{pyflyt-space} PyFlyt.pz_envs.MARelayScoutEnv
+```{pyflyt-space} PyFlyt.pettingzoo_envs.MARelayScoutEnv
 :kind: observation
 :agent: uav_1
 ```
@@ -83,12 +83,12 @@ The observation of a scout, `uav_1` and higher, has these parts, in this order:
 
 ## Action space
 
-```{pyflyt-space} PyFlyt.pz_envs.MARelayScoutEnv
+```{pyflyt-space} PyFlyt.pettingzoo_envs.MARelayScoutEnv
 :kind: action
 :agent: uav_0
 ```
 
-```{pyflyt-space} PyFlyt.pz_envs.MARelayScoutEnv
+```{pyflyt-space} PyFlyt.pettingzoo_envs.MARelayScoutEnv
 :kind: action
 :agent: uav_1
 ```
@@ -136,7 +136,7 @@ The environment checks contacts, the flight dome and the links after each contro
 
 ## Info keys
 
-```{pyflyt-info} PyFlyt.pz_envs.MARelayScoutEnv
+```{pyflyt-info} PyFlyt.pettingzoo_envs.MARelayScoutEnv
 :agent: uav_1
 ```
 

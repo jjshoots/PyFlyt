@@ -15,8 +15,8 @@ A scripted policy in `PyFlyt/Airship-Station-Keeping-v0`.
 | --- | --- |
 | API | Gymnasium, 1 agent |
 | Gymnasium id | `PyFlyt/Airship-Station-Keeping-v0` |
-| Environment class | `PyFlyt.gym_envs.AirshipStationKeepingEnv` |
-| Config class | `PyFlyt.gym_envs.AirshipStationKeepingEnvConfig` |
+| Environment class | `PyFlyt.gymnasium_envs.AirshipStationKeepingEnv` |
+| Config class | `PyFlyt.gymnasium_envs.AirshipStationKeepingEnvConfig` |
 | Default vehicle | `AIRSHIP_DEFAULT` |
 | Status | Unverified |
 
@@ -24,7 +24,7 @@ A scripted policy in `PyFlyt/Airship-Station-Keeping-v0`.
 
 ```python
 from PyFlyt.core.wind import GustWindConfig
-from PyFlyt.gym_envs import AirshipStationKeepingEnv, AirshipStationKeepingEnvConfig
+from PyFlyt.gymnasium_envs import AirshipStationKeepingEnv, AirshipStationKeepingEnvConfig
 
 wind = GustWindConfig(mean_velocity=(2.0, 0.0, 0.0), intensity=(0.5, 0.5, 0.1))
 config = AirshipStationKeepingEnvConfig(wind=wind)
@@ -38,12 +38,12 @@ The [rules for each environment](../environments.md#rules-for-each-environment) 
 
 ## Config
 
-```{pyflyt-config} PyFlyt.gym_envs.AirshipStationKeepingEnvConfig
+```{pyflyt-config} PyFlyt.gymnasium_envs.AirshipStationKeepingEnvConfig
 ```
 
 ## Observation space
 
-```{pyflyt-space} PyFlyt.gym_envs.AirshipStationKeepingEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.AirshipStationKeepingEnv
 :kind: observation
 ```
 
@@ -66,7 +66,7 @@ The linear velocity is in the body frame, not in the ground frame.
 
 ## Action space
 
-```{pyflyt-space} PyFlyt.gym_envs.AirshipStationKeepingEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.AirshipStationKeepingEnv
 :kind: action
 ```
 
@@ -103,7 +103,7 @@ After each control step, the environment adds the terms below.
 
 ## Info keys
 
-```{pyflyt-info} PyFlyt.gym_envs.AirshipStationKeepingEnv
+```{pyflyt-info} PyFlyt.gymnasium_envs.AirshipStationKeepingEnv
 ```
 
 This environment does not set `env_complete`.

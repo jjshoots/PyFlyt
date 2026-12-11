@@ -6,7 +6,7 @@ lives in the family base or in a module that is not a task env. The check reads
 the source with ``ast``; it imports nothing.
 
 A task env module is a ``*_env.py`` file in a family package
-(``PyFlyt/gym_envs/<family>_envs/`` or ``PyFlyt/pz_envs/<family>_envs/``) whose
+(``PyFlyt/gymnasium_envs/<family>_envs/`` or ``PyFlyt/pettingzoo_envs/<family>_envs/``) whose
 name does not end in ``_base_env.py``. A new task env is covered with no edit
 here.
 
@@ -40,7 +40,7 @@ def _task_env_modules(root: Path) -> dict[str, Path]:
         dict[str, Path]: the file of each task env module, by dotted name.
     """
     modules: dict[str, Path] = {}
-    for layer in ("gym_envs", "pz_envs"):
+    for layer in ("gymnasium_envs", "pettingzoo_envs"):
         for path in sorted((root / "PyFlyt" / layer).glob("*_envs/*_env.py")):
             if path.name.endswith("_base_env.py"):
                 continue
@@ -118,24 +118,24 @@ def test_the_check_finds_the_task_envs() -> None:
     modules = _task_env_modules(REPO)
 
     assert len(modules) >= _MIN_TASK_ENV_MODULES
-    assert "PyFlyt.gym_envs.quadx_envs.quadx_waypoints_env" in modules
-    assert "PyFlyt.pz_envs.quadx_envs.ma_quadx_hover_env" in modules
-    assert "PyFlyt.gym_envs.quadx_envs.quadx_waypoints_base_env" not in modules
+    assert "PyFlyt.gymnasium_envs.quadx_envs.quadx_waypoints_env" in modules
+    assert "PyFlyt.pettingzoo_envs.quadx_envs.ma_quadx_hover_env" in modules
+    assert "PyFlyt.gymnasium_envs.quadx_envs.quadx_waypoints_base_env" not in modules
 
 
 def test_the_check_flags_a_task_env_that_imports_another() -> None:
     """The two former sites fail the check; an import of a `_base_env` passes."""
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
-        rocket = "PyFlyt/gym_envs/rocket_envs"
-        quadx = "PyFlyt/gym_envs/quadx_envs"
+        rocket = "PyFlyt/gymnasium_envs/rocket_envs"
+        quadx = "PyFlyt/gymnasium_envs/quadx_envs"
         _write(root, f"{rocket}/rocket_base_env.py", "")
         _write(root, f"{rocket}/rocket_landing_env.py", "")
         # a task config on a task config
         _write(
             root,
             f"{rocket}/rocket_landing_wind_env.py",
-            "from PyFlyt.gym_envs.rocket_envs.rocket_landing_env import (\n"
+            "from PyFlyt.gymnasium_envs.rocket_envs.rocket_landing_env import (\n"
             "    RocketLandingEnvConfig,\n)\n",
         )
         # a task base in a task env module, imported relatively
@@ -150,11 +150,11 @@ def test_the_check_flags_a_task_env_that_imports_another() -> None:
 
         assert _cross_imports(root) == [
             (
-                "PyFlyt.gym_envs.quadx_envs.multirotor_waypoints_env",
-                "PyFlyt.gym_envs.quadx_envs.quadx_waypoints_env",
+                "PyFlyt.gymnasium_envs.quadx_envs.multirotor_waypoints_env",
+                "PyFlyt.gymnasium_envs.quadx_envs.quadx_waypoints_env",
             ),
             (
-                "PyFlyt.gym_envs.rocket_envs.rocket_landing_wind_env",
-                "PyFlyt.gym_envs.rocket_envs.rocket_landing_env",
+                "PyFlyt.gymnasium_envs.rocket_envs.rocket_landing_wind_env",
+                "PyFlyt.gymnasium_envs.rocket_envs.rocket_landing_env",
             ),
         ]

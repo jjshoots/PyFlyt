@@ -15,15 +15,15 @@ A scripted policy in `MAQuadXPursuitEvasionEnv` with 2 pursuers.
 | --- | --- |
 | API | PettingZoo parallel, `num_pursuers + 1` agents (default 3) |
 | PettingZoo name | `ma_quadx_pursuit_evasion_v0` |
-| Environment class | `PyFlyt.pz_envs.MAQuadXPursuitEvasionEnv` |
-| Config class | `PyFlyt.pz_envs.MAQuadXPursuitEvasionEnvConfig` |
+| Environment class | `PyFlyt.pettingzoo_envs.MAQuadXPursuitEvasionEnv` |
+| Config class | `PyFlyt.pettingzoo_envs.MAQuadXPursuitEvasionEnvConfig` |
 | Default vehicle | `QUADX_CF2X`, a quadrotor. Each multirotor preset works: set `vehicle_pool`, for example `vehicle_pool=(HEX_X,)`. |
 | Status | Unverified |
 
 ## Quick start
 
 ```python
-from PyFlyt.pz_envs import MAQuadXPursuitEvasionEnv, MAQuadXPursuitEvasionEnvConfig
+from PyFlyt.pettingzoo_envs import MAQuadXPursuitEvasionEnv, MAQuadXPursuitEvasionEnvConfig
 
 config = MAQuadXPursuitEvasionEnvConfig(num_pursuers=2)
 env = MAQuadXPursuitEvasionEnv(config)
@@ -34,16 +34,16 @@ The [rules for each environment](../environments.md#rules-for-each-environment) 
 
 ## Config
 
-```{pyflyt-config} PyFlyt.pz_envs.MAQuadXPursuitEvasionEnvConfig
+```{pyflyt-config} PyFlyt.pettingzoo_envs.MAQuadXPursuitEvasionEnvConfig
 ```
 
 ## Observation space
 
-```{pyflyt-space} PyFlyt.pz_envs.MAQuadXPursuitEvasionEnv
+```{pyflyt-space} PyFlyt.pettingzoo_envs.MAQuadXPursuitEvasionEnv
 :kind: observation
 ```
 
-```{pyflyt-space} PyFlyt.pz_envs.MAQuadXPursuitEvasionEnv
+```{pyflyt-space} PyFlyt.pettingzoo_envs.MAQuadXPursuitEvasionEnv
 :kind: observation
 :config: {"angle_representation": "quaternion"}
 ```
@@ -75,7 +75,7 @@ With the default Config, the observation has 35 values.
 
 ## Action space
 
-```{pyflyt-space} PyFlyt.pz_envs.MAQuadXPursuitEvasionEnv
+```{pyflyt-space} PyFlyt.pettingzoo_envs.MAQuadXPursuitEvasionEnv
 :kind: action
 ```
 
@@ -118,7 +118,7 @@ The environment checks each event after each control step of the agent step.
 
 ## Info keys
 
-```{pyflyt-info} PyFlyt.pz_envs.MAQuadXPursuitEvasionEnv
+```{pyflyt-info} PyFlyt.pettingzoo_envs.MAQuadXPursuitEvasionEnv
 ```
 
 This environment does not set `env_complete`.

@@ -1,8 +1,8 @@
 """Tests the multirotor rotor fault env and its fault sampler.
 
-Covers :class:`~PyFlyt.gym_envs.quadx_envs.multirotor_rotor_fault_env.MultirotorRotorFaultEnv`
+Covers :class:`~PyFlyt.gymnasium_envs.quadx_envs.multirotor_rotor_fault_env.MultirotorRotorFaultEnv`
 (`PyFlyt/Multirotor-Rotor-Fault-v0`) and
-:class:`~PyFlyt.gym_envs.utils.rotor_fault_sampler.RotorFaultSampler`.
+:class:`~PyFlyt.env_base.utils.rotor_fault_sampler.RotorFaultSampler`.
 
 Covers:
 
@@ -29,12 +29,12 @@ from pydantic import ValidationError
 from PyFlyt.core.components import RotorFaultSpec
 from PyFlyt.core.vehicles import MultirotorConfig
 from PyFlyt.core.vehicles.presets import HEX_X, OCT_X
-from PyFlyt.gym_envs.env_config import AngleRepresentation
-from PyFlyt.gym_envs.quadx_envs.multirotor_rotor_fault_env import (
+from PyFlyt.env_base.env_config import AngleRepresentation
+from PyFlyt.env_base.utils.rotor_fault_sampler import RotorFaultSampler
+from PyFlyt.gymnasium_envs.quadx_envs.multirotor_rotor_fault_env import (
     MultirotorRotorFaultEnv,
     MultirotorRotorFaultEnvConfig,
 )
-from PyFlyt.gym_envs.utils.rotor_fault_sampler import RotorFaultSampler
 
 SEED = 42
 ENV_ID = "PyFlyt/Multirotor-Rotor-Fault-v0"
@@ -46,7 +46,7 @@ INFO_KEYS = {
     "num_faults_active",
 }
 
-# copied from `tests/test_gym_envs.py` (`CHECK_ENV_IGNORE_WARNINGS`); a private
+# copied from `tests/test_gymnasium_envs.py` (`CHECK_ENV_IGNORE_WARNINGS`); a private
 # name is not imported across test modules
 CHECK_ENV_IGNORE_WARNINGS = [
     f"\x1b[33mWARN: {message}\x1b[0m"
@@ -352,6 +352,6 @@ def test_octorotor_variant_runs() -> None:
 
 def test_env_is_marked_unverified() -> None:
     """The registered id is listed as unverified."""
-    from PyFlyt.gym_envs import UNVERIFIED_ENV_IDS
+    from PyFlyt.gymnasium_envs import UNVERIFIED_ENV_IDS
 
     assert ENV_ID in UNVERIFIED_ENV_IDS

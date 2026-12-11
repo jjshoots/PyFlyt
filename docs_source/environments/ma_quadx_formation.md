@@ -15,15 +15,15 @@ A scripted policy in `MAQuadXFormationEnv` with 4 agents.
 | --- | --- |
 | API | PettingZoo parallel, 1 agent for each entry of `start_pos` (default 4, minimum 2) |
 | PettingZoo name | `ma_quadx_formation_v0` |
-| Environment class | `PyFlyt.pz_envs.MAQuadXFormationEnv` |
-| Config class | `PyFlyt.pz_envs.MAQuadXFormationEnvConfig` |
+| Environment class | `PyFlyt.pettingzoo_envs.MAQuadXFormationEnv` |
+| Config class | `PyFlyt.pettingzoo_envs.MAQuadXFormationEnvConfig` |
 | Default vehicle | `QUADX_CF2X`, a quadrotor. Each multirotor preset works: set `vehicle_pool`, for example `vehicle_pool=(HEX_X,)`. |
 | Status | Unverified |
 
 ## Quick start
 
 ```python
-from PyFlyt.pz_envs import MAQuadXFormationEnv, MAQuadXFormationEnvConfig
+from PyFlyt.pettingzoo_envs import MAQuadXFormationEnv, MAQuadXFormationEnvConfig
 
 config = MAQuadXFormationEnvConfig(flight_mode=7)  # setpoint x, y, yaw angle r, z
 env = MAQuadXFormationEnv(config)
@@ -34,7 +34,7 @@ The [rules for each environment](../environments.md#rules-for-each-environment) 
 
 ## Config
 
-```{pyflyt-config} PyFlyt.pz_envs.MAQuadXFormationEnvConfig
+```{pyflyt-config} PyFlyt.pettingzoo_envs.MAQuadXFormationEnvConfig
 ```
 
 - The shape of the formation is the spawn layout. No other field sets it.
@@ -50,7 +50,7 @@ The Config rejects these values:
 
 ## Observation space
 
-```{pyflyt-space} PyFlyt.pz_envs.MAQuadXFormationEnv
+```{pyflyt-space} PyFlyt.pettingzoo_envs.MAQuadXFormationEnv
 :kind: observation
 ```
 
@@ -74,7 +74,7 @@ With the default Config, the size is 45. With Euler angles, the size is 44.
 
 ## Action space
 
-```{pyflyt-space} PyFlyt.pz_envs.MAQuadXFormationEnv
+```{pyflyt-space} PyFlyt.pettingzoo_envs.MAQuadXFormationEnv
 :kind: action
 ```
 
@@ -112,7 +112,7 @@ If an agent step ends in a failure of an agent, the reward of that agent is exac
 
 ## Info keys
 
-```{pyflyt-info} PyFlyt.pz_envs.MAQuadXFormationEnv
+```{pyflyt-info} PyFlyt.pettingzoo_envs.MAQuadXFormationEnv
 ```
 
 At `reset`, `slot_error` and `centre_distance` are `0.0`.

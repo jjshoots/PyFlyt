@@ -27,8 +27,8 @@ Exemplars re-picked on 2026-12-10:
 | 0 kernel | `PyFlyt/base/randomize.py` | unchanged | its two old blemishes are gone (`model_post_init` is now a `_check_*` validator; `sample` takes `object`, not `Any`) |
 | 1 component | `PyFlyt/core/components/boosters.py` | unchanged | still the only module with the full triple, a cross-field validator and resettable state |
 | 2 vehicle | `PyFlyt/core/vehicles/airship.py` | unchanged | every vehicle nests now; the airship is still the smallest complete one, with no census line |
-| 3 Gymnasium env | `PyFlyt/gym_envs/quadx_envs/quadx_waypoints_env.py` | unchanged, now with `gym_envs/base_env.py`, `env_config.py`, `env_payloads.py` and `quadx_envs/quadx_waypoints_base_env.py` | the task shows config, hooks and typed info in 95 lines; since 2026-12-11 the task base `QuadXWaypointsTaskEnv`, which `MultirotorWaypointsEnv` shares, is in its own non-task module (R20); the shared modules carry the rest of the shape |
-| 4 PettingZoo | `PyFlyt/pz_envs/fixedwing_envs/ma_fixedwing_base_env.py` | `PyFlyt/pz_envs/ma_base_env.py`, with the task `PyFlyt/pz_envs/quadx_envs/ma_quadx_hover_env.py` | `reset` and `step` moved into the common base `MAPyFlytBaseEnv`; the fixedwing base is now a thin action-space layer |
+| 3 Gymnasium env | `PyFlyt/gymnasium_envs/quadx_envs/quadx_waypoints_env.py` | unchanged, now with `gymnasium_envs/base_env.py`, `env_base/env_config.py`, `env_base/env_payloads.py` and `quadx_envs/quadx_waypoints_base_env.py` | the task shows config, hooks and typed info in 95 lines; since 2026-12-11 the task base `QuadXWaypointsTaskEnv`, which `MultirotorWaypointsEnv` shares, is in its own non-task module (R20); the shared modules carry the rest of the shape |
+| 4 PettingZoo | `PyFlyt/pettingzoo_envs/fixedwing_envs/ma_fixedwing_base_env.py` | `PyFlyt/pettingzoo_envs/ma_base_env.py`, with the task `PyFlyt/pettingzoo_envs/quadx_envs/ma_quadx_hover_env.py` | `reset` and `step` moved into the common base `MAPyFlytBaseEnv`; the fixedwing base is now a thin action-space layer |
 | 5 test file | `tests/test_vehicles_quadplane.py` | unchanged, with `tests/test_serialization.py` for config-tree tests | one blemish left; the serialization suite is the model for discovered, parametrized cases |
 
 ---
@@ -259,11 +259,12 @@ The simulation root: `AviaryConfig` / `Aviary` in `PyFlyt/core/simulation.py`
 `self.client` and has no `__getattr__`. A wind model follows
 `ConstantWindConfig` / `ConstantWind` (`PyFlyt/core/wind/models.py:26,47`).
 
-## Tier 3 — a Gymnasium task env: `PyFlyt/gym_envs/quadx_envs/quadx_waypoints_env.py`
+## Tier 3 — a Gymnasium task env: `PyFlyt/gymnasium_envs/quadx_envs/quadx_waypoints_env.py`
 
-With `PyFlyt/gym_envs/env_config.py` (`BaseEnvConfig`, `EnvConfig`),
-`env_payloads.py` (`EnvInfo`, `ResetOptions`), `base_env.py`
-(`PyFlytBaseEnv`), `quadx_envs/quadx_base_env.py` and the task base
+With `PyFlyt/env_base/env_config.py` (`BaseEnvConfig`, `EnvConfig`),
+`PyFlyt/env_base/env_payloads.py` (`EnvInfo`, `ResetOptions`),
+`PyFlyt/gymnasium_envs/base_env.py` (`PyFlytBaseEnv`),
+`quadx_envs/quadx_base_env.py` and the task base
 `quadx_envs/quadx_waypoints_base_env.py` (`QuadXWaypointsTaskEnv`).
 
 ```python
@@ -348,9 +349,9 @@ Blemishes (do not copy):
 | `EnvInfo(BaseModel)` (`env_payloads.py:27`) | a model that is not frozen | established exception, below |
 | `QuadXWaypointsTaskEnv.compute_state` (`quadx_waypoints_base_env.py:62-86`) | a near-copy of the fixedwing waypoints method (the census prints it as `DUP`) | counted |
 
-## Tier 4 — the PettingZoo base: `PyFlyt/pz_envs/ma_base_env.py`
+## Tier 4 — the PettingZoo base: `PyFlyt/pettingzoo_envs/ma_base_env.py`
 
-With the task env `PyFlyt/pz_envs/quadx_envs/ma_quadx_hover_env.py`.
+With the task env `PyFlyt/pettingzoo_envs/quadx_envs/ma_quadx_hover_env.py`.
 
 ```python
 def step(self, actions: dict[str, FloatArray]) -> tuple[...]:
@@ -483,7 +484,7 @@ each with its reason.
 | `instantiate` returning `self` (`shape:instantiate-not-constructor`) | `DistributionConfig.instantiate`, `PyFlyt/base/randomize.py:73` | R15: a stateless value-object config (a distribution) is its own live form |
 | an unseeded `default_rng()` (`rng:unseeded-default-rng`) | `Aviary.__init__`, `PyFlyt/core/simulation.py:115` | R16: only as the fallback of a root entry point, when the caller passes no generator |
 | `(*args: Any, **kwargs: Any) -> Any` (`sig:var-args`, `sig:var-kwargs`, `type:any-annotation`) | `ClassConfig.instantiate`, `PyFlyt/base/config.py:215` | R17: the one sanctioned variadic signature; every family root narrows it. `ClassConfig.__new__(**data: object)` mirrors the pydantic constructor (it only refuses a family root) and shares the file's entry |
-| a model on plain `BaseModel` (`shape:basemodel-not-frozen`) | `EnvInfo`, `PyFlyt/gym_envs/env_payloads.py:27`; `FrozenModel` itself | `EnvInfo` is live per-episode state, mutable with validated assignment; it is not config data |
+| a model on plain `BaseModel` (`shape:basemodel-not-frozen`) | `EnvInfo`, `PyFlyt/env_base/env_payloads.py:27`; `FrozenModel` itself | `EnvInfo` is live per-episode state, mutable with validated assignment; it is not config data |
 | `instantiate` returning `None` in a test stub | `tests/` (in `allowed.yaml`) | R2: the abstract method must be implemented |
 | the wind callable escape hatch, `register_wind_field_function` | `PyFlyt/core/simulation.py:241` | an ad-hoc wind model outside the config tree, by design; it is not serialized or hashed |
 | a hot-path command `assert` with an f-string message | `physics_update`, `compute_rotation`, `update_control` (`PyFlyt/core/components/motors.py:233`) | R11: a per-step check on a command, not config validation |
@@ -491,6 +492,6 @@ each with its reason.
 | `# pyright: ignore[<rule>]` on class machinery | `PyFlyt/base/auto_variant.py:74,171`, `PyFlyt/base/config.py:160`, `PyFlyt/core/utils/compile_helpers.py:47` | pydantic and numba class machinery pyright cannot follow |
 | `importlib.import_module`, `getattr(self, name)` and `model_copy(update=...)` in the kernel | `auto_variant.py:111` (the lazy registry trigger), `FrozenModel.replace` (`config.py:102`), `FrozenModel.model_copy` (`config.py:124`) | generic code over arbitrary models; the `model_copy` override keeps `hash` fresh, callers use `replace` |
 | derivation inside `instantiate` (`shape:instantiate-does-work`) | `GeometryMixerConfig.instantiate`, `PyFlyt/core/vehicles/multirotor.py:153` | the allocation matrix needs the rotor positions of the loaded URDF |
-| a `<Owner>Context(NamedTuple)` | `components/base.py`, `vehicles/base.py`, `gym_envs/utils/waypoint_handler.py` | runtime handles, never serialized; not a data model |
-| unknown reset-option keys ignored (`parse_known_reset_options`) | `PyFlyt/pz_envs/ma_base_env.py` | owner-confirmed, 2026-12-10: PettingZoo's own `parallel_api_test` resets with an undeclared option; the Gymnasium envs stay strict |
+| a `<Owner>Context(NamedTuple)` | `components/base.py`, `vehicles/base.py`, `env_base/utils/waypoint_handler.py` | runtime handles, never serialized; not a data model |
+| unknown reset-option keys ignored (`parse_known_reset_options`) | `PyFlyt/pettingzoo_envs/ma_base_env.py` | owner-confirmed, 2026-12-10: PettingZoo's own `parallel_api_test` resets with an undeclared option; the Gymnasium envs stay strict |
 | `@staticmethod` + `@jitter` kernels and the `numba` import | `PyFlyt/core/components/`, `PyFlyt/core/utils/compile_helpers.py`, `controllers/_pid_impl.py` | the one acceleration path |

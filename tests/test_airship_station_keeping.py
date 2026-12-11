@@ -25,12 +25,12 @@ from gymnasium.utils.env_checker import check_env, data_equivalence
 
 from PyFlyt.base.types import FloatArray, Vec3
 from PyFlyt.core.wind import PowerLawWindConfig
-from PyFlyt.gym_envs.airship_envs.airship_base_env import airship_action_bounds
-from PyFlyt.gym_envs.airship_envs.airship_station_keeping_env import (
+from PyFlyt.env_base.env_config import FAILURE_PENALTY
+from PyFlyt.gymnasium_envs.airship_envs.airship_base_env import airship_action_bounds
+from PyFlyt.gymnasium_envs.airship_envs.airship_station_keeping_env import (
     AirshipStationKeepingEnv,
     AirshipStationKeepingEnvConfig,
 )
-from PyFlyt.gym_envs.env_config import FAILURE_PENALTY
 
 SEED = 42
 

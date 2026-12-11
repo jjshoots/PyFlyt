@@ -127,7 +127,7 @@ The environment samples a new vehicle on each `reset`.
 It uses its own seeded random generator, thus the same seed gives the same vehicle.
 
 ```python
-from PyFlyt.gym_envs import QuadXHoverEnvConfig
+from PyFlyt.gymnasium_envs import QuadXHoverEnvConfig
 
 env = QuadXHoverEnvConfig(vehicle_pool=(rotor_spread,)).instantiate()
 

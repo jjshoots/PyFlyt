@@ -31,9 +31,9 @@ from PyFlyt.base import Randomizer, ScaledConfig
 from PyFlyt.base.types import FloatArray
 from PyFlyt.core.vehicles import Airship, AirshipConfig, Multirotor
 from PyFlyt.core.vehicles.presets import AIRSHIP_DEFAULT, QUADX_CF2X
-from PyFlyt.gym_envs import FAILURE_PENALTY
-from PyFlyt.pz_envs import MAQuadXHoverEnvConfig
-from PyFlyt.pz_envs.mixed_envs.ma_relay_scout_env import (
+from PyFlyt.env_base import FAILURE_PENALTY
+from PyFlyt.pettingzoo_envs import MAQuadXHoverEnvConfig
+from PyFlyt.pettingzoo_envs.mixed_envs.ma_relay_scout_env import (
     RELAY_ID,
     MARelayScoutEnv,
     MARelayScoutEnvConfig,

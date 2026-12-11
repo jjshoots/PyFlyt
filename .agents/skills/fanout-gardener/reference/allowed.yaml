@@ -45,10 +45,10 @@
   reason: "ruling R17 (owner-confirmed, 2026-12-10): the Any of ClassConfig.instantiate(*args: Any, **kwargs: Any) -> Any"
   date: 2026-12-10
 - fingerprint: "shape:basemodel-not-frozen"
-  path: "PyFlyt/gym_envs/env_payloads.py"
+  path: "PyFlyt/env_base/env_payloads.py"
   reason: "EnvInfo is live per-episode state, not config data: the env sets its fields as events occur (extra=forbid, validate_assignment); it is dumped to a dict only at the env API boundary"
   date: 2026-12-10
 - fingerprint: "env:unknown-reset-option-ignored"
-  path: "PyFlyt/pz_envs/ma_base_env.py"
+  path: "PyFlyt/pettingzoo_envs/ma_base_env.py"
   reason: "owner-confirmed, 2026-12-10: at the PettingZoo boundary an unknown reset-option key is ignored (parse_known_reset_options), since PettingZoo's own parallel_api_test resets with an undeclared option; the Gymnasium envs stay strict. No census fingerprint matches this shape yet; the entry records the ruling"
   date: 2026-12-10

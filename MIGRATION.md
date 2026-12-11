@@ -45,7 +45,7 @@ Each other code block is a 2.0 snippet that runs as written.
 | 14 | `isinstance(aviary, BulletClient)` is true | The Aviary owns a client: `aviary.client` |
 | 15 | `AviaryInitException` | `pydantic.ValidationError` when you make a Config. `ValueError` when you instantiate it. |
 | 16 | `PyFlyt.core.CameraRecorder` | No replacement. Read `drone.rgbaImg`, or use `RecordVideo` from Gymnasium on an environment. |
-| 17 | `import PyFlyt` gives the subpackages | The root package gives `__version__` only. Import `PyFlyt.core`, `PyFlyt.gym_envs`, `PyFlyt.pz_envs`. |
+| 17 | `import PyFlyt` gives the subpackages | The root package gives `__version__` only. Import `PyFlyt.core`, `PyFlyt.gymnasium_envs`, `PyFlyt.pettingzoo_envs`. |
 
 These names did not change: `set_mode`, `set_setpoint`, `set_all_setpoints`, `set_armed`, `step`, `reset`, `state`, `aux_state`, `all_states`, `all_aux_states`, `contact_array`, `register_all_new_bodies`, `register_wind_field_function`, `disconnect`, `drones`, `elapsed_time`.
 The integers of the flight modes and the layout of the `(4, 3)` state also did not change.
@@ -72,7 +72,9 @@ The integers of the flight modes and the layout of the `(4, 3)` state also did n
 | 33 | A direction vector that is not orthogonal or not of length 1 gives a warning. PyFlyt normalizes it. | PyFlyt normalizes a unit vector without a warning. A pair that is not orthogonal raises when you make the Config. |
 | 34 | `BoringBodies.get_states()` raises `NotImplementedError` | It returns an empty array. |
 
-### Gymnasium environments (`PyFlyt.gym_envs`)
+### Gymnasium environments (`PyFlyt.gymnasium_envs`)
+
+The package `PyFlyt.gym_envs` is now `PyFlyt.gymnasium_envs`. The table in "Package names", below, gives each new import path.
 
 The behaviour of each environment changed, thus each id has a new version.
 PyFlyt 2.0 does not register the old ids.
@@ -117,7 +119,9 @@ Some rewards, success limits and `info` keys also changed. `CHANGELOG.md` gives 
 If an agent step ends in a failure, its reward is exactly the failure penalty: `-100`, or `-1000` in the dogfight.
 `FlattenWaypointEnv(env, context_length)` and the rocket reset options `randomize_drop` and `accelerate_drop` also did not change.
 
-### PettingZoo environments (`PyFlyt.pz_envs`)
+### PettingZoo environments (`PyFlyt.pettingzoo_envs`)
+
+The package `PyFlyt.pz_envs` is now `PyFlyt.pettingzoo_envs`.
 
 `env.aviary`, the agent names (for example `uav_0`) and the parallel API did not change.
 
@@ -128,6 +132,27 @@ If an agent step ends in a failure, its reward is exactly the failure penalty: `
 | 51 | `MAFixedwingDogfightEnvV2(team_size=2, ...)` | `MAFixedwingDogfightEnv(MAFixedwingDogfightEnvConfig(team_size=2, ...))` |
 | 52 | `start_pos`, `start_orn` as `(n, 3)` arrays on the QuadX environments | Lists of 3-tuples on `MAQuadXEnvConfig`. The number of agents is `len(start_pos)`. |
 | 53 | One `info` for each agent. A key appears when its event occurs. | A fixed set of keys for each environment (`DogfightEnvInfo`, `AircraftEnvInfo`) |
+
+### Package names
+
+The environment packages have new names.
+A new package, `PyFlyt.env_base`, holds the parts that the Gymnasium and the PettingZoo environments share.
+`PyFlyt.env_base` imports neither Gymnasium nor PettingZoo.
+These rows apply to PyFlyt 1.0 and to the alphas `2.0.0a1` to `2.0.0a3`.
+There are no aliases for the old paths.
+
+| # | Old import path | 2.0 import path |
+| --- | --- | --- |
+| 54 | `PyFlyt.gym_envs` (the package, the environments and their Configs) | `PyFlyt.gymnasium_envs` |
+| 55 | `PyFlyt.pz_envs` (the package, the environments and their Configs) | `PyFlyt.pettingzoo_envs` |
+| 56 | `PyFlyt.gym_envs.env_config` (`BaseEnvConfig`, `EnvConfig`, `RenderMode`, `AngleRepresentation`, `FAILURE_PENALTY`, `checked_env_config`) | `PyFlyt.env_base.env_config`. The package `PyFlyt.env_base` exports each of these names. |
+| 57 | `PyFlyt.gym_envs.env_payloads` (`EnvInfo`, `AircraftEnvInfo`, `ResetOptions`, `parse_reset_options`) | `PyFlyt.env_base.env_payloads`. The package `PyFlyt.env_base` exports each of these names. |
+| 58 | `PyFlyt.gym_envs.utils.waypoint_handler`, `moving_platform_handler`, `tether_handler`, `rotor_fault_sampler` | `PyFlyt.env_base.utils.<module>`. The package `PyFlyt.env_base` exports `WaypointHandlerConfig`, `WaypointEnvInfo`, `MovingPlatformHandlerConfig`, `PlatformOscillationSpec`, `TetherHandlerConfig` and `RotorFaultSampler`. |
+| 59 | `from PyFlyt.gym_envs import WaypointHandlerConfig` and the other names of rows 56 to 58 (alphas only) | `from PyFlyt.env_base import WaypointHandlerConfig`. `PyFlyt.gymnasium_envs` does not export these names. |
+| 60 | `QUADX_SETPOINT_KINDS`, `quadx_action_bounds` in `PyFlyt.gym_envs.quadx_envs.quadx_base_env`, and `airship_action_bounds` in `PyFlyt.gym_envs.airship_envs.airship_base_env` (alphas only) | `PyFlyt.env_base.action_bounds`. `PyFlyt.env_base` exports each of these names. |
+| 61 | `WaypointHandler.observation_space(attitude_space)` (alphas only) | `waypoint_observation_space(attitude_space, waypoints)` in `PyFlyt.gymnasium_envs.utils.waypoint_space` |
+| 62 | `PyFlyt.gym_envs.utils.pole_handler`, `PyFlyt.gym_envs.utils.flatten_waypoint_env`, `PyFlyt.gym_envs.base_env` | The same module in `PyFlyt.gymnasium_envs` |
+| 63 | `quadx_action_space` in `PyFlyt.gym_envs.quadx_envs.quadx_base_env`, in a PettingZoo environment (alphas only) | `quadx_action_space` in `PyFlyt.pettingzoo_envs.quadx_envs.ma_quadx_base_env`. The Gymnasium function stays in `PyFlyt.gymnasium_envs.quadx_envs.quadx_base_env`. |
 
 ## Examples: PyFlyt 1.0 and PyFlyt 2.0
 
@@ -531,7 +556,8 @@ aviary = env.unwrapped.env
 ```python
 import gymnasium
 
-from PyFlyt.gym_envs import QuadXWaypointsEnvConfig, WaypointHandlerConfig
+from PyFlyt.env_base import WaypointHandlerConfig
+from PyFlyt.gymnasium_envs import QuadXWaypointsEnvConfig
 
 config = QuadXWaypointsEnvConfig(
     sparse_reward=True,
@@ -583,7 +609,7 @@ observations, infos = env.reset()
 ```
 
 ```python
-from PyFlyt.pz_envs import MAFixedwingDogfightEnv, MAFixedwingDogfightEnvConfig
+from PyFlyt.pettingzoo_envs import MAFixedwingDogfightEnv, MAFixedwingDogfightEnvConfig
 
 config = MAFixedwingDogfightEnvConfig(team_size=2, flatten_observation=True)
 env = MAFixedwingDogfightEnv(config, render_mode=None)
@@ -600,7 +626,7 @@ env = MAQuadXHoverEnvV2(start_pos=np.array([[0.0, 0.0, 1.0], [0.0, 2.0, 1.0]]), 
 ```
 
 ```python
-from PyFlyt.pz_envs import MAQuadXHoverEnv, MAQuadXHoverEnvConfig
+from PyFlyt.pettingzoo_envs import MAQuadXHoverEnv, MAQuadXHoverEnvConfig
 
 config = MAQuadXHoverEnvConfig(
     start_pos=[(0.0, 0.0, 1.0), (0.0, 2.0, 1.0)],

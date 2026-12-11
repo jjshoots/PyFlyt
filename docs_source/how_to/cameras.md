@@ -70,7 +70,7 @@ aviary.disconnect()
 2. Call `env.render()` after each agent step. It returns one frame.
 
 ```python
-from PyFlyt.gym_envs import QuadXHoverEnvConfig
+from PyFlyt.gymnasium_envs import QuadXHoverEnvConfig
 
 config = QuadXHoverEnvConfig(render_resolution=(240, 320))
 env = config.instantiate(render_mode="rgb_array")
@@ -112,7 +112,7 @@ Its observation has an `rgba_cam` entry with the channels first.
 The `resolution` of the `camera` field sets its size.
 
 ```python
-from PyFlyt.gym_envs import QuadXGatesEnvConfig
+from PyFlyt.gymnasium_envs import QuadXGatesEnvConfig
 
 config = QuadXGatesEnvConfig(camera=CameraConfig(angle_degrees=15.0, resolution=(64, 64)))
 env = config.instantiate()

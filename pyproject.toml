@@ -118,14 +118,23 @@ root_package = "PyFlyt"
 include_external_packages = true
 
 [[tool.importlinter.contracts]]
-name = "Package layers: base <- core <- gym_envs <- pz_envs"
+name = "Package layers: base <- core <- env_base <- gymnasium_envs | pettingzoo_envs"
 type = "layers"
 layers = [
-    "PyFlyt.pz_envs",
-    "PyFlyt.gym_envs",
+    "PyFlyt.gymnasium_envs | PyFlyt.pettingzoo_envs",
+    "PyFlyt.env_base",
     "PyFlyt.core",
     "PyFlyt.base",
 ]
+
+[[tool.importlinter.contracts]]
+name = "The shared env layer knows neither env API"
+type = "forbidden"
+source_modules = ["PyFlyt.env_base"]
+forbidden_modules = ["gymnasium", "pettingzoo"]
+# `PyFlyt.core` reaches gymnasium (`compile_helpers` imports `gymnasium.utils.colorize`),
+# so only a direct import from `PyFlyt.env_base` is forbidden
+allow_indirect_imports = true
 
 [[tool.importlinter.contracts]]
 name = "Core layers: wind, components <- vehicles <- simulation"

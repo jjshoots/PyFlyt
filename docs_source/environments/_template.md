@@ -17,8 +17,8 @@
 % `% PettingZoo:` line gives the change for a PettingZoo environment.
 %
 % Registration (the integrator does it, not the implementer of the page):
-% - Add the id to `UNVERIFIED_ENV_IDS` in `PyFlyt/gym_envs/__init__.py`, or the
-%   PettingZoo name to `UNVERIFIED_ENVS` in `PyFlyt/pz_envs/__init__.py`.
+% - Add the id to `UNVERIFIED_ENV_IDS` in `PyFlyt/gymnasium_envs/__init__.py`, or the
+%   PettingZoo name to `UNVERIFIED_ENVS` in `PyFlyt/pettingzoo_envs/__init__.py`.
 % - In `docs_source/environments.md`, add `environments/<page>` to the hidden toctree,
 %   change the count sentence, and add one card to the Gymnasium grid or the
 %   PettingZoo grid, after the card of its nearest sibling. The card of an unverified
@@ -69,8 +69,8 @@ A scripted policy in `PyFlyt/<Name>-v0`.
 | --- | --- |
 | API | Gymnasium, 1 agent |
 | Gymnasium id | `PyFlyt/<Name>-v0` |
-| Environment class | `PyFlyt.gym_envs.<Name>Env` |
-| Config class | `PyFlyt.gym_envs.<Name>EnvConfig` |
+| Environment class | `PyFlyt.gymnasium_envs.<Name>Env` |
+| Config class | `PyFlyt.gymnasium_envs.<Name>EnvConfig` |
 | Default vehicle | `<PRESET>` |
 | Status | Unverified |
 
@@ -83,7 +83,7 @@ A scripted policy in `PyFlyt/<Name>-v0`.
 % Keep the link line below the snippet. Do not repeat the rules of the
 % Environments page (the arguments, the render modes, the reset, `aviary`).
 ```python
-from PyFlyt.gym_envs import <Name>Env, <Name>EnvConfig
+from PyFlyt.gymnasium_envs import <Name>Env, <Name>EnvConfig
 
 config = <Name>EnvConfig()
 env = <Name>Env(config)
@@ -95,7 +95,7 @@ The [rules for each environment](../environments.md#rules-for-each-environment) 
 ## Config
 
 % One directive with the full dotted path of the Config class. Add no other table.
-```{pyflyt-config} PyFlyt.gym_envs.<Name>EnvConfig
+```{pyflyt-config} PyFlyt.gymnasium_envs.<Name>EnvConfig
 ```
 
 ## Observation space
@@ -108,7 +108,7 @@ The [rules for each environment](../environments.md#rules-for-each-environment) 
 % PettingZoo: if the agents have different spaces, add `:agent: uav_0`, then
 % `:agent: uav_1`, and so on: one directive for each different space. Without
 % `:agent:`, the directive shows the first agent.
-```{pyflyt-space} PyFlyt.gym_envs.<Name>Env
+```{pyflyt-space} PyFlyt.gymnasium_envs.<Name>Env
 :kind: observation
 ```
 
@@ -121,7 +121,7 @@ The observation is one vector with these parts, in this order:
 ## Action space
 
 % PettingZoo: the same `:agent:` rule as in "Observation space".
-```{pyflyt-space} PyFlyt.gym_envs.<Name>Env
+```{pyflyt-space} PyFlyt.gymnasium_envs.<Name>Env
 :kind: action
 ```
 
@@ -147,7 +147,7 @@ The reward of an agent step is the sum of the terms below.
 ## Info keys
 
 % PettingZoo: if the agents have different info keys, add `:agent: <name>`.
-```{pyflyt-info} PyFlyt.gym_envs.<Name>Env
+```{pyflyt-info} PyFlyt.gymnasium_envs.<Name>Env
 ```
 
 ## Notes

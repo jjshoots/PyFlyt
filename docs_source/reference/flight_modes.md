@@ -40,7 +40,7 @@ The hover thrust does not include the tilt, the battery, the ground effect, a ro
 ### Action bounds of the QuadX environments
 
 In a QuadX environment, the action is the setpoint of the flight mode.
-`QUADX_SETPOINT_KINDS` in `PyFlyt.gym_envs.quadx_envs.quadx_base_env` gives the kind of each value.
+`QUADX_SETPOINT_KINDS` in `PyFlyt.env_base.action_bounds` gives the kind of each value.
 `quadx_action_bounds` changes each kind into a finite bound.
 The Gymnasium and the PettingZoo QuadX environments use the same table.
 

@@ -11,14 +11,14 @@ A scripted policy in `MAFixedwingDogfightEnv` with 2 planes in each team.
 | Item | Value |
 | --- | --- |
 | API | PettingZoo parallel, `2 * team_size` agents (default 4) |
-| Environment class | `PyFlyt.pz_envs.MAFixedwingDogfightEnv` |
-| Config class | `PyFlyt.pz_envs.MAFixedwingDogfightEnvConfig` |
+| Environment class | `PyFlyt.pettingzoo_envs.MAFixedwingDogfightEnv` |
+| Config class | `PyFlyt.pettingzoo_envs.MAFixedwingDogfightEnvConfig` |
 | Default vehicle | `ACROWING` |
 
 ## Quick start
 
 ```python
-from PyFlyt.pz_envs import MAFixedwingDogfightEnv, MAFixedwingDogfightEnvConfig
+from PyFlyt.pettingzoo_envs import MAFixedwingDogfightEnv, MAFixedwingDogfightEnvConfig
 
 config = MAFixedwingDogfightEnvConfig(team_size=2)
 env = MAFixedwingDogfightEnv(config)
@@ -29,21 +29,21 @@ The [rules for each environment](../environments.md#rules-for-each-environment) 
 
 ## Config
 
-```{pyflyt-config} PyFlyt.pz_envs.MAFixedwingDogfightEnvConfig
+```{pyflyt-config} PyFlyt.pettingzoo_envs.MAFixedwingDogfightEnvConfig
 ```
 
 ## Observation space
 
-```{pyflyt-space} PyFlyt.pz_envs.MAFixedwingDogfightEnv
+```{pyflyt-space} PyFlyt.pettingzoo_envs.MAFixedwingDogfightEnv
 :kind: observation
 ```
 
-```{pyflyt-space} PyFlyt.pz_envs.MAFixedwingDogfightEnv
+```{pyflyt-space} PyFlyt.pettingzoo_envs.MAFixedwingDogfightEnv
 :kind: observation
 :config: {"flatten_observation": false}
 ```
 
-```{pyflyt-space} PyFlyt.pz_envs.MAFixedwingDogfightEnv
+```{pyflyt-space} PyFlyt.pettingzoo_envs.MAFixedwingDogfightEnv
 :kind: observation
 :config: {"assisted_flight": false}
 ```
@@ -83,11 +83,11 @@ A row has these parts, in this order:
 
 ## Action space
 
-```{pyflyt-space} PyFlyt.pz_envs.MAFixedwingDogfightEnv
+```{pyflyt-space} PyFlyt.pettingzoo_envs.MAFixedwingDogfightEnv
 :kind: action
 ```
 
-```{pyflyt-space} PyFlyt.pz_envs.MAFixedwingDogfightEnv
+```{pyflyt-space} PyFlyt.pettingzoo_envs.MAFixedwingDogfightEnv
 :kind: action
 :config: {"assisted_flight": false}
 ```
@@ -150,7 +150,7 @@ At least one plane of the team of the agent must have health.
 
 ## Info keys
 
-```{pyflyt-info} PyFlyt.pz_envs.MAFixedwingDogfightEnv
+```{pyflyt-info} PyFlyt.pettingzoo_envs.MAFixedwingDogfightEnv
 ```
 
 This environment does not set `env_complete`.

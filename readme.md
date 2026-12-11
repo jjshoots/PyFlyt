@@ -119,7 +119,7 @@ A Config and a render mode build each environment.
 ```python
 import gymnasium
 
-from PyFlyt.gym_envs import QuadXHoverEnvConfig
+from PyFlyt.gymnasium_envs import QuadXHoverEnvConfig
 
 # each parameter of the environment is a field of its Config
 config = QuadXHoverEnvConfig(sparse_reward=False, flight_dome_size=5.0)
@@ -140,7 +140,7 @@ The [environment pages](https://jjshoots.github.io/PyFlyt/2.0.0a1/environments.h
 ### PettingZoo
 
 ```python
-from PyFlyt.pz_envs import MAFixedwingDogfightEnv, MAFixedwingDogfightEnvConfig
+from PyFlyt.pettingzoo_envs import MAFixedwingDogfightEnv, MAFixedwingDogfightEnvConfig
 
 config = MAFixedwingDogfightEnvConfig(team_size=2)
 env = MAFixedwingDogfightEnv(config, render_mode=None)

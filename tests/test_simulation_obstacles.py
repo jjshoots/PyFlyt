@@ -19,7 +19,7 @@ import pytest
 
 from PyFlyt.core import Aviary, AviaryConfig, ObstacleSpec
 from PyFlyt.core.vehicles.presets import QUADX_CF2X
-from PyFlyt.gym_envs import QuadXHoverEnvConfig
+from PyFlyt.gymnasium_envs import QuadXHoverEnvConfig
 
 SEED = 42
 

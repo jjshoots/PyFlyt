@@ -1,7 +1,7 @@
 # Run a multi-agent environment
 
 This guide shows how to run and change the PettingZoo environments of PyFlyt.
-The environments are in `PyFlyt.pz_envs`.
+The environments are in `PyFlyt.pettingzoo_envs`.
 
 They use the PettingZoo [parallel API](https://pettingzoo.farama.org/api/parallel/).
 All live agents act in each agent step.
@@ -30,7 +30,7 @@ The environments in the next table are unverified environments. No trained polic
 ```python
 import numpy as np
 
-from PyFlyt.pz_envs import MAQuadXHoverEnv, MAQuadXHoverEnvConfig
+from PyFlyt.pettingzoo_envs import MAQuadXHoverEnv, MAQuadXHoverEnvConfig
 
 env = MAQuadXHoverEnv(MAQuadXHoverEnvConfig(), render_mode=None)
 observations, infos = env.reset(seed=0)
@@ -73,7 +73,7 @@ In the dogfight environment, there are 2 teams of `team_size` vehicles.
 The environment samples the spawn poses on each `reset`.
 
 ```python
-from PyFlyt.pz_envs import MAFixedwingDogfightEnvConfig
+from PyFlyt.pettingzoo_envs import MAFixedwingDogfightEnvConfig
 
 env = MAFixedwingDogfightEnvConfig(team_size=1, flatten_observation=False).instantiate()
 observations, infos = env.reset(seed=0)
@@ -147,4 +147,4 @@ Implement these hooks in your environment class:
 On a failure of an agent, call `self.mark_failure(agent_id)`. The base then sets the reward of that agent to `failure_penalty` at the end of the agent step.
 These hooks are optional: `configure_drone`, `uses_camera`, `post_spawn`, `reset_task`, `update_states`, `actions_to_setpoints` and `post_step`.
 `MAQuadXHoverEnv` is the smallest complete example.
-The [PettingZoo reference](../reference/pz_envs) describes each hook.
+The [PettingZoo reference](../reference/pettingzoo_envs) describes each hook.

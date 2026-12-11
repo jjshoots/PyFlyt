@@ -85,7 +85,7 @@ jobs:
 
         import PyFlyt
         import PyFlyt.core
-        import PyFlyt.gym_envs
+        import PyFlyt.gymnasium_envs
 
         root = Path(PyFlyt.__file__).parent
         if "site-packages" not in root.parts:

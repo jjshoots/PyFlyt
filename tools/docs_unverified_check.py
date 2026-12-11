@@ -1,8 +1,8 @@
 """Checks that each unverified environment has a docs page with the mark.
 
 An environment is unverified when no trained policy confirms that an agent can
-learn its task. ``PyFlyt.gym_envs.UNVERIFIED_ENV_IDS`` lists the Gymnasium ids
-and ``PyFlyt.pz_envs.UNVERIFIED_ENVS`` lists the PettingZoo names
+learn its task. ``PyFlyt.gymnasium_envs.UNVERIFIED_ENV_IDS`` lists the Gymnasium ids
+and ``PyFlyt.pettingzoo_envs.UNVERIFIED_ENVS`` lists the PettingZoo names
 (``metadata["name"]``). The check fails when:
 
 - a listed id or name has no page in ``docs_source/environments/`` that names
@@ -33,8 +33,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / "docs_source" / "environments"
-GYM_INIT = ROOT / "PyFlyt" / "gym_envs" / "__init__.py"
-PZ_INIT = ROOT / "PyFlyt" / "pz_envs" / "__init__.py"
+GYM_INIT = ROOT / "PyFlyt" / "gymnasium_envs" / "__init__.py"
+PZ_INIT = ROOT / "PyFlyt" / "pettingzoo_envs" / "__init__.py"
 GYM_NAME = "UNVERIFIED_ENV_IDS"
 PZ_NAME = "UNVERIFIED_ENVS"
 

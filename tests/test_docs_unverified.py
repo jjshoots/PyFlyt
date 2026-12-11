@@ -62,8 +62,8 @@ def test_repository_passes() -> None:
 
 def test_reads_the_exported_tuples() -> None:
     """The AST read of the two tuples equals the imported values."""
-    from PyFlyt.gym_envs import UNVERIFIED_ENV_IDS
-    from PyFlyt.pz_envs import UNVERIFIED_ENVS
+    from PyFlyt.gymnasium_envs import UNVERIFIED_ENV_IDS
+    from PyFlyt.pettingzoo_envs import UNVERIFIED_ENVS
 
     module = _check()
     assert module.registered(module.GYM_INIT, module.GYM_NAME) == UNVERIFIED_ENV_IDS

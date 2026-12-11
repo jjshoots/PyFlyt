@@ -816,8 +816,8 @@ class ClipDirective(Directive):
 # pyflyt-unverified
 # --------------------------------------------------------------------------- #
 
-# the one text of the mark; `PyFlyt.gym_envs.UNVERIFIED_ENV_IDS` and
-# `PyFlyt.pz_envs.UNVERIFIED_ENVS` list the environments that carry it, and
+# the one text of the mark; `PyFlyt.gymnasium_envs.UNVERIFIED_ENV_IDS` and
+# `PyFlyt.pettingzoo_envs.UNVERIFIED_ENVS` list the environments that carry it, and
 # `tools/docs_unverified_check.py` checks that each one has a page with it
 UNVERIFIED_TITLE = "Unverified environment"
 UNVERIFIED_TEXT = (

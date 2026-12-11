@@ -28,14 +28,14 @@ from PyFlyt.base import Randomizer, ScaledConfig
 from PyFlyt.base.types import FloatArray
 from PyFlyt.core.vehicles import MultirotorConfig
 from PyFlyt.core.vehicles.presets import HEX_X, MORPHOLOGY_FRAMES, QUADX_CF2X
-from PyFlyt.gym_envs.env_config import FAILURE_PENALTY
-from PyFlyt.gym_envs.quadx_envs.multirotor_waypoints_env import (
+from PyFlyt.env_base.env_config import FAILURE_PENALTY
+from PyFlyt.env_base.utils.waypoint_handler import WaypointHandlerConfig
+from PyFlyt.gymnasium_envs.quadx_envs.multirotor_waypoints_env import (
     MultirotorWaypointsEnv,
     MultirotorWaypointsEnvConfig,
 )
-from PyFlyt.gym_envs.quadx_envs.quadx_waypoints_env import QuadXWaypointsEnvConfig
-from PyFlyt.gym_envs.utils.flatten_waypoint_env import FlattenWaypointEnv
-from PyFlyt.gym_envs.utils.waypoint_handler import WaypointHandlerConfig
+from PyFlyt.gymnasium_envs.quadx_envs.quadx_waypoints_env import QuadXWaypointsEnvConfig
+from PyFlyt.gymnasium_envs.utils.flatten_waypoint_env import FlattenWaypointEnv
 
 SEED = 42
 

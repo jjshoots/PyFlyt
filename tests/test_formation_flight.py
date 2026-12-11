@@ -23,11 +23,11 @@ from pettingzoo.test.seed_test import check_environment_deterministic_parallel
 from pydantic import ValidationError
 
 from PyFlyt.base.types import FloatArray
-from PyFlyt.gym_envs.env_config import FAILURE_PENALTY
-from PyFlyt.gym_envs.utils.waypoint_handler import WaypointHandlerConfig
-from PyFlyt.pz_envs import MAQuadXHoverEnvConfig
-from PyFlyt.pz_envs.ma_base_env import AgentInfos
-from PyFlyt.pz_envs.quadx_envs.ma_quadx_formation_env import (
+from PyFlyt.env_base.env_config import FAILURE_PENALTY
+from PyFlyt.env_base.utils.waypoint_handler import WaypointHandlerConfig
+from PyFlyt.pettingzoo_envs import MAQuadXHoverEnvConfig
+from PyFlyt.pettingzoo_envs.ma_base_env import AgentInfos
+from PyFlyt.pettingzoo_envs.quadx_envs.ma_quadx_formation_env import (
     MAQuadXFormationEnv,
     MAQuadXFormationEnvConfig,
 )

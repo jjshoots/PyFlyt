@@ -110,7 +110,7 @@ The environment then samples a new vehicle from it on each `reset`.
 The environment uses its own random generator for the sample.
 
 ```python
-from PyFlyt.gym_envs import QuadXHoverEnvConfig
+from PyFlyt.gymnasium_envs import QuadXHoverEnvConfig
 
 env = QuadXHoverEnvConfig(vehicle_pool=(randomizer,)).instantiate()
 

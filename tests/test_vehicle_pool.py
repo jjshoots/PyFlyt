@@ -22,8 +22,8 @@ import numpy as np
 import pydantic
 import pytest
 
-import PyFlyt.gym_envs
-import PyFlyt.pz_envs
+import PyFlyt.gymnasium_envs
+import PyFlyt.pettingzoo_envs
 from PyFlyt.base import DistributionConfig, Randomizer, ScaledConfig
 from PyFlyt.core.vehicles import MultirotorConfig
 from PyFlyt.core.vehicles.presets import (
@@ -35,14 +35,14 @@ from PyFlyt.core.vehicles.presets import (
     QUADX_CF2X,
     ROCKET_DEFAULT,
 )
-from PyFlyt.gym_envs import (
+from PyFlyt.env_base.env_config import BaseEnvConfig
+from PyFlyt.gymnasium_envs import (
     FixedwingWaypointsEnvConfig,
     MultirotorRotorFaultEnvConfig,
     MultirotorWaypointsEnvConfig,
     QuadXHoverEnvConfig,
 )
-from PyFlyt.gym_envs.env_config import BaseEnvConfig
-from PyFlyt.pz_envs import (
+from PyFlyt.pettingzoo_envs import (
     MAFixedwingDogfightEnvConfig,
     MAQuadXHoverEnvConfig,
     MARelayScoutEnvConfig,
@@ -62,7 +62,7 @@ def _env_config_classes() -> list[type[BaseEnvConfig[MultirotorConfig]]]:
         list[type[BaseEnvConfig[MultirotorConfig]]]: sorted by name.
     """
     found: dict[str, type[BaseEnvConfig[MultirotorConfig]]] = {}
-    for package in (PyFlyt.gym_envs, PyFlyt.pz_envs):
+    for package in (PyFlyt.gymnasium_envs, PyFlyt.pettingzoo_envs):
         module = importlib.import_module(package.__name__)
         for name in module.__all__:
             value = getattr(module, name)

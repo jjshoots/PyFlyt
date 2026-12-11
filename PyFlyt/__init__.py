@@ -2,7 +2,7 @@
 
 The package root is import-light: it exposes only ``__version__``. Import the
 simulator from :mod:`PyFlyt.core`, and the environments from
-:mod:`PyFlyt.gym_envs` and :mod:`PyFlyt.pz_envs`.
+:mod:`PyFlyt.gymnasium_envs` and :mod:`PyFlyt.pettingzoo_envs`.
 """
 
 from importlib.metadata import PackageNotFoundError, version

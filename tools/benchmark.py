@@ -42,8 +42,8 @@ import numpy as np
 
 from PyFlyt.core import AviaryConfig
 from PyFlyt.core.vehicles import DroneConfig, MultirotorConfig, presets
-from PyFlyt.gym_envs import QuadXHoverEnvConfig
-from PyFlyt.pz_envs import MAQuadXHoverEnvConfig
+from PyFlyt.gymnasium_envs import QuadXHoverEnvConfig
+from PyFlyt.pettingzoo_envs import MAQuadXHoverEnvConfig
 
 # high enough that nothing reaches the ground during a row: every row then
 # measures free flight, not contact resolution

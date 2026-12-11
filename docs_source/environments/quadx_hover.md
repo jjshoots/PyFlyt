@@ -13,8 +13,8 @@ A scripted policy in `PyFlyt/QuadX-Hover-v5`.
 | Item | Value |
 | --- | --- |
 | API | Gymnasium, 1 agent |
-| Environment class | `PyFlyt.gym_envs.QuadXHoverEnv` |
-| Config class | `PyFlyt.gym_envs.QuadXHoverEnvConfig` |
+| Environment class | `PyFlyt.gymnasium_envs.QuadXHoverEnv` |
+| Config class | `PyFlyt.gymnasium_envs.QuadXHoverEnvConfig` |
 | Default vehicle | `QUADX_CF2X`, a quadrotor. Each multirotor preset works: set `vehicle_pool`, for example `vehicle_pool=(HEX_X,)`. |
 
 ## Quick start
@@ -22,7 +22,7 @@ A scripted policy in `PyFlyt/QuadX-Hover-v5`.
 ```python
 import gymnasium
 
-from PyFlyt.gym_envs import QuadXHoverEnvConfig
+from PyFlyt.gymnasium_envs import QuadXHoverEnvConfig
 
 config = QuadXHoverEnvConfig(sparse_reward=False)
 env = gymnasium.make("PyFlyt/QuadX-Hover-v5", config=config)
@@ -33,12 +33,12 @@ The [rules for each environment](../environments.md#rules-for-each-environment) 
 
 ## Config
 
-```{pyflyt-config} PyFlyt.gym_envs.QuadXHoverEnvConfig
+```{pyflyt-config} PyFlyt.gymnasium_envs.QuadXHoverEnvConfig
 ```
 
 ## Observation space
 
-```{pyflyt-space} PyFlyt.gym_envs.QuadXHoverEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.QuadXHoverEnv
 :kind: observation
 ```
 
@@ -59,7 +59,7 @@ The shape depends on the count of rotors. With `vehicle_pool=(HEX_X,)`, a hexaro
 
 ## Action space
 
-```{pyflyt-space} PyFlyt.gym_envs.QuadXHoverEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.QuadXHoverEnv
 :kind: action
 ```
 
@@ -106,7 +106,7 @@ If `sparse_reward=True`, the environment adds no term.
 
 ## Info keys
 
-```{pyflyt-info} PyFlyt.gym_envs.QuadXHoverEnv
+```{pyflyt-info} PyFlyt.gymnasium_envs.QuadXHoverEnv
 ```
 
 This environment does not set `env_complete`.
