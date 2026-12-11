@@ -35,6 +35,10 @@ marked unverified.
   drift-review fixes and the golden-comparison change (see `git log`).
 - Gates on the last commit, run locally: `make format` 16 hooks pass; `make test` 1780
   passed, 1 xfailed; `make test-fast` 1453 passed in 10.5 s.
+- Released: alpha `2.0.0a1` on PyPI and as GitHub pre-release `v2.0.0a1`, from `97e40d3`
+  (findings 1.10). The next alpha is `2.0.0a2`: bump `version` in `pyproject.toml`, run
+  `uv lock`, push, wait for green CI, then `gh release create v2.0.0a2 --target <sha>
+  --prerelease --latest=false`. Never publish a plain `2.0.0` by accident.
 - In flight: nothing. The briefs, rulings and integration notes that drove the build are
   in `/private/tmp/claude-501/s/325235656535/scratchpad/` (`briefs/`, `integration/`,
   `gardener/`); a reboot deletes them and nothing in the repo depends on them.

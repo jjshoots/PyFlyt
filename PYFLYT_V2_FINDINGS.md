@@ -195,6 +195,28 @@ macOS: on push 4 and one re-run GitHub assigned no macOS arm64 runner (capacity)
 job was cancelled before any step. On push 5 it ran and passed; that is the first macOS
 CI result. `continue-on-error` was then removed from the macOS job.
 
+### 1.10 Alpha release 2.0.0a1
+
+- Released 2026-12-11 from `97e40d3` (every CI job green, macOS included): GitHub
+  pre-release `v2.0.0a1` (not "latest"), which ran `build-publish` (run 48688578539) and
+  uploaded `pyflyt-2.0.0a1-py3-none-any.whl` and `pyflyt-2.0.0a1.tar.gz` to PyPI
+  (https://pypi.org/project/PyFlyt/2.0.0a1/; `pypi.org/pypi/PyFlyt/2.0.0a1/json` returns
+  200).
+- Stable users: in a clean environment `uv pip install --dry-run pyflyt` resolves to
+  0.29.0 (measured after the upload).
+- The release build installed the same wheel in a clean environment on the CI runner and
+  imported it (the `build-wheels` job).
+- **Not verified: installing the alpha from PyPI on the owner's machine.** For at least
+  20 minutes after the upload, the PyPI simple index as seen from this machine did not
+  list 2.0.0a1 reliably (the JSON index never; the HTML index once, then not), so uv
+  reported "no version of pyflyt==2.0.0a1". Cause not determined: either PyPI index
+  caching, or Aikido Device Protection on this machine hiding a very new version
+  (`aikidoctl events` and `aikidoctl request` showed nothing). Check later:
+  `uv pip install --dry-run --no-deps "pyflyt==2.0.0a1"` in a clean environment, or from
+  a machine without the device protection.
+- Unrelated, seen on the way: GitHub lists a release `0.30.0` (2026-12-10) as latest, but
+  PyPI's newest stable version is 0.29.0.
+
 ## 2. Hypotheses
 
 | Hypothesis | Verdict | Evidence |
