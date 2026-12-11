@@ -161,7 +161,7 @@ To verify it, train independent PPO for 10 million agent steps with the default 
 Use one policy for the relay and one shared policy for the scouts.
 The check passes if the mean `num_targets_reached` is 3.0 or more of 4 over 100 evaluation episodes for each seed.
 The failure rate must also be 10 % or less.
-A scripted team scores each target in 18 of 20 seeded episodes, in 23.7 s to 57.0 s, with no failure.
+A scripted team scores each target in 18 of 20 seeded episodes, in 23.8 s to 57.1 s, with no failure.
 In the other 2 episodes, it scores 3 targets before the truncation at 60 s.
 A random policy scores 0 targets in 20 episodes.
 

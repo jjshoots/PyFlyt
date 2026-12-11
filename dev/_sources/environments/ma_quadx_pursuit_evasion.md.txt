@@ -141,7 +141,7 @@ A scripted check gives these results over seeds 0 to 19 with the default Config.
 Two pursuers fly straight at an evader that holds its height.
 They catch it in 20 of 20 episodes, in 77 to 94 agent steps.
 An evader that flies a circle of radius 3.5 m at 2 m/s escapes 1 pursuer for 20 s in 15 of 20 episodes.
-Against 2 pursuers, the same evader escapes in 8 of 20 episodes, is caught in 5 episodes, and 7 episodes end in a failure.
+Against 2 pursuers, the same evader escapes in 2 of 20 episodes, is caught in 6 episodes, and 12 episodes end in a failure.
 No trained policy exists.
 To verify it, train the pursuers with shared-parameter PPO for 5 million agent steps against the circle evader, with 3 seeds.
 The check passes if the capture rate over 100 evaluation episodes is 60% or more for each seed.
@@ -149,3 +149,4 @@ The capture rate must also be 20 points more than the rate of the scripted pursu
 
 The test `test_scripted_pursuers_capture_a_hovering_evader` in [`tests/test_pursuit_evasion.py`](https://github.com/jjshoots/PyFlyt/blob/v2/tests/test_pursuit_evasion.py) has the code of a scripted policy for this environment.
 The test runs fewer episodes than the counts above.
+The repository does not contain the code of the circle evader above.

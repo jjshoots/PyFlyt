@@ -138,7 +138,7 @@ After each control step, the environment adds the terms below.
 This environment is unverified.
 A scripted policy reads the positions of the pillars from the simulation. It does not use the depth image.
 It completed 100 of 100 episodes (seeds 0 to 99) in flight mode `5`, and 100 of 100 in flight mode `6`.
-The same policy without the avoidance part flies straight to the goal and completed 49 of 100 episodes. The other 51 episodes ended on a pillar.
+The same policy without the avoidance part flies straight to the goal and completed 40 of 100 episodes. The other 60 episodes ended on a pillar.
 No trained policy exists.
 To verify it, train PPO with a CNN on `depth_cam` for 3,000,000 agent steps with the default Config and 3 seeds.
 The check passes if the success rate (`env_complete`) is 70% or more over 100 evaluation episodes for each seed.
