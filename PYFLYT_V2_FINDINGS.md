@@ -249,6 +249,20 @@ CI result. `continue-on-error` was then removed from the macOS job.
   default; a config that holds a parametrized `Randomizer[...]` cannot be pickled with
   plain `pickle`, so `spec.to_json()` fails for that id (async vector envs work).
 
+### 1.13 Alpha release 2.0.0a2 and the docs deploy
+
+- Released 2026-12-11 from `806b0af` (every CI job green, macOS included): GitHub
+  pre-release `v2.0.0a2`; `build-publish` run 48713713270 uploaded to PyPI
+  (`pypi.org/pypi/PyFlyt/2.0.0a2/json` returns 200); `docs` run 48713713215 published the
+  docs folder.
+- Docs deploy, first real pushes: `gh-pages` gained `bc77fe3` "publish dev from 806b0af"
+  (push trigger) and `80a23ec` "publish 2.0.0a2 from 806b0af" (release trigger).
+- Live site after the owner switched the Pages source to `gh-pages`: `/PyFlyt/`,
+  `stable/`, `2.0.0a1/`, `2.0.0a2/`, `dev/` return 200; the root redirects to `stable/`;
+  old 1.0 links forward; the switcher lists `0.x (stable)`, `2.0.0a2`, `2.0.0a1`, `dev`.
+  Checked by HTTP status and markup, not by eye.
+- Still not verified: installing an alpha from PyPI on the owner's machine (1.10).
+
 ## 2. Hypotheses
 
 | Hypothesis | Verdict | Evidence |
