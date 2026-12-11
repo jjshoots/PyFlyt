@@ -24,8 +24,8 @@ In PyFlyt, `p`, `q` and `r` are the roll angle, the pitch angle and the yaw angl
 They are not body rates. In much of the aerospace literature, `p`, `q` and `r` are the body rates: here, the body rates are `vp`, `vq` and `vr`.
 `vp`, `vq` and `vr` are the angular velocities about the axes of the body frame, in rad/s.
 `T` is the thrust command, a fraction of the full thrust: `0` is no thrust and `1` is full thrust. It has no unit.
-The pwm of a rotor is its throttle command, a fraction of `max_rpm` from `0` to `1`. The thrust of a rotor goes as the square of its rpm.
-The throttle of a rotor in the auxiliary state follows the pwm with a delay, the time constant `tau` of the rotor, and with noise.
+The {term}`pwm` of a rotor is its command, a fraction of `max_rpm` from `0` to `1`. The thrust of a rotor goes as the square of its rpm.
+The {term}`throttle` of a rotor is its output. It follows the pwm with a delay, the time constant `tau` of the rotor, and with noise. The auxiliary state holds it.
 In flight modes 0 to 7, the controller mixes `T` and the attitude commands into one pwm for each rotor. Then it keeps each pwm in `[0.05, 1]`.
 `u` and `v` are the velocities along the x axis and the y axis of the body frame, in m/s. `vx`, `vy` and `vz` are velocities in the ground frame, in m/s. `x`, `y` and `z` are positions in the ground frame, in m.
 If a `MultirotorConfig` has `controller=None`, it has flight mode `-1` only.

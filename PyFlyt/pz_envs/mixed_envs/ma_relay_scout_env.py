@@ -96,7 +96,9 @@ class MARelayScoutEnvConfig(MAQuadXFleetEnvConfig):
             carries the orientation as Euler angles or as a quaternion.
         agent_hz (PositiveInt): rate of the agent to environment interaction;
             must roundly divide the vehicles' `control_hz`.
-        world_scale (PositiveFloat): scaling factor for the ground plane.
+        world_scale (PositiveFloat): size factor of the ground plane only:
+            at 1.0 a flat floor 200 m x 200 m centred on the origin, top face
+            at z = 0. It scales nothing else (vehicles, distances, gravity).
         camera (CameraConfig): the onboard camera; no agent of this task
             carries one.
         wind (None | AnyWindFieldConfig): the wind field of every episode;

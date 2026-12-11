@@ -69,7 +69,7 @@ How a vehicle Config contains components, a mixer and controllers.
 :link: concepts/components
 :link-type: doc
 
-Spec, Config and vectorized Instance. The life cycle of a component.
+Spec, Config and vectorized Instance. The life cycle of a component. What PyFlyt does not model.
 :::
 
 :::{grid-item-card} Controllers

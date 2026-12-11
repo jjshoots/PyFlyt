@@ -226,6 +226,9 @@ def short_repr(value: Any, limit: int = 48) -> str:
         return text if len(text) <= limit + 24 else f"{cls.__name__}(...)"
     if isinstance(value, float) and value in (float("inf"), float("-inf")):
         return "inf" if value > 0 else "-inf"
+    if isinstance(value, float) and value in (np.pi, -np.pi, np.pi / 2, 2 * np.pi):
+        # a default that is exactly a multiple of pi reads as `pi`, not 3.14159...
+        return number(value)
     text = repr(value)
     return text if len(text) <= limit else text[: limit - 3] + "..."
 
@@ -294,6 +297,16 @@ def readable_type(declared: str, annotation: Any) -> str:
     )
 
 
+# a strict type accepts only its own Python type; the plain words say what a
+# lax pydantic field would convert and this field rejects
+STRICT_TEXT = {
+    bool: "`True` or `False` only, not `0` or `1`",
+    int: "an `int` only, not `1.0` or `'1'`",
+    str: "a `str` only, not a number",
+}
+STRICT_NAMES = {"StrictBool": bool, "StrictInt": int, "StrictStr": str}
+
+
 def constraint_text(field: FieldInfo, declared_type: str) -> str:
     """The constraints of a field, from its metadata and its declared type."""
     parts: list[str] = []
@@ -303,8 +316,8 @@ def constraint_text(field: FieldInfo, declared_type: str) -> str:
             bound = getattr(item, attribute, None)
             if bound is not None:
                 parts.append(f"{symbol} {bound:g}")
-        if getattr(item, "strict", None):
-            parts.append("no type conversion")
+        if getattr(item, "strict", None) and field.annotation in STRICT_TEXT:
+            parts.append(STRICT_TEXT[field.annotation])
         for attribute in ("min_length", "max_length"):
             bound = getattr(item, attribute, None)
             if bound is not None:
@@ -312,7 +325,7 @@ def constraint_text(field: FieldInfo, declared_type: str) -> str:
     by_name = {
         "Positive": "> 0",
         "NonNegative": "≥ 0",
-        "Strict": "no type conversion",
+        **{name: STRICT_TEXT[kind] for name, kind in STRICT_NAMES.items()},
         "UnitVec3": "normalized to length 1",
         "UnitInterval": "0 to 1",
     }
@@ -382,7 +395,10 @@ class ConfigDirective(Directive):
             if constraint:
                 description_cell.append(
                     nodes.inline(
-                        "", f"Constraint: {constraint}", classes=["pyflyt-constraint"]
+                        "",
+                        "",
+                        *inline(f"Constraint: {constraint}"),
+                        classes=["pyflyt-constraint"],
                     )
                 )
             groups.setdefault(origin, []).append(

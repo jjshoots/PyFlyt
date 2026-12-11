@@ -9,6 +9,10 @@ Each object that you can set up in PyFlyt is a pair of classes:
 
 The `instantiate` method of the Config builds the Instance.
 
+Most Instance names are the Config name without `Config`: `AviaryConfig` builds an `Aviary`, and `MultirotorConfig` builds a `Multirotor`.
+Some names are different. For example, `RotorsConfig` builds a `Motors` component.
+The [components page](components) gives the name of each component Instance.
+
 ```{pyflyt-diagram} config_tree
 :alt: A config tree on the left: AviaryConfig contains a MultirotorConfig, a FixedwingConfig and a GustWindConfig, and each vehicle Config contains component Configs. An arrow labelled instantiate goes from each Config to its Instance on the right, such as Aviary, Multirotor and Motors.
 
@@ -143,6 +147,7 @@ print(AviaryConfig(drones=[QUADX_CF2X]).hash[:16])
 
 The hash of an `AviaryConfig` or of an environment Config is a good label for a run.
 The hash changes only when the description of the experiment changes.
+The hash does not include the PyFlyt version. A new PyFlyt version can change the physics with the same Config. Record the hash and the PyFlyt version of each run.
 
 ## Field types and validation
 

@@ -116,8 +116,12 @@ The hash is the same in each process and on each platform.
 The hash changes when a field in the config tree changes.
 
 The hash identifies the Config, not the trajectory.
-Two machines with the same Config and the same seed give trajectories that agree to about `1e-11`, not bit for bit.
-The PyFlyt tests measured differences of up to `2.3e-13` between compilers and platforms.
+Two machines with the same Config and the same seed can give trajectories that are not equal bit for bit.
+The golden tests of the repository (`tests/golden/`) measure this difference.
+They run 33 seeded rollouts of 1 to 120 control steps, that is 1 s or less, and compare them with saved trajectories.
+The tolerance of the comparison is `rtol=atol=1e-11`.
+The largest measured difference was `9.99e-14` with GCC 14 on Linux and `2.3e-13` on macOS arm64.
+The tests do not measure longer flights.
 
 ```python
 print(config.hash)

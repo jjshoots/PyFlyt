@@ -48,7 +48,7 @@ class PyFlytBaseEnv(
     Hooks, in the order a ``reset`` calls them: :meth:`parse_reset_options`,
     :meth:`spawn_pose`, :meth:`draw_pool_index`, :meth:`sample_drone_config`,
     :meth:`sample_wind_config`, :meth:`scene_obstacles`, :meth:`post_spawn`,
-    :meth:`reset_task`, then :meth:`compute_state`. On every simulation step
+    :meth:`reset_task`, then :meth:`compute_state`. On every control step
     of a ``step``: :meth:`compute_state` and
     :meth:`compute_term_trunc_reward`; :meth:`post_step` closes it.
 
@@ -322,7 +322,13 @@ class PyFlytBaseEnv(
 
     @abstractmethod
     def compute_state(self) -> None:
-        """Computes the observation of the current timestep into ``self.state``."""
+        """Computes the observation of the current timestep into ``self.state``.
+
+        This is the one task hook that also runs at the end of ``reset``, so
+        an info field that measures the state (a distance, an error) is set
+        here: then the info that ``reset`` returns holds its true value, not
+        the default.
+        """
         raise NotImplementedError
 
     def compute_auxiliary(self) -> FloatArray:
@@ -398,7 +404,12 @@ class PyFlytBaseEnv(
 
     @abstractmethod
     def compute_term_trunc_reward(self) -> None:
-        """Computes the termination, truncation, and reward of the current timestep."""
+        """Computes the termination, truncation, and reward of the current timestep.
+
+        It runs after each control step of ``step``, never in ``reset``: an
+        info field set only here keeps its default in the info that ``reset``
+        returns. Set a measured info field in :meth:`compute_state` instead.
+        """
         raise NotImplementedError
 
     def mark_failure(self) -> None:
@@ -433,7 +444,7 @@ class PyFlytBaseEnv(
         return action
 
     def post_step(self) -> None:
-        """Acts after the simulation steps of one agent step, e.g. render effects."""
+        """Acts after the control steps of one agent step, e.g. render effects."""
 
     def step(
         self, action: FloatArray

@@ -22,10 +22,6 @@ from PyFlyt.pz_envs import MAQuadXHoverEnv, MAQuadXHoverEnvConfig
 
 config = MAQuadXHoverEnvConfig(sparse_reward=False)
 env = MAQuadXHoverEnv(config)
-observations, infos = env.reset(seed=0)
-
-actions = {agent: env.action_space(agent).sample() for agent in env.agents}
-observations, rewards, terminations, truncations, infos = env.step(actions)
 env.close()
 ```
 
@@ -42,10 +38,7 @@ The [rules for each environment](../environments.md#rules-for-each-environment) 
 :kind: observation
 ```
 
-```{pyflyt-space} PyFlyt.pz_envs.MAQuadXHoverEnv
-:kind: observation
-:config: {"angle_representation": "euler"}
-```
+With `angle_representation="euler"`, the orientation has 3 Euler angles in place of the 4 values of the quaternion: 1 value less.
 
 The observation of an agent is one vector with these parts, in this order:
 

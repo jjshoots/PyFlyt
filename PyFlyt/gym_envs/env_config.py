@@ -181,7 +181,9 @@ class BaseEnvConfig(ClassConfig, Generic[DroneT]):
             quaternion (4 values).
         agent_hz (PositiveInt): rate of the agent to environment interaction;
             must roundly divide the vehicle's `control_hz`.
-        world_scale (PositiveFloat): scaling factor for the ground plane.
+        world_scale (PositiveFloat): size factor of the ground plane only:
+            at 1.0 a flat floor 200 m x 200 m centred on the origin, top face
+            at z = 0. It scales nothing else (vehicles, distances, gravity).
         camera (CameraConfig): the onboard camera, mounted when the env
             renders or when the task observes images. Its `fps` must be left
             unset: the env captures one image per agent step.
@@ -388,7 +390,9 @@ class EnvConfig(BaseEnvConfig[DroneT], Generic[DroneT]):
             quaternion (4 values).
         agent_hz (PositiveInt): rate of the agent to environment interaction;
             must roundly divide the vehicle's `control_hz`.
-        world_scale (PositiveFloat): scaling factor for the ground plane.
+        world_scale (PositiveFloat): size factor of the ground plane only:
+            at 1.0 a flat floor 200 m x 200 m centred on the origin, top face
+            at z = 0. It scales nothing else (vehicles, distances, gravity).
         camera (CameraConfig): the onboard camera, mounted when the env
             renders or when the task observes images. Its `fps` must be left
             unset: the env captures one image per agent step.

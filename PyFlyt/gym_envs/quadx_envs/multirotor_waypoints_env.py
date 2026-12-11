@@ -92,7 +92,9 @@ class MultirotorWaypointsEnvConfig(QuadXEnvConfig):
             quaternion (4 values).
         agent_hz (PositiveInt): rate of the agent to environment interaction;
             must roundly divide the `control_hz` of the vehicles.
-        world_scale (PositiveFloat): scaling factor for the ground plane.
+        world_scale (PositiveFloat): size factor of the ground plane only:
+            at 1.0 a flat floor 200 m x 200 m centred on the origin, top face
+            at z = 0. It scales nothing else (vehicles, distances, gravity).
         camera (CameraConfig): the onboard camera, mounted when the env
             renders. Its `fps` must be left unset.
         wind (None | AnyWindFieldConfig): the wind field of every episode;

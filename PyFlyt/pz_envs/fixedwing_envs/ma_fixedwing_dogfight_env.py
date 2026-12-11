@@ -73,9 +73,9 @@ class MAFixedwingDogfightEnvConfig(MAFixedwingEnvConfig):
             at the beginning of the simulation.
         damage_per_hit (NonNegativeFloat): health taken from a vehicle for
             each opponent that hits it (in the lethal cone, in range and
-            chasing), once per simulation step (one ``Aviary.step``, a control
-            step; an env step runs ``env_step_ratio`` of them); each agent
-            starts with a health of 1.0.
+            chasing), once per control step (one ``Aviary.step``; an agent
+            step runs ``env_step_ratio`` = ``control_hz / agent_hz`` of
+            them); each agent starts with a health of 1.0.
         lethal_distance (PositiveFloat): how close before weapons become
             effective.
         lethal_angle_radians (PositiveFloat): the width of the cone of fire.

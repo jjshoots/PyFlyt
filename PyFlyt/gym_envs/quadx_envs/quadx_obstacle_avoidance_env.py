@@ -73,7 +73,7 @@ class ObstacleAvoidanceEnvInfo(AircraftEnvInfo):
         collision (StrictBool): the vehicle touched the floor or an obstacle.
         obstacle_collision (StrictBool): the vehicle touched an obstacle.
         distance_to_goal (NonNegativeFloat): distance from the vehicle to the
-            goal, m, at the last simulation step.
+            goal, m, at the last control step.
     """
 
     obstacle_collision: StrictBool = False

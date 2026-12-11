@@ -26,9 +26,8 @@
 %   `:class-footer: pyflyt-card-unverified`. Do not use the `+++` separator: it is
 %   deprecated and the build fails on its warning.
 %
-%   :::{grid-item-card} PyFlyt/<Name>-v0
-%   :link: environments/<page>
-%   :link-type: doc
+%   :::{grid-item-card} [PyFlyt/<Name>-v0](environments/<page>)
+%   :class-card: pyflyt-env-card
 %   :img-top: _static/clips/<page>.jpg
 %   :img-alt: <The alt text of the clip.>
 %   :footer: Unverified
@@ -77,11 +76,10 @@ A scripted policy in `PyFlyt/<Name>-v0`.
 
 ## Quick start
 
-% One short snippet that runs headless in the docs build: build the environment from
-% its Config class, reset it with a seed, do one step, close it. Do not copy the
-% episode loop: the home page and tutorial 3 show it. Set a field or print a value
+% One short snippet that runs headless in the docs build: the Config line and the
+% line that builds the environment, then `env.close()`. Do not reset or step: the
+% home page and tutorial 3 show the episode loop. Set a field or print a value
 % only if it shows something specific to this environment.
-% PettingZoo: copy the step of `ma_quadx_hover.md` (a dict of actions).
 % Keep the link line below the snippet. Do not repeat the rules of the
 % Environments page (the arguments, the render modes, the reset, `aviary`).
 ```python
@@ -89,8 +87,6 @@ from PyFlyt.gym_envs import <Name>Env, <Name>EnvConfig
 
 config = <Name>EnvConfig()
 env = <Name>Env(config)
-observation, info = env.reset(seed=0)
-observation, reward, termination, truncation, info = env.step(env.action_space.sample())
 env.close()
 ```
 
@@ -106,6 +102,9 @@ The [rules for each environment](../environments.md#rules-for-each-environment) 
 
 % One `pyflyt-space` directive for the default Config. Add one more for each field
 % that changes the space, with `:config:` and a JSON object of the field values.
+% Exception: for `angle_representation`, write one sentence, not a second table.
+% Do not copy the full table of flight modes: give the default row, link to the
+% flight modes page.
 % PettingZoo: if the agents have different spaces, add `:agent: uav_0`, then
 % `:agent: uav_1`, and so on: one directive for each different space. Without
 % `:agent:`, the directive shows the first agent.

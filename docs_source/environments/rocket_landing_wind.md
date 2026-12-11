@@ -28,8 +28,6 @@ import gymnasium
 import PyFlyt.gym_envs
 
 env = gymnasium.make("PyFlyt/Rocket-Landing-Wind-v0")
-observation, info = env.reset(seed=0)
-observation, reward, termination, truncation, info = env.step(env.action_space.sample())
 env.close()
 ```
 
@@ -114,10 +112,7 @@ The Config rejects a `wind` together with a `wind_randomizer`.
 :kind: observation
 ```
 
-```{pyflyt-space} PyFlyt.gym_envs.RocketLandingEnv
-:kind: observation
-:config: {"angle_representation": "euler"}
-```
+With `angle_representation="euler"`, the orientation has 3 Euler angles in place of the 4 values of the quaternion: 1 value less.
 
 The observation is one vector with these parts, in this order:
 
@@ -229,3 +224,5 @@ With a horizontal position loop, it completes 0 of 5 episodes in the default win
 To verify the environment, train PPO for 20000000 agent steps with the default Config and 3 seeds.
 The check passes if 2 of the 3 seeds complete the landing in 50 % or more of 100 evaluation episodes.
 Train the same on `PyFlyt/Rocket-Landing-v5` as the reference in still air.
+
+The repository does not contain the code of the scripted controller above.

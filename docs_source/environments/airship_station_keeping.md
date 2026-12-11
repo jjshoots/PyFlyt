@@ -30,7 +30,6 @@ wind = GustWindConfig(mean_velocity=(2.0, 0.0, 0.0), intensity=(0.5, 0.5, 0.1))
 config = AirshipStationKeepingEnvConfig(wind=wind)
 env = AirshipStationKeepingEnv(config)
 observation, info = env.reset(seed=0)
-observation, reward, termination, truncation, info = env.step(env.action_space.sample())
 print(info["time_on_station"])
 env.close()
 ```
@@ -48,10 +47,7 @@ The [rules for each environment](../environments.md#rules-for-each-environment) 
 :kind: observation
 ```
 
-```{pyflyt-space} PyFlyt.gym_envs.AirshipStationKeepingEnv
-:kind: observation
-:config: {"angle_representation": "euler"}
-```
+With `angle_representation="euler"`, the orientation has 3 Euler angles in place of the 4 values of the quaternion: 1 value less.
 
 The observation is one vector with these parts, in this order:
 
@@ -129,3 +125,6 @@ In each of these episodes, it does not fail, and `time_on_station` is 48 s to 58
 A zero action and a random action fail in 10 of 10 seeds within 23 s.
 To verify the task, train PPO for 5,000,000 agent steps with the default Config and 3 seeds.
 The check passes if, for each seed, 2 or fewer of 20 evaluation episodes fail and the mean `time_on_station` is 40 s or more.
+
+The test `test_scripted_controller_holds_station` in [`tests/test_airship_station_keeping.py`](https://github.com/jjshoots/PyFlyt/blob/v2/tests/test_airship_station_keeping.py) has the code of a scripted policy for this environment.
+The test runs fewer episodes than the counts above.

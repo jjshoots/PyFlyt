@@ -63,7 +63,9 @@ class MAEnvConfig(BaseEnvConfig[DroneT], Generic[DroneT]):
             quaternion (4 values).
         agent_hz (PositiveInt): rate of the agent to environment interaction;
             must roundly divide the vehicle's `control_hz`.
-        world_scale (PositiveFloat): scaling factor for the ground plane.
+        world_scale (PositiveFloat): size factor of the ground plane only:
+            at 1.0 a flat floor 200 m x 200 m centred on the origin, top face
+            at z = 0. It scales nothing else (vehicles, distances, gravity).
         camera (CameraConfig): the onboard camera of the agents that carry
             one. Its `fps` must be left unset: the env captures one image per
             agent step.
@@ -140,7 +142,7 @@ class MAPyFlytBaseEnv(
     :meth:`configure_drone` (once per agent, in agent order),
     :meth:`sample_wind_config`, :meth:`post_spawn`, :meth:`reset_task`,
     :meth:`update_states`, then :meth:`compute_observation_by_id`. On a ``step``: :meth:`update_states`
-    after every simulation step, :meth:`compute_term_trunc_reward_by_id` and
+    after every control step, :meth:`compute_term_trunc_reward_by_id` and
     :meth:`compute_observation_by_id` for every live agent, then
     :meth:`post_step`.
 
@@ -162,7 +164,7 @@ class MAPyFlytBaseEnv(
     metadata = {"render_modes": ["human"], "name": "ma_pyflyt_base"}
 
     results_per_substep: bool = False
-    """Whether per-agent results are computed after every simulation step of
+    """Whether per-agent results are computed after every control step of
     an agent step and accumulated, instead of once after the last."""
 
     failure_penalty: float = FAILURE_PENALTY
@@ -501,7 +503,7 @@ class MAPyFlytBaseEnv(
     # ------------------------------------------------------------------ #
 
     def update_states(self) -> None:
-        """Updates task state shared by all agents, after each simulation step."""
+        """Updates task state shared by all agents, after each control step."""
 
     def compute_attitude_by_id(
         self, agent_id: int
@@ -560,6 +562,10 @@ class MAPyFlytBaseEnv(
         """Computes the termination, truncation and reward of one agent.
 
         What the agent reports beside these goes into ``self.infos[agent_id]``.
+        This hook runs in ``step`` only, never in ``reset``: an info field
+        that measures the state is also written in an ``end_reset`` override
+        (after ``super().end_reset()``), so that the info ``reset`` returns
+        holds its true value, not the default.
 
         Args:
             agent_id (int): the agent id.
@@ -613,7 +619,7 @@ class MAPyFlytBaseEnv(
         return [actions[i, :dim] for i, dim in enumerate(self.action_dims)]
 
     def post_step(self) -> None:
-        """Acts after the simulation steps of one agent step, e.g. render effects."""
+        """Acts after the control steps of one agent step, e.g. render effects."""
 
     # ------------------------------------------------------------------ #
     # step

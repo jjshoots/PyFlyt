@@ -30,6 +30,10 @@ config = AviaryConfig(
 aviary = config.instantiate(np_random=np.random.default_rng(0))
 ```
 
+`world_scale` scales the floor only. It changes no vehicle, no obstacle and no other length.
+With `world_scale=1.0`, the floor is 200 m by 200 m, with its centre at the origin and its top at `z = 0`.
+A larger value gives a larger floor, for a task that flies far from the origin.
+
 `instantiate` takes the one random generator of the simulation.
 The Aviary gives it to the wind field, to each vehicle and to each component.
 Thus a generator with a seed makes a run repeatable.

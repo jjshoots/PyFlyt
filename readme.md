@@ -28,7 +28,7 @@ PyFlyt needs Python 3.10 or newer.
 PyFlyt 2.0 is an alpha (a pre-release).
 The API can change between alphas.
 The version `>=2.0.0a1` in the commands below selects the newest PyFlyt 2.0 pre-release. `2.0.0a1` is the lowest version that it accepts, not the version that it installs.
-With no version, the installer gets PyFlyt 1.0 (version 0.x on PyPI).
+With no version, the installer gets PyFlyt 1.0: PyPI has the PyFlyt 1.0 releases under the version numbers 0.x, for example `0.29.0`.
 
 Use [uv](https://docs.astral.sh/uv/) (recommended):
 

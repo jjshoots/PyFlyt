@@ -23,9 +23,9 @@ Override the hooks. Do not write `reset` or `step` again.
 | `uses_camera()` | `reset` | `True` only if you set a render mode |
 | `post_spawn()` | `reset`, after the environment makes the Aviary | No operation |
 | `reset_task()` | `reset`, before the 10 control steps that settle the simulation | No operation |
-| `compute_state()` | End of `reset`, and after each control step | You implement it. Write the observation to `self.state`. |
+| `compute_state()` | End of `reset`, and after each control step | You implement it. Write the observation to `self.state`, and each measured field to `self.info`. |
 | `action_to_setpoint(action)` | Start of `step` | Returns the action |
-| `compute_term_trunc_reward()` | After each control step | You implement it. Update `self.reward`, `self.termination`, `self.truncation` and `self.info`. |
+| `compute_term_trunc_reward()` | After each control step, after `compute_state`. Not in `reset`. | You implement it. Update `self.reward`, `self.termination`, `self.truncation` and the event flags of `self.info`. |
 | `post_step()` | End of `step` | No operation |
 
 One agent step contains `control_hz / agent_hz` control steps.
@@ -161,9 +161,13 @@ class QuadXAltitudeEnv(QuadXBaseEnv[FloatArray, QuadXAltitudeEnvConfig, Altitude
         self.target_height = float(self.np_random.uniform(low, high))
 
     def compute_state(self) -> None:
-        """Computes the observation: the shared vector, then the height error."""
+        """Computes the observation and the height error of the info."""
         ang_vel, ang_pos, lin_vel, lin_pos, quaternion = self.compute_attitude()
         aux_state = self.compute_auxiliary()
+
+        # a measured info field goes here: `reset` also calls this hook
+        self.info.height_error = abs(self.target_height - float(lin_pos[2]))
+
         self.state = np.concatenate(
             [
                 self.attitude_observation(
@@ -178,18 +182,38 @@ class QuadXAltitudeEnv(QuadXBaseEnv[FloatArray, QuadXAltitudeEnvConfig, Altitude
         # step limit, floor collision and flight dome, from the QuadX base
         self.compute_base_term_trunc_reward()
 
-        error = abs(self.target_height - float(self.aviary.state(0)[3, 2]))
-        self.info.height_error = error
+        # `compute_state` set the error for this control step
+        error = self.info.height_error
 
         if not self.config.sparse_reward:
-            self.reward -= error
+            # this hook runs once for each control step: divide by
+            # `env_step_ratio` to subtract the error one time per agent step
+            self.reward -= error / self.env_step_ratio
 
         speed = float(np.linalg.norm(self.aviary.state(0)[2]))
         if error < self.config.reach_distance and speed < 0.1:
             self.reward = 100.0
             self.info.env_complete = True
-            self.truncation |= True
+            self.termination = True
 ```
+
+The reward of an agent step is the sum over its control steps.
+`compute_term_trunc_reward` runs one time for each control step, `env_step_ratio` times in each agent step.
+With the default Config of this example, `env_step_ratio` is 4: `control_hz` 120 divided by `agent_hz` 30.
+Thus `self.reward -= error` subtracts about 4 times the error in each agent step.
+The division by `self.env_step_ratio` gives a penalty of one error for each agent step.
+The built-in environments do not divide. Their reward pages give the terms for each control step.
+
+`reset` does not call `compute_term_trunc_reward`. It calls `compute_state` at its end.
+Thus the example sets `height_error` in `compute_state`, and the info of `reset` holds the real error.
+A field that only `compute_term_trunc_reward` sets keeps its default value in the info of `reset`.
+
+A success is an event of the task, thus the example sets `self.termination`.
+After a termination, an algorithm that bootstraps uses no value of the next state.
+A truncation tells it that the episode can continue, thus it adds the value of the next state.
+The built-in environments do not all use the same flag.
+On a success, these environments set `self.truncation`: `PyFlyt/QuadX-Waypoints-v5`, `PyFlyt/QuadX-Pole-Waypoints-v5`, `PyFlyt/QuadX-Ball-In-Cup-v5`, `PyFlyt/Fixedwing-Waypoints-v5` and `PyFlyt/Rocket-Landing-v5`.
+On a success, these environments set `self.termination`: `PyFlyt/QuadX-Gates-v4`, `PyFlyt/QuadX-Obstacle-Avoidance-v0`, `PyFlyt/QuadX-Platform-Landing-v0`, `PyFlyt/Multirotor-Waypoints-v0` and `PyFlyt/Quadplane-Transition-v0`.
 
 ## 4. Run the environment
 

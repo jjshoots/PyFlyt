@@ -1,4 +1,4 @@
-"""The thrust-vectored rocket: a 1:10 scale SpaceX-style booster, config-driven.
+"""The thrust-vectored rocket: a Falcon 9 first stage at 1:10 length, config-driven.
 
 This is the 2.0 port of 1.0's ``Rocket``. A rocket is a fuselage drag body,
 four controllable grid-fin lifting surfaces (the *finlets*), a single

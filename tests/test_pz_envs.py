@@ -561,6 +561,23 @@ def test_info_dump_shape(env_index: int) -> None:
         env.close()
 
 
+@pytest.mark.parametrize("env_index", _ENV_INDICES)
+def test_reset_info_is_measured_not_default(env_index: int) -> None:
+    """The info of `reset` holds the measures of the settled state, not the defaults.
+
+    The per-agent results hook runs in `step` only; run once more on the reset
+    state, it reports the same info as `reset` did.
+    """
+    env = _make_env(_ENVS[env_index][0])
+    try:
+        _, reset_infos = env.reset(seed=SEED)
+        for agent in env.agents:
+            env.compute_term_trunc_reward_by_id(env.agent_name_mapping[agent])
+        assert env.dump_infos() == reset_infos
+    finally:
+        env.close()
+
+
 def test_info_reports_a_collision() -> None:
     """Without thrust every QuadX drops: `collision` flips and the agent is culled."""
     env = MAQuadXHoverEnvConfig(sparse_reward=True).instantiate()

@@ -44,10 +44,20 @@ SITE_URL = "https://taijunjet.com/PyFlyt/"
 SITE_PATH = "/PyFlyt/"
 
 docs_version = os.environ.get("PYFLYT_DOCS_VERSION", "dev").strip() or "dev"
+# until PyFlyt 2.0.0 final, `stable/` holds the PyFlyt 1.0 pages: a different
+# API. The banner says so, so that a reader of 2.0 does not leave these pages.
+STABLE_LINK = f'<a href="{SITE_PATH}stable/">stable pages</a>'
+if Version(release) < Version("2.0.0"):
+    stable_text = (
+        f"The {STABLE_LINK} describe PyFlyt 1.0, which has a different API. "
+        "If you use PyFlyt 2.0, stay on these pages."
+    )
+else:
+    stable_text = f"The {STABLE_LINK} describe the newest stable release."
 if docs_version == "dev":
     docs_banner = (
-        "This is the documentation of the development version of PyFlyt. "
-        f'For the documentation of the stable release, go to <a href="{SITE_PATH}stable/">stable</a>.'
+        "These pages describe the development version of PyFlyt "
+        f"{Version(release).major}.{Version(release).minor}. {stable_text}"
     )
 else:
     if str(Version(docs_version)) != docs_version:
@@ -55,8 +65,7 @@ else:
             f"PYFLYT_DOCS_VERSION={docs_version!r} is not a canonical PEP 440 version"
         )
     docs_banner = (
-        f"This is the documentation of PyFlyt {docs_version}, a pre-release. "
-        f'For the documentation of the stable release, go to <a href="{SITE_PATH}stable/">stable</a>.'
+        f"These pages describe PyFlyt {docs_version}, a pre-release. {stable_text}"
         if Version(docs_version).is_prerelease
         else ""
     )

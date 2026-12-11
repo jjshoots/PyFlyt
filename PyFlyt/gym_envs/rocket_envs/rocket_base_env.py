@@ -29,8 +29,8 @@ class RocketEnvConfig(EnvConfig[RocketConfig]):
 
     Attributes:
         vehicle_pool (FrozenSequence[RocketConfig | Randomizer[RocketConfig]]):
-            the vehicles to fly, one per episode; defaults to the SpaceX-style
-            booster (`ROCKET_DEFAULT`) alone.
+            the vehicles to fly, one per episode; defaults to the rocket
+            (`ROCKET_DEFAULT`, a Falcon 9 first stage at 1:10 length) alone.
         start_pos (Vec3): spawn position of the vehicle.
         ceiling (PositiveFloat): the absolute ceiling of the flying area.
         max_displacement (PositiveFloat): the maximum horizontal distance the

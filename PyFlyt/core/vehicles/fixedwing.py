@@ -14,10 +14,11 @@ from :class:`~PyFlyt.core.vehicles.base.DroneInstance`.
 The bundled 1.0 planes are reproduced as presets in
 :mod:`PyFlyt.core.vehicles.presets`:
 
-- :data:`~PyFlyt.core.vehicles.presets.FIXEDWING_DEFAULT` — the 2.0 twin of
-  1.0's ``drone_type="fixedwing"``.
-- :data:`~PyFlyt.core.vehicles.presets.ACROWING` — the aerobatic ``acrowing``
-  model: the same class and surface layout with different parameters.
+- :data:`~PyFlyt.core.vehicles.presets.FIXEDWING_DEFAULT` — the plane that
+  1.0's ``drone_type="fixedwing"`` loaded, with the same parameters.
+- :data:`~PyFlyt.core.vehicles.presets.ACROWING` — the aerobatic plane,
+  ``acrowing`` in 1.0: the same class and surface layout, a stronger motor and
+  other surface parameters.
 - :data:`~PyFlyt.core.vehicles.presets.GLIDER` — an unpowered glider: the
   default airframe without its motor.
 """

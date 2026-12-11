@@ -119,6 +119,17 @@ aviary.disconnect()
 
 The numbers in this snippet are examples. They do not come from a measurement.
 
+## What PyFlyt does not model
+
+This list gives limits of the physics model. Each limit comes from the code:
+
+- Each link is a rigid body of PyBullet. No part of a vehicle bends.
+- The thrust of a rotor is `thrust_coef * rpm²`. Airspeed and wind do not change it. Only the optional rotor drag uses the airspeed of a rotor.
+- The air of one rotor or one surface does not change the air of another one. For example, PyFlyt has no downwash from a rotor or a wing.
+- The air density is `1.225` kg/m³ for the drag and the lift at each height. A buoyancy component has its own `fluid_density` field.
+- The state of a vehicle comes directly from PyBullet. PyFlyt adds no sensor noise, no sensor delay and no state estimator.
+- The repository has no comparison of the simulation with flight data.
+
 ## Related pages
 
 - [Vehicles](vehicles) explains how a vehicle joins its components.

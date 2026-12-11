@@ -27,10 +27,6 @@ from PyFlyt.pz_envs import MARelayScoutEnv, MARelayScoutEnvConfig
 
 config = MARelayScoutEnvConfig(num_scouts=2, num_targets=4)
 env = MARelayScoutEnv(config)
-observations, infos = env.reset(seed=0)
-
-actions = {agent: env.action_space(agent).sample() for agent in env.agents}
-observations, rewards, terminations, truncations, infos = env.step(actions)
 env.close()
 ```
 
@@ -168,3 +164,6 @@ The failure rate must also be 10 % or less.
 A scripted team scores each target in 18 of 20 seeded episodes, in 23.7 s to 57.0 s, with no failure.
 In the other 2 episodes, it scores 3 targets before the truncation at 60 s.
 A random policy scores 0 targets in 20 episodes.
+
+The test `test_scripted_team_completes_the_default_task` in [`tests/test_heterogeneous_team.py`](https://github.com/jjshoots/PyFlyt/blob/v2/tests/test_heterogeneous_team.py) has the code of a scripted policy for this environment.
+The test runs fewer episodes than the counts above.

@@ -47,6 +47,10 @@ This table is the source of the glossary page. A word in double quotes matches e
 | Aviary | The Instance of an `AviaryConfig`: one live simulation with its vehicles. | "aviary", simulator object, world object |
 | vehicle | One simulated flying machine. The API calls a vehicle a drone, for example in `AviaryConfig.drones` and `DroneConfig`, and an aircraft in `AircraftEnvInfo`. | drone, aircraft, craft |
 | component | One group of physics elements of a vehicle, such as its rotors. | abstraction, building block, sub-system |
+| drag body | A link of a vehicle that feels only aerodynamic drag: no lift and no thrust. The API calls it a boring body, for example in `BoringBodySpec`. | "boring body", "boring bodies" |
+| mixer | The part of a multirotor that changes the `[roll, pitch, yaw, thrust]` command into one pwm for each rotor. | motor mixer, allocation matrix |
+| pwm | The command of one rotor or thruster: a fraction of `max_rpm`, from 0 to 1. The name comes from the pulse-width modulation signal of a motor. | duty cycle |
+| throttle | The output of one rotor or thruster: a fraction of `max_rpm`. It follows the pwm with a delay, the time constant `tau`. The auxiliary state holds it. | - |
 | flight controller | The object that supplies the built-in flight modes of a vehicle. | autopilot, low-level controller, inner controller |
 | mode controller | An object that adds one custom flight mode to a vehicle. | custom controller, user controller, outer controller |
 | flight mode | An integer that selects the meaning of the setpoint. | control mode, mode id, mode number |
@@ -63,7 +67,7 @@ This table is the source of the glossary page. A word in double quotes matches e
 | episode | The agent steps of an environment from one `reset` to termination or truncation. Gymnasium and PettingZoo use the same word. | playthrough, run of the environment |
 | rollout | A recorded or sampled trajectory of a simulation, such as the saved states of one flight. The run of an environment is an episode, not a rollout. | - |
 | agent step | One call of `step` on an environment. It occurs at `agent_hz`. | env step, environment step, policy step |
-| control step | One update of the flight controller. It occurs at `control_hz`. | control tick, controller step, control loop iteration |
+| control step | One update of the flight controller: one call of `aviary.step()`. It occurs at `control_hz`. | control tick, controller step, control loop iteration, simulation step |
 | physics step | One integration step of PyBullet. It occurs at `physics_hz`. | physics tick, sim step, simulation tick |
 | termination | The end of an episode because of an event of the task. | terminal state, done flag |
 | truncation | The end of an episode because of a limit that is not part of the task. | timeout, time limit end |

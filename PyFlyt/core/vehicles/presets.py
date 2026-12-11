@@ -114,7 +114,9 @@ def _quadx_cascade() -> QuadXCascadeConfig:
 def quadx_cf2x() -> MultirotorConfig:
     """Builds the Crazyflie 2.x in the quad-X configuration.
 
-    The 2.0 twin of 1.0's ``drone_type="quadx"`` on the ``cf2x`` model.
+    Four rotors in an X, as the Bitcraze Crazyflie 2.x nano quadrotor
+    (model ``cf2x``). It has the parameters of the PyFlyt 1.0 vehicle that
+    ``drone_type="quadx"`` loaded, field for field.
 
     Returns:
         MultirotorConfig: the preset.
@@ -157,7 +159,7 @@ def quadx_cf2x() -> MultirotorConfig:
 
 
 QUADX_CF2X: MultirotorConfig = quadx_cf2x()
-"""The Crazyflie 2.x in the quad-X configuration — 2.0 twin of 1.0's ``quadx``."""
+"""The Crazyflie 2.x in the quad-X configuration: the parameters of PyFlyt 1.0's ``quadx``."""
 
 
 # ===========================================================================
@@ -625,7 +627,7 @@ def _plane_motor(total_thrust: float) -> RotorsConfig:
 
 
 def fixedwing_default() -> FixedwingConfig:
-    """Builds the default fixed-wing plane, twin of 1.0's ``fixedwing``.
+    """Builds the default fixed-wing plane, with the parameters of PyFlyt 1.0's ``fixedwing``.
 
     Returns:
         FixedwingConfig: the preset.
@@ -653,11 +655,12 @@ def fixedwing_default() -> FixedwingConfig:
 
 
 def acrowing() -> FixedwingConfig:
-    """Builds the aerobatic ``acrowing`` plane.
+    """Builds the aerobatic plane, named ``acrowing`` in PyFlyt 1.0.
 
     The same class, surface layout (links 3, 4, 1, 2, 5) and units as the
-    default plane; only the per-surface parameters differ, baked from the
-    PyFlyt 1.0 acrowing.yaml.
+    default plane, with its own URDF, a stronger motor (30 N of total thrust
+    against 18 N) and its own per-surface parameters, baked from the PyFlyt
+    1.0 acrowing.yaml. The PettingZoo fixed-wing envs fly it by default.
 
     Returns:
         FixedwingConfig: the preset.
@@ -701,10 +704,10 @@ def glider() -> FixedwingConfig:
 
 
 FIXEDWING_DEFAULT: FixedwingConfig = fixedwing_default()
-"""The default fixed-wing plane — 2.0 twin of 1.0's ``fixedwing``."""
+"""The default fixed-wing plane: the parameters of PyFlyt 1.0's ``fixedwing``."""
 
 ACROWING: FixedwingConfig = acrowing()
-"""The aerobatic ``acrowing`` plane — same class and layout, different params."""
+"""The aerobatic plane (``acrowing`` in PyFlyt 1.0): the default plane's layout, a stronger motor."""
 
 GLIDER: FixedwingConfig = glider()
 """An unpowered glider — the default airframe without its motor."""
@@ -747,7 +750,10 @@ def _rocket_finlet(link_id: int, lifting_unit: UnitVec3) -> LiftingSurfaceSpec:
 
 
 def rocket_default() -> RocketConfig:
-    """Builds the 1:10 scale SpaceX-style rocket, twin of 1.0's ``rocket``.
+    """Builds the rocket, with the parameters of PyFlyt 1.0's ``rocket``.
+
+    Its URDF approximates the first stage and interstage of a SpaceX Falcon 9
+    at 1:10 scale in length, with every mass scaled 1:1000.
 
     Returns:
         RocketConfig: the preset.
@@ -816,4 +822,4 @@ def rocket_default() -> RocketConfig:
 
 
 ROCKET_DEFAULT: RocketConfig = rocket_default()
-"""The 1:10 scale SpaceX rocket — 2.0 twin of 1.0's ``rocket``."""
+"""The rocket: a Falcon 9 first stage at 1:10 length and 1:1000 mass; the parameters of PyFlyt 1.0's ``rocket``."""

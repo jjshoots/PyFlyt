@@ -108,4 +108,5 @@ The [Environments](../environments) section describes each environment.
 
 ## Next
 
-[Build your first vehicle](first_vehicle).
+- If you only use the environments, read the [Environments](../environments) section and the [how-to guides](../how_to). For example, [Write a custom environment](../how_to/custom_environment) adds a task.
+- If you also build vehicles, do [Build your first vehicle](first_vehicle). It uses the Aviary of [Fly your first simulation](first_simulation).

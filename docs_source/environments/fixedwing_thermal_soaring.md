@@ -5,6 +5,8 @@
 
 The agent flies a glider that has no motor. It must find thermals and climb in them to stay in the air.
 A thermal is a column of rising air. The updraft is the vertical speed of that air.
+The observation gives the updraft at the glider and at 2 updraft probes.
+A probe is a point at `updraft_probe_offset` to the left or to the right of the glider. It is not a physical sensor.
 
 ```{pyflyt-clip} fixedwing_thermal_soaring
 :alt: A glider with blue wing tips in a banked turn.
@@ -28,8 +30,6 @@ from PyFlyt.gym_envs import FixedwingThermalSoaringEnv, FixedwingThermalSoaringE
 
 config = FixedwingThermalSoaringEnvConfig(updraft_probe_offset=5.0)
 env = FixedwingThermalSoaringEnv(config)
-observation, info = env.reset(seed=0)
-observation, reward, termination, truncation, info = env.step(env.action_space.sample())
 env.close()
 ```
 
@@ -63,10 +63,7 @@ To use the same thermals in each episode, set `wind` to a `ThermalWindConfig` an
 :kind: observation
 ```
 
-```{pyflyt-space} PyFlyt.gym_envs.FixedwingThermalSoaringEnv
-:kind: observation
-:config: {"angle_representation": "euler"}
-```
+With `angle_representation="euler"`, the orientation has 3 Euler angles in place of the 4 values of the quaternion: 1 value less.
 
 The observation is one vector with these parts, in this order:
 
@@ -151,3 +148,6 @@ The check must pass for 2 of the 3 seeds.
 A scripted policy flies a circle with a bank of 0.5 rad from the start. It completes 7 of 100 episodes, with a mean `altitude_gain` of -85 m.
 A scripted policy flies straight at the minimum sink. It completes 0 of 100 episodes: it goes out of the flight dome after about 38 s.
 In a thermal at a known place, the circle policy climbs 39 m in 60 s. No trained policy exists.
+
+The test `test_scripted_circling_climbs_in_a_thermal` in [`tests/test_thermal_soaring.py`](https://github.com/jjshoots/PyFlyt/blob/v2/tests/test_thermal_soaring.py) has the code of a scripted policy for this environment.
+The test runs fewer episodes than the counts above.

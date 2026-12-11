@@ -23,23 +23,10 @@ A scripted policy in `MAQuadXFormationEnv` with 4 agents.
 ## Quick start
 
 ```python
-import numpy as np
-
 from PyFlyt.pz_envs import MAQuadXFormationEnv, MAQuadXFormationEnvConfig
 
 config = MAQuadXFormationEnvConfig(flight_mode=7)  # setpoint x, y, yaw angle r, z
 env = MAQuadXFormationEnv(config)
-observations, infos = env.reset(seed=0)
-offsets = np.array(config.slot_offsets)
-
-while env.agents:
-    # a scripted policy: put each agent at its slot around the next waypoint
-    target = env.waypoints.targets[0]
-    actions = {}
-    for agent in env.agents:
-        slot = target + offsets[env.agent_name_mapping[agent]]
-        actions[agent] = np.array([slot[0], slot[1], 0.0, slot[2]])
-    observations, rewards, terminations, truncations, infos = env.step(actions)
 env.close()
 ```
 
@@ -67,10 +54,7 @@ The Config rejects these values:
 :kind: observation
 ```
 
-```{pyflyt-space} PyFlyt.pz_envs.MAQuadXFormationEnv
-:kind: observation
-:config: {"angle_representation": "euler"}
-```
+With `angle_representation="euler"`, the orientation has 3 Euler angles in place of the 4 values of the quaternion: 1 value less.
 
 The observation of an agent is one vector with these parts, in this order:
 
@@ -158,3 +142,6 @@ Evaluate each seed over 100 episodes. The check passes if 2 of 3 seeds pass all 
 - The mean `slot_error` is 0.3 m or less.
 - 10 % of the agents or less end with `collision` or `out_of_bounds`.
 - The mean return of an agent is 30 or more.
+
+The test `test_scripted_formation_flight_completes` in [`tests/test_formation_flight.py`](https://github.com/jjshoots/PyFlyt/blob/v2/tests/test_formation_flight.py) has the code of a scripted policy for this environment.
+The test runs fewer episodes than the counts above.

@@ -148,7 +148,9 @@ class AviaryConfig(ClassConfig):
         drones (FrozenSequence[AnyDroneConfig]): the vehicles to spawn, any mix of
             variants; spawn poses live on each vehicle config.
         physics_hz (PositiveInt): physics looprate; pybullet recommends 240.
-        world_scale (PositiveFloat): scaling factor for the ground plane.
+        world_scale (PositiveFloat): size factor of the ground plane only:
+            at 1.0 a flat floor 200 m x 200 m centred on the origin, top face
+            at z = 0. It scales nothing else (vehicles, distances, gravity).
         render (StrictBool): whether to run the GUI client.
         wind (None | AnyWindFieldConfig): optional wind field; ``None`` is
             still air.

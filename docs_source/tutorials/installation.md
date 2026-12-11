@@ -7,7 +7,13 @@ PyFlyt needs Python 3.10 or newer.
 
 Use the installer that your project uses.
 The version `>=2.0.0a1` selects the newest PyFlyt 2.0 pre-release. `2.0.0a1` is the lowest version that it accepts, not the version that it installs.
-With no version, the installer gets PyFlyt 1.0 (version 0.x on PyPI), which these pages do not describe.
+
+PyFlyt has 2 APIs, PyFlyt 1.0 and PyFlyt 2.0. These pages describe PyFlyt 2.0.
+PyFlyt 1.0 is the earlier API. PyPI has its releases under the version numbers 0.x, for example `0.29.0`.
+No release has the version number 1.0.
+With no version, the installer gets the newest 0.x release, that is PyFlyt 1.0.
+The two APIs are not compatible.
+The [documentation of PyFlyt 1.0](https://taijunjet.com/PyFlyt/stable/) describes PyFlyt 1.0.
 
 ::::{tab-set}
 
@@ -79,4 +85,7 @@ PyFlyt 2.0 is in your Python environment, and PyBullet has numpy support.
 
 ## Next
 
-[Fly your first simulation](first_simulation).
+Choose one of 2 routes:
+
+- If you only use the environments, do [Run your first environment](first_environment).
+- If you also build simulations and vehicles, do [Fly your first simulation](first_simulation), then the other tutorials in order.

@@ -17,6 +17,7 @@ The computer was an Apple M-series computer with macOS on arm64 and Python 3.12.
 
 ## Measure on your computer
 
+The benchmark script `tools/benchmark.py` is in the [repository](https://github.com/jjshoots/PyFlyt/tree/v2), not in the pip package.
 Run this command in a clone of the repository:
 
 ```sh

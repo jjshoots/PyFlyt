@@ -27,8 +27,6 @@ from PyFlyt.gym_envs import QuadXPlatformLandingEnv, QuadXPlatformLandingEnvConf
 
 config = QuadXPlatformLandingEnvConfig()
 env = QuadXPlatformLandingEnv(config)
-observation, info = env.reset(seed=0)
-observation, reward, termination, truncation, info = env.step(env.action_space.sample())
 env.close()
 ```
 
@@ -50,10 +48,7 @@ The `platform` field holds the platform and its motion:
 :kind: observation
 ```
 
-```{pyflyt-space} PyFlyt.gym_envs.QuadXPlatformLandingEnv
-:kind: observation
-:config: {"angle_representation": "euler"}
-```
+With `angle_representation="euler"`, the orientation has 3 Euler angles in place of the 4 values of the quaternion: 1 value less.
 
 The observation is one vector with these parts, in this order:
 
@@ -153,3 +148,6 @@ The scripted policy reads the platform state from the environment. It is not a t
 A policy that samples random actions completes 0 of 100 episodes.
 To verify it, train PPO for 5,000,000 agent steps with the default Config and 3 seeds.
 The check passes if the landing is complete in 80 % or more of 100 evaluation episodes for each seed, with 10 % or less hard landings.
+
+The test `test_scripted_lander_lands` in [`tests/test_moving_platform_landing.py`](https://github.com/jjshoots/PyFlyt/blob/v2/tests/test_moving_platform_landing.py) has the code of a scripted policy for this environment.
+The test runs fewer episodes than the counts above.

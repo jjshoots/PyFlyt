@@ -24,8 +24,6 @@ from PyFlyt.gym_envs import RocketLandingEnvConfig
 
 config = RocketLandingEnvConfig(sparse_reward=False)
 env = gymnasium.make("PyFlyt/Rocket-Landing-v5", config=config)
-observation, info = env.reset(seed=0)
-observation, reward, termination, truncation, info = env.step(env.action_space.sample())
 env.close()
 ```
 
@@ -42,10 +40,7 @@ The [rules for each environment](../environments.md#rules-for-each-environment) 
 :kind: observation
 ```
 
-```{pyflyt-space} PyFlyt.gym_envs.RocketLandingEnv
-:kind: observation
-:config: {"angle_representation": "euler"}
-```
+With `angle_representation="euler"`, the orientation has 3 Euler angles in place of the 4 values of the quaternion: 1 value less.
 
 The observation is one vector with these parts, in this order:
 

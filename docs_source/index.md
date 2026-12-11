@@ -35,8 +35,8 @@ pip install "pyflyt>=2.0.0a1"
 
 This command installs the newest PyFlyt 2.0 pre-release. `>=2.0.0a1` is the lowest version that it accepts, not the version that it installs.
 PyFlyt 2.0 is an alpha: the API can change between alphas.
-`pip install pyflyt` with no version installs PyFlyt 1.0 (version 0.x on PyPI), which these pages do not describe.
-The [documentation of PyFlyt 1.0](https://taijunjet.com/PyFlyt/stable/) describes it.
+`pip install pyflyt` with no version installs PyFlyt 1.0, an earlier API that these pages do not describe.
+[Install PyFlyt](tutorials/installation) explains the versions.
 
 :::
 
@@ -89,27 +89,9 @@ env.close()
 
 :::
 
-:::{tab-item} Simulation, with no environment
-
-```python
-import numpy as np
-from PyFlyt.core import AviaryConfig
-from PyFlyt.core.vehicles import QUADX_CF2X
-
-# QUADX_CF2X is a preset: a vehicle Config that PyFlyt supplies
-# the Aviary is the live simulation that the AviaryConfig builds
-aviary = AviaryConfig(drones=[QUADX_CF2X]).instantiate()
-aviary.set_mode(7)  # flight mode 7: the setpoint is x, y, yaw angle r, z
-aviary.set_setpoint(0, np.array([1.0, 0.0, 0.0, 2.0]))
-for _ in range(480):  # 480 control steps are 4 s
-    aviary.step()
-print(aviary.state(0)[3])  # near (1.10, 0.00, 1.90): it settles toward (1, 0, 2)
-aviary.disconnect()
-```
-
-:::
-
 ::::
+
+PyFlyt also runs a simulation with no environment. [Fly your first simulation](tutorials/first_simulation) shows it.
 
 ## Learn PyFlyt
 
@@ -121,6 +103,7 @@ The [flight modes page](reference/flight_modes) gives the meaning of each flight
 
 PyFlyt supplies 16 Gymnasium environments and 6 PettingZoo environments.
 12 of them are unverified environments: no trained policy confirms their tasks yet.
+The unverified environments are 8 Gymnasium environments and 4 PettingZoo environments.
 The [environments page](environments) gives the full list, with a clip of each environment.
 
 ## Cite PyFlyt

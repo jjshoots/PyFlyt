@@ -830,6 +830,23 @@ def test_info_dump_keys(env_id: str) -> None:
         env.close()
 
 
+@pytest.mark.parametrize("env_id", _ENV_ID_PARAMS)
+def test_reset_info_is_measured_not_default(env_id: str) -> None:
+    """The info of `reset` holds the measures of the settled state, not the defaults.
+
+    `compute_term_trunc_reward` runs in `step` only; run once more on the reset
+    state, it reports the same info as `reset` did.
+    """
+    env = _make_env(env_id)
+    try:
+        _, reset_info = env.reset(seed=SEED)
+        task = _unwrapped(env)
+        task.compute_term_trunc_reward()
+        assert task.info.to_info() == reset_info
+    finally:
+        env.close()
+
+
 def test_info_reports_a_collision() -> None:
     """Cutting the motors drops the QuadX: `collision` flips and the episode ends."""
     env = QuadXHoverEnvConfig(flight_mode=-1, sparse_reward=True).instantiate()

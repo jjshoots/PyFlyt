@@ -30,8 +30,6 @@ from PyFlyt.gym_envs import MultirotorWaypointsEnv, MultirotorWaypointsEnvConfig
 
 config = MultirotorWaypointsEnvConfig()
 env = MultirotorWaypointsEnv(config)
-observation, info = env.reset(seed=0)
-observation, reward, termination, truncation, info = env.step(env.action_space.sample())
 env.close()
 ```
 
@@ -65,10 +63,7 @@ Each vehicle of the pool must keep its default spawn pose.
 :kind: observation
 ```
 
-```{pyflyt-space} PyFlyt.gym_envs.MultirotorWaypointsEnv
-:kind: observation
-:config: {"angle_representation": "euler"}
-```
+With `angle_representation="euler"`, the orientation has 3 Euler angles in place of the 4 values of the quaternion: 1 value less.
 
 ```{pyflyt-space} PyFlyt.gym_envs.MultirotorWaypointsEnv
 :kind: observation
@@ -113,16 +108,11 @@ The action has 4 values for each vehicle of the pool.
 | `flight_mode` | Action | Low | High |
 | --- | --- | --- | --- |
 | `0` (default) | `vp, vq, vr, T`: body rates in rad/s, then the thrust command, a fraction of the full thrust | `-pi, -pi, -pi, 0` | `pi, pi, pi, 0.8` |
-| `1` | `p, q, r, vz`: angles in rad, then the vertical velocity in m/s | `-pi, -pi, -pi, -V` | `pi, pi, pi, V` |
-| `2` | `vp, vq, vr, z`: angular velocities in rad/s, then the height in m | `-pi, -pi, -pi, 0` | `pi, pi, pi, D` |
-| `3` | `p, q, r, z`: angles in rad, then the height in m | `-pi, -pi, -pi, 0` | `pi, pi, pi, D` |
-| `4` | `u, v, vr, z`: local velocities in m/s, the yaw rate in rad/s, the height in m | `-V, -V, -pi, 0` | `V, V, pi, D` |
-| `5` | `u, v, vr, vz`: local velocities in m/s, the yaw rate in rad/s, the vertical velocity in m/s | `-V, -V, -pi, -V` | `V, V, pi, V` |
-| `6` | `vx, vy, vr, vz`: ground velocities in m/s, the yaw rate in rad/s, the vertical velocity in m/s | `-V, -V, -pi, -V` | `V, V, pi, V` |
 | `7` | `x, y, r, z`: the position in m, the yaw angle `r` in rad, the height in m | `-D, -D, -pi, 0` | `D, D, pi, D` |
 
+The [flight modes page](../reference/flight_modes.md#action-bounds-of-the-quadx-environments) gives the action and the bounds of each other flight mode.
+
 `D` is `flight_dome_size`, in m.
-`V` is `max_setpoint_velocity`, in m/s.
 The Config does not accept the flight mode `-1` or a custom flight mode.
 
 ## Reward
@@ -201,3 +191,6 @@ No trained policy exists.
 To verify it, train PPO for 10,000,000 agent steps with the default Config, `FlattenWaypointEnv` and 3 seeds.
 The check passes if the mean `num_targets_reached` is 3 or more for each vehicle and each seed, over 50 evaluation episodes.
 The policy must also complete 50% of the episodes for each vehicle.
+
+The test `test_scripted_policy_reaches_waypoints` in [`tests/test_morphology_waypoints.py`](https://github.com/jjshoots/PyFlyt/blob/v2/tests/test_morphology_waypoints.py) has the code of a scripted policy for this environment.
+The test runs fewer episodes than the counts above.

@@ -296,10 +296,22 @@ class MAQuadXFormationEnv(
         ].any(axis=-1)
 
     def end_reset(self) -> None:
-        """Settles the simulation, then anchors the progress term."""
+        """Settles the simulation, anchors the progress term and reports the measures."""
         super().end_reset()
         self.previous_centre_distance = self.centre_distance
         self.collided[:] = False
+        for agent_id in range(self.num_possible_agents):
+            self._report_measures(agent_id)
+
+    def _report_measures(self, agent_id: int) -> None:
+        """Writes the slot error and the centre distance of the last measure to the info.
+
+        Args:
+            agent_id (int): the agent id.
+        """
+        info = self.infos[agent_id]
+        info.slot_error = float(self.slot_errors[agent_id])
+        info.centre_distance = self.centre_distance
 
     def _measure_fleet(self) -> None:
         """Positions, velocities, centre, slot errors and next-waypoint distance.
@@ -433,8 +445,7 @@ class MAQuadXFormationEnv(
         info.num_targets_reached = self.waypoints.num_targets_reached + int(
             self.target_reached
         )
-        info.slot_error = float(self.slot_errors[agent_id])
-        info.centre_distance = self.centre_distance
+        self._report_measures(agent_id)
 
         return term, trunc, reward
 

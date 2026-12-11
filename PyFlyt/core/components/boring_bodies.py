@@ -24,10 +24,18 @@ class BoringBodySpec(FrozenModel):
 
     Attributes:
         link_id (StrictInt): URDF link ID representing the body.
-        drag_coefs (NonNegativeVec3): drag coefficients in the link-referenced
-            XYZ directions.
-        normal_areas (NonNegativeVec3): frontal areas in the link-referenced
-            XYZ directions.
+        drag_coefs (NonNegativeVec3): dimensionless drag coefficients, one
+            per axis (x, y, z) of the vehicle's body frame.
+        normal_areas (NonNegativeVec3): reference areas, m^2, one per body
+            axis (x, y, z): the area the body presents to air flowing along
+            that axis.
+
+    On each axis ``i`` the body feels a force, in newtons, of
+    ``-sign(v_i) * 0.5 * 1.225 * drag_coefs[i] * normal_areas[i] * v_i**2``,
+    where ``v`` is the link's velocity relative to the wind, expressed in the
+    vehicle's body frame, and 1.225 kg/m^3 is a fixed air density. The force
+    is applied at the link origin, along the link's own axes, which are the
+    body axes for a link fixed without rotation to the base.
     """
 
     link_id: StrictInt

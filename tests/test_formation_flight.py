@@ -516,14 +516,15 @@ def test_sparse_reward_has_no_dense_terms() -> None:
 
 
 def test_info_keys_and_unknown_reset_option() -> None:
-    """The info has the six keys at reset and after a step; unknown options are ignored."""
+    """The info has the six keys, measured at reset and after a step; unknown options are ignored."""
     env = _make_env(MAQuadXFormationEnvConfig())
     try:
         _, infos = env.reset(seed=SEED, options={"bogus": 1})
         for info in infos.values():
             assert set(info) == INFO_KEYS
-            assert info["slot_error"] == 0.0
-            assert info["centre_distance"] == 0.0
+            # measured on the settled fleet, not left at the defaults
+            assert info["slot_error"] < 1e-3
+            assert info["centre_distance"] == env.centre_distance > 0.0
         *_, infos = env.step(_zero_actions(env))
         for info in infos.values():
             assert set(info) == INFO_KEYS

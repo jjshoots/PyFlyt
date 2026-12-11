@@ -327,6 +327,36 @@ class MAQuadXPursuitEvasionEnv(
         hunting = in_game[1:] & (self.evader_distances < self.config.capture_radius)
         self.captured |= bool(in_game[EVADER_ID] and hunting.any())
 
+    def end_reset(self) -> None:
+        """Settles the simulation, then reports the measures of every agent."""
+        super().end_reset()
+        for agent_id in range(self.num_possible_agents):
+            self._report_measures(agent_id)
+
+    def _report_measures(self, agent_id: int) -> None:
+        """Writes the distance, capture and opponents-down state of one agent to its info.
+
+        The evader's distance is to the nearest pursuer still in the game, or
+        to the nearest pursuer when none is; a pursuer's is to the evader.
+
+        Args:
+            agent_id (int): the agent id.
+        """
+        info = self.infos[agent_id]
+        pursuers_in_game = ~self.down[1:]
+        if agent_id == EVADER_ID:
+            distances = (
+                self.evader_distances[pursuers_in_game]
+                if pursuers_in_game.any()
+                else self.evader_distances
+            )
+            info.evader_distance = float(distances.min())
+            info.opponents_down = bool(self.down[1:].all())
+        else:
+            info.evader_distance = float(self.evader_distances[agent_id - 1])
+            info.opponents_down = bool(self.down[EVADER_ID])
+        info.captured = self.captured
+
     # ------------------------------------------------------------------ #
     # per-agent hooks
     # ------------------------------------------------------------------ #
@@ -393,21 +423,9 @@ class MAQuadXPursuitEvasionEnv(
         """
         info = self.infos[agent_id]
         is_evader = agent_id == EVADER_ID
-        pursuers_in_game = ~self.down[1:]
-        if is_evader:
-            distances = (
-                self.evader_distances[pursuers_in_game]
-                if pursuers_in_game.any()
-                else self.evader_distances
-            )
-            distance = float(distances.min())
-            opponents_down = bool(self.down[1:].all())
-        else:
-            distance = float(self.evader_distances[agent_id - 1])
-            opponents_down = bool(self.down[EVADER_ID])
-        info.evader_distance = distance
-        info.captured = self.captured
-        info.opponents_down = opponents_down
+        self._report_measures(agent_id)
+        distance = info.evader_distance
+        opponents_down = info.opponents_down
 
         # failures: the base sets the reward to `failure_penalty` after this hook
         if self.collided[agent_id]:
