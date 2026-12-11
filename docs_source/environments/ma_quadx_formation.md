@@ -132,7 +132,7 @@ At `reset`, `slot_error` and `centre_distance` are `0.0`.
 
 This environment is unverified.
 A scripted policy in flight mode 7 moves the commanded centre at 1.5 m/s. It completes the task in 5 of 5 seeds, in 312 to 545 agent steps.
-In these episodes, no agent fails, and the largest slot error is 0.05 m. The return of each agent is 56 to 73.
+In these episodes, no agent fails, and the largest slot error is 0.05 m. The return of each agent is 56 to 72.
 If each agent holds its spawn position, the return is approximately `-1`. With random actions, the return is `-132` to `-141` in 3 seeds. No trained policy exists.
 To verify the task, train one PPO policy for all agents for 20 million agent steps with the default Config and 3 seeds.
 Evaluate each seed over 100 episodes. The check passes if 2 of 3 seeds pass all of these limits:
