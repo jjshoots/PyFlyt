@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2b2f4902" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a968484f" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -732,7 +732,7 @@ draws one index uniformly from the env’s generator. A <cite>Randomizer</cite> 
 is then sampled. A family subclass declares the field again with its own
 vehicle class and its default pool.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-BaseEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -933,7 +933,7 @@ entry draws nothing from it.</p></li>
 <dd><p>Bases: <a class="reference internal" href="#PyFlyt.env_base.env_config.BaseEnvConfig" title="PyFlyt.env_base.env_config.BaseEnvConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseEnvConfig</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Generic" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Generic</span></code></a>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">DroneT</span></code>]</p>
 <p>What every single-vehicle PyFlyt env is built from, whatever the task.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-EnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -1017,7 +1017,7 @@ build on it.</p>
 config is frozen: the env creates one per episode and sets its fields as
 events occur. Assignments are validated and unknown fields are rejected.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-EnvInfo table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -1059,7 +1059,7 @@ events occur. Assignments are validated and unknown fields are rejected.</p>
 <dd><p>Bases: <a class="reference internal" href="#PyFlyt.env_base.env_payloads.EnvInfo" title="PyFlyt.env_base.env_payloads.EnvInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">EnvInfo</span></code></a></p>
 <p>Info of the envs in which touching anything ends the episode.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-AircraftEnvInfo table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -1268,7 +1268,7 @@ the vehicle.</p></li>
 <dd><p>Bases: <a class="reference internal" href="#PyFlyt.env_base.env_payloads.AircraftEnvInfo" title="PyFlyt.env_base.env_payloads.AircraftEnvInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">AircraftEnvInfo</span></code></a></p>
 <p>Info of the envs whose task is to reach a list of waypoints.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-WaypointEnvInfo table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -1332,7 +1332,7 @@ m; the waypoints are sampled inside it.</p></li>
 <dd><p>Bases: <a class="reference internal" href="base.html#PyFlyt.base.config.ClassConfig" title="PyFlyt.base.config.ClassConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClassConfig</span></code></a></p>
 <p>Config of the waypoints of an env.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-WaypointHandlerConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -1616,7 +1616,7 @@ axis (m) or a rotation about the platform’s roll / pitch / yaw axis (rad).</p>
 <p>One sinusoidal motion of the platform about its rest pose.</p>
 <p>The offset along <cite>axis</cite> at time t is <cite>amplitude * sin(2 pi t / period + phase)</cite>.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-PlatformOscillationSpec table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -1652,7 +1652,7 @@ axis (m) or a rotation about the platform’s roll / pitch / yaw axis (rad).</p>
 <dd><p>Bases: <a class="reference internal" href="base.html#PyFlyt.base.config.ClassConfig" title="PyFlyt.base.config.ClassConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClassConfig</span></code></a></p>
 <p>Config of a scripted, kinematic platform: a box that moves along a sum of sinusoids.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-MovingPlatformHandlerConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -1959,7 +1959,7 @@ tether never collides with anything.</p>
 <dd><p>Bases: <a class="reference internal" href="base.html#PyFlyt.base.config.ClassConfig" title="PyFlyt.base.config.ClassConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClassConfig</span></code></a></p>
 <p>Config of the tethers of an env: one rope spec, used for each tether.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-TetherHandlerConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -2123,7 +2123,7 @@ Draw order (fixed, so a seed fixes the schedule): the rotor indices
 chosen rotor in that order: its onset, then its effectiveness.
 <cite>num_faults=0</cite> draws nothing and leaves the vehicle unchanged.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-RotorFaultSampler table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>

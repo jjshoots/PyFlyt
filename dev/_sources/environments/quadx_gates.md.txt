@@ -12,7 +12,7 @@ A scripted policy in `PyFlyt/QuadX-Gates-v4`.
 | --- | --- |
 | API | Gymnasium, 1 agent |
 | Environment class | `PyFlyt.gymnasium_envs.QuadXGatesEnv` |
-| Config class | `PyFlyt.gymnasium_envs.QuadXGatesEnvConfig` |
+| Config class | [`PyFlyt.gymnasium_envs.QuadXGatesEnvConfig`](#quadxgatesenvconfig) |
 | Default vehicle | `QUADX_CF2X`, a quadrotor. Each multirotor preset works: set `vehicle_pool`, for example `vehicle_pool=(HEX_X,)`. |
 
 ## Quick start
@@ -35,6 +35,8 @@ Give `render_mode="rgb_array"` to also get frames from `env.render()`.
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
+
+Each field of `QuadXGatesEnvConfig` has a default.
 
 ```{pyflyt-config} PyFlyt.gymnasium_envs.QuadXGatesEnvConfig
 ```

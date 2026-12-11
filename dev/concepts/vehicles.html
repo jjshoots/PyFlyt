@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2b2f4902" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a968484f" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -621,8 +621,9 @@ The info model <code class="docutils literal notranslate"><span class="pre">Airc
 <section id="droneconfig">
 <h2><code class="docutils literal notranslate"><span class="pre">DroneConfig</span></code><a class="headerlink" href="#droneconfig" title="Link to this heading">#</a></h2>
 <p>Each vehicle Config has the fields of <code class="docutils literal notranslate"><span class="pre">DroneConfig</span></code>.</p>
+<p class="pyflyt-variant">The root of a <a class="reference internal" href="variant_families.html"><span class="doc">variant family</span></a>. Each member sets its own <code class="docutils literal notranslate"><span class="pre">variant</span></code>.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-DroneConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -653,10 +654,6 @@ The info model <code class="docutils literal notranslate"><span class="pre">Airc
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">mode_controllers</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[ModeControllerConfig, …]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">()</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Custom flight modes; each controller adds its <code class="docutils literal notranslate"><span class="pre">mode</span></code> id to the vehicle and cascades into one of the built-in modes.</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">str</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">''</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.<span class="pyflyt-constraint">Constraint: a <code class="docutils literal notranslate"><span class="pre">str</span></code> only, not a number</span></p></td>
 </tr>
 </tbody>
 </table>
@@ -706,8 +703,12 @@ Thus the hash of a simulation includes the spawn pose of each vehicle.
 <h2>A multirotor is data<a class="headerlink" href="#a-multirotor-is-data" title="Link to this heading">#</a></h2>
 <p>One class describes a multirotor with each number of rotors.
 For example, a hexacopter is a <code class="docutils literal notranslate"><span class="pre">MultirotorConfig</span></code> with 6 <code class="docutils literal notranslate"><span class="pre">RotorSpec</span></code> entries.</p>
+<section class="pyflyt-config-section" id="multirotorconfig">
+<h3><code class="docutils literal notranslate"><span class="pre">MultirotorConfig</span></code><a class="headerlink" href="#multirotorconfig" title="Link to this heading">#</a></h3>
+<p>A generic multirotor described entirely by data.</p>
+<p class="pyflyt-variant"><a class="reference internal" href="variant_families.html"><span class="doc">Variant</span></a>: <code class="docutils literal notranslate"><span class="pre">multirotor</span></code></p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-MultirotorConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -743,6 +744,7 @@ For example, a hexacopter is a <code class="docutils literal notranslate"><span 
 </table>
 </div>
 </div>
+</section>
 <p>The mixer maps the <code class="docutils literal notranslate"><span class="pre">[roll,</span> <span class="pre">pitch,</span> <span class="pre">yaw,</span> <span class="pre">thrust]</span></code> command to a command for each rotor.
 The <code class="docutils literal notranslate"><span class="pre">mixer</span></code> field accepts 2 Config classes:</p>
 <ul class="simple">
@@ -917,7 +919,10 @@ The vehicle joins the state of each component, in the order of its component lis
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#droneconfig"><code class="docutils literal notranslate"><span class="pre">DroneConfig</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-vehicle-classes">The vehicle classes</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-multirotor-is-data">A multirotor is data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-multirotor-is-data">A multirotor is data</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multirotorconfig"><code class="docutils literal notranslate"><span class="pre">MultirotorConfig</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#presets">Presets</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flight-modes-and-setpoints">Flight modes and setpoints</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#state-and-auxiliary-state">State and auxiliary state</a></li>

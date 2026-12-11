@@ -19,7 +19,7 @@ A scripted turn in `PyFlyt/Fixedwing-Thermal-Soaring-v0`.
 | API | Gymnasium, 1 agent |
 | Gymnasium id | `PyFlyt/Fixedwing-Thermal-Soaring-v0` |
 | Environment class | `PyFlyt.gymnasium_envs.FixedwingThermalSoaringEnv` |
-| Config class | `PyFlyt.gymnasium_envs.FixedwingThermalSoaringEnvConfig` |
+| Config class | [`PyFlyt.gymnasium_envs.FixedwingThermalSoaringEnvConfig`](#fixedwingthermalsoaringenvconfig) |
 | Default vehicle | `GLIDER` |
 | Status | Unverified |
 
@@ -37,6 +37,8 @@ A full episode is 3600 agent steps.
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
+
+Each field of `FixedwingThermalSoaringEnvConfig` has a default.
 
 ```{pyflyt-config} PyFlyt.gymnasium_envs.FixedwingThermalSoaringEnvConfig
 ```

@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2b2f4902" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a968484f" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -572,6 +572,8 @@ That string is the variant, and each subclass holds it in the <code class="docut
 <p>PyFlyt derives the variant from the class name.
 It removes the <code class="docutils literal notranslate"><span class="pre">Config</span></code> suffix and converts the remainder to snake case.
 Thus <code class="docutils literal notranslate"><span class="pre">MultirotorConfig</span></code> gives <code class="docutils literal notranslate"><span class="pre">multirotor</span></code>, and <code class="docutils literal notranslate"><span class="pre">QuadXCascadeConfig</span></code> gives <code class="docutils literal notranslate"><span class="pre">quad_x_cascade</span></code>.</p>
+<p>The field tables of the documentation do not show the <code class="docutils literal notranslate"><span class="pre">variant</span></code> field, because the class sets it.
+The line <code class="docutils literal notranslate"><span class="pre">Variant:</span></code> below the name of a class gives its variant.</p>
 <p>Python registers a class when it defines the class.
 Thus your own Config class is in its variant family after Python imports its module.</p>
 </section>
@@ -607,7 +609,7 @@ Thus your own Config class is in its variant family after Python imports its mod
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">WindFieldConfig</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.core.wind</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">constant_wind</span></code>, <code class="docutils literal notranslate"><span class="pre">power_law_wind</span></code>, <code class="docutils literal notranslate"><span class="pre">gust_wind</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">constant_wind</span></code>, <code class="docutils literal notranslate"><span class="pre">power_law_wind</span></code>, <code class="docutils literal notranslate"><span class="pre">gust_wind</span></code>, <code class="docutils literal notranslate"><span class="pre">thermal_wind</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DistributionConfig</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.base</span></code></p></td>

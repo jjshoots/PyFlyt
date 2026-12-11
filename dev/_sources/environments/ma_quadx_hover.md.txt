@@ -12,7 +12,7 @@ A scripted policy in `MAQuadXHoverEnv` with 4 agents.
 | --- | --- |
 | API | PettingZoo parallel, 1 agent for each entry of `start_pos` (default 4) |
 | Environment class | `PyFlyt.pettingzoo_envs.MAQuadXHoverEnv` |
-| Config class | `PyFlyt.pettingzoo_envs.MAQuadXHoverEnvConfig` |
+| Config class | [`PyFlyt.pettingzoo_envs.MAQuadXHoverEnvConfig`](#maquadxhoverenvconfig) |
 | Default vehicle | `QUADX_CF2X`, a quadrotor. Each multirotor preset works: set `vehicle_pool`, for example `vehicle_pool=(HEX_X,)`. |
 
 ## Quick start
@@ -28,6 +28,8 @@ env.close()
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
+
+Each field of `MAQuadXHoverEnvConfig` has a default.
 
 ```{pyflyt-config} PyFlyt.pettingzoo_envs.MAQuadXHoverEnvConfig
 ```

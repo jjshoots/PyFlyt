@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2b2f4902" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a968484f" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -591,7 +591,7 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs.QuadXObstacleAvoidanceEnv</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Config class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs.QuadXObstacleAvoidanceEnvConfig</span></code></p></td>
+<td><p><a class="reference internal" href="#quadxobstacleavoidanceenvconfig"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs.QuadXObstacleAvoidanceEnvConfig</span></code></span></a></p></td>
 </tr>
 <tr class="row-even"><td><p>Default vehicle</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">QUADX_CF2X</span></code>, a quadrotor. Each multirotor preset works: set <code class="docutils literal notranslate"><span class="pre">vehicle_pool</span></code>, for example <code class="docutils literal notranslate"><span class="pre">vehicle_pool=(HEX_X,)</span></code>.</p></td>
@@ -620,8 +620,12 @@ The <a class="reference internal" href="../environments.html#rules-for-each-envi
 </section>
 <section id="config">
 <h2>Config<a class="headerlink" href="#config" title="Link to this heading">#</a></h2>
+<p>Each field of <code class="docutils literal notranslate"><span class="pre">QuadXObstacleAvoidanceEnvConfig</span></code> has a default.</p>
+<section class="pyflyt-config-section" id="quadxobstacleavoidanceenvconfig">
+<h3><code class="docutils literal notranslate"><span class="pre">QuadXObstacleAvoidanceEnvConfig</span></code><a class="headerlink" href="#quadxobstacleavoidanceenvconfig" title="Link to this heading">#</a></h3>
+<p>Config of the QuadX obstacle avoidance task.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-QuadXObstacleAvoidanceEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -737,6 +741,7 @@ The <a class="reference internal" href="../environments.html#rules-for-each-envi
 </table>
 </div>
 </div>
+</section>
 </section>
 <section id="observation-space">
 <h2>Observation space<a class="headerlink" href="#observation-space" title="Link to this heading">#</a></h2>
@@ -970,7 +975,7 @@ After each control step, the environment adds the terms below.</p>
 </tr>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Key</span> <code class="docutils literal notranslate"><span class="pre">distance_to_goal</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Type</span> <code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Value after reset</span> <code class="docutils literal notranslate"><span class="pre">10.000051848579265</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Value after reset</span> <code class="docutils literal notranslate"><span class="pre">10.0001</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Distance from the vehicle to the goal, m, at the last control step.</p></td>
 </tr>
 </tbody>
@@ -1057,7 +1062,10 @@ The test runs fewer episodes than the counts above.</p>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-start">Quick start</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#config">Config</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#config">Config</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quadxobstacleavoidanceenvconfig"><code class="docutils literal notranslate"><span class="pre">QuadXObstacleAvoidanceEnvConfig</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#observation-space">Observation space</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#action-space">Action space</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reward">Reward</a></li>

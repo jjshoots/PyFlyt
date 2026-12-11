@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2b2f4902" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a968484f" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -1048,7 +1048,7 @@ that says which failure it was.</p>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">EnvConfig[MultirotorConfig]</span></code></p>
 <p>What every QuadX env is built from.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-QuadXEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -1276,7 +1276,7 @@ that says which failure it was.</p>
 <dd><p>Bases: <a class="reference internal" href="#PyFlyt.gymnasium_envs.quadx_envs.quadx_base_env.QuadXEnvConfig" title="PyFlyt.gymnasium_envs.quadx_envs.quadx_base_env.QuadXEnvConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuadXEnvConfig</span></code></a></p>
 <p>Config of the QuadX hover task.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-QuadXHoverEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -1467,7 +1467,7 @@ keeps its own config, info model and reward.</p>
 <dd><p>Bases: <a class="reference internal" href="#PyFlyt.gymnasium_envs.quadx_envs.quadx_base_env.QuadXEnvConfig" title="PyFlyt.gymnasium_envs.quadx_envs.quadx_base_env.QuadXEnvConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuadXEnvConfig</span></code></a></p>
 <p>Config of the QuadX waypoints task.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-QuadXWaypointsEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -1615,7 +1615,7 @@ left.</p>
 <dd><p>Bases: <a class="reference internal" href="#PyFlyt.gymnasium_envs.quadx_envs.quadx_base_env.QuadXEnvConfig" title="PyFlyt.gymnasium_envs.quadx_envs.quadx_base_env.QuadXEnvConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuadXEnvConfig</span></code></a></p>
 <p>Config of the QuadX gates task.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-QuadXGatesEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -1908,7 +1908,7 @@ left.</p></li>
 <dd><p>Bases: <a class="reference internal" href="#PyFlyt.gymnasium_envs.quadx_envs.quadx_base_env.QuadXEnvConfig" title="PyFlyt.gymnasium_envs.quadx_envs.quadx_base_env.QuadXEnvConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuadXEnvConfig</span></code></a></p>
 <p>Config of the QuadX pole balance task.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-QuadXPoleBalanceEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -2062,7 +2062,7 @@ The target is to not crash and not let the pole hit the ground for the longest t
 <dd><p>Bases: <a class="reference internal" href="#PyFlyt.gymnasium_envs.quadx_envs.quadx_base_env.QuadXEnvConfig" title="PyFlyt.gymnasium_envs.quadx_envs.quadx_base_env.QuadXEnvConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuadXEnvConfig</span></code></a></p>
 <p>Config of the QuadX pole waypoints task.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-QuadXPoleWaypointsEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -2223,7 +2223,7 @@ The target is to get to a set of <cite>[x, y, z]</cite> waypoints in space witho
 <dd><p>Bases: <a class="reference internal" href="env_base.html#PyFlyt.env_base.env_payloads.AircraftEnvInfo" title="PyFlyt.env_base.env_payloads.AircraftEnvInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">AircraftEnvInfo</span></code></a></p>
 <p>Info of the ball-in-cup task.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-BallInCupEnvInfo table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -2259,7 +2259,7 @@ The target is to get to a set of <cite>[x, y, z]</cite> waypoints in space witho
 <dd><p>Bases: <a class="reference internal" href="#PyFlyt.gymnasium_envs.quadx_envs.quadx_base_env.QuadXEnvConfig" title="PyFlyt.gymnasium_envs.quadx_envs.quadx_base_env.QuadXEnvConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuadXEnvConfig</span></code></a></p>
 <p>Config of the QuadX ball-in-cup task.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-QuadXBallInCupEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -2480,7 +2480,7 @@ onboard camera, values in [0, 1].</p></li>
 <dd><p>Bases: <a class="reference internal" href="env_base.html#PyFlyt.env_base.env_payloads.AircraftEnvInfo" title="PyFlyt.env_base.env_payloads.AircraftEnvInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">AircraftEnvInfo</span></code></a></p>
 <p>Info of the obstacle avoidance env.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-ObstacleAvoidanceEnvInfo table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -2524,7 +2524,7 @@ onboard camera, values in [0, 1].</p></li>
 lateral offset. Pillars stand from the floor to the ceiling on a jittered
 grid between the start and the goal.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-QuadXObstacleAvoidanceEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -2857,7 +2857,7 @@ faster than <cite>max_touchdown_speed</cite> is a hard landing, which is a failu
 <dd><p>Bases: <a class="reference internal" href="#PyFlyt.gymnasium_envs.quadx_envs.quadx_base_env.QuadXEnvConfig" title="PyFlyt.gymnasium_envs.quadx_envs.quadx_base_env.QuadXEnvConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuadXEnvConfig</span></code></a></p>
 <p>Config of the QuadX moving-platform landing task.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-QuadXPlatformLandingEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -2989,7 +2989,7 @@ not render.</p>
 <dd><p>Bases: <a class="reference internal" href="env_base.html#PyFlyt.env_base.env_payloads.AircraftEnvInfo" title="PyFlyt.env_base.env_payloads.AircraftEnvInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">AircraftEnvInfo</span></code></a></p>
 <p>Info of the moving-platform landing envs.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-PlatformLandingEnvInfo table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -3122,7 +3122,7 @@ so the spaces do not change from one episode to the next.</p>
 <dd><p>Bases: <a class="reference internal" href="env_base.html#PyFlyt.env_base.utils.waypoint_handler.WaypointEnvInfo" title="PyFlyt.env_base.utils.waypoint_handler.WaypointEnvInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">WaypointEnvInfo</span></code></a></p>
 <p>Info of the multirotor waypoints task.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-MultirotorWaypointsEnvInfo table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -3162,7 +3162,7 @@ so the spaces do not change from one episode to the next.</p>
 <dd><p>Bases: <a class="reference internal" href="env_base.html#PyFlyt.env_base.env_payloads.ResetOptions" title="PyFlyt.env_base.env_payloads.ResetOptions"><code class="xref py py-class docutils literal notranslate"><span class="pre">ResetOptions</span></code></a></p>
 <p>The options the multirotor waypoints env’s <code class="docutils literal notranslate"><span class="pre">reset</span></code> accepts.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-MultirotorWaypointsResetOptions table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -3186,7 +3186,7 @@ so the spaces do not change from one episode to the next.</p>
 <dd><p>Bases: <a class="reference internal" href="#PyFlyt.gymnasium_envs.quadx_envs.quadx_base_env.QuadXEnvConfig" title="PyFlyt.gymnasium_envs.quadx_envs.quadx_base_env.QuadXEnvConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuadXEnvConfig</span></code></a></p>
 <p>Config of the multirotor waypoints task.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-MultirotorWaypointsEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -3371,7 +3371,7 @@ env’s <cite>default_reset_options</cite>.</p>
 <dd><p>Bases: <a class="reference internal" href="env_base.html#PyFlyt.env_base.env_payloads.AircraftEnvInfo" title="PyFlyt.env_base.env_payloads.AircraftEnvInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">AircraftEnvInfo</span></code></a></p>
 <p>Info of the rotor fault task.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-RotorFaultEnvInfo table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -3411,7 +3411,7 @@ env’s <cite>default_reset_options</cite>.</p>
 <dd><p>Bases: <a class="reference internal" href="#PyFlyt.gymnasium_envs.quadx_envs.quadx_base_env.QuadXEnvConfig" title="PyFlyt.gymnasium_envs.quadx_envs.quadx_base_env.QuadXEnvConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuadXEnvConfig</span></code></a></p>
 <p>Config of the multirotor rotor fault task.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-MultirotorRotorFaultEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -3596,7 +3596,7 @@ see the fault; the observation carries one fault flag per rotor.</p>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">EnvConfig[FixedwingConfig]</span></code></p>
 <p>What every Fixedwing env is built from.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-FixedwingEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -3727,7 +3727,7 @@ zero thrust appended.</p>
 <dd><p>Bases: <a class="reference internal" href="#PyFlyt.gymnasium_envs.fixedwing_envs.fixedwing_base_env.FixedwingEnvConfig" title="PyFlyt.gymnasium_envs.fixedwing_envs.fixedwing_base_env.FixedwingEnvConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">FixedwingEnvConfig</span></code></a></p>
 <p>Config of the Fixedwing waypoints task.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-FixedwingWaypointsEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -3884,7 +3884,7 @@ simulation’s wind field.</p>
 <dd><p>Bases: <a class="reference internal" href="env_base.html#PyFlyt.env_base.env_payloads.AircraftEnvInfo" title="PyFlyt.env_base.env_payloads.AircraftEnvInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">AircraftEnvInfo</span></code></a></p>
 <p>Info of the thermal soaring task.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-ThermalSoaringEnvInfo table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -3927,7 +3927,7 @@ simulation’s wind field.</p>
 field every reset; the default) or <cite>wind</cite> (one fixed field) to a
 <cite>ThermalWindConfig</cite>, and leave the other <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-FixedwingThermalSoaringEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -3992,7 +3992,7 @@ field every reset; the default) or <cite>wind</cite> (one fixed field) to a
 <td><p><span class="pyflyt-cell-label">Description</span> The wind field of every episode; <code class="docutils literal notranslate"><span class="pre">None</span></code> is still air.</p></td>
 </tr>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | Randomizer[WindFieldConfig]</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">Randomizer(ThermalWindConfig(thermals=(ThermalSpec(...),</span> <span class="pre">...</span> <span class="pre">3</span> <span class="pre">entries)),</span> <span class="pre">3</span> <span class="pre">rules)</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">Randomizer(ThermalWindConfig(...),</span> <span class="pre">3</span> <span class="pre">rules)</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Samples the thermals of each episode; defaults to three thermals in a 400 m x 400 m square.</p></td>
 </tr>
 </tbody>
@@ -4181,7 +4181,7 @@ each side of the heading; they ignore bank, like a variometer pair.</p>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">EnvConfig[QuadplaneConfig]</span></code></p>
 <p>What every Quadplane env is built from.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-QuadplaneEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -4353,7 +4353,7 @@ ground, so this base does not end the episode on contact.</p>
 <dd><p>Bases: <a class="reference internal" href="env_base.html#PyFlyt.env_base.utils.waypoint_handler.WaypointEnvInfo" title="PyFlyt.env_base.utils.waypoint_handler.WaypointEnvInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">WaypointEnvInfo</span></code></a></p>
 <p>Info of the Quadplane transition task.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-QuadplaneTransitionEnvInfo table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -4397,7 +4397,7 @@ ground, so this base does not end the episode on contact.</p>
 <dd><p>Bases: <a class="reference internal" href="#PyFlyt.gymnasium_envs.quadplane_envs.quadplane_base_env.QuadplaneEnvConfig" title="PyFlyt.gymnasium_envs.quadplane_envs.quadplane_base_env.QuadplaneEnvConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuadplaneEnvConfig</span></code></a></p>
 <p>Config of the Quadplane transition task.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-QuadplaneTransitionEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -4574,7 +4574,7 @@ no row once every waypoint is reached</p>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">EnvConfig[RocketConfig]</span></code></p>
 <p>What every Rocket env is built from.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-RocketEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -4646,7 +4646,7 @@ no row once every waypoint is reached</p>
 <dd><p>Bases: <a class="reference internal" href="env_base.html#PyFlyt.env_base.env_payloads.EnvInfo" title="PyFlyt.env_base.env_payloads.EnvInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">EnvInfo</span></code></a></p>
 <p>Info of the Rocket envs.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-RocketEnvInfo table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -4678,7 +4678,7 @@ no row once every waypoint is reached</p>
 <dd><p>Bases: <a class="reference internal" href="env_base.html#PyFlyt.env_base.env_payloads.ResetOptions" title="PyFlyt.env_base.env_payloads.ResetOptions"><code class="xref py py-class docutils literal notranslate"><span class="pre">ResetOptions</span></code></a></p>
 <p>The options a Rocket env’s <code class="docutils literal notranslate"><span class="pre">reset</span></code> accepts.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-RocketResetOptions table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -4819,7 +4819,7 @@ two consecutive ids of this sequence is not fatal.</p>
 <dd><p>Bases: <a class="reference internal" href="#PyFlyt.gymnasium_envs.rocket_envs.rocket_base_env.RocketEnvConfig" title="PyFlyt.gymnasium_envs.rocket_envs.rocket_base_env.RocketEnvConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">RocketEnvConfig</span></code></a></p>
 <p>Config of the Rocket landing task.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-RocketLandingEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -4991,7 +4991,7 @@ pass <code class="docutils literal notranslate"><span class="pre">options={}</sp
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">EnvConfig[AirshipConfig]</span></code></p>
 <p>What every airship env is built from.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-AirshipEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -5168,7 +5168,7 @@ is 0.1 m under it.</p>
 <dd><p>Bases: <a class="reference internal" href="#PyFlyt.gymnasium_envs.airship_envs.airship_base_env.AirshipEnvConfig" title="PyFlyt.gymnasium_envs.airship_envs.airship_base_env.AirshipEnvConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">AirshipEnvConfig</span></code></a></p>
 <p>Config of the airship station-keeping task.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-AirshipStationKeepingEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -5292,7 +5292,7 @@ not render.</p>
 <dd><p>Bases: <a class="reference internal" href="env_base.html#PyFlyt.env_base.env_payloads.AircraftEnvInfo" title="PyFlyt.env_base.env_payloads.AircraftEnvInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">AircraftEnvInfo</span></code></a></p>
 <p>Info of the airship station-keeping task.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-AirshipStationKeepingEnvInfo table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>

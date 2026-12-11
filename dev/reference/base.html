@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2b2f4902" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a968484f" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -716,7 +716,7 @@ This records the generic origin and the type arguments instead;
 its cached class for the same arguments. It is a pickle record, not a
 config: it has no <code class="docutils literal notranslate"><span class="pre">hash</span></code> use and no JSON form.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-ParametrizedClass table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -1134,7 +1134,7 @@ exact type — <code class="docutils literal notranslate"><span class="pre">Rand
 <code class="docutils literal notranslate"><span class="pre">MultirotorConfig</span></code>. It is a plain serializable model; its inherited
 <code class="docutils literal notranslate"><span class="pre">hash</span></code> (over the base and the rules) identifies the randomization.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-Randomizer table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -1188,23 +1188,8 @@ same seed yields the same sampled config.</p>
 <p>A distribution’s live form is itself (it is pure data with a <code class="docutils literal notranslate"><span class="pre">sample</span></code>
 method), so <code class="docutils literal notranslate"><span class="pre">instantiate</span></code> returns <code class="docutils literal notranslate"><span class="pre">self</span></code>; subclasses implement
 <code class="docutils literal notranslate"><span class="pre">sample</span></code>.</p>
-<div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Field and type</p></th>
-<th class="head"><p>Default</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">str</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">''</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.<span class="pyflyt-constraint">Constraint: a <code class="docutils literal notranslate"><span class="pre">str</span></code> only, not a number</span></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
+<p class="pyflyt-variant">The root of a <a class="reference internal" href="../concepts/variant_families.html"><span class="doc">variant family</span></a>. Each member sets its own <code class="docutils literal notranslate"><span class="pre">variant</span></code>.</p>
+<p>This model has no fields that a reader sets.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFlyt.base.randomize.DistributionConfig.instantiate">
 <span class="sig-name descname"><span class="pre">instantiate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#PyFlyt.base.randomize.DistributionConfig" title="PyFlyt.base.randomize.DistributionConfig"><span class="pre">DistributionConfig</span></a></span></span><a class="reference internal" href="../_modules/PyFlyt/base/randomize.html#DistributionConfig.instantiate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.randomize.DistributionConfig.instantiate" title="Link to this definition">#</a></dt>
@@ -1254,8 +1239,9 @@ relative distributions, ignored by absolute ones.</p></li>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.base.randomize.</span></span><span class="sig-name descname"><span class="pre">BoundedDistributionConfig</span></span><a class="reference internal" href="../_modules/PyFlyt/base/randomize.html#BoundedDistributionConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.randomize.BoundedDistributionConfig" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#PyFlyt.base.randomize.DistributionConfig" title="PyFlyt.base.randomize.DistributionConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">DistributionConfig</span></code></a></p>
 <p>Intermediate base for distributions drawing from <code class="docutils literal notranslate"><span class="pre">U(low,</span> <span class="pre">high)</span></code>.</p>
+<p class="pyflyt-variant">The root of a <a class="reference internal" href="../concepts/variant_families.html"><span class="doc">variant family</span></a>. Each member sets its own <code class="docutils literal notranslate"><span class="pre">variant</span></code>.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-BoundedDistributionConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -1271,10 +1257,6 @@ relative distributions, ignored by absolute ones.</p></li>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Upper bound; must not be below <code class="docutils literal notranslate"><span class="pre">low</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">str</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">''</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.<span class="pyflyt-constraint">Constraint: a <code class="docutils literal notranslate"><span class="pre">str</span></code> only, not a number</span></p></td>
-</tr>
 </tbody>
 </table>
 </div>
@@ -1286,8 +1268,9 @@ relative distributions, ignored by absolute ones.</p></li>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.base.randomize.</span></span><span class="sig-name descname"><span class="pre">UniformConfig</span></span><a class="reference internal" href="../_modules/PyFlyt/base/randomize.html#UniformConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.randomize.UniformConfig" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#PyFlyt.base.randomize.BoundedDistributionConfig" title="PyFlyt.base.randomize.BoundedDistributionConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">BoundedDistributionConfig</span></code></a></p>
 <p>Absolute uniform sample in <code class="docutils literal notranslate"><span class="pre">[low,</span> <span class="pre">high]</span></code> (ignores the base value).</p>
+<p class="pyflyt-variant"><a class="reference internal" href="../concepts/variant_families.html"><span class="doc">Variant</span></a>: <code class="docutils literal notranslate"><span class="pre">uniform</span></code></p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-UniformConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -1302,10 +1285,6 @@ relative distributions, ignored by absolute ones.</p></li>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">high</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Upper bound.</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘uniform’</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'uniform'</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1345,8 +1324,9 @@ relative distributions, ignored by absolute ones.</p></li>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.base.randomize.</span></span><span class="sig-name descname"><span class="pre">NormalConfig</span></span><a class="reference internal" href="../_modules/PyFlyt/base/randomize.html#NormalConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.randomize.NormalConfig" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#PyFlyt.base.randomize.DistributionConfig" title="PyFlyt.base.randomize.DistributionConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">DistributionConfig</span></code></a></p>
 <p>Absolute normal sample <code class="docutils literal notranslate"><span class="pre">N(mean,</span> <span class="pre">std)</span></code> (ignores the base value).</p>
+<p class="pyflyt-variant"><a class="reference internal" href="../concepts/variant_families.html"><span class="doc">Variant</span></a>: <code class="docutils literal notranslate"><span class="pre">normal</span></code></p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-NormalConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -1361,10 +1341,6 @@ relative distributions, ignored by absolute ones.</p></li>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">std</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Standard deviation.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
-</tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘normal’</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'normal'</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1404,8 +1380,9 @@ relative distributions, ignored by absolute ones.</p></li>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.base.randomize.</span></span><span class="sig-name descname"><span class="pre">ScaledConfig</span></span><a class="reference internal" href="../_modules/PyFlyt/base/randomize.html#ScaledConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.randomize.ScaledConfig" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#PyFlyt.base.randomize.BoundedDistributionConfig" title="PyFlyt.base.randomize.BoundedDistributionConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">BoundedDistributionConfig</span></code></a></p>
 <p>Multiplies the base value by a factor drawn from <code class="docutils literal notranslate"><span class="pre">U(low,</span> <span class="pre">high)</span></code>.</p>
+<p class="pyflyt-variant"><a class="reference internal" href="../concepts/variant_families.html"><span class="doc">Variant</span></a>: <code class="docutils literal notranslate"><span class="pre">scaled</span></code></p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-ScaledConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -1420,10 +1397,6 @@ relative distributions, ignored by absolute ones.</p></li>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">high</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Upper factor bound.</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘scaled’</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'scaled'</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1463,8 +1436,9 @@ relative distributions, ignored by absolute ones.</p></li>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.base.randomize.</span></span><span class="sig-name descname"><span class="pre">ShiftedConfig</span></span><a class="reference internal" href="../_modules/PyFlyt/base/randomize.html#ShiftedConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.randomize.ShiftedConfig" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#PyFlyt.base.randomize.BoundedDistributionConfig" title="PyFlyt.base.randomize.BoundedDistributionConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">BoundedDistributionConfig</span></code></a></p>
 <p>Adds an offset drawn from <code class="docutils literal notranslate"><span class="pre">U(low,</span> <span class="pre">high)</span></code> to the base value.</p>
+<p class="pyflyt-variant"><a class="reference internal" href="../concepts/variant_families.html"><span class="doc">Variant</span></a>: <code class="docutils literal notranslate"><span class="pre">shifted</span></code></p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-ShiftedConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -1479,10 +1453,6 @@ relative distributions, ignored by absolute ones.</p></li>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">high</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Upper offset bound.</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘shifted’</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'shifted'</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1522,8 +1492,9 @@ relative distributions, ignored by absolute ones.</p></li>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.base.randomize.</span></span><span class="sig-name descname"><span class="pre">ChoiceConfig</span></span><a class="reference internal" href="../_modules/PyFlyt/base/randomize.html#ChoiceConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.randomize.ChoiceConfig" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#PyFlyt.base.randomize.DistributionConfig" title="PyFlyt.base.randomize.DistributionConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">DistributionConfig</span></code></a></p>
 <p>Uniformly picks one of a fixed set of values (ignores the base value).</p>
+<p class="pyflyt-variant"><a class="reference internal" href="../concepts/variant_families.html"><span class="doc">Variant</span></a>: <code class="docutils literal notranslate"><span class="pre">choice</span></code></p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-ChoiceConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -1534,10 +1505,6 @@ relative distributions, ignored by absolute ones.</p></li>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">choices</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, …]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The candidate values; at least one.<span class="pyflyt-constraint">Constraint: min length 1</span></p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘choice’</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'choice'</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
 </tr>
 </tbody>
 </table>

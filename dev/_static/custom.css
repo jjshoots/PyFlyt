@@ -374,18 +374,45 @@ body {
   padding: 0;
 }
 
-/* every generated table fits its column: the columns have fixed shares and
-   long code in a cell wraps */
-.bd-article table.pyflyt-config-table {
-  table-layout: fixed;
+/* code in a table cell never breaks inside a word: "ConstantWindConfig" stays
+   on one line. A column is at least as wide as its longest word; a table that
+   is wider than the content column scrolls inside its wrapper. Code still
+   wraps at a space, for example in `tuple[float, float, float]`. */
+.bd-article table td code.literal,
+.bd-article table th code.literal,
+.bd-article table .pyflyt-field-type {
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
+/* the columns of a field table have preferred shares; a long word widens its
+   column (automatic layout, not fixed) */
 .pyflyt-config-table th:nth-child(1) {
   width: 34%;
 }
 
 .pyflyt-config-table th:nth-child(2) {
   width: 22%;
+}
+
+/* the heading of a field table is the class name; the code style of the
+   running text (border, background) is not used in a heading */
+.bd-article .pyflyt-config-section > :is(h2, h3, h4, h5, h6) {
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.bd-article .pyflyt-config-section > :is(h2, h3, h4, h5, h6) code.literal {
+  font-size: 1em;
+  font-weight: 700;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.bd-article .pyflyt-variant {
+  font-size: 0.9rem;
+  color: var(--pf-ink-muted);
 }
 
 .pyflyt-config-table td:nth-child(1) > p > code.literal {
@@ -470,6 +497,20 @@ body {
   .pyflyt-field-type {
     display: inline;
     margin-right: var(--pf-space-2);
+  }
+
+  /* a stacked row is as wide as the page: a word breaks only if it is wider
+     than the whole row */
+  .bd-article .pyflyt-table td code.literal,
+  .bd-article .pyflyt-table-wrap table.pyflyt-table td code.literal span.pre,
+  .bd-article .pyflyt-table .pyflyt-field-type {
+    overflow-wrap: break-word;
+  }
+
+  /* the longest class name, FixedwingThermalSoaringEnvConfig, fits a 360 px
+     content column on one line */
+  .bd-article .pyflyt-config-section > :is(h2, h3, h4, h5, h6) {
+    font-size: 1.05rem;
   }
 }
 
@@ -1048,8 +1089,10 @@ html[data-theme="dark"] .bd-article .pyflyt-diagram-svg {
   overflow-wrap: break-word;
 }
 
+/* in a table cell, a word of code does not break: the column widens and the
+   table scrolls inside its wrapper (section 5) */
 .bd-article table.table td code.literal span.pre {
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
 }
 
 .bd-article dt.sig span.pre {

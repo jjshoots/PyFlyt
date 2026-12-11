@@ -90,12 +90,6 @@ You turn each effect on in the Config only.
 | `rotor_drag_coef` | Linear rotor drag (Faessler): a force in the rotor plane, against the velocity of the rotor. |
 | `battery` | A shared battery. Its voltage decreases under load and with use. This decreases the maximum RPM. |
 
-```{pyflyt-config} PyFlyt.core.components.RotorsConfig
-```
-
-```{pyflyt-config} PyFlyt.core.components.motors.BatterySpec
-```
-
 ```python
 from PyFlyt.core.components import BatterySpec
 
@@ -118,6 +112,14 @@ aviary.disconnect()
 ```
 
 The numbers in this snippet are examples. They do not come from a measurement.
+
+The sections below give each field of [`RotorsConfig`](#rotorsconfig) and of [`BatterySpec`](#batteryspec).
+
+```{pyflyt-config} PyFlyt.core.components.RotorsConfig
+```
+
+```{pyflyt-config} PyFlyt.core.components.motors.BatterySpec
+```
 
 ## What PyFlyt does not model
 

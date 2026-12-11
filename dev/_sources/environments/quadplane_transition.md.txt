@@ -16,7 +16,7 @@ The quadplane vehicle of this environment, in a hover. A scripted flight in the 
 | API | Gymnasium, 1 agent |
 | Gymnasium id | `PyFlyt/Quadplane-Transition-v0` |
 | Environment class | `PyFlyt.gymnasium_envs.QuadplaneTransitionEnv` |
-| Config class | `PyFlyt.gymnasium_envs.QuadplaneTransitionEnvConfig` |
+| Config class | [`PyFlyt.gymnasium_envs.QuadplaneTransitionEnvConfig`](#quadplanetransitionenvconfig) |
 | Default vehicle | `QUADPLANE_DEFAULT` |
 | Status | Unverified |
 
@@ -34,6 +34,8 @@ A full episode has 4500 agent steps.
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
+
+Each field of `QuadplaneTransitionEnvConfig` has a default.
 
 ```{pyflyt-config} PyFlyt.gymnasium_envs.QuadplaneTransitionEnvConfig
 ```

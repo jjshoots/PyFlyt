@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2b2f4902" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a968484f" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -695,8 +695,11 @@ This is the same division as Config and context in the simulation.</p>
 <p>Each task Config derives from one of these classes.
 For example, <code class="docutils literal notranslate"><span class="pre">QuadXHoverEnvConfig</span></code> derives from <code class="docutils literal notranslate"><span class="pre">QuadXEnvConfig</span></code>.</p>
 <p>Each environment Config has the fields of <code class="docutils literal notranslate"><span class="pre">BaseEnvConfig</span></code>.</p>
+<section class="pyflyt-config-section" id="baseenvconfig">
+<h3><code class="docutils literal notranslate"><span class="pre">BaseEnvConfig</span></code><a class="headerlink" href="#baseenvconfig" title="Link to this heading">#</a></h3>
+<p>What every PyFlyt env is built from, however many vehicles it flies.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-BaseEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -740,9 +743,13 @@ For example, <code class="docutils literal notranslate"><span class="pre">QuadXH
 </table>
 </div>
 </div>
+</section>
 <p>A Gymnasium environment Config also has the fields of <code class="docutils literal notranslate"><span class="pre">EnvConfig</span></code>.</p>
+<section class="pyflyt-config-section" id="envconfig">
+<h3><code class="docutils literal notranslate"><span class="pre">EnvConfig</span></code><a class="headerlink" href="#envconfig" title="Link to this heading">#</a></h3>
+<p>What every single-vehicle PyFlyt env is built from, whatever the task.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-EnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -766,6 +773,7 @@ For example, <code class="docutils literal notranslate"><span class="pre">QuadXH
 </table>
 </div>
 </div>
+</section>
 <p>A task Config changes a default where the task needs a different value.
 For example, the hover task sets <code class="docutils literal notranslate"><span class="pre">agent_hz</span></code> to 40.
 A task Config also adds its own fields.
@@ -905,8 +913,11 @@ Thus each environment has a fixed set of info keys, and each key is always prese
 <p>The environment also converts the <code class="docutils literal notranslate"><span class="pre">options</span></code> of <code class="docutils literal notranslate"><span class="pre">reset</span></code> into a model.
 An unknown key raises an error.
 The rocket environments take options. Some other environments also take options. Each environment page lists its options.</p>
+<section class="pyflyt-config-section" id="rocketresetoptions">
+<h3><code class="docutils literal notranslate"><span class="pre">RocketResetOptions</span></code><a class="headerlink" href="#rocketresetoptions" title="Link to this heading">#</a></h3>
+<p>The options a Rocket env’s <code class="docutils literal notranslate"><span class="pre">reset</span></code> accepts.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-RocketResetOptions table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -926,6 +937,7 @@ The rocket environments take options. Some other environments also take options.
 </table>
 </div>
 </div>
+</section>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pydantic</span>
 
 <span class="n">env</span> <span class="o">=</span> <span class="n">QuadXHoverEnvConfig</span><span class="p">()</span><span class="o">.</span><span class="n">instantiate</span><span class="p">()</span>
@@ -1001,12 +1013,19 @@ The rocket environments take options. Some other environments also take options.
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-config-for-each-environment">One Config for each environment</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-class-tree-of-the-environment-configs">The class tree of the environment Configs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-class-tree-of-the-environment-configs">The class tree of the environment Configs</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#baseenvconfig"><code class="docutils literal notranslate"><span class="pre">BaseEnvConfig</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#envconfig"><code class="docutils literal notranslate"><span class="pre">EnvConfig</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-vehicle-is-a-field">The vehicle is a field</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wind">Wind</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-live-simulation-env-aviary">The live simulation: <code class="docutils literal notranslate"><span class="pre">env.aviary</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#info-models">Info models</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reset-options">Reset options</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reset-options">Reset options</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rocketresetoptions"><code class="docutils literal notranslate"><span class="pre">RocketResetOptions</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hooks">Hooks</a></li>
 </ul>
   </nav></div>

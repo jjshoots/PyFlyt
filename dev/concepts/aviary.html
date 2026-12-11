@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2b2f4902" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a968484f" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -560,7 +560,7 @@
 <h2><code class="docutils literal notranslate"><span class="pre">AviaryConfig</span></code><a class="headerlink" href="#aviaryconfig" title="Link to this heading">#</a></h2>
 <p>One <code class="docutils literal notranslate"><span class="pre">AviaryConfig</span></code> describes one full simulation: the vehicles, the physics rate and the wind.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-AviaryConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -794,8 +794,11 @@ In that case, each rate must be a multiple of each slower rate.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">obstacles</span></code> field of <code class="docutils literal notranslate"><span class="pre">AviaryConfig</span></code> holds static obstacles.
 Each obstacle is an <code class="docutils literal notranslate"><span class="pre">ObstacleSpec</span></code>: a box, a cylinder or a sphere.
 An obstacle is a fixed body. It does not move, and a vehicle can hit it.</p>
+<section class="pyflyt-config-section" id="obstaclespec">
+<h3><code class="docutils literal notranslate"><span class="pre">ObstacleSpec</span></code><a class="headerlink" href="#obstaclespec" title="Link to this heading">#</a></h3>
+<p>One static obstacle: a fixed body that vehicles collide with.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-ObstacleSpec table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -827,6 +830,7 @@ An obstacle is a fixed body. It does not move, and a vehicle can hit it.</p>
 </table>
 </div>
 </div>
+</section>
 <p>The Aviary spawns the obstacles after the vehicles.
 Thus the vehicles keep the body ids 1 to N.
 <code class="docutils literal notranslate"><span class="pre">aviary.obstacle_ids</span></code> holds the body ids of the obstacles, in the order of <code class="docutils literal notranslate"><span class="pre">config.obstacles</span></code>.</p>
@@ -912,7 +916,10 @@ Thus <code class="docutils literal notranslate"><span class="pre">config.hash</s
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">The <code class="docutils literal notranslate"><span class="pre">Aviary</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rates">Rates</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-physics-step">One physics step</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#obstacles">Obstacles</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#obstacles">Obstacles</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#obstaclespec"><code class="docutils literal notranslate"><span class="pre">ObstacleSpec</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-config-tree-does-not-contain">What the config tree does not contain</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#related-pages">Related pages</a></li>
 </ul>

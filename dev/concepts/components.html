@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2b2f4902" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a968484f" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -745,8 +745,34 @@ You turn each effect on in the Config only.</p>
 </tbody>
 </table>
 </div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.components</span><span class="w"> </span><span class="kn">import</span> <span class="n">BatterySpec</span>
+
+<span class="n">cf2x_rotors</span> <span class="o">=</span> <span class="n">QUADX_CF2X</span><span class="o">.</span><span class="n">rotors</span>
+<span class="n">realistic_rotors</span> <span class="o">=</span> <span class="n">cf2x_rotors</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">&quot;rotors&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">rotor</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;radius&quot;</span><span class="p">:</span> <span class="mf">0.023</span><span class="p">})</span> <span class="k">for</span> <span class="n">rotor</span> <span class="ow">in</span> <span class="n">cf2x_rotors</span><span class="o">.</span><span class="n">rotors</span><span class="p">],</span>
+        <span class="s2">&quot;ground_effect&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="s2">&quot;rotor_drag_coef&quot;</span><span class="p">:</span> <span class="mf">1e-4</span><span class="p">,</span>
+        <span class="s2">&quot;battery&quot;</span><span class="p">:</span> <span class="n">BatterySpec</span><span class="p">(</span><span class="n">internal_resistance</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">discharge_rate</span><span class="o">=</span><span class="mf">0.002</span><span class="p">),</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="n">realistic</span> <span class="o">=</span> <span class="n">QUADX_CF2X</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;rotors&quot;</span><span class="p">:</span> <span class="n">realistic_rotors</span><span class="p">})</span>
+
+<span class="n">aviary</span> <span class="o">=</span> <span class="n">AviaryConfig</span><span class="p">(</span><span class="n">drones</span><span class="o">=</span><span class="p">[</span><span class="n">realistic</span><span class="p">])</span><span class="o">.</span><span class="n">instantiate</span><span class="p">()</span>
+<span class="n">aviary</span><span class="o">.</span><span class="n">set_mode</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">120</span><span class="p">):</span>
+    <span class="n">aviary</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+<span class="n">aviary</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>The numbers in this snippet are examples. They do not come from a measurement.</p>
+<p>The sections below give each field of <a class="reference internal" href="#rotorsconfig"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">RotorsConfig</span></code></span></a> and of <a class="reference internal" href="#batteryspec"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">BatterySpec</span></code></span></a>.</p>
+<section class="pyflyt-config-section" id="rotorsconfig">
+<h3><code class="docutils literal notranslate"><span class="pre">RotorsConfig</span></code><a class="headerlink" href="#rotorsconfig" title="Link to this heading">#</a></h3>
+<p>Config for an array of motor-driven propellers.</p>
+<p class="pyflyt-variant"><a class="reference internal" href="variant_families.html"><span class="doc">Variant</span></a>: <code class="docutils literal notranslate"><span class="pre">rotors</span></code></p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-RotorsConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -774,16 +800,16 @@ You turn each effect on in the Config only.</p>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Optional shared battery bus modeling voltage sag; <code class="docutils literal notranslate"><span class="pre">None</span></code> is an ideal, stiff supply.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘rotors’</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'rotors'</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
-</tr>
 </tbody>
 </table>
 </div>
 </div>
+</section>
+<section class="pyflyt-config-section" id="batteryspec">
+<h3><code class="docutils literal notranslate"><span class="pre">BatterySpec</span></code><a class="headerlink" href="#batteryspec" title="Link to this heading">#</a></h3>
+<p>A shared battery bus whose voltage sags under load and with depletion.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-BatterySpec table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -807,27 +833,7 @@ You turn each effect on in the Config only.</p>
 </table>
 </div>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.components</span><span class="w"> </span><span class="kn">import</span> <span class="n">BatterySpec</span>
-
-<span class="n">cf2x_rotors</span> <span class="o">=</span> <span class="n">QUADX_CF2X</span><span class="o">.</span><span class="n">rotors</span>
-<span class="n">realistic_rotors</span> <span class="o">=</span> <span class="n">cf2x_rotors</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
-    <span class="p">{</span>
-        <span class="s2">&quot;rotors&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">rotor</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;radius&quot;</span><span class="p">:</span> <span class="mf">0.023</span><span class="p">})</span> <span class="k">for</span> <span class="n">rotor</span> <span class="ow">in</span> <span class="n">cf2x_rotors</span><span class="o">.</span><span class="n">rotors</span><span class="p">],</span>
-        <span class="s2">&quot;ground_effect&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s2">&quot;rotor_drag_coef&quot;</span><span class="p">:</span> <span class="mf">1e-4</span><span class="p">,</span>
-        <span class="s2">&quot;battery&quot;</span><span class="p">:</span> <span class="n">BatterySpec</span><span class="p">(</span><span class="n">internal_resistance</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">discharge_rate</span><span class="o">=</span><span class="mf">0.002</span><span class="p">),</span>
-    <span class="p">}</span>
-<span class="p">)</span>
-<span class="n">realistic</span> <span class="o">=</span> <span class="n">QUADX_CF2X</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;rotors&quot;</span><span class="p">:</span> <span class="n">realistic_rotors</span><span class="p">})</span>
-
-<span class="n">aviary</span> <span class="o">=</span> <span class="n">AviaryConfig</span><span class="p">(</span><span class="n">drones</span><span class="o">=</span><span class="p">[</span><span class="n">realistic</span><span class="p">])</span><span class="o">.</span><span class="n">instantiate</span><span class="p">()</span>
-<span class="n">aviary</span><span class="o">.</span><span class="n">set_mode</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">120</span><span class="p">):</span>
-    <span class="n">aviary</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
-<span class="n">aviary</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
-</pre></div>
-</div>
-<p>The numbers in this snippet are examples. They do not come from a measurement.</p>
+</section>
 </section>
 <section id="what-pyflyt-does-not-model">
 <h2>What PyFlyt does not model<a class="headerlink" href="#what-pyflyt-does-not-model" title="Link to this heading">#</a></h2>
@@ -899,7 +905,11 @@ You turn each effect on in the Config only.</p>
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-components-of-pyflyt">The components of PyFlyt</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-an-instance-does">What an Instance does</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-rotor-effects">Optional rotor effects</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-rotor-effects">Optional rotor effects</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rotorsconfig"><code class="docutils literal notranslate"><span class="pre">RotorsConfig</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#batteryspec"><code class="docutils literal notranslate"><span class="pre">BatterySpec</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-pyflyt-does-not-model">What PyFlyt does not model</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#related-pages">Related pages</a></li>
 </ul>

@@ -16,7 +16,7 @@ A scripted policy in `PyFlyt/Airship-Station-Keeping-v0`.
 | API | Gymnasium, 1 agent |
 | Gymnasium id | `PyFlyt/Airship-Station-Keeping-v0` |
 | Environment class | `PyFlyt.gymnasium_envs.AirshipStationKeepingEnv` |
-| Config class | `PyFlyt.gymnasium_envs.AirshipStationKeepingEnvConfig` |
+| Config class | [`PyFlyt.gymnasium_envs.AirshipStationKeepingEnvConfig`](#airshipstationkeepingenvconfig) |
 | Default vehicle | `AIRSHIP_DEFAULT` |
 | Status | Unverified |
 
@@ -37,6 +37,8 @@ env.close()
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
+
+Each field of `AirshipStationKeepingEnvConfig` has a default.
 
 ```{pyflyt-config} PyFlyt.gymnasium_envs.AirshipStationKeepingEnvConfig
 ```

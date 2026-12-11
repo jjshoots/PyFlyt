@@ -14,7 +14,7 @@ A scripted policy in `PyFlyt/QuadX-Hover-v5`.
 | --- | --- |
 | API | Gymnasium, 1 agent |
 | Environment class | `PyFlyt.gymnasium_envs.QuadXHoverEnv` |
-| Config class | `PyFlyt.gymnasium_envs.QuadXHoverEnvConfig` |
+| Config class | [`PyFlyt.gymnasium_envs.QuadXHoverEnvConfig`](#quadxhoverenvconfig) |
 | Default vehicle | `QUADX_CF2X`, a quadrotor. Each multirotor preset works: set `vehicle_pool`, for example `vehicle_pool=(HEX_X,)`. |
 
 ## Quick start
@@ -32,6 +32,8 @@ env.close()
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
+
+Each field of `QuadXHoverEnvConfig` has a default.
 
 ```{pyflyt-config} PyFlyt.gymnasium_envs.QuadXHoverEnvConfig
 ```

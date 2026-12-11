@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2b2f4902" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a968484f" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -571,20 +571,26 @@ PyFlyt then serializes the wind with the simulation, and the hash includes it.</
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ConstantWindConfig</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#constantwindconfig"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">ConstantWindConfig</span></code></span></a></p></td>
 <td><p>The same wind at each position and at each time</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PowerLawWindConfig</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#powerlawwindconfig"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">PowerLawWindConfig</span></code></span></a></p></td>
 <td><p>A wind that increases with height: <code class="docutils literal notranslate"><span class="pre">reference_velocity</span> <span class="pre">*</span> <span class="pre">(z</span> <span class="pre">/</span> <span class="pre">reference_height)</span> <span class="pre">**</span> <span class="pre">exponent</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GustWindConfig</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#gustwindconfig"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">GustWindConfig</span></code></span></a></p></td>
 <td><p>A mean wind and a gust. The gust is an Ornstein-Uhlenbeck process on each axis. It is the same at each position.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
+<p>Each velocity is in the ground frame, in m/s.
+Each section below gives the fields of one Config.</p>
+<section class="pyflyt-config-section" id="constantwindconfig">
+<h3><code class="docutils literal notranslate"><span class="pre">ConstantWindConfig</span></code><a class="headerlink" href="#constantwindconfig" title="Link to this heading">#</a></h3>
+<p>A wind that is the same everywhere and at all times.</p>
+<p class="pyflyt-variant"><a class="reference internal" href="variant_families.html"><span class="doc">Variant</span></a>: <code class="docutils literal notranslate"><span class="pre">constant_wind</span></code></p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-ConstantWindConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -596,16 +602,17 @@ PyFlyt then serializes the wind with the simulation, and the hash includes it.</
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The wind velocity.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘constant_wind’</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'constant_wind'</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
-</tr>
 </tbody>
 </table>
 </div>
 </div>
+</section>
+<section class="pyflyt-config-section" id="powerlawwindconfig">
+<h3><code class="docutils literal notranslate"><span class="pre">PowerLawWindConfig</span></code><a class="headerlink" href="#powerlawwindconfig" title="Link to this heading">#</a></h3>
+<p>A wind whose speed grows with height by the power-law shear profile.</p>
+<p class="pyflyt-variant"><a class="reference internal" href="variant_families.html"><span class="doc">Variant</span></a>: <code class="docutils literal notranslate"><span class="pre">power_law_wind</span></code></p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-PowerLawWindConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -622,19 +629,20 @@ PyFlyt then serializes the wind with the simulation, and the hash includes it.</
 <td><p><span class="pyflyt-cell-label">Description</span> The height at which the wind equals <code class="docutils literal notranslate"><span class="pre">reference_velocity</span></code>.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">exponent</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">0.14285714285714285</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">1/7</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The shear exponent; 1/7 is the usual value for open terrain in neutral conditions, 0 is constant wind.<span class="pyflyt-constraint">Constraint: ≥ 0</span></p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘power_law_wind’</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'power_law_wind'</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
+</section>
+<section class="pyflyt-config-section" id="gustwindconfig">
+<h3><code class="docutils literal notranslate"><span class="pre">GustWindConfig</span></code><a class="headerlink" href="#gustwindconfig" title="Link to this heading">#</a></h3>
+<p>A mean wind plus a seeded, time-correlated gust.</p>
+<p class="pyflyt-variant"><a class="reference internal" href="variant_families.html"><span class="doc">Variant</span></a>: <code class="docutils literal notranslate"><span class="pre">gust_wind</span></code></p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-GustWindConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -654,15 +662,13 @@ PyFlyt then serializes the wind with the simulation, and the hash includes it.</
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Correlation time of the gust in seconds.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘gust_wind’</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'gust_wind'</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
-</tr>
 </tbody>
 </table>
 </div>
 </div>
-<p>Each velocity is in the ground frame, in m/s.</p>
+</section>
+<section id="example-a-gust-in-a-simulation">
+<h3>Example: a gust in a simulation<a class="headerlink" href="#example-a-gust-in-a-simulation" title="Link to this heading">#</a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">AviaryConfig</span>
@@ -690,6 +696,7 @@ PyFlyt then serializes the wind with the simulation, and the hash includes it.</
 </div>
 <p>The gust uses the random generator that you give to <code class="docutils literal notranslate"><span class="pre">instantiate</span></code>.
 Thus a simulation with a seed gives the same gusts each time.</p>
+</section>
 </section>
 <section id="the-live-wind-field">
 <h2>The live wind field<a class="headerlink" href="#the-live-wind-field" title="Link to this heading">#</a></h2>
@@ -787,7 +794,13 @@ The function must return a float array of shape <code class="docutils literal no
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wind-as-a-config">Wind as a Config</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wind-as-a-config">Wind as a Config</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#constantwindconfig"><code class="docutils literal notranslate"><span class="pre">ConstantWindConfig</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#powerlawwindconfig"><code class="docutils literal notranslate"><span class="pre">PowerLawWindConfig</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gustwindconfig"><code class="docutils literal notranslate"><span class="pre">GustWindConfig</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-a-gust-in-a-simulation">Example: a gust in a simulation</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-live-wind-field">The live wind field</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-plain-function-as-a-wind-field">A plain function as a wind field</a></li>
 </ul>

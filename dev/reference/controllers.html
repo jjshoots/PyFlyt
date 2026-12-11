@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2b2f4902" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a968484f" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -596,7 +596,7 @@ edit is needed for a controller defined outside PyFlyt.</p>
 <p>An env whose action is the setpoint of that mode uses these as its action
 space. Every bound is finite.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-SetpointBounds table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -623,23 +623,8 @@ space. Every bound is finite.</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.core.vehicles.controllers.base.</span></span><span class="sig-name descname"><span class="pre">FlightControllerConfig</span></span><a class="reference internal" href="../_modules/PyFlyt/core/vehicles/controllers/base.html#FlightControllerConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.vehicles.controllers.base.FlightControllerConfig" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="base.html#PyFlyt.base.config.ClassConfig" title="PyFlyt.base.config.ClassConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClassConfig</span></code></a></p>
 <p>Family root for flight controller configs.</p>
-<div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Field and type</p></th>
-<th class="head"><p>Default</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">str</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">''</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.<span class="pyflyt-constraint">Constraint: a <code class="docutils literal notranslate"><span class="pre">str</span></code> only, not a number</span></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
+<p class="pyflyt-variant">The root of a <a class="reference internal" href="../concepts/variant_families.html"><span class="doc">variant family</span></a>. Each member sets its own <code class="docutils literal notranslate"><span class="pre">variant</span></code>.</p>
+<p>This model has no fields that a reader sets.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFlyt.core.vehicles.controllers.base.FlightControllerConfig.valid_modes">
 <span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">valid_modes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><span class="pre">Sequence</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/PyFlyt/core/vehicles/controllers/base.html#FlightControllerConfig.valid_modes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.vehicles.controllers.base.FlightControllerConfig.valid_modes" title="Link to this definition">#</a></dt>
@@ -779,8 +764,9 @@ reaches the controller.</p>
 <p>A mode controller adds flight mode <code class="docutils literal notranslate"><span class="pre">mode</span></code> to a vehicle. While that mode
 is selected, the controller’s output is fed, as a setpoint, into the
 vehicle’s built-in mode <code class="docutils literal notranslate"><span class="pre">base_mode</span></code>.</p>
+<p class="pyflyt-variant">The root of a <a class="reference internal" href="../concepts/variant_families.html"><span class="doc">variant family</span></a>. Each member sets its own <code class="docutils literal notranslate"><span class="pre">variant</span></code>.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-ModeControllerConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -795,10 +781,6 @@ vehicle’s built-in mode <code class="docutils literal notranslate"><span class
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">base_mode</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The built-in mode this controller’s output is interpreted in.<span class="pyflyt-constraint">Constraint: an <code class="docutils literal notranslate"><span class="pre">int</span></code> only, not <code class="docutils literal notranslate"><span class="pre">1.0</span></code> or <code class="docutils literal notranslate"><span class="pre">'1'</span></code></span></p></td>
-</tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">str</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">''</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.<span class="pyflyt-constraint">Constraint: a <code class="docutils literal notranslate"><span class="pre">str</span></code> only, not a number</span></p></td>
 </tr>
 </tbody>
 </table>
@@ -906,7 +888,7 @@ once per control step ahead of the base mode it cascades into.</p>
 <p>Gains for one PID loop.</p>
 <p>All four fields must have the same length — the loop’s dimensionality.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-PIDConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -1057,8 +1039,9 @@ sag below it while the integrator winds up.</p>
 loops (<code class="docutils literal notranslate"><span class="pre">ang_vel</span></code>, <code class="docutils literal notranslate"><span class="pre">ang_pos</span></code>) are three-dimensional; the horizontal
 linear loops (<code class="docutils literal notranslate"><span class="pre">lin_vel</span></code>, <code class="docutils literal notranslate"><span class="pre">lin_pos</span></code>) are two-dimensional; the height
 loops (<code class="docutils literal notranslate"><span class="pre">z_pos</span></code>, <code class="docutils literal notranslate"><span class="pre">z_vel</span></code>) are one-dimensional.</p>
+<p class="pyflyt-variant"><a class="reference internal" href="../concepts/variant_families.html"><span class="doc">Variant</span></a>: <code class="docutils literal notranslate"><span class="pre">quad_x_cascade</span></code></p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-QuadXCascadeConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -1089,10 +1072,6 @@ loops (<code class="docutils literal notranslate"><span class="pre">z_pos</span>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">z_vel</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">PIDConfig</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Z-velocity loop; outputs a normalized thrust command. One-dimensional.</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘quad_x_cascade’</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'quad_x_cascade'</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
 </tr>
 </tbody>
 </table>

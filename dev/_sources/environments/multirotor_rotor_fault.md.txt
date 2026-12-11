@@ -16,7 +16,7 @@ The stock flight controller in `PyFlyt/Multirotor-Rotor-Fault-v0`.
 | API | Gymnasium, 1 agent |
 | Gymnasium id | `PyFlyt/Multirotor-Rotor-Fault-v0` |
 | Environment class | `PyFlyt.gymnasium_envs.MultirotorRotorFaultEnv` |
-| Config class | `PyFlyt.gymnasium_envs.MultirotorRotorFaultEnvConfig` |
+| Config class | [`PyFlyt.gymnasium_envs.MultirotorRotorFaultEnvConfig`](#multirotorrotorfaultenvconfig) |
 | Default vehicle | `HEX_X` |
 | Status | Unverified |
 
@@ -38,6 +38,8 @@ env.close()
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
+
+Each field of `MultirotorRotorFaultEnvConfig` has a default.
 
 ```{pyflyt-config} PyFlyt.gymnasium_envs.MultirotorRotorFaultEnvConfig
 ```

@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2b2f4902" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a968484f" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -594,8 +594,11 @@ Each snippet on this page runs headless.</p>
 Each pixel of <code class="docutils literal notranslate"><span class="pre">segImg</span></code> holds the id of the PyBullet body that it shows.</p>
 <p>The render operation is the slowest part of a physics step.
 Keep <code class="docutils literal notranslate"><span class="pre">fps</span></code> and <code class="docutils literal notranslate"><span class="pre">resolution</span></code> as low as the task permits.</p>
+<section class="pyflyt-config-section" id="cameraconfig">
+<h3><code class="docutils literal notranslate"><span class="pre">CameraConfig</span></code><a class="headerlink" href="#cameraconfig" title="Link to this heading">#</a></h3>
+<p>Config for a vehicle-mounted camera.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-CameraConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -643,6 +646,7 @@ Keep <code class="docutils literal notranslate"><span class="pre">fps</span></co
 </table>
 </div>
 </div>
+</section>
 </section>
 <section id="capture-an-image-at-a-time-that-you-select">
 <h2>Capture an image at a time that you select<a class="headerlink" href="#capture-an-image-at-a-time-that-you-select" title="Link to this heading">#</a></h2>
@@ -774,7 +778,10 @@ The <code class="docutils literal notranslate"><span class="pre">resolution</spa
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#add-a-camera-to-a-vehicle">Add a camera to a vehicle</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#add-a-camera-to-a-vehicle">Add a camera to a vehicle</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cameraconfig"><code class="docutils literal notranslate"><span class="pre">CameraConfig</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#capture-an-image-at-a-time-that-you-select">Capture an image at a time that you select</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#get-frames-from-an-environment">Get frames from an environment</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-images-as-observations">Use images as observations</a></li>

@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2b2f4902" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a968484f" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -595,7 +595,7 @@ Gymnasium layer (<a class="reference internal" href="env_base.html#module-PyFlyt
 <dd><p>Bases: <a class="reference internal" href="env_base.html#PyFlyt.env_base.env_config.BaseEnvConfig" title="PyFlyt.env_base.env_config.BaseEnvConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseEnvConfig</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Generic" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Generic</span></code></a>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">DroneT</span></code>]</p>
 <p>What every multi-agent PyFlyt env is built from: a fleet from one pool.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-MAEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -1332,7 +1332,7 @@ agent name.</p>
 poses: a task that places its vehicles itself builds on this class, a
 task with fixed spawn poses on <a class="reference internal" href="#PyFlyt.pettingzoo_envs.quadx_envs.ma_quadx_base_env.MAQuadXEnvConfig" title="PyFlyt.pettingzoo_envs.quadx_envs.ma_quadx_base_env.MAQuadXEnvConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">MAQuadXEnvConfig</span></code></a>.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-MAQuadXFleetEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -1473,7 +1473,7 @@ task with fixed spawn poses on <a class="reference internal" href="#PyFlyt.petti
 <dd><p>Bases: <a class="reference internal" href="#PyFlyt.pettingzoo_envs.quadx_envs.ma_quadx_base_env.MAQuadXFleetEnvConfig" title="PyFlyt.pettingzoo_envs.quadx_envs.ma_quadx_base_env.MAQuadXFleetEnvConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">MAQuadXFleetEnvConfig</span></code></a></p>
 <p>What every multi-agent QuadX env with fixed spawn poses is built from.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-MAQuadXEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -1621,7 +1621,7 @@ an agent step and accumulated, instead of once after the last.</p>
 <dd><p>Bases: <a class="reference internal" href="#PyFlyt.pettingzoo_envs.quadx_envs.ma_quadx_base_env.MAQuadXEnvConfig" title="PyFlyt.pettingzoo_envs.quadx_envs.ma_quadx_base_env.MAQuadXEnvConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">MAQuadXEnvConfig</span></code></a></p>
 <p>Config of the multi-agent QuadX hover task.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-MAQuadXHoverEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -1827,7 +1827,7 @@ waypoint: <cite>waypoints.min_height</cite> plus the lowest slot offset in z.</p
 <dd><p>Bases: <a class="reference internal" href="env_base.html#PyFlyt.env_base.utils.waypoint_handler.WaypointEnvInfo" title="PyFlyt.env_base.utils.waypoint_handler.WaypointEnvInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">WaypointEnvInfo</span></code></a></p>
 <p>Info of one agent of the formation flight task.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-FormationEnvInfo table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -1873,7 +1873,7 @@ waypoint: <cite>waypoints.min_height</cite> plus the lowest slot offset in z.</p
 <p>The formation is the spawn layout: the slot of agent <code class="docutils literal notranslate"><span class="pre">i</span></code> is
 <code class="docutils literal notranslate"><span class="pre">start_pos[i]</span></code> minus the mean of <cite>start_pos</cite>.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-MAQuadXFormationEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -2191,7 +2191,7 @@ velocity (3), and a flag that is 1.0 while that agent is in the game (1).</p>
 <dd><p>Bases: <a class="reference internal" href="env_base.html#PyFlyt.env_base.env_payloads.AircraftEnvInfo" title="PyFlyt.env_base.env_payloads.AircraftEnvInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">AircraftEnvInfo</span></code></a></p>
 <p>Info of one agent of the pursuit-evasion game.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-PursuitEvasionEnvInfo table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -2235,7 +2235,7 @@ velocity (3), and a flag that is 1.0 while that agent is in the game (1).</p>
 <dd><p>Bases: <a class="reference internal" href="#PyFlyt.pettingzoo_envs.quadx_envs.ma_quadx_base_env.MAQuadXFleetEnvConfig" title="PyFlyt.pettingzoo_envs.quadx_envs.ma_quadx_base_env.MAQuadXFleetEnvConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">MAQuadXFleetEnvConfig</span></code></a></p>
 <p>Config of the multi-agent QuadX pursuit-evasion game.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-MAQuadXPursuitEvasionEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -2540,7 +2540,7 @@ relative ground-frame velocity (3), 1.0 if that agent is in the game
 <dd><p>Bases: <a class="reference internal" href="env_base.html#PyFlyt.env_base.env_payloads.AircraftEnvInfo" title="PyFlyt.env_base.env_payloads.AircraftEnvInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">AircraftEnvInfo</span></code></a></p>
 <p>Info of the slung-load task. Every agent reports the same values.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-SlungLoadEnvInfo table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -2580,7 +2580,7 @@ relative ground-frame velocity (3), 1.0 if that agent is in the game
 <dd><p>Bases: <a class="reference internal" href="env_base.html#PyFlyt.env_base.env_payloads.ResetOptions" title="PyFlyt.env_base.env_payloads.ResetOptions"><code class="xref py py-class docutils literal notranslate"><span class="pre">ResetOptions</span></code></a></p>
 <p>The options a reset of the slung-load task accepts.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-SlungLoadResetOptions table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -2604,7 +2604,7 @@ relative ground-frame velocity (3), 1.0 if that agent is in the game
 <dd><p>Bases: <a class="reference internal" href="#PyFlyt.pettingzoo_envs.quadx_envs.ma_quadx_base_env.MAQuadXEnvConfig" title="PyFlyt.pettingzoo_envs.quadx_envs.ma_quadx_base_env.MAQuadXEnvConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">MAQuadXEnvConfig</span></code></a></p>
 <p>Config of the multi-agent QuadX slung-load task.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-MAQuadXSlungLoadEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -2942,7 +2942,7 @@ payload, is a failure of the team. Failure wins over success.</p>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">MAEnvConfig[FixedwingConfig]</span></code></p>
 <p>What every multi-agent Fixedwing env is built from.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-MAFixedwingEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -3120,7 +3120,7 @@ when the config does not flatten it.</p>
 <dd><p>Bases: <a class="reference internal" href="env_base.html#PyFlyt.env_base.env_payloads.AircraftEnvInfo" title="PyFlyt.env_base.env_payloads.AircraftEnvInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">AircraftEnvInfo</span></code></a></p>
 <p>Info of one agent of the dogfight.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-DogfightEnvInfo table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -3168,7 +3168,7 @@ when the config does not flatten it.</p>
 <dd><p>Bases: <a class="reference internal" href="#PyFlyt.pettingzoo_envs.fixedwing_envs.ma_fixedwing_base_env.MAFixedwingEnvConfig" title="PyFlyt.pettingzoo_envs.fixedwing_envs.ma_fixedwing_base_env.MAFixedwingEnvConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">MAFixedwingEnvConfig</span></code></a></p>
 <p>Config of the team dogfight task.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-MAFixedwingDogfightEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -3506,7 +3506,7 @@ targets while the scouts stay inside it.</p>
 <dd><p>Bases: <a class="reference internal" href="env_base.html#PyFlyt.env_base.env_payloads.AircraftEnvInfo" title="PyFlyt.env_base.env_payloads.AircraftEnvInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">AircraftEnvInfo</span></code></a></p>
 <p>Info of one agent of the relay-scout task.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-RelayScoutEnvInfo table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
@@ -3552,7 +3552,7 @@ targets while the scouts stay inside it.</p>
 <p>Agent <code class="docutils literal notranslate"><span class="pre">uav_0</span></code> flies the airship relay; agents <code class="docutils literal notranslate"><span class="pre">uav_1</span></code> to
 <code class="docutils literal notranslate"><span class="pre">uav_&lt;num_scouts&gt;</span></code> fly the scouts.</p>
 <div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-MARelayScoutEnvConfig table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field and type</p></th>
 <th class="head"><p>Default</p></th>
