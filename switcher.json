@@ -6,6 +6,11 @@
     "preferred": true
   },
   {
+    "name": "2.0.0a2 (pre-release)",
+    "version": "2.0.0a2",
+    "url": "/PyFlyt/2.0.0a2/"
+  },
+  {
     "name": "2.0.0a1 (pre-release)",
     "version": "2.0.0a1",
     "url": "/PyFlyt/2.0.0a1/"

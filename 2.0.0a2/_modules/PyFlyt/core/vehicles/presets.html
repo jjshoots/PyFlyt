@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PyFlyt.core.vehicles.presets &#8212; PyFlyt</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=7b302b08" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../../_static/documentation_options.js?v=a3b72308"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/PyFlyt/core/vehicles/presets';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/PyFlyt/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.0.0a2';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../../_static/pyflyt.js?v=9167e7e8"></script>
+    <link rel="canonical" href="https://taijunjet.com/PyFlyt/2.0.0a2/_modules/PyFlyt/core/vehicles/presets.html" />
+    <link rel="icon" href="../../../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0a2" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">This is the documentation of PyFlyt 2.0.0a2, a pre-release. For the documentation of the stable release, go to <a href="/PyFlyt/stable/">stable</a>.</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/logo.svg" class="logo__image only-light" alt="PyFlyt documentation, home"/>
+    <img src="../../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="PyFlyt documentation, home"/>
+  
+  
+    <p class="title logo__title">PyFlyt</p>
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">PyFlyt.core.vehicles.presets</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for PyFlyt.core.vehicles.presets</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;Ready-made vehicle configs: every bundled preset, built by a typed function.</span>
+
+<span class="sd">Each preset is a builder function returning a fresh config (``quadx_cf2x()``),</span>
+<span class="sd">plus an ``UPPER_SNAKE`` constant holding one built instance</span>
+<span class="sd">(:data:`QUADX_CF2X`). Configs are frozen, so the constant is safe to share and</span>
+<span class="sd">is what the environments use as a default argument; call the builder, or</span>
+<span class="sd">``.replace(...)`` the constant, to derive a variation.</span>
+
+<span class="sd">The 1.0 vehicles (:data:`QUADX_CF2X`, :data:`FIXEDWING_DEFAULT`,</span>
+<span class="sd">:data:`ACROWING`, :data:`ROCKET_DEFAULT`) are chosen field for field to</span>
+<span class="sd">bit-match the corresponding 1.0 drone as it was loaded from its YAML: same</span>
+<span class="sd">URDF, same motor/aero constants, same mixing tables, and the same cascaded PID</span>
+<span class="sd">gains.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base.randomize</span><span class="w"> </span><span class="kn">import</span> <span class="n">Randomizer</span><span class="p">,</span> <span class="n">ScaledConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">UnitVec3</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.components.boosters</span><span class="w"> </span><span class="kn">import</span> <span class="n">BoostersConfig</span><span class="p">,</span> <span class="n">BoosterSpec</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.components.boring_bodies</span><span class="w"> </span><span class="kn">import</span> <span class="n">BoringBodiesConfig</span><span class="p">,</span> <span class="n">BoringBodySpec</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.components.buoyancy</span><span class="w"> </span><span class="kn">import</span> <span class="n">BuoyancyConfig</span><span class="p">,</span> <span class="n">BuoyancySpec</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.components.gimbals</span><span class="w"> </span><span class="kn">import</span> <span class="n">GimbalsConfig</span><span class="p">,</span> <span class="n">GimbalSpec</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.components.lifting_surfaces</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">LiftingSurfacesConfig</span><span class="p">,</span>
+    <span class="n">LiftingSurfaceSpec</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.components.motors</span><span class="w"> </span><span class="kn">import</span> <span class="n">RotorsConfig</span><span class="p">,</span> <span class="n">RotorSpec</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles.airship</span><span class="w"> </span><span class="kn">import</span> <span class="n">AirshipConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles.controllers.pid</span><span class="w"> </span><span class="kn">import</span> <span class="n">PIDConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles.controllers.quadx_cascade</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXCascadeConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles.fixedwing</span><span class="w"> </span><span class="kn">import</span> <span class="n">FixedwingConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles.multirotor</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">GeometryMixerConfig</span><span class="p">,</span>
+    <span class="n">MultirotorConfig</span><span class="p">,</span>
+    <span class="n">SignMixerConfig</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles.quadplane</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadplaneConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles.rocket</span><span class="w"> </span><span class="kn">import</span> <span class="n">RocketConfig</span>
+
+<span class="c1"># ===========================================================================</span>
+<span class="c1"># quadrotor-X on the cf2x airframe</span>
+<span class="c1"># ===========================================================================</span>
+
+<span class="c1"># motor constants from the PyFlyt 1.0 cf2x.yaml (motor_params)</span>
+<span class="n">_TOTAL_THRUST</span> <span class="o">=</span> <span class="mf">2.0</span>
+<span class="n">_THRUST_COEF</span> <span class="o">=</span> <span class="mf">3.16e-10</span>
+<span class="n">_TORQUE_COEF</span> <span class="o">=</span> <span class="mf">7.94e-12</span>
+<span class="n">_MAX_RPM</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">_TOTAL_THRUST</span> <span class="o">/</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">_THRUST_COEF</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_cf2x_rotor</span><span class="p">(</span><span class="n">link_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">spin</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RotorSpec</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds one rotor of the shared cf2x rotor model, thrusting up ``+z``.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        link_id (int): URDF link the rotor is mounted on.</span>
+<span class="sd">        spin (int): reaction-torque sign (+1 / -1), the rotor&#39;s spin direction.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        RotorSpec: the rotor spec.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">RotorSpec</span><span class="p">(</span>
+        <span class="n">link_id</span><span class="o">=</span><span class="n">link_id</span><span class="p">,</span>
+        <span class="n">thrust_coef</span><span class="o">=</span><span class="n">_THRUST_COEF</span><span class="p">,</span>
+        <span class="n">torque_coef</span><span class="o">=</span><span class="n">spin</span> <span class="o">*</span> <span class="n">_TORQUE_COEF</span><span class="p">,</span>
+        <span class="n">max_rpm</span><span class="o">=</span><span class="n">_MAX_RPM</span><span class="p">,</span>
+        <span class="n">tau</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>
+        <span class="n">noise_ratio</span><span class="o">=</span><span class="mf">0.02</span><span class="p">,</span>
+        <span class="n">thrust_unit</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_quadx_cascade</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">QuadXCascadeConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds the cf2x cascaded PID controller, shared by every multirotor preset.</span>
+
+<span class="sd">    The gains are from the PyFlyt 1.0 cf2x.yaml (control_params); the z loops</span>
+<span class="sd">    are 1-tuples.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        QuadXCascadeConfig: the cascade controller config.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">QuadXCascadeConfig</span><span class="p">(</span>
+        <span class="n">ang_vel</span><span class="o">=</span><span class="n">PIDConfig</span><span class="p">(</span>
+            <span class="n">kp</span><span class="o">=</span><span class="p">(</span><span class="mf">4.0e-2</span><span class="p">,</span> <span class="mf">4.0e-2</span><span class="p">,</span> <span class="mf">8.0e-2</span><span class="p">),</span>
+            <span class="n">ki</span><span class="o">=</span><span class="p">(</span><span class="mf">5.0e-7</span><span class="p">,</span> <span class="mf">5.0e-7</span><span class="p">,</span> <span class="mf">2.7e-4</span><span class="p">),</span>
+            <span class="n">kd</span><span class="o">=</span><span class="p">(</span><span class="mf">1.0e-4</span><span class="p">,</span> <span class="mf">1.0e-4</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+            <span class="n">lim</span><span class="o">=</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span>
+        <span class="p">),</span>
+        <span class="n">ang_pos</span><span class="o">=</span><span class="n">PIDConfig</span><span class="p">(</span>
+            <span class="n">kp</span><span class="o">=</span><span class="p">(</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">),</span>
+            <span class="n">ki</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+            <span class="n">kd</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+            <span class="n">lim</span><span class="o">=</span><span class="p">(</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">),</span>
+        <span class="p">),</span>
+        <span class="n">lin_vel</span><span class="o">=</span><span class="n">PIDConfig</span><span class="p">(</span>
+            <span class="n">kp</span><span class="o">=</span><span class="p">(</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">),</span>
+            <span class="n">ki</span><span class="o">=</span><span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">),</span>
+            <span class="n">kd</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span>
+            <span class="n">lim</span><span class="o">=</span><span class="p">(</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">),</span>
+        <span class="p">),</span>
+        <span class="n">lin_pos</span><span class="o">=</span><span class="n">PIDConfig</span><span class="p">(</span>
+            <span class="n">kp</span><span class="o">=</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span>
+            <span class="n">ki</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+            <span class="n">kd</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+            <span class="n">lim</span><span class="o">=</span><span class="p">(</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">),</span>
+        <span class="p">),</span>
+        <span class="n">z_pos</span><span class="o">=</span><span class="n">PIDConfig</span><span class="p">(</span><span class="n">kp</span><span class="o">=</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,),</span> <span class="n">ki</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,),</span> <span class="n">kd</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,),</span> <span class="n">lim</span><span class="o">=</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,)),</span>
+        <span class="n">z_vel</span><span class="o">=</span><span class="n">PIDConfig</span><span class="p">(</span><span class="n">kp</span><span class="o">=</span><span class="p">(</span><span class="mf">2.0</span><span class="p">,),</span> <span class="n">ki</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,),</span> <span class="n">kd</span><span class="o">=</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,),</span> <span class="n">lim</span><span class="o">=</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,)),</span>
+    <span class="p">)</span>
+
+
+<div class="viewcode-block" id="quadx_cf2x">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.presets.quadx_cf2x">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">quadx_cf2x</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">MultirotorConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds the CrazyFlie 2.x in the quad-X configuration.</span>
+
+<span class="sd">    The 2.0 twin of 1.0&#39;s ``drone_type=&quot;quadx&quot;`` on the ``cf2x`` model.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        MultirotorConfig: the preset.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">MultirotorConfig</span><span class="p">(</span>
+        <span class="n">urdf_path</span><span class="o">=</span><span class="s2">&quot;vehicles/cf2x/cf2x.urdf&quot;</span><span class="p">,</span>
+        <span class="n">control_hz</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span>
+        <span class="c1"># four rotors in the PX4 quad-X layout; torque signs are [-, -, +, +]</span>
+        <span class="n">rotors</span><span class="o">=</span><span class="n">RotorsConfig</span><span class="p">(</span>
+            <span class="n">rotors</span><span class="o">=</span><span class="p">[</span>
+                <span class="n">_cf2x_rotor</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span>
+                <span class="n">_cf2x_rotor</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span>
+                <span class="n">_cf2x_rotor</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="o">+</span><span class="mi">1</span><span class="p">),</span>
+                <span class="n">_cf2x_rotor</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="o">+</span><span class="mi">1</span><span class="p">),</span>
+            <span class="p">]</span>
+        <span class="p">),</span>
+        <span class="c1"># 1.0&#39;s hand-written motor_map, one (roll, pitch, yaw, thrust) row per rotor</span>
+        <span class="n">mixer</span><span class="o">=</span><span class="n">SignMixerConfig</span><span class="p">(</span>
+            <span class="n">matrix</span><span class="o">=</span><span class="p">(</span>
+                <span class="p">(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">+</span><span class="mf">1.0</span><span class="p">),</span>
+                <span class="p">(</span><span class="o">+</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">+</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">+</span><span class="mf">1.0</span><span class="p">),</span>
+                <span class="p">(</span><span class="o">+</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">+</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">+</span><span class="mf">1.0</span><span class="p">),</span>
+                <span class="p">(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">+</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">+</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">+</span><span class="mf">1.0</span><span class="p">),</span>
+            <span class="p">)</span>
+        <span class="p">),</span>
+        <span class="n">controller</span><span class="o">=</span><span class="n">_quadx_cascade</span><span class="p">(),</span>
+        <span class="c1"># main-body drag: 1.0&#39;s BoringBodies on link 4 (drag_params)</span>
+        <span class="n">body</span><span class="o">=</span><span class="n">BoringBodiesConfig</span><span class="p">(</span>
+            <span class="n">bodies</span><span class="o">=</span><span class="p">[</span>
+                <span class="n">BoringBodySpec</span><span class="p">(</span>
+                    <span class="n">link_id</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+                    <span class="n">drag_coefs</span><span class="o">=</span><span class="p">(</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">),</span>
+                    <span class="n">normal_areas</span><span class="o">=</span><span class="p">(</span><span class="mf">4.0e-4</span><span class="p">,</span> <span class="mf">4.0e-4</span><span class="p">,</span> <span class="mf">4.0e-4</span><span class="p">),</span>
+                <span class="p">)</span>
+            <span class="p">]</span>
+        <span class="p">),</span>
+        <span class="c1"># 1.0&#39;s drag_coef_pqr pseudo rotational drag</span>
+        <span class="n">rotational_drag_coef</span><span class="o">=</span><span class="mf">1.0e-4</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="n">QUADX_CF2X</span><span class="p">:</span> <span class="n">MultirotorConfig</span> <span class="o">=</span> <span class="n">quadx_cf2x</span><span class="p">()</span>
+<span class="sd">&quot;&quot;&quot;The CrazyFlie 2.x in the quad-X configuration — 2.0 twin of 1.0&#39;s ``quadx``.&quot;&quot;&quot;</span>
+
+
+<span class="c1"># ===========================================================================</span>
+<span class="c1"># generic multirotor frames — the mixer is *derived* from URDF geometry</span>
+<span class="c1"># ===========================================================================</span>
+<span class="c1"># One vehicle class, four airframes. Each shares the cf2x rotor model (~0.5 N</span>
+<span class="c1"># peak thrust per rotor) and the same cascaded-PID gains as a stabilising</span>
+<span class="c1"># starting point; what differs is only geometry (the URDF) and rotor</span>
+<span class="c1"># count/spin. Every frame uses a GeometryMixerConfig, so its control allocation</span>
+<span class="c1"># is *derived* from the rotor link positions in the URDF rather than</span>
+<span class="c1"># hand-written — the config is the airframe. A hexrotor is not new code, it is</span>
+<span class="c1"># new data. The spin patterns below match the ordering emitted by</span>
+<span class="c1"># ``tools/generate_multirotor_frames.py``, the source of truth for the geometry.</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_frame_config</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">spins</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">MultirotorConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds a geometry-mixed multirotor preset for a bundled frame URDF.</span>
+
+<span class="sd">    Every rotor shares the cf2x rotor model and points thrust up ``+z``; only</span>
+<span class="sd">    the reaction-torque sign (spin direction) varies, per ``spins``. The index</span>
+<span class="sd">    into ``spins`` is the URDF ``prop{i}_link`` id, so its order must match the</span>
+<span class="sd">    generator.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        name (str): frame name; selects ``vehicles/&lt;name&gt;/&lt;name&gt;.urdf``.</span>
+<span class="sd">        spins (tuple[int, ...]): per-rotor spin sign (+1 / -1), in URDF link</span>
+<span class="sd">            order; its length is the rotor count.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        MultirotorConfig: the ready-to-fly preset.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">MultirotorConfig</span><span class="p">(</span>
+        <span class="n">urdf_path</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;vehicles/</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.urdf&quot;</span><span class="p">,</span>
+        <span class="n">control_hz</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span>
+        <span class="n">rotors</span><span class="o">=</span><span class="n">RotorsConfig</span><span class="p">(</span>
+            <span class="n">rotors</span><span class="o">=</span><span class="p">[</span><span class="n">_cf2x_rotor</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">spin</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">spin</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">spins</span><span class="p">)]</span>
+        <span class="p">),</span>
+        <span class="c1"># the control allocation is derived from the URDF&#39;s rotor geometry</span>
+        <span class="n">mixer</span><span class="o">=</span><span class="n">GeometryMixerConfig</span><span class="p">(),</span>
+        <span class="n">controller</span><span class="o">=</span><span class="n">_quadx_cascade</span><span class="p">(),</span>
+        <span class="c1"># light main-body drag on the frame&#39;s drag_body link (index == rotor count)</span>
+        <span class="n">body</span><span class="o">=</span><span class="n">BoringBodiesConfig</span><span class="p">(</span>
+            <span class="n">bodies</span><span class="o">=</span><span class="p">[</span>
+                <span class="n">BoringBodySpec</span><span class="p">(</span>
+                    <span class="n">link_id</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">spins</span><span class="p">),</span>
+                    <span class="n">drag_coefs</span><span class="o">=</span><span class="p">(</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">),</span>
+                    <span class="n">normal_areas</span><span class="o">=</span><span class="p">(</span><span class="mf">1.0e-3</span><span class="p">,</span> <span class="mf">1.0e-3</span><span class="p">,</span> <span class="mf">1.0e-3</span><span class="p">),</span>
+                <span class="p">)</span>
+            <span class="p">]</span>
+        <span class="p">),</span>
+        <span class="n">rotational_drag_coef</span><span class="o">=</span><span class="mf">1.0e-4</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<div class="viewcode-block" id="hex_x">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.presets.hex_x">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">hex_x</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">MultirotorConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds the hexrotor in the X layout: 6 coplanar rotors, alternating spin.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        MultirotorConfig: the preset.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">_frame_config</span><span class="p">(</span><span class="s2">&quot;hex_x&quot;</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="oct_x">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.presets.oct_x">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">oct_x</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">MultirotorConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds the octorotor in the X layout: 8 coplanar rotors, alternating spin.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        MultirotorConfig: the preset.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">_frame_config</span><span class="p">(</span><span class="s2">&quot;oct_x&quot;</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="coax_x8">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.presets.coax_x8">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">coax_x8</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">MultirotorConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds the coaxial X8: 4 quad-X arms, each a counter-rotating rotor pair.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        MultirotorConfig: the preset.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">_frame_config</span><span class="p">(</span><span class="s2">&quot;coax_x8&quot;</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="y6">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.presets.y6">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">y6</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">MultirotorConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds the Y6: 3 arms (one forward), each a counter-rotating rotor pair.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        MultirotorConfig: the preset.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">_frame_config</span><span class="p">(</span><span class="s2">&quot;y6&quot;</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span></div>
+
+
+
+<span class="n">HEX_X</span><span class="p">:</span> <span class="n">MultirotorConfig</span> <span class="o">=</span> <span class="n">hex_x</span><span class="p">()</span>
+<span class="sd">&quot;&quot;&quot;Hexrotor in the X layout — 6 coplanar rotors, alternating spin.&quot;&quot;&quot;</span>
+
+<span class="n">OCT_X</span><span class="p">:</span> <span class="n">MultirotorConfig</span> <span class="o">=</span> <span class="n">oct_x</span><span class="p">()</span>
+<span class="sd">&quot;&quot;&quot;Octorotor in the X layout — 8 coplanar rotors, alternating spin.&quot;&quot;&quot;</span>
+
+<span class="n">COAX_X8</span><span class="p">:</span> <span class="n">MultirotorConfig</span> <span class="o">=</span> <span class="n">coax_x8</span><span class="p">()</span>
+<span class="sd">&quot;&quot;&quot;Coaxial X8 — 4 quad-X arms, each a counter-rotating coaxial rotor pair.&quot;&quot;&quot;</span>
+
+<span class="n">Y6</span><span class="p">:</span> <span class="n">MultirotorConfig</span> <span class="o">=</span> <span class="n">y6</span><span class="p">()</span>
+<span class="sd">&quot;&quot;&quot;Y6 tricopter — 3 arms (one forward), each a counter-rotating coaxial pair.&quot;&quot;&quot;</span>
+
+
+<div class="viewcode-block" id="morphology_frames">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.presets.morphology_frames">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">morphology_frames</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Randomizer</span><span class="p">[</span><span class="n">MultirotorConfig</span><span class="p">],</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds a vehicle pool: five multirotor presets, one rule set.</span>
+
+<span class="sd">    Each preset is randomized by the same rules: the thrust coefficient of</span>
+<span class="sd">    each rotor (x0.9 to x1.1), the motor time constant of each rotor (x0.8 to</span>
+<span class="sd">    x1.2) and the rotational drag (x0.5 to x1.5).</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        tuple[Randomizer[MultirotorConfig], ...]: in this order, which fixes</span>
+<span class="sd">            the pool index of each vehicle: `QUADX_CF2X`, `HEX_X`, `OCT_X`,</span>
+<span class="sd">            `COAX_X8`, `Y6`.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span>
+        <span class="n">Randomizer</span><span class="p">[</span><span class="n">MultirotorConfig</span><span class="p">](</span>
+            <span class="n">base</span><span class="o">=</span><span class="n">frame</span><span class="p">,</span>
+            <span class="n">rules</span><span class="o">=</span><span class="p">{</span>
+                <span class="s2">&quot;rotors.rotors.*.thrust_coef&quot;</span><span class="p">:</span> <span class="n">ScaledConfig</span><span class="p">(</span><span class="n">low</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="mf">1.1</span><span class="p">),</span>
+                <span class="s2">&quot;rotors.rotors.*.tau&quot;</span><span class="p">:</span> <span class="n">ScaledConfig</span><span class="p">(</span><span class="n">low</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="mf">1.2</span><span class="p">),</span>
+                <span class="s2">&quot;rotational_drag_coef&quot;</span><span class="p">:</span> <span class="n">ScaledConfig</span><span class="p">(</span><span class="n">low</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="mf">1.5</span><span class="p">),</span>
+            <span class="p">},</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">frame</span> <span class="ow">in</span> <span class="p">(</span><span class="n">QUADX_CF2X</span><span class="p">,</span> <span class="n">HEX_X</span><span class="p">,</span> <span class="n">OCT_X</span><span class="p">,</span> <span class="n">COAX_X8</span><span class="p">,</span> <span class="n">Y6</span><span class="p">)</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="n">MORPHOLOGY_FRAMES</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Randomizer</span><span class="p">[</span><span class="n">MultirotorConfig</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">morphology_frames</span><span class="p">()</span>
+<span class="sd">&quot;&quot;&quot;A vehicle pool of five randomized multirotors with 4 to 8 rotors; the default</span>
+<span class="sd">`vehicle_pool` of the multirotor waypoints env.&quot;&quot;&quot;</span>
+
+
+<span class="c1"># ===========================================================================</span>
+<span class="c1"># quadplane VTOL — a lift-rotor multirotor fused with a fixed wing</span>
+<span class="c1"># ===========================================================================</span>
+<span class="c1"># Built on the bundled quadplane URDF (link map: cruise motor link 0; surfaces</span>
+<span class="c1"># horizontal tail 1, vertical tail 2, left aileron 3, right aileron 4, main wing</span>
+<span class="c1"># 5; lift rotors 7-10). The four lift rotors carry a bigger rotor than the cf2x</span>
+<span class="c1"># (~12 N peak each, ~2:1 thrust-to-weight over the ~2.35 kg airframe) and are</span>
+<span class="c1"># flown in hover by the same cascade + geometry mixer as any multirotor; the</span>
+<span class="c1"># cruise rotor (thrust forward, +y) and the aerodynamic surfaces provide</span>
+<span class="c1"># wing-borne flight, driven through mode -1.</span>
+
+<span class="n">_QP_LIFT_THRUST_COEF</span> <span class="o">=</span> <span class="mf">8.3e-8</span>
+<span class="n">_QP_CRUISE_THRUST_COEF</span> <span class="o">=</span> <span class="mf">1.0e-7</span>
+<span class="n">_QP_TORQUE_COEF</span> <span class="o">=</span> <span class="mf">2.5e-9</span>
+<span class="n">_QP_MAX_RPM</span> <span class="o">=</span> <span class="mf">12000.0</span>
+
+<span class="c1"># lift rotors: links 7-10 in diagonal co-rotating pairs ({7,8}=+, {9,10}=-),</span>
+<span class="c1"># thrust up; the geometry mixer derives the hover allocation from their layout</span>
+<span class="n">_QP_LIFT_SPINS</span> <span class="o">=</span> <span class="p">((</span><span class="mi">7</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_quadplane_lift_rotors</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">RotorsConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds the four vertical lift rotors for the quadplane.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        RotorsConfig: the lift rotors, one per URDF prop link.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">RotorsConfig</span><span class="p">(</span>
+        <span class="n">rotors</span><span class="o">=</span><span class="p">[</span>
+            <span class="n">RotorSpec</span><span class="p">(</span>
+                <span class="n">link_id</span><span class="o">=</span><span class="n">link_id</span><span class="p">,</span>
+                <span class="n">thrust_coef</span><span class="o">=</span><span class="n">_QP_LIFT_THRUST_COEF</span><span class="p">,</span>
+                <span class="n">torque_coef</span><span class="o">=</span><span class="n">spin</span> <span class="o">*</span> <span class="n">_QP_TORQUE_COEF</span><span class="p">,</span>
+                <span class="n">max_rpm</span><span class="o">=</span><span class="n">_QP_MAX_RPM</span><span class="p">,</span>
+                <span class="n">tau</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>
+                <span class="n">noise_ratio</span><span class="o">=</span><span class="mf">0.02</span><span class="p">,</span>
+                <span class="n">thrust_unit</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span>
+            <span class="p">)</span>
+            <span class="k">for</span> <span class="n">link_id</span><span class="p">,</span> <span class="n">spin</span> <span class="ow">in</span> <span class="n">_QP_LIFT_SPINS</span>
+        <span class="p">]</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_quadplane_surface</span><span class="p">(</span>
+    <span class="n">link_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">lifting_unit</span><span class="p">:</span> <span class="n">UnitVec3</span><span class="p">,</span>
+    <span class="n">chord</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">span</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">deflection_limit</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LiftingSurfaceSpec</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds one quadplane lifting surface, travelling along +y (nose forward).</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        link_id (int): URDF link the surface&#39;s forces act on.</span>
+<span class="sd">        lifting_unit (UnitVec3): unit vector along which lift acts, link frame.</span>
+<span class="sd">        chord (float): chord length, meters.</span>
+<span class="sd">        span (float): span length, meters.</span>
+<span class="sd">        deflection_limit (float): maximum flap deflection, degrees.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        LiftingSurfaceSpec: the surface spec.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">LiftingSurfaceSpec</span><span class="p">(</span>
+        <span class="n">link_id</span><span class="o">=</span><span class="n">link_id</span><span class="p">,</span>
+        <span class="n">lifting_unit</span><span class="o">=</span><span class="n">lifting_unit</span><span class="p">,</span>
+        <span class="n">forward_unit</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+        <span class="n">Cl_alpha_2D</span><span class="o">=</span><span class="mf">6.283</span><span class="p">,</span>
+        <span class="n">chord</span><span class="o">=</span><span class="n">chord</span><span class="p">,</span>
+        <span class="n">span</span><span class="o">=</span><span class="n">span</span><span class="p">,</span>
+        <span class="n">flap_to_chord</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+        <span class="n">eta</span><span class="o">=</span><span class="mf">0.65</span><span class="p">,</span>
+        <span class="n">alpha_0_base</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">alpha_stall_P_base</span><span class="o">=</span><span class="mf">12.0</span><span class="p">,</span>
+        <span class="n">alpha_stall_N_base</span><span class="o">=-</span><span class="mf">12.0</span><span class="p">,</span>
+        <span class="n">Cd_0</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>
+        <span class="n">deflection_limit</span><span class="o">=</span><span class="n">deflection_limit</span><span class="p">,</span>
+        <span class="n">tau</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<div class="viewcode-block" id="quadplane_default">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.presets.quadplane_default">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">quadplane_default</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">QuadplaneConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds the quadplane VTOL: 4 lift rotors, 1 cruise pusher, a fixed wing.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        QuadplaneConfig: the preset.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">QuadplaneConfig</span><span class="p">(</span>
+        <span class="n">urdf_path</span><span class="o">=</span><span class="s2">&quot;vehicles/quadplane/quadplane.urdf&quot;</span><span class="p">,</span>
+        <span class="n">control_hz</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span>
+        <span class="n">lift_rotors</span><span class="o">=</span><span class="n">_quadplane_lift_rotors</span><span class="p">(),</span>
+        <span class="c1"># single forward pusher on link 0, thrust along +y (nose direction)</span>
+        <span class="n">cruise_rotors</span><span class="o">=</span><span class="n">RotorsConfig</span><span class="p">(</span>
+            <span class="n">rotors</span><span class="o">=</span><span class="p">[</span>
+                <span class="n">RotorSpec</span><span class="p">(</span>
+                    <span class="n">link_id</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                    <span class="n">thrust_coef</span><span class="o">=</span><span class="n">_QP_CRUISE_THRUST_COEF</span><span class="p">,</span>
+                    <span class="n">torque_coef</span><span class="o">=</span><span class="n">_QP_TORQUE_COEF</span><span class="p">,</span>
+                    <span class="n">max_rpm</span><span class="o">=</span><span class="n">_QP_MAX_RPM</span><span class="p">,</span>
+                    <span class="n">tau</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>
+                    <span class="n">noise_ratio</span><span class="o">=</span><span class="mf">0.02</span><span class="p">,</span>
+                    <span class="n">thrust_unit</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+                <span class="p">)</span>
+            <span class="p">]</span>
+        <span class="p">),</span>
+        <span class="c1"># main wing + horizontal/vertical tails + ailerons; lift up (+z) except</span>
+        <span class="c1"># the vertical tail which lifts sideways (+x), all travelling forward</span>
+        <span class="c1"># along +y</span>
+        <span class="n">surfaces</span><span class="o">=</span><span class="n">LiftingSurfacesConfig</span><span class="p">(</span>
+            <span class="n">surfaces</span><span class="o">=</span><span class="p">[</span>
+                <span class="n">_quadplane_surface</span><span class="p">(</span>
+                    <span class="mi">5</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="n">chord</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">span</span><span class="o">=</span><span class="mf">1.8</span><span class="p">,</span> <span class="n">deflection_limit</span><span class="o">=</span><span class="mf">0.0</span>
+                <span class="p">),</span>
+                <span class="n">_quadplane_surface</span><span class="p">(</span>
+                    <span class="mi">1</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="n">chord</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">span</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">deflection_limit</span><span class="o">=</span><span class="mf">20.0</span>
+                <span class="p">),</span>
+                <span class="n">_quadplane_surface</span><span class="p">(</span>
+                    <span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="n">chord</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">span</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">deflection_limit</span><span class="o">=</span><span class="mf">20.0</span>
+                <span class="p">),</span>
+                <span class="n">_quadplane_surface</span><span class="p">(</span>
+                    <span class="mi">3</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="n">chord</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">span</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">deflection_limit</span><span class="o">=</span><span class="mf">30.0</span>
+                <span class="p">),</span>
+                <span class="n">_quadplane_surface</span><span class="p">(</span>
+                    <span class="mi">4</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="n">chord</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">span</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">deflection_limit</span><span class="o">=</span><span class="mf">30.0</span>
+                <span class="p">),</span>
+            <span class="p">]</span>
+        <span class="p">),</span>
+        <span class="c1"># the hover allocation is derived from the lift-rotor geometry</span>
+        <span class="n">hover_mixer</span><span class="o">=</span><span class="n">GeometryMixerConfig</span><span class="p">(),</span>
+        <span class="n">hover_controller</span><span class="o">=</span><span class="n">_quadx_cascade</span><span class="p">(),</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="n">QUADPLANE_DEFAULT</span><span class="p">:</span> <span class="n">QuadplaneConfig</span> <span class="o">=</span> <span class="n">quadplane_default</span><span class="p">()</span>
+<span class="sd">&quot;&quot;&quot;A quadplane VTOL: 4 lift rotors + 1 cruise pusher + a fixed wing, one config.&quot;&quot;&quot;</span>
+
+
+<span class="c1"># ===========================================================================</span>
+<span class="c1"># airship: a lighter-than-air, thrust-vectored blimp</span>
+<span class="c1"># ===========================================================================</span>
+
+<span class="c1"># envelope geometry from tools/generate_airship.py (the URDF source of truth):</span>
+<span class="c1"># a cylinder R=0.5, L=2.4 along +x -&gt; volume 1.885 m^3. Links: envelope=0,</span>
+<span class="c1"># nose=1, tail=2 (fore/aft drag stations), thrusterL=3 (+y), thrusterR=4 (-y).</span>
+<span class="c1"># Near-neutral buoyancy (net +0.09 N).</span>
+<span class="n">_AIRSHIP_VOLUME</span> <span class="o">=</span> <span class="mf">1.885</span>
+<span class="n">_AIRSHIP_THRUST_COEF</span> <span class="o">=</span> <span class="mf">1.0e-6</span>
+<span class="c1"># a thruster&#39;s reaction torque is negligible for an airship; keep it small so</span>
+<span class="c1"># differential-thrust yaw does not couple into roll when the two thruster</span>
+<span class="c1"># throttles differ (their opposite spins only cancel at equal throttle)</span>
+<span class="n">_AIRSHIP_TORQUE_COEF</span> <span class="o">=</span> <span class="mf">1.0e-9</span>
+<span class="n">_AIRSHIP_MAX_THRUST</span> <span class="o">=</span> <span class="mf">5.0</span>  <span class="c1"># newtons per thruster at full pwm</span>
+<span class="n">_AIRSHIP_MAX_RPM</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">_AIRSHIP_MAX_THRUST</span> <span class="o">/</span> <span class="n">_AIRSHIP_THRUST_COEF</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_airship_thruster</span><span class="p">(</span><span class="n">link_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">spin</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RotorSpec</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A forward-facing gimballed thruster on the gondola.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        link_id (int): URDF link the thruster is mounted on.</span>
+<span class="sd">        spin (int): reaction-torque sign; the two thrusters spin oppositely so</span>
+<span class="sd">            their (tiny) roll reaction torques cancel.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        RotorSpec: the thruster spec.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">RotorSpec</span><span class="p">(</span>
+        <span class="n">link_id</span><span class="o">=</span><span class="n">link_id</span><span class="p">,</span>
+        <span class="n">thrust_coef</span><span class="o">=</span><span class="n">_AIRSHIP_THRUST_COEF</span><span class="p">,</span>
+        <span class="n">torque_coef</span><span class="o">=</span><span class="n">spin</span> <span class="o">*</span> <span class="n">_AIRSHIP_TORQUE_COEF</span><span class="p">,</span>
+        <span class="n">max_rpm</span><span class="o">=</span><span class="n">_AIRSHIP_MAX_RPM</span><span class="p">,</span>
+        <span class="n">tau</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>  <span class="c1"># airship thrusters spool slowly</span>
+        <span class="n">noise_ratio</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">thrust_unit</span><span class="o">=</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_airship_gimbal</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">GimbalSpec</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A single-axis thrust-vectoring gimbal (tilt forward thrust toward +z).</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        GimbalSpec: the gimbal spec; axis 1 tilts +x thrust up (for climb),</span>
+<span class="sd">            axis 2 is orthogonal but unused (zero range).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">GimbalSpec</span><span class="p">(</span>
+        <span class="n">gimbal_unit_1</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>  <span class="c1"># +cmd rotates +x thrust toward +z</span>
+        <span class="n">gimbal_unit_2</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span>  <span class="c1"># orthogonal, held fixed</span>
+        <span class="n">gimbal_tau</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>
+        <span class="n">gimbal_range_degrees</span><span class="o">=</span><span class="p">(</span><span class="mf">60.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+    <span class="p">)</span>
+
+
+<div class="viewcode-block" id="airship_default">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.presets.airship_default">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">airship_default</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">AirshipConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds the near-neutrally-buoyant, thrust-vectored airship.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        AirshipConfig: the preset.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">AirshipConfig</span><span class="p">(</span>
+        <span class="n">urdf_path</span><span class="o">=</span><span class="s2">&quot;vehicles/airship/airship.urdf&quot;</span><span class="p">,</span>
+        <span class="n">control_hz</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span>
+        <span class="c1"># the buoyant envelope (link 0): static lift from displaced sea-level air</span>
+        <span class="n">envelope</span><span class="o">=</span><span class="n">BuoyancyConfig</span><span class="p">(</span>
+            <span class="n">bodies</span><span class="o">=</span><span class="p">[</span><span class="n">BuoyancySpec</span><span class="p">(</span><span class="n">link_id</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">volume</span><span class="o">=</span><span class="n">_AIRSHIP_VOLUME</span><span class="p">)],</span>
+            <span class="n">fluid_density</span><span class="o">=</span><span class="mf">1.225</span><span class="p">,</span>
+            <span class="n">gravity</span><span class="o">=</span><span class="mf">9.81</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="c1"># aerodynamic drag split fore/aft (links 1, 2) so the long body damps</span>
+        <span class="c1"># pitch and yaw; each station carries half the envelope&#39;s areas.</span>
+        <span class="c1"># Streamlined along +x, bluff broadside.</span>
+        <span class="n">bodies</span><span class="o">=</span><span class="n">BoringBodiesConfig</span><span class="p">(</span>
+            <span class="n">bodies</span><span class="o">=</span><span class="p">[</span>
+                <span class="n">BoringBodySpec</span><span class="p">(</span>
+                    <span class="n">link_id</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                    <span class="n">drag_coefs</span><span class="o">=</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span>
+                    <span class="n">normal_areas</span><span class="o">=</span><span class="p">(</span><span class="mf">0.3927</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">),</span>
+                <span class="p">),</span>
+                <span class="n">BoringBodySpec</span><span class="p">(</span>
+                    <span class="n">link_id</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                    <span class="n">drag_coefs</span><span class="o">=</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span>
+                    <span class="n">normal_areas</span><span class="o">=</span><span class="p">(</span><span class="mf">0.3927</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">),</span>
+                <span class="p">),</span>
+            <span class="p">]</span>
+        <span class="p">),</span>
+        <span class="c1"># two gondola thrusters (links 3, 4), counter-spinning to cancel reaction</span>
+        <span class="n">thrusters</span><span class="o">=</span><span class="n">RotorsConfig</span><span class="p">(</span>
+            <span class="n">rotors</span><span class="o">=</span><span class="p">[</span><span class="n">_airship_thruster</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="o">+</span><span class="mi">1</span><span class="p">),</span> <span class="n">_airship_thruster</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)]</span>
+        <span class="p">),</span>
+        <span class="c1"># one vectoring gimbal per thruster</span>
+        <span class="n">gimbal</span><span class="o">=</span><span class="n">GimbalsConfig</span><span class="p">(</span><span class="n">gimbals</span><span class="o">=</span><span class="p">[</span><span class="n">_airship_gimbal</span><span class="p">(),</span> <span class="n">_airship_gimbal</span><span class="p">()]),</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="n">AIRSHIP_DEFAULT</span><span class="p">:</span> <span class="n">AirshipConfig</span> <span class="o">=</span> <span class="n">airship_default</span><span class="p">()</span>
+<span class="sd">&quot;&quot;&quot;A near-neutrally-buoyant, thrust-vectored airship, one config.&quot;&quot;&quot;</span>
+
+
+<span class="c1"># ===========================================================================</span>
+<span class="c1"># fixed-wing planes</span>
+<span class="c1"># ===========================================================================</span>
+
+<span class="c1"># mode-0 actuation map shared by both bundled planes; one (channel, sign) pair</span>
+<span class="c1"># per actuator in actuation order: LeftAil, RightAil, HorTail, VertTail,</span>
+<span class="c1"># MainWing, Motor. Channels index the compact [roll, pitch, yaw, thrust]</span>
+<span class="c1"># command. This fuses 1.0&#39;s `surface_assist_ids = [0, 0, 1, 2, 1, 3]` and</span>
+<span class="c1"># `surface_assist_signs = [1, -1, 1, -1, -1, 1]`.</span>
+<span class="n">_FW_ACTUATION_MAP</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">+</span><span class="mf">1.0</span><span class="p">),</span>  <span class="c1"># left aileron   &lt;- +roll</span>
+    <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">),</span>  <span class="c1"># right aileron  &lt;- -roll</span>
+    <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">+</span><span class="mf">1.0</span><span class="p">),</span>  <span class="c1"># horizontal tail &lt;- +pitch</span>
+    <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">),</span>  <span class="c1"># vertical tail  &lt;- -yaw</span>
+    <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">),</span>  <span class="c1"># main wing      &lt;- -pitch</span>
+    <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="o">+</span><span class="mf">1.0</span><span class="p">),</span>  <span class="c1"># motor          &lt;- +thrust</span>
+<span class="p">)</span>
+
+<span class="c1"># motor constants from the PyFlyt 1.0 fixedwing.yaml (motor_params);</span>
+<span class="c1"># max_rpm derived as 1.0 does: sqrt(total_thrust / thrust_coef) for one motor.</span>
+<span class="n">_FW_THRUST_COEF</span> <span class="o">=</span> <span class="mf">3.16e-10</span>
+<span class="n">_FW_TORQUE_COEF</span> <span class="o">=</span> <span class="mf">7.94e-12</span>
+<span class="n">_FW_TOTAL_THRUST</span> <span class="o">=</span> <span class="mf">18.0</span>
+<span class="c1"># motor constants from the PyFlyt 1.0 acrowing.yaml (motor_params).</span>
+<span class="n">_ACRO_TOTAL_THRUST</span> <span class="o">=</span> <span class="mf">30.0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_plane_surface</span><span class="p">(</span>
+    <span class="n">link_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">lifting_unit</span><span class="p">:</span> <span class="n">UnitVec3</span><span class="p">,</span>
+    <span class="n">chord</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">span</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">flap_to_chord</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">alpha_0_base</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">alpha_stall_P_base</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">alpha_stall_N_base</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">deflection_limit</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LiftingSurfaceSpec</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds one lifting surface of a bundled plane, travelling along +x.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        link_id (int): URDF link the surface&#39;s forces act on.</span>
+<span class="sd">        lifting_unit (UnitVec3): unit vector along which lift acts, link frame.</span>
+<span class="sd">        chord (float): chord length, meters.</span>
+<span class="sd">        span (float): span length, meters.</span>
+<span class="sd">        flap_to_chord (float): ratio of the surface that is an actuated flap.</span>
+<span class="sd">        alpha_0_base (float): zero-lift angle-of-attack, degrees.</span>
+<span class="sd">        alpha_stall_P_base (float): positive stall angle, degrees.</span>
+<span class="sd">        alpha_stall_N_base (float): negative stall angle, degrees.</span>
+<span class="sd">        deflection_limit (float): maximum flap deflection, degrees.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        LiftingSurfaceSpec: the surface spec.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">LiftingSurfaceSpec</span><span class="p">(</span>
+        <span class="n">link_id</span><span class="o">=</span><span class="n">link_id</span><span class="p">,</span>
+        <span class="n">lifting_unit</span><span class="o">=</span><span class="n">lifting_unit</span><span class="p">,</span>
+        <span class="n">forward_unit</span><span class="o">=</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+        <span class="n">Cl_alpha_2D</span><span class="o">=</span><span class="mf">6.283</span><span class="p">,</span>
+        <span class="n">chord</span><span class="o">=</span><span class="n">chord</span><span class="p">,</span>
+        <span class="n">span</span><span class="o">=</span><span class="n">span</span><span class="p">,</span>
+        <span class="n">flap_to_chord</span><span class="o">=</span><span class="n">flap_to_chord</span><span class="p">,</span>
+        <span class="n">eta</span><span class="o">=</span><span class="mf">0.65</span><span class="p">,</span>
+        <span class="n">alpha_0_base</span><span class="o">=</span><span class="n">alpha_0_base</span><span class="p">,</span>
+        <span class="n">alpha_stall_P_base</span><span class="o">=</span><span class="n">alpha_stall_P_base</span><span class="p">,</span>
+        <span class="n">alpha_stall_N_base</span><span class="o">=</span><span class="n">alpha_stall_N_base</span><span class="p">,</span>
+        <span class="n">Cd_0</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>
+        <span class="n">deflection_limit</span><span class="o">=</span><span class="n">deflection_limit</span><span class="p">,</span>
+        <span class="n">tau</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_plane_motor</span><span class="p">(</span><span class="n">total_thrust</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RotorsConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds the single pusher motor on link 0, thrusting along +x.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        total_thrust (float): the motor&#39;s peak thrust, newtons; ``max_rpm`` is</span>
+<span class="sd">            derived from it as 1.0 does, ``sqrt(total_thrust / thrust_coef)``.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        RotorsConfig: the one-motor array.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">RotorsConfig</span><span class="p">(</span>
+        <span class="n">rotors</span><span class="o">=</span><span class="p">[</span>
+            <span class="n">RotorSpec</span><span class="p">(</span>
+                <span class="n">link_id</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                <span class="n">thrust_coef</span><span class="o">=</span><span class="n">_FW_THRUST_COEF</span><span class="p">,</span>
+                <span class="n">torque_coef</span><span class="o">=</span><span class="n">_FW_TORQUE_COEF</span><span class="p">,</span>
+                <span class="n">max_rpm</span><span class="o">=</span><span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">total_thrust</span> <span class="o">/</span> <span class="n">_FW_THRUST_COEF</span><span class="p">),</span>
+                <span class="n">tau</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>
+                <span class="n">noise_ratio</span><span class="o">=</span><span class="mf">0.02</span><span class="p">,</span>
+                <span class="n">thrust_unit</span><span class="o">=</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+            <span class="p">)</span>
+        <span class="p">]</span>
+    <span class="p">)</span>
+
+
+<div class="viewcode-block" id="fixedwing_default">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.presets.fixedwing_default">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">fixedwing_default</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">FixedwingConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds the default fixed-wing plane, twin of 1.0&#39;s ``fixedwing``.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        FixedwingConfig: the preset.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">up</span><span class="p">:</span> <span class="n">UnitVec3</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">side</span><span class="p">:</span> <span class="n">UnitVec3</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">FixedwingConfig</span><span class="p">(</span>
+        <span class="n">urdf_path</span><span class="o">=</span><span class="s2">&quot;vehicles/fixedwing/fixedwing.urdf&quot;</span><span class="p">,</span>
+        <span class="n">control_hz</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span>
+        <span class="c1"># surfaces in 1.0&#39;s actuation order: left aileron (link 3), right</span>
+        <span class="c1"># aileron (link 4), horizontal tail (link 1), vertical tail (link 2),</span>
+        <span class="c1"># main wing (link 5). Per-surface params baked from the PyFlyt 1.0 fixedwing.yaml.</span>
+        <span class="n">surfaces</span><span class="o">=</span><span class="n">LiftingSurfacesConfig</span><span class="p">(</span>
+            <span class="n">surfaces</span><span class="o">=</span><span class="p">[</span>
+                <span class="n">_plane_surface</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">up</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">14.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">9.0</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">),</span>
+                <span class="n">_plane_surface</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">up</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">14.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">9.0</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">),</span>
+                <span class="n">_plane_surface</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">up</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.625</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">9.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">9.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">),</span>
+                <span class="n">_plane_surface</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">side</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.312</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">9.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">9.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">),</span>
+                <span class="n">_plane_surface</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">up</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">1.6</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">14.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">9.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+            <span class="p">]</span>
+        <span class="p">),</span>
+        <span class="n">rotors</span><span class="o">=</span><span class="n">_plane_motor</span><span class="p">(</span><span class="n">_FW_TOTAL_THRUST</span><span class="p">),</span>
+        <span class="n">actuation_map</span><span class="o">=</span><span class="n">_FW_ACTUATION_MAP</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="acrowing">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.presets.acrowing">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">acrowing</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">FixedwingConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds the aerobatic ``acrowing`` plane.</span>
+
+<span class="sd">    The same class, surface layout (links 3, 4, 1, 2, 5) and units as the</span>
+<span class="sd">    default plane; only the per-surface parameters differ, baked from the</span>
+<span class="sd">    PyFlyt 1.0 acrowing.yaml.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        FixedwingConfig: the preset.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">up</span><span class="p">:</span> <span class="n">UnitVec3</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">side</span><span class="p">:</span> <span class="n">UnitVec3</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">FixedwingConfig</span><span class="p">(</span>
+        <span class="n">urdf_path</span><span class="o">=</span><span class="s2">&quot;vehicles/acrowing/acrowing.urdf&quot;</span><span class="p">,</span>
+        <span class="n">control_hz</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span>
+        <span class="n">surfaces</span><span class="o">=</span><span class="n">LiftingSurfacesConfig</span><span class="p">(</span>
+            <span class="n">surfaces</span><span class="o">=</span><span class="p">[</span>
+                <span class="n">_plane_surface</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">up</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">16.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">12.0</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">),</span>
+                <span class="n">_plane_surface</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">up</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">16.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">12.0</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">),</span>
+                <span class="n">_plane_surface</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">up</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">11.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">11.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">),</span>
+                <span class="n">_plane_surface</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">side</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">11.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">11.0</span><span class="p">,</span> <span class="mf">35.0</span><span class="p">),</span>
+                <span class="n">_plane_surface</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">up</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">1.6</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">16.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">10.0</span><span class="p">,</span> <span class="mf">15.0</span><span class="p">),</span>
+            <span class="p">]</span>
+        <span class="p">),</span>
+        <span class="n">rotors</span><span class="o">=</span><span class="n">_plane_motor</span><span class="p">(</span><span class="n">_ACRO_TOTAL_THRUST</span><span class="p">),</span>
+        <span class="n">actuation_map</span><span class="o">=</span><span class="n">_FW_ACTUATION_MAP</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="glider">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.presets.glider">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">glider</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">FixedwingConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds an unpowered glider: the default airframe with its motor removed.</span>
+
+<span class="sd">    Same URDF and surfaces as ``fixedwing_default``; no rotors, so the</span>
+<span class="sd">    actuation map drops the motor entry. It starts at 15 m/s, near the speed</span>
+<span class="sd">    of minimum sink of this airframe (about 1.5 m/s).</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        FixedwingConfig: the preset.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">fixedwing_default</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">&quot;rotors&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">&quot;actuation_map&quot;</span><span class="p">:</span> <span class="n">_FW_ACTUATION_MAP</span><span class="p">[:</span><span class="mi">5</span><span class="p">],</span>
+            <span class="s2">&quot;starting_velocity&quot;</span><span class="p">:</span> <span class="p">(</span><span class="mf">15.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+        <span class="p">}</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="n">FIXEDWING_DEFAULT</span><span class="p">:</span> <span class="n">FixedwingConfig</span> <span class="o">=</span> <span class="n">fixedwing_default</span><span class="p">()</span>
+<span class="sd">&quot;&quot;&quot;The default fixed-wing plane — 2.0 twin of 1.0&#39;s ``fixedwing``.&quot;&quot;&quot;</span>
+
+<span class="n">ACROWING</span><span class="p">:</span> <span class="n">FixedwingConfig</span> <span class="o">=</span> <span class="n">acrowing</span><span class="p">()</span>
+<span class="sd">&quot;&quot;&quot;The aerobatic ``acrowing`` plane — same class and layout, different params.&quot;&quot;&quot;</span>
+
+<span class="n">GLIDER</span><span class="p">:</span> <span class="n">FixedwingConfig</span> <span class="o">=</span> <span class="n">glider</span><span class="p">()</span>
+<span class="sd">&quot;&quot;&quot;An unpowered glider — the default airframe without its motor.&quot;&quot;&quot;</span>
+
+
+<span class="c1"># ===========================================================================</span>
+<span class="c1"># rocket: a 1:10 scale thrust-vectored booster</span>
+<span class="c1"># ===========================================================================</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_rocket_finlet</span><span class="p">(</span><span class="n">link_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">lifting_unit</span><span class="p">:</span> <span class="n">UnitVec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LiftingSurfaceSpec</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds one grid-fin finlet, pointing &quot;forward&quot; along -z.</span>
+
+<span class="sd">    The aero constants are baked from the PyFlyt 1.0 rocket.yaml and</span>
+<span class="sd">    are the same for all four finlets.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        link_id (int): URDF link the finlet&#39;s forces act on.</span>
+<span class="sd">        lifting_unit (UnitVec3): unit vector along which lift acts, link frame.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        LiftingSurfaceSpec: the finlet spec.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">LiftingSurfaceSpec</span><span class="p">(</span>
+        <span class="n">link_id</span><span class="o">=</span><span class="n">link_id</span><span class="p">,</span>
+        <span class="n">lifting_unit</span><span class="o">=</span><span class="n">lifting_unit</span><span class="p">,</span>
+        <span class="n">forward_unit</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">),</span>
+        <span class="n">Cl_alpha_2D</span><span class="o">=</span><span class="mf">6.283</span><span class="p">,</span>
+        <span class="n">chord</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+        <span class="n">span</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+        <span class="n">flap_to_chord</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+        <span class="n">eta</span><span class="o">=</span><span class="mf">0.65</span><span class="p">,</span>
+        <span class="n">alpha_0_base</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">alpha_stall_P_base</span><span class="o">=</span><span class="mf">20.0</span><span class="p">,</span>
+        <span class="n">alpha_stall_N_base</span><span class="o">=-</span><span class="mf">20.0</span><span class="p">,</span>
+        <span class="n">Cd_0</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>
+        <span class="n">deflection_limit</span><span class="o">=</span><span class="mf">45.0</span><span class="p">,</span>
+        <span class="n">tau</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<div class="viewcode-block" id="rocket_default">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.presets.rocket_default">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">rocket_default</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">RocketConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds the 1:10 scale SpaceX-style rocket, twin of 1.0&#39;s ``rocket``.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        RocketConfig: the preset.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">RocketConfig</span><span class="p">(</span>
+        <span class="n">urdf_path</span><span class="o">=</span><span class="s2">&quot;vehicles/rocket/rocket.urdf&quot;</span><span class="p">,</span>
+        <span class="n">control_hz</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span>
+        <span class="c1"># fuselage drag body on link 0 (body_params)</span>
+        <span class="n">bodies</span><span class="o">=</span><span class="n">BoringBodiesConfig</span><span class="p">(</span>
+            <span class="n">bodies</span><span class="o">=</span><span class="p">[</span>
+                <span class="n">BoringBodySpec</span><span class="p">(</span>
+                    <span class="n">link_id</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                    <span class="n">drag_coefs</span><span class="o">=</span><span class="p">(</span><span class="mf">1.16</span><span class="p">,</span> <span class="mf">1.16</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">),</span>
+                    <span class="n">normal_areas</span><span class="o">=</span><span class="p">(</span><span class="mf">1.7649</span><span class="p">,</span> <span class="mf">1.7649</span><span class="p">,</span> <span class="mf">0.1075</span><span class="p">),</span>
+                <span class="p">)</span>
+            <span class="p">]</span>
+        <span class="p">),</span>
+        <span class="c1"># four grid-fin finlets: links 0,1 are the x-axis fins (lift along +y),</span>
+        <span class="c1"># links 2,3 are the y-axis fins (lift along +x)</span>
+        <span class="n">finlets</span><span class="o">=</span><span class="n">LiftingSurfacesConfig</span><span class="p">(</span>
+            <span class="n">surfaces</span><span class="o">=</span><span class="p">[</span>
+                <span class="n">_rocket_finlet</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)),</span>
+                <span class="n">_rocket_finlet</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)),</span>
+                <span class="n">_rocket_finlet</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)),</span>
+                <span class="n">_rocket_finlet</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)),</span>
+            <span class="p">]</span>
+        <span class="p">),</span>
+        <span class="c1"># 1.0&#39;s finlet_map, one (force_x, force_y, yaw) mixing row per finlet</span>
+        <span class="n">finlet_map</span><span class="o">=</span><span class="p">(</span>
+            <span class="p">(</span><span class="o">+</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">+</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">+</span><span class="mf">1.0</span><span class="p">),</span>  <span class="c1"># pos_x fin</span>
+            <span class="p">(</span><span class="o">+</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">+</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">),</span>  <span class="c1"># neg_x fin</span>
+            <span class="p">(</span><span class="o">+</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">+</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">),</span>  <span class="c1"># pos_y fin</span>
+            <span class="p">(</span><span class="o">+</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">+</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">+</span><span class="mf">1.0</span><span class="p">),</span>  <span class="c1"># neg_y fin</span>
+        <span class="p">),</span>
+        <span class="c1"># single throttleable, reignitable booster on link 1, tank on link 0</span>
+        <span class="n">boosters</span><span class="o">=</span><span class="n">BoostersConfig</span><span class="p">(</span>
+            <span class="n">boosters</span><span class="o">=</span><span class="p">[</span>
+                <span class="n">BoosterSpec</span><span class="p">(</span>
+                    <span class="n">link_id</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                    <span class="n">fueltank_id</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                    <span class="n">tau</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>
+                    <span class="n">total_fuel_mass</span><span class="o">=</span><span class="mf">410.9</span><span class="p">,</span>
+                    <span class="n">max_fuel_rate</span><span class="o">=</span><span class="mf">1.451</span><span class="p">,</span>
+                    <span class="n">max_inertia</span><span class="o">=</span><span class="p">(</span><span class="mf">1678.0</span><span class="p">,</span> <span class="mf">1678.0</span><span class="p">,</span> <span class="mf">7.01</span><span class="p">),</span>
+                    <span class="n">min_thrust</span><span class="o">=</span><span class="mf">2966.7</span><span class="p">,</span>
+                    <span class="n">max_thrust</span><span class="o">=</span><span class="mf">7607.0</span><span class="p">,</span>
+                    <span class="n">thrust_unit</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span>
+                    <span class="n">reignitable</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                    <span class="n">noise_ratio</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">]</span>
+        <span class="p">),</span>
+        <span class="c1"># two-axis booster gimbal, +-5 degrees on each orthogonal axis</span>
+        <span class="n">gimbal</span><span class="o">=</span><span class="n">GimbalsConfig</span><span class="p">(</span>
+            <span class="n">gimbals</span><span class="o">=</span><span class="p">[</span>
+                <span class="n">GimbalSpec</span><span class="p">(</span>
+                    <span class="n">gimbal_unit_1</span><span class="o">=</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+                    <span class="n">gimbal_unit_2</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+                    <span class="n">gimbal_tau</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>
+                    <span class="n">gimbal_range_degrees</span><span class="o">=</span><span class="p">(</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">),</span>
+                <span class="p">)</span>
+            <span class="p">]</span>
+        <span class="p">),</span>
+        <span class="n">starting_fuel_ratio</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="n">ROCKET_DEFAULT</span><span class="p">:</span> <span class="n">RocketConfig</span> <span class="o">=</span> <span class="n">rocket_default</span><span class="p">()</span>
+<span class="sd">&quot;&quot;&quot;The 1:10 scale SpaceX rocket — 2.0 twin of 1.0&#39;s ``rocket``.&quot;&quot;&quot;</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2023, Jet.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

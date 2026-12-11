@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PyFlyt.core.vehicles.multirotor &#8212; PyFlyt</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=7b302b08" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../../_static/documentation_options.js?v=a3b72308"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/PyFlyt/core/vehicles/multirotor';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/PyFlyt/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.0.0a2';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../../_static/pyflyt.js?v=9167e7e8"></script>
+    <link rel="canonical" href="https://taijunjet.com/PyFlyt/2.0.0a2/_modules/PyFlyt/core/vehicles/multirotor.html" />
+    <link rel="icon" href="../../../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0a2" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">This is the documentation of PyFlyt 2.0.0a2, a pre-release. For the documentation of the stable release, go to <a href="/PyFlyt/stable/">stable</a>.</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/logo.svg" class="logo__image only-light" alt="PyFlyt documentation, home"/>
+    <img src="../../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="PyFlyt documentation, home"/>
+  
+  
+    <p class="title logo__title">PyFlyt</p>
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">PyFlyt.core.vehicles.multirotor</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for PyFlyt.core.vehicles.multirotor</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;The generic multirotor: any number of rotors, config-defined, one vehicle class.</span>
+
+<span class="sd">This replaces 1.0&#39;s ``QuadX``. A quadrotor-X is just one configuration</span>
+<span class="sd">(``PyFlyt.core.vehicles.presets.QUADX_CF2X``); hexas, octos, tris, and coaxes</span>
+<span class="sd">are the same class with different ``RotorsConfig`` arrays and mixers.</span>
+
+<span class="sd">Mixers form their own small variant family:</span>
+
+<span class="sd">- :class:`SignMixerConfig` — an explicit command-to-pwm matrix, exactly 1.0&#39;s</span>
+<span class="sd">  hand-written ``motor_map`` (used for legacy equivalence).</span>
+<span class="sd">- :class:`GeometryMixerConfig` — the allocation matrix is *derived* from rotor</span>
+<span class="sd">  link positions (read from the URDF at instantiation) and rotor coefficients,</span>
+<span class="sd">  pseudo-inverted and normalized. Controllability is a rank check.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">abstractmethod</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">model_validator</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnyVariant</span><span class="p">,</span> <span class="n">ClassConfig</span><span class="p">,</span> <span class="n">ClassInstance</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">FrozenSequence</span><span class="p">,</span> <span class="n">NonNegativeFloat</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Vec4</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.components.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">DroneContext</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.components.boring_bodies</span><span class="w"> </span><span class="kn">import</span> <span class="n">BoringBodies</span><span class="p">,</span> <span class="n">BoringBodiesConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.components.motors</span><span class="w"> </span><span class="kn">import</span> <span class="n">Motors</span><span class="p">,</span> <span class="n">RotorsConfig</span><span class="p">,</span> <span class="n">RotorSpec</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">AviaryContext</span><span class="p">,</span> <span class="n">DroneConfig</span><span class="p">,</span> <span class="n">DroneInstance</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles.controllers.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnyFlightControllerConfig</span>
+
+
+<div class="viewcode-block" id="MixerConfig">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.multirotor.MixerConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MixerConfig</span><span class="p">(</span><span class="n">ClassConfig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Family root for multirotor mixer configs.&quot;&quot;&quot;</span>
+
+    <span class="n">__variant_family__</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">__registry_module__</span> <span class="o">=</span> <span class="s2">&quot;PyFlyt.core.vehicles._registry&quot;</span>
+
+<div class="viewcode-block" id="MixerConfig.check_rotors">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.multirotor.MixerConfig.check_rotors">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">check_rotors</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rotors</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">RotorSpec</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Checks that this mixer can mix over ``rotors``, from config data alone.</span>
+
+<span class="sd">        The owning vehicle config calls this from its own ``_check_*``</span>
+<span class="sd">        validator, so a mixer that cannot serve the vehicle&#39;s rotors is rejected</span>
+<span class="sd">        when the vehicle config is constructed. The default accepts any rotors.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            rotors (Sequence[RotorSpec]): the rotors being mixed over.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: if the mixer cannot mix over ``rotors``.</span>
+<span class="sd">        &quot;&quot;&quot;</span></div>
+
+
+<div class="viewcode-block" id="MixerConfig.instantiate">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.multirotor.MixerConfig.instantiate">[docs]</a>
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">instantiate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ctx</span><span class="p">:</span> <span class="n">DroneContext</span><span class="p">,</span> <span class="n">rotors</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">RotorSpec</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Mixer</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Instantiates the live mixer.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            ctx (DroneContext): runtime handles for the owning drone.</span>
+<span class="sd">            rotors (Sequence[RotorSpec]): the rotors being mixed over.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Mixer: the live mixer.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="Mixer">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.multirotor.Mixer">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Mixer</span><span class="p">(</span><span class="n">ClassInstance</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A live mixer mapping a normalized command vector to per-rotor pwm.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">MixerConfig</span><span class="p">,</span> <span class="n">matrix</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Stores the mixing matrix.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            config (MixerConfig): the config describing this mixer.</span>
+<span class="sd">            matrix (FloatArray): (num_rotors, 4) command-to-pwm matrix.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">config</span> <span class="o">=</span> <span class="n">config</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">matrix</span> <span class="o">=</span> <span class="n">matrix</span>
+
+<div class="viewcode-block" id="Mixer.mix">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.multirotor.Mixer.mix">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">mix</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cmd</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Mixes a normalized [roll, pitch, yaw, thrust] command into pwm.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            cmd (FloatArray): (4,) normalized command vector.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            FloatArray: (num_rotors,) pwm values (pre-saturation).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">matrix</span><span class="p">,</span> <span class="n">cmd</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="SignMixerConfig">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.multirotor.SignMixerConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SignMixerConfig</span><span class="p">(</span><span class="n">MixerConfig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;An explicit, hand-written command-to-pwm matrix (1.0&#39;s ``motor_map``).</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        matrix (FrozenSequence[tuple[float, float, float, float]]): one</span>
+<span class="sd">            (roll, pitch, yaw, thrust) row per rotor.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">matrix</span><span class="p">:</span> <span class="n">FrozenSequence</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span>
+
+<div class="viewcode-block" id="SignMixerConfig.check_rotors">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.multirotor.SignMixerConfig.check_rotors">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">check_rotors</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rotors</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">RotorSpec</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Requires one matrix row per rotor.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            rotors (Sequence[RotorSpec]): the rotors being mixed over.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: if the row count of ``matrix`` differs from the rotor</span>
+<span class="sd">                count.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">matrix</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">rotors</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;`matrix` has </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">matrix</span><span class="p">)</span><span class="si">}</span><span class="s2"> rows but the vehicle has &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">rotors</span><span class="p">)</span><span class="si">}</span><span class="s2"> rotors; it needs one row per rotor.&quot;</span>
+            <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SignMixerConfig.instantiate">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.multirotor.SignMixerConfig.instantiate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">instantiate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ctx</span><span class="p">:</span> <span class="n">DroneContext</span><span class="p">,</span> <span class="n">rotors</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">RotorSpec</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Mixer</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Instantiates the mixer from its explicit matrix.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            ctx (DroneContext): runtime handles for the owning drone.</span>
+<span class="sd">            rotors (Sequence[RotorSpec]): the rotors being mixed over.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Mixer: the live mixer.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">Mixer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">matrix</span><span class="p">))</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="GeometryMixerConfig">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.multirotor.GeometryMixerConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">GeometryMixerConfig</span><span class="p">(</span><span class="n">MixerConfig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A mixer derived from rotor geometry — the config *is* the vehicle.</span>
+
+<span class="sd">    At instantiation, each rotor&#39;s position (relative to the base, in the base</span>
+<span class="sd">    frame) is read from the loaded URDF. The (4, n) allocation matrix maps</span>
+<span class="sd">    per-rotor normalized thrust to normalized [roll, pitch, yaw, thrust]:</span>
+<span class="sd">    roll/pitch from ``r x u`` moment arms weighted by ``thrust_coef``, yaw</span>
+<span class="sd">    from ``torque_coef`` (sign = spin direction), collective thrust from the</span>
+<span class="sd">    vertical thrust component. The mixing matrix is its pseudo-inverse, with</span>
+<span class="sd">    each command-axis column normalized independently so a unit command on any</span>
+<span class="sd">    axis drives its most-affected rotor to full authority — the generalization</span>
+<span class="sd">    of the hand-written sign mixer&#39;s ``+/-1`` columns to arbitrary geometry.</span>
+<span class="sd">    (A single global normalization would scale the small-moment-arm roll/pitch</span>
+<span class="sd">    columns and the collective column by the same factor, starving thrust.)</span>
+
+<span class="sd">    Controllability is a hard requirement: if the allocation matrix has rank</span>
+<span class="sd">    &lt; 4, the vehicle cannot track all four command axes and instantiation</span>
+<span class="sd">    raises ``ValueError``. This check cannot be a config validator: the rotor</span>
+<span class="sd">    positions exist only in the loaded URDF.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="GeometryMixerConfig.instantiate">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.multirotor.GeometryMixerConfig.instantiate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">instantiate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ctx</span><span class="p">:</span> <span class="n">DroneContext</span><span class="p">,</span> <span class="n">rotors</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">RotorSpec</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Mixer</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Derives the mixing matrix from the loaded URDF&#39;s rotor geometry.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            ctx (DroneContext): runtime handles for the owning drone.</span>
+<span class="sd">            rotors (Sequence[RotorSpec]): the rotors being mixed over.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Mixer: the live mixer.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">base_pos</span><span class="p">,</span> <span class="n">base_orn</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">getBasePositionAndOrientation</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">uav_id</span><span class="p">)</span>
+        <span class="n">rot</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">getMatrixFromQuaternion</span><span class="p">(</span><span class="n">base_orn</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+
+        <span class="c1"># moments must be taken about the *whole-body* center of mass, not the</span>
+        <span class="c1"># URDF root: for a vehicle whose mass is offset from its root (e.g. a</span>
+        <span class="c1"># quadplane&#39;s wing and fuselage) the two differ, and mixing about the</span>
+        <span class="c1"># root makes pure collective look like a roll/pitch command. For a</span>
+        <span class="c1"># symmetric multirotor (mass at the root) the CoM is the root, so this</span>
+        <span class="c1"># leaves those vehicles unchanged.</span>
+        <span class="n">com</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_center_of_mass</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="n">base_pos</span><span class="p">,</span> <span class="n">base_orn</span><span class="p">)</span>
+
+        <span class="c1"># rotor positions relative to the CoM, expressed in the base frame</span>
+        <span class="n">positions</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rotors</span><span class="p">:</span>
+            <span class="n">link_state</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">getLinkState</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">uav_id</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">link_id</span><span class="p">)</span>
+            <span class="n">positions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rot</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">link_state</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">-</span> <span class="n">com</span><span class="p">))</span>
+
+        <span class="c1"># allocation matrix: per-unit-thrust contribution to [roll, pitch, yaw, T]</span>
+        <span class="n">allocation</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">rotors</span><span class="p">)))</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">pos</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">rotors</span><span class="p">,</span> <span class="n">positions</span><span class="p">)):</span>
+            <span class="n">unit</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">thrust_unit</span><span class="p">)</span>
+            <span class="c1"># normalized per-rotor max thrust and torque</span>
+            <span class="n">thrust</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">thrust_coef</span> <span class="o">*</span> <span class="n">r</span><span class="o">.</span><span class="n">max_rpm</span><span class="o">**</span><span class="mi">2</span>
+            <span class="n">torque</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">torque_coef</span> <span class="o">*</span> <span class="n">r</span><span class="o">.</span><span class="n">max_rpm</span><span class="o">**</span><span class="mi">2</span>
+            <span class="n">moment</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="n">unit</span> <span class="o">*</span> <span class="n">thrust</span><span class="p">)</span> <span class="o">+</span> <span class="n">unit</span> <span class="o">*</span> <span class="n">torque</span>
+            <span class="n">allocation</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">moment</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># roll</span>
+            <span class="n">allocation</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">moment</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>  <span class="c1"># pitch</span>
+            <span class="n">allocation</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">moment</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>  <span class="c1"># yaw</span>
+            <span class="n">allocation</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">unit</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">*</span> <span class="n">thrust</span>  <span class="c1"># collective</span>
+
+        <span class="c1"># checked here, not on the config: the rank depends on rotor positions</span>
+        <span class="c1"># that are only known once the URDF is loaded</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">matrix_rank</span><span class="p">(</span><span class="n">allocation</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">4</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;Rotor geometry cannot span [roll, pitch, yaw, thrust]: the &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;allocation matrix has rank &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">matrix_rank</span><span class="p">(</span><span class="n">allocation</span><span class="p">,</span><span class="w"> </span><span class="n">tol</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">)</span><span class="si">}</span><span class="s2"> &lt; 4. &quot;</span>
+                <span class="s2">&quot;The vehicle is not controllable with this rotor layout.&quot;</span>
+            <span class="p">)</span>
+
+        <span class="n">matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">pinv</span><span class="p">(</span><span class="n">allocation</span><span class="p">)</span>
+        <span class="c1"># normalize each command axis (column) independently, matching the sign</span>
+        <span class="c1"># mixer&#39;s per-axis unit authority; rank 4 guarantees no zero column, but</span>
+        <span class="c1"># guard the division anyway</span>
+        <span class="n">col_max</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">matrix</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">col_max</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">col_max</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">col_max</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+        <span class="n">matrix</span> <span class="o">=</span> <span class="n">matrix</span> <span class="o">/</span> <span class="n">col_max</span>
+        <span class="k">return</span> <span class="n">Mixer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">matrix</span><span class="p">)</span></div>
+
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_center_of_mass</span><span class="p">(</span>
+        <span class="n">ctx</span><span class="p">:</span> <span class="n">DroneContext</span><span class="p">,</span> <span class="n">base_pos</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">base_orn</span><span class="p">:</span> <span class="n">Vec4</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Whole-body center of mass in the world frame.</span>
+
+<span class="sd">        ``getBasePositionAndOrientation`` already reports the base link&#39;s own</span>
+<span class="sd">        center of mass; each child link adds its mass at its world CoM</span>
+<span class="sd">        (``getLinkState(...)[0]``). Massless marker links (rotors, drag bodies)</span>
+<span class="sd">        contribute nothing.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            ctx (DroneContext): runtime handles for the owning drone.</span>
+<span class="sd">            base_pos (Vec3): the base link&#39;s world center-of-mass position.</span>
+<span class="sd">            base_orn (Vec4): the base link&#39;s world orientation quaternion.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            FloatArray: the (3,) whole-body center of mass, world frame.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">total_mass</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">getDynamicsInfo</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">uav_id</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">weighted</span> <span class="o">=</span> <span class="n">total_mass</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">base_pos</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">getNumJoints</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">uav_id</span><span class="p">)):</span>
+            <span class="n">mass</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">getDynamicsInfo</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">uav_id</span><span class="p">,</span> <span class="n">i</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">mass</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">weighted</span> <span class="o">+=</span> <span class="n">mass</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">getLinkState</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">uav_id</span><span class="p">,</span> <span class="n">i</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+            <span class="n">total_mass</span> <span class="o">+=</span> <span class="n">mass</span>
+        <span class="k">return</span> <span class="n">weighted</span> <span class="o">/</span> <span class="n">total_mass</span></div>
+
+
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="n">AnyMixerConfig</span> <span class="o">=</span> <span class="n">MixerConfig</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">AnyMixerConfig</span> <span class="o">=</span> <span class="n">AnyVariant</span><span class="p">(</span><span class="n">MixerConfig</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="MultirotorConfig">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.multirotor.MultirotorConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MultirotorConfig</span><span class="p">(</span><span class="n">DroneConfig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A generic multirotor described entirely by data.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        rotors (RotorsConfig): the rotor array; the order of its ``rotors``</span>
+<span class="sd">            list defines pwm ordering. The opt-in rotor fidelity effects</span>
+<span class="sd">            (ground effect, rotor drag, battery sag) are fields of this config.</span>
+<span class="sd">        mixer (AnyMixerConfig): how commands map to rotors.</span>
+<span class="sd">        controller (None | AnyFlightControllerConfig): the flight controller</span>
+<span class="sd">            implementing this vehicle&#39;s built-in modes; ``None`` restricts the</span>
+<span class="sd">            vehicle to mode -1 (raw pwm).</span>
+<span class="sd">        body (None | BoringBodiesConfig): optional drag bodies.</span>
+<span class="sd">        rotational_drag_coef (NonNegativeFloat): pseudo drag coefficient for</span>
+<span class="sd">            body-frame rotational damping.</span>
+<span class="sd">        pwm_floor (NonNegativeFloat): lower pwm saturation bound (idle</span>
+<span class="sd">            throttle) applied after mixing in controlled modes.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">rotors</span><span class="p">:</span> <span class="n">RotorsConfig</span>
+    <span class="n">mixer</span><span class="p">:</span> <span class="n">AnyMixerConfig</span>
+    <span class="n">controller</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">AnyFlightControllerConfig</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">body</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">BoringBodiesConfig</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">rotational_drag_coef</span><span class="p">:</span> <span class="n">NonNegativeFloat</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">pwm_floor</span><span class="p">:</span> <span class="n">NonNegativeFloat</span> <span class="o">=</span> <span class="mf">0.05</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;after&quot;</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_mixer_rotors</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MultirotorConfig</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Requires the mixer to be able to mix over this vehicle&#39;s rotors.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            MultirotorConfig: the validated config.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: if ``mixer`` rejects ``rotors`` (for example a sign</span>
+<span class="sd">                mixer whose row count differs from the rotor count).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mixer</span><span class="o">.</span><span class="n">check_rotors</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rotors</span><span class="o">.</span><span class="n">rotors</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+<div class="viewcode-block" id="MultirotorConfig.builtin_modes">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.multirotor.MultirotorConfig.builtin_modes">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">builtin_modes</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The flight modes this vehicle implements itself.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Sequence[int]: mode -1 (raw per-rotor pwm), then the modes of the</span>
+<span class="sd">                configured flight controller, if any.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">controller</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,)</span>
+        <span class="k">return</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">controller</span><span class="o">.</span><span class="n">valid_modes</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="MultirotorConfig.instantiate">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.multirotor.MultirotorConfig.instantiate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">instantiate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ctx</span><span class="p">:</span> <span class="n">AviaryContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Multirotor</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Instantiates the live multirotor.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            ctx (AviaryContext): runtime handles from the aviary.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Multirotor: the live vehicle.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">Multirotor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ctx</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="Multirotor">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.multirotor.Multirotor">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Multirotor</span><span class="p">(</span><span class="n">DroneInstance</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A live multirotor with any rotor count and layout.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">MultirotorConfig</span><span class="p">,</span> <span class="n">ctx</span><span class="p">:</span> <span class="n">AviaryContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Instantiates rotors, mixer, controller, and optional drag bodies.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            config (MultirotorConfig): the config describing this vehicle.</span>
+<span class="sd">            ctx (AviaryContext): runtime handles from the aviary.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">ctx</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">:</span> <span class="n">MultirotorConfig</span> <span class="o">=</span> <span class="n">config</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">BoringBodies</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">config</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">instantiate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">drone_ctx</span><span class="p">)</span> <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">body</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">motors</span><span class="p">:</span> <span class="n">Motors</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">rotors</span><span class="o">.</span><span class="n">instantiate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">drone_ctx</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mixer</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">mixer</span><span class="o">.</span><span class="n">instantiate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">drone_ctx</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">rotors</span><span class="o">.</span><span class="n">rotors</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">controller</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">config</span><span class="o">.</span><span class="n">controller</span><span class="o">.</span><span class="n">instantiate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">control_period</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">controller</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="k">else</span> <span class="kc">None</span>
+        <span class="p">)</span>
+
+        <span class="c1"># aux-state order: body first (contributes nothing), then motors</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">body</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">motors</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">num_rotors</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">rotors</span><span class="o">.</span><span class="n">rotors</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pwm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">num_rotors</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_reset_hook</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Sets mode 0 (or -1 when uncontrolled) and zeros commands.&quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_mode</span><span class="p">(</span><span class="mi">0</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">controller</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pwm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">num_rotors</span><span class="p">)</span>
+
+<div class="viewcode-block" id="Multirotor.set_mode">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.multirotor.Multirotor.set_mode">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_mode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mode</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Sets the current flight mode of the vehicle.</span>
+
+<span class="sd">        Mode -1 is raw per-rotor pwm; the other built-in modes are defined by</span>
+<span class="sd">        the configured flight controller (see its docstring). A mode added by a</span>
+<span class="sd">        mode controller cascades into one of those.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            mode (int): flight mode.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: if ``mode`` is neither a built-in mode nor the mode of</span>
+<span class="sd">                a configured mode controller.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">mode</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_select_mode</span><span class="p">(</span><span class="n">mode</span><span class="p">)</span>
+
+        <span class="c1"># mode -1 takes raw commands: nothing to preset or reset</span>
+        <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">setpoint</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">num_rotors</span><span class="p">)</span>
+            <span class="k">return</span>
+
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">controller</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">setpoint</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">controller</span><span class="o">.</span><span class="n">default_setpoint</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">controller</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">mode</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Multirotor.update_control">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.multirotor.Multirotor.update_control">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_control</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">physics_step</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Runs through the controllers.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            physics_step (int): the current physics step.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># skip control if we don&#39;t have enough physics steps</span>
+        <span class="k">if</span> <span class="n">physics_step</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">physics_control_ratio</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span>
+
+        <span class="c1"># a mode controller, if the mode has one, runs ahead of its base mode</span>
+        <span class="n">mode</span><span class="p">,</span> <span class="n">setpoint</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cascade_mode_controller</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode_controllers</span><span class="p">:</span>
+            <span class="n">expected</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">num_rotors</span><span class="p">,)</span> <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span> <span class="k">else</span> <span class="p">(</span><span class="mi">4</span><span class="p">,)</span>
+            <span class="k">assert</span> <span class="n">setpoint</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="n">expected</span><span class="p">,</span> <span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;mode controller outputting wrong shape, expected </span><span class="si">{</span><span class="n">expected</span><span class="si">}</span><span class="s2"> &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;but got </span><span class="si">{</span><span class="n">setpoint</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">.&quot;</span>
+            <span class="p">)</span>
+
+        <span class="c1"># mode -1 means raw pwm commands, no mixing, no saturation handling</span>
+        <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">pwm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">setpoint</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+            <span class="k">return</span>
+
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">controller</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="n">cmd</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">controller</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="p">,</span> <span class="n">setpoint</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pwm</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mixer</span><span class="o">.</span><span class="n">mix</span><span class="p">(</span><span class="n">cmd</span><span class="p">)</span>
+
+        <span class="c1"># deal with motor saturations</span>
+        <span class="c1"># we want to maintain the output low and output high if possible</span>
+        <span class="n">high</span><span class="p">,</span> <span class="n">low</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pwm</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pwm</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">high</span> <span class="o">!=</span> <span class="n">low</span><span class="p">:</span>
+            <span class="n">pwm_max</span><span class="p">,</span> <span class="n">pwm_min</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">high</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="n">low</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">pwm_floor</span><span class="p">)</span>
+            <span class="n">add</span> <span class="o">=</span> <span class="p">(</span><span class="n">pwm_min</span> <span class="o">-</span> <span class="n">low</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">pwm_max</span> <span class="o">-</span> <span class="n">low</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">pwm_max</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">pwm</span><span class="p">)</span>
+            <span class="n">sub</span> <span class="o">=</span> <span class="p">(</span><span class="n">high</span> <span class="o">-</span> <span class="n">pwm_max</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">high</span> <span class="o">-</span> <span class="n">pwm_min</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pwm</span> <span class="o">-</span> <span class="n">pwm_min</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">pwm</span> <span class="o">+=</span> <span class="n">add</span> <span class="o">-</span> <span class="n">sub</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pwm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pwm</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">pwm_floor</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Multirotor.update_physics">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.multirotor.Multirotor.update_physics">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_physics</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Updates the physics of the vehicle.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">body</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">physics_update</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">motors</span><span class="o">.</span><span class="n">physics_update</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pwm</span><span class="p">)</span>
+
+        <span class="c1"># simulate rotational damping</span>
+        <span class="n">drag_pqr</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+            <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">rotational_drag_coef</span>
+            <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="p">)</span>
+
+        <span class="c1"># warning, the physics is funky for bounces</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">getContactPoints</span><span class="p">())</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">applyExternalTorque</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Id</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">drag_pqr</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">LINK_FRAME</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_component_state_update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rotation</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Updates the drag bodies with the current rotation.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            rotation (FloatArray): (3, 3) world-to-local rotation matrix.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">body</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">state_update</span><span class="p">(</span><span class="n">rotation</span><span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2023, Jet.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

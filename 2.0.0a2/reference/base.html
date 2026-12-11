@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Kernel" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://taijunjet.com/PyFlyt/2.0.0a2/reference/base.html" />
+<meta property="og:site_name" content="PyFlyt" />
+<meta property="og:description" content="The API of PyFlyt.base. The build generates this page from the code. PyFlyt.base.config: The config instance pattern: serializable specs that instantiate live objects. Every configurable thing in P..." />
+<meta property="og:image" content="https://taijunjet.com/PyFlyt/2.0.0a2/_static/img/pyflyt_cover.jpg" />
+<meta property="og:image:alt" content="PyFlyt" />
+<meta name="description" content="The API of PyFlyt.base. The build generates this page from the code. PyFlyt.base.config: The config instance pattern: serializable specs that instantiate live objects. Every configurable thing in P..." />
+
+    <title>Kernel &#8212; PyFlyt</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7b302b08" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=a3b72308"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/base';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/PyFlyt/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.0.0a2';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../_static/pyflyt.js?v=9167e7e8"></script>
+    <link rel="canonical" href="https://taijunjet.com/PyFlyt/2.0.0a2/reference/base.html" />
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Simulation" href="simulation.html" />
+    <link rel="prev" title="Flight modes and state" href="flight_modes.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0a2" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">This is the documentation of PyFlyt 2.0.0a2, a pre-release. For the documentation of the stable release, go to <a href="/PyFlyt/stable/">stable</a>.</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.svg" class="logo__image only-light" alt="PyFlyt documentation, home"/>
+    <img src="../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="PyFlyt documentation, home"/>
+  
+  
+    <p class="title logo__title">PyFlyt</p>
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../reference.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../reference.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="presets.html">Presets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flight_modes.html">Flight modes and state</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Kernel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="components.html">Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vehicles.html">Vehicles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="controllers.html">Controllers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wind.html">Wind</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gym_envs.html">Gymnasium environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pz_envs.html">PettingZoo environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../reference.html" class="nav-link">Reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Kernel</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="kernel">
+<h1>Kernel<a class="headerlink" href="#kernel" title="Link to this heading">#</a></h1>
+<p>The API of <code class="docutils literal notranslate"><span class="pre">PyFlyt.base</span></code>. The build generates this page from the code.</p>
+<section id="module-PyFlyt.base.config">
+<span id="pyflyt-base-config"></span><span id="pyflytbaseconfig"></span><h2>PyFlyt.base.config<a class="headerlink" href="#module-PyFlyt.base.config" title="Link to this heading">#</a></h2>
+<p>The config instance pattern: serializable specs that instantiate live objects.</p>
+<p>Every configurable thing in PyFlyt is expressed as a pair of classes:</p>
+<ul class="simple">
+<li><p>a <strong>Config</strong> — a pydantic model carrying all parameters, with an
+<code class="docutils literal notranslate"><span class="pre">instantiate()</span></code> factory method. Configs are pure data: serializable,
+hashable, and the <em>only</em> input to construction.</p></li>
+<li><p>an <strong>Instance</strong> — the live object, whose <code class="docutils literal notranslate"><span class="pre">__init__</span></code> takes exactly that
+config (plus, for simulation objects, a runtime context).</p></li>
+</ul>
+<p>Polymorphic families (drones, components, wind fields, …) declare
+<code class="docutils literal notranslate"><span class="pre">__variant_family__</span> <span class="pre">=</span> <span class="pre">True</span></code> on their base config; every subclass is then
+automatically registered under a <code class="docutils literal notranslate"><span class="pre">variant</span></code> string derived from its class
+name, enabling round-tripping through <code class="docutils literal notranslate"><span class="pre">model_dump()</span></code> / <code class="docutils literal notranslate"><span class="pre">resolve()</span></code>.</p>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">ComponentConfig</span><span class="p">(</span><span class="n">ClassConfig</span><span class="p">):</span>
+    <span class="n">__variant_family__</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">__registry_module__</span> <span class="o">=</span> <span class="s2">&quot;PyFlyt.core.components._registry&quot;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">RotorsConfig</span><span class="p">(</span><span class="n">ComponentConfig</span><span class="p">):</span>  <span class="c1"># variant == &quot;rotors&quot;, auto-registered</span>
+    <span class="o">...</span>
+
+<span class="n">RotorsConfig</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>                                    <span class="c1"># build a member directly</span>
+<span class="n">ComponentConfig</span><span class="o">.</span><span class="n">resolve</span><span class="p">({</span><span class="s2">&quot;variant&quot;</span><span class="p">:</span> <span class="s2">&quot;rotors&quot;</span><span class="p">,</span> <span class="o">...</span><span class="p">})</span>  <span class="c1"># a RotorsConfig, from a dict</span>
+</pre></div>
+</div>
+<p>A family root itself is never constructed: <code class="docutils literal notranslate"><span class="pre">ComponentConfig(...)</span></code> raises a
+<code class="docutils literal notranslate"><span class="pre">TypeError</span></code> that points to the member class and to <code class="docutils literal notranslate"><span class="pre">resolve</span></code>.</p>
+<p>All config data — <a class="reference internal" href="#PyFlyt.base.config.ClassConfig" title="PyFlyt.base.config.ClassConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClassConfig</span></code></a> and the plain per-element models it
+holds (specs, gains, randomizers) — derives from <a class="reference internal" href="#PyFlyt.base.config.FrozenModel" title="PyFlyt.base.config.FrozenModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">FrozenModel</span></code></a>: fields
+cannot be reassigned after construction and unknown fields are rejected. A
+modified config is derived with <a class="reference internal" href="#PyFlyt.base.config.FrozenModel.replace" title="PyFlyt.base.config.FrozenModel.replace"><code class="xref py py-meth docutils literal notranslate"><span class="pre">FrozenModel.replace()</span></code></a>, which re-validates.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFlyt.base.config.FrozenModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.base.config.</span></span><span class="sig-name descname"><span class="pre">FrozenModel</span></span><a class="reference internal" href="../_modules/PyFlyt/base/config.html#FrozenModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.config.FrozenModel" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://pydantic.dev/docs/validation/latest/api/pydantic/base_model/#pydantic.BaseModel" title="(in Pydantic v0.0.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></a></p>
+<p>The shared base of all config data: immutable, and strict about fields.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">frozen=True</span></code>: assigning to a field after construction raises.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">extra=&quot;forbid&quot;</span></code>: an unknown field raises instead of being dropped, so
+a typo in a field name cannot silently fall back to a default.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ser_json_inf_nan=&quot;constants&quot;</span></code>: an infinite or NaN float is written to
+JSON as <code class="docutils literal notranslate"><span class="pre">Infinity</span></code>, <code class="docutils literal notranslate"><span class="pre">-Infinity</span></code> or <code class="docutils literal notranslate"><span class="pre">NaN</span></code> (what Python’s <code class="docutils literal notranslate"><span class="pre">json</span></code>
+writes), so it loads back. Pydantic’s default writes <code class="docutils literal notranslate"><span class="pre">null</span></code>, which a
+float field then rejects. The content hash is over the Python dump and
+does not depend on this.</p></li>
+</ul>
+<p>Immutability is what makes the cached <a class="reference internal" href="#PyFlyt.base.config.FrozenModel.hash" title="PyFlyt.base.config.FrozenModel.hash"><code class="xref py py-attr docutils literal notranslate"><span class="pre">hash</span></code></a> sound. A frozen pydantic
+model is only as immutable as its field values, so a sequence-valued field
+is declared as <a class="reference internal" href="#PyFlyt.base.types.FrozenSequence" title="PyFlyt.base.types.FrozenSequence"><code class="xref py py-data docutils literal notranslate"><span class="pre">FrozenSequence</span></code></a>, which stores a
+tuple; do not declare a <code class="docutils literal notranslate"><span class="pre">list</span></code> field. A <code class="docutils literal notranslate"><span class="pre">dict</span></code> field (the rules of a
+<code class="docutils literal notranslate"><span class="pre">Randomizer</span></code>) can still be mutated in place. Do not do that; derive a
+new config with <a class="reference internal" href="#PyFlyt.base.config.FrozenModel.replace" title="PyFlyt.base.config.FrozenModel.replace"><code class="xref py py-meth docutils literal notranslate"><span class="pre">replace()</span></code></a>.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="PyFlyt.base.config.FrozenModel.hash">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">hash</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#PyFlyt.base.config.FrozenModel.hash" title="Link to this definition">#</a></dt>
+<dd><p>A stable SHA-256 content hash identifying this model.</p>
+<p>Computed once per object. <code class="docutils literal notranslate"><span class="pre">cached_property</span></code> stores the digest in the
+instance <code class="docutils literal notranslate"><span class="pre">__dict__</span></code> directly, which the frozen <code class="docutils literal notranslate"><span class="pre">__setattr__</span></code> does
+not intercept; pydantic excludes it from fields, equality and dumps.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>hex digest.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFlyt.base.config.FrozenModel.replace">
+<span class="sig-name descname"><span class="pre">replace</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">updates</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><span class="pre">Mapping</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a><span class="p"><span class="pre">]</span></span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Self" title="(in Python v3.15)"><span class="pre">Self</span></a></span></span><a class="reference internal" href="../_modules/PyFlyt/base/config.html#FrozenModel.replace"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.config.FrozenModel.replace" title="Link to this definition">#</a></dt>
+<dd><p>Derives a modified copy, validated like a freshly constructed model.</p>
+<p>This is the one way to change a config. The current field values are
+overlaid with <code class="docutils literal notranslate"><span class="pre">updates</span></code> and passed through the concrete class’s own
+validation, so field constraints, model validators and
+<code class="docutils literal notranslate"><span class="pre">extra=&quot;forbid&quot;</span></code> all apply. Every untouched field keeps the very
+value it had (nested models stay the same objects, so polymorphic
+variants keep their concrete class, and a <code class="docutils literal notranslate"><span class="pre">UnitVec3</span></code> is not
+normalized a second time), so <code class="docutils literal notranslate"><span class="pre">cfg.replace({})</span></code> has <code class="docutils literal notranslate"><span class="pre">cfg</span></code>’s hash;
+the result is always <code class="docutils literal notranslate"><span class="pre">type(self)</span></code>.</p>
+<p>A nested model field takes a model, not a dict: to change one field of
+it, write <code class="docutils literal notranslate"><span class="pre">cfg.replace({&quot;x&quot;:</span> <span class="pre">cfg.x.replace({...})})</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>updates</strong> (<em>Mapping</em><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a><em>]</em>) – new values keyed by field name.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>a new model of the same concrete class.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Self</em></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – if a dict is given for a field that holds a model.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFlyt.base.config.FrozenModel.model_copy">
+<span class="sig-name descname"><span class="pre">model_copy</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">update</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><span class="pre">Mapping</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">deep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Self" title="(in Python v3.15)"><span class="pre">Self</span></a></span></span><a class="reference internal" href="../_modules/PyFlyt/base/config.html#FrozenModel.model_copy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.config.FrozenModel.model_copy" title="Link to this definition">#</a></dt>
+<dd><p>Copies the model, dropping the cached content hash from the copy.</p>
+<p>Pydantic copies the instance <code class="docutils literal notranslate"><span class="pre">__dict__</span></code>, which is where
+<code class="docutils literal notranslate"><span class="pre">cached_property</span></code> keeps <a class="reference internal" href="#PyFlyt.base.config.FrozenModel.hash" title="PyFlyt.base.config.FrozenModel.hash"><code class="xref py py-attr docutils literal notranslate"><span class="pre">hash</span></code></a>, and <code class="docutils literal notranslate"><span class="pre">update=</span></code> writes fields
+without validation and regardless of <code class="docutils literal notranslate"><span class="pre">frozen</span></code>. Without this override
+such a copy would report the original’s hash. Prefer <a class="reference internal" href="#PyFlyt.base.config.FrozenModel.replace" title="PyFlyt.base.config.FrozenModel.replace"><code class="xref py py-meth docutils literal notranslate"><span class="pre">replace()</span></code></a>,
+which validates; this exists only so that <a class="reference internal" href="#PyFlyt.base.config.FrozenModel.hash" title="PyFlyt.base.config.FrozenModel.hash"><code class="xref py py-attr docutils literal notranslate"><span class="pre">hash</span></code></a> cannot be stale.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>update</strong> (<em>None</em><em> | </em><em>Mapping</em><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a><em>]</em>) – field values to change on the
+copy, unvalidated.</p></li>
+<li><p><strong>deep</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – whether to deep-copy.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the copied model.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Self</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFlyt.base.config.ClassConfig">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.base.config.</span></span><span class="sig-name descname"><span class="pre">ClassConfig</span></span><a class="reference internal" href="../_modules/PyFlyt/base/config.html#ClassConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.config.ClassConfig" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#PyFlyt.base.config.FrozenModel" title="PyFlyt.base.config.FrozenModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">FrozenModel</span></code></a></p>
+<p>A base config that returns a live object upon instantiation.</p>
+<p>Subclasses may declare, in their class body:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">__variant_family__</span> <span class="pre">=</span> <span class="pre">True</span></code> — makes this class the root of a new
+polymorphic family: it receives a fresh <code class="docutils literal notranslate"><span class="pre">__registry__</span></code>, a <code class="docutils literal notranslate"><span class="pre">variant</span></code>
+field, and <code class="docutils literal notranslate"><span class="pre">resolve()</span></code> dispatch on <code class="docutils literal notranslate"><span class="pre">variant</span></code>. The root itself
+cannot be constructed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">__registry_module__</span> <span class="pre">=</span> <span class="pre">&quot;pkg.mod&quot;</span></code> — dotted path of an import-trigger
+module, lazily imported to populate the registry on a lookup miss.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">__variant_abstract__</span> <span class="pre">=</span> <span class="pre">True</span></code> — skips auto-registration for an
+intermediate base class that should never be constructed by variant.</p></li>
+</ul>
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFlyt.base.config.ClassConfig.resolve">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">resolve</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><span class="pre">Mapping</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a><span class="p"><span class="pre">]</span></span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Self" title="(in Python v3.15)"><span class="pre">Self</span></a></span></span><a class="reference internal" href="../_modules/PyFlyt/base/config.html#ClassConfig.resolve"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.config.ClassConfig.resolve" title="Link to this definition">#</a></dt>
+<dd><p>Deserializes a dict polymorphically via the family registry.</p>
+<p>This is the correct way to load a serialized config when only the
+family root is known: <code class="docutils literal notranslate"><span class="pre">model_validate</span></code> on the root validates
+against the root’s own fields and raises on the member’s fields.
+Called on a family member, it also checks that the variant is that
+member or one of its subclasses. Called on <a class="reference internal" href="#PyFlyt.base.config.ClassConfig" title="PyFlyt.base.config.ClassConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClassConfig</span></code></a>
+itself, it finds the family whose registry holds the variant, so a
+config of any family loads without naming its root.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> (<em>Mapping</em><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a><em>]</em>) – a <code class="docutils literal notranslate"><span class="pre">model_dump()</span></code>-shaped mapping
+containing a <code class="docutils literal notranslate"><span class="pre">variant</span></code> key.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>a validated instance of the concrete config subclass.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Self</em></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – if this class is not part of a variant family, or the
+    variant is registered to a class that is not a <code class="docutils literal notranslate"><span class="pre">cls</span></code>.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – if no family registers the variant.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFlyt.base.config.ClassConfig.instantiate">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">instantiate</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></span><a class="reference internal" href="../_modules/PyFlyt/base/config.html#ClassConfig.instantiate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.config.ClassConfig.instantiate" title="Link to this definition">#</a></dt>
+<dd><p>Instantiates the live object this config describes.</p>
+<p>Domain base configs narrow this signature (e.g. components take a
+<code class="docutils literal notranslate"><span class="pre">DroneContext</span></code>) and its return type. The kernel cannot know a
+domain’s runtime arguments or its live class, so this is the one
+deliberately gradual signature: <code class="docutils literal notranslate"><span class="pre">(*args:</span> <span class="pre">Any,</span> <span class="pre">**kwargs:</span> <span class="pre">Any)</span> <span class="pre">-&gt;</span> <span class="pre">Any</span></code>
+is what lets a type checker accept every narrower override. Do not
+copy it into a concrete class.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>*args</strong> (<em>Any</em>) – domain-specific runtime arguments.</p></li>
+<li><p><strong>**kwargs</strong> (<em>Any</em>) – domain-specific runtime arguments.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the instantiated object.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Any</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFlyt.base.config.ClassInstance">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.base.config.</span></span><span class="sig-name descname"><span class="pre">ClassInstance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#PyFlyt.base.config.ClassConfig" title="PyFlyt.base.config.ClassConfig"><span class="pre">ClassConfig</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFlyt/base/config.html#ClassInstance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.config.ClassInstance" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/abc.html#abc.ABC" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></a></p>
+<p>A live object constructed from a <a class="reference internal" href="#PyFlyt.base.config.ClassConfig" title="PyFlyt.base.config.ClassConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClassConfig</span></code></a>.</p>
+<p>A subclass’s <code class="docutils literal notranslate"><span class="pre">__init__</span></code> takes its config (narrowed to its own config
+class) plus its runtime context as explicit parameters, and calls
+<code class="docutils literal notranslate"><span class="pre">super().__init__(config)</span></code>.</p>
+</dd></dl>
+
+</section>
+<section id="module-PyFlyt.base.auto_variant">
+<span id="pyflyt-base-auto-variant"></span><span id="pyflytbaseauto_variant"></span><h2>PyFlyt.base.auto_variant<a class="headerlink" href="#module-PyFlyt.base.auto_variant" title="Link to this heading">#</a></h2>
+<p>Automatic variant registration for polymorphic config families.</p>
+<p>A <em>variant family</em> is a set of config subclasses discriminated by a <code class="docutils literal notranslate"><span class="pre">variant</span></code>
+string that is derived automatically from each subclass’s name
+(<code class="docutils literal notranslate"><span class="pre">MultirotorConfig</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">&quot;multirotor&quot;</span></code>). The machinery here is deliberately
+metaclass-timing sensitive: <a class="reference internal" href="#PyFlyt.base.auto_variant.register_auto_variant" title="PyFlyt.base.auto_variant.register_auto_variant"><code class="xref py py-func docutils literal notranslate"><span class="pre">register_auto_variant()</span></code></a> must be called from
+<code class="docutils literal notranslate"><span class="pre">__init_subclass__</span></code> so that rewriting <code class="docutils literal notranslate"><span class="pre">cls.__annotations__[&quot;variant&quot;]</span></code> to a
+<code class="docutils literal notranslate"><span class="pre">Literal</span></code> happens <em>before</em> pydantic’s <code class="docutils literal notranslate"><span class="pre">ModelMetaclass</span></code> finishes collecting
+the class’s fields.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="PyFlyt.base.auto_variant.ConfigRegistrationError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.base.auto_variant.</span></span><span class="sig-name descname"><span class="pre">ConfigRegistrationError</span></span><a class="reference internal" href="../_modules/PyFlyt/base/auto_variant.html#ConfigRegistrationError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.auto_variant.ConfigRegistrationError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
+<p>Raised when a config subclass cannot be registered in its family.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="PyFlyt.base.auto_variant.derive_variant">
+<span class="sig-prename descclassname"><span class="pre">PyFlyt.base.auto_variant.</span></span><span class="sig-name descname"><span class="pre">derive_variant</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cls_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/PyFlyt/base/auto_variant.html#derive_variant"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.auto_variant.derive_variant" title="Link to this definition">#</a></dt>
+<dd><p>Derives the variant string for a config class name.</p>
+<p><code class="docutils literal notranslate"><span class="pre">MultirotorConfig</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">&quot;multirotor&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">QuadXConfig</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">&quot;quad_x&quot;</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cls_name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – the class’s <code class="docutils literal notranslate"><span class="pre">__name__</span></code>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the derived variant discriminator.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="PyFlyt.base.auto_variant.register_auto_variant">
+<span class="sig-prename descclassname"><span class="pre">PyFlyt.base.auto_variant.</span></span><span class="sig-name descname"><span class="pre">register_auto_variant</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cls</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">registry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/PyFlyt/base/auto_variant.html#register_auto_variant"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.auto_variant.register_auto_variant" title="Link to this definition">#</a></dt>
+<dd><p>Derives a variant from the class name, narrows its type, and registers it.</p>
+<p>Must be called from <code class="docutils literal notranslate"><span class="pre">__init_subclass__</span></code> before pydantic’s
+<code class="docutils literal notranslate"><span class="pre">ModelMetaclass.__new__</span></code> finishes processing the child class’s fields, so
+that the <code class="docutils literal notranslate"><span class="pre">variant</span></code> field’s annotation rewrite is picked up without a
+<code class="docutils literal notranslate"><span class="pre">model_rebuild()</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cls</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><em>type</em></a>) – the config subclass being defined.</p></li>
+<li><p><strong>registry</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><em>type</em></a><em>]</em>) – the family registry to register into.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#PyFlyt.base.auto_variant.ConfigRegistrationError" title="PyFlyt.base.auto_variant.ConfigRegistrationError"><strong>ConfigRegistrationError</strong></a> – if a different class (another module or
+    qualified name) already holds the derived variant.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="PyFlyt.base.auto_variant.resolve_variant_class">
+<span class="sig-prename descclassname"><span class="pre">PyFlyt.base.auto_variant.</span></span><span class="sig-name descname"><span class="pre">resolve_variant_class</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">base_cls</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a><span class="p"><span class="pre">[</span></span><span class="pre">_T</span><span class="p"><span class="pre">]</span></span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">variant</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">registry_module</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">family</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#PyFlyt.base.config.ClassConfig" title="PyFlyt.base.config.ClassConfig"><span class="pre">ClassConfig</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a><span class="p"><span class="pre">[</span></span><span class="pre">_T</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/PyFlyt/base/auto_variant.html#resolve_variant_class"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.auto_variant.resolve_variant_class" title="Link to this definition">#</a></dt>
+<dd><p>Looks up a variant’s config class in a family’s registry.</p>
+<p>On a registry miss, lazily imports <code class="docutils literal notranslate"><span class="pre">registry_module</span></code> (an import-trigger
+module that imports every subclass of the family) and retries once.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>base_cls</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><em>type</em></a><em>[</em><em>_T</em><em>]</em>) – the family root class, or a member of the family
+that the variant must be (a subclass of).</p></li>
+<li><p><strong>variant</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – the variant discriminator to resolve.</p></li>
+<li><p><strong>registry_module</strong> (<em>None</em><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – dotted module path to lazily import on a
+registry miss; defaults to the family’s <code class="docutils literal notranslate"><span class="pre">__registry_module__</span></code>.</p></li>
+<li><p><strong>family</strong> (<em>None</em><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><em>type</em></a><em>[</em><a class="reference internal" href="#PyFlyt.base.config.ClassConfig" title="PyFlyt.base.config.ClassConfig"><em>ClassConfig</em></a><em>]</em>) – the family whose registry is
+searched, when <code class="docutils literal notranslate"><span class="pre">base_cls</span></code> is not in it (<code class="docutils literal notranslate"><span class="pre">ClassConfig</span></code> itself);
+defaults to <code class="docutils literal notranslate"><span class="pre">base_cls</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the registered config subclass.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><em>type</em></a>[_T]</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – if no class is registered under <code class="docutils literal notranslate"><span class="pre">variant</span></code>.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – if the registered class is not a <code class="docutils literal notranslate"><span class="pre">base_cls</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="PyFlyt.base.auto_variant.AnyVariant">
+<span class="sig-prename descclassname"><span class="pre">PyFlyt.base.auto_variant.</span></span><span class="sig-name descname"><span class="pre">AnyVariant</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">base_cls</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a><span class="p"><span class="pre">[</span></span><span class="pre">_T</span><span class="p"><span class="pre">]</span></span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">registry_module</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a><span class="p"><span class="pre">[</span></span><span class="pre">_T</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/PyFlyt/base/auto_variant.html#AnyVariant"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.auto_variant.AnyVariant" title="Link to this definition">#</a></dt>
+<dd><p>Type annotation for a config field accepting any registered variant.</p>
+<p>Wraps the family root in <code class="docutils literal notranslate"><span class="pre">SerializeAsAny</span></code> (so <code class="docutils literal notranslate"><span class="pre">model_dump()</span></code> emits the
+concrete subclass’s fields) plus a <code class="docutils literal notranslate"><span class="pre">BeforeValidator</span></code> that dispatches
+incoming dicts to the right subclass via the family registry.</p>
+<p>Use behind a <code class="docutils literal notranslate"><span class="pre">TYPE_CHECKING</span></code> guard so static analysis sees the plain base
+class:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="n">AnyComponentConfig</span> <span class="o">=</span> <span class="n">ComponentConfig</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">AnyComponentConfig</span> <span class="o">=</span> <span class="n">AnyVariant</span><span class="p">(</span><span class="n">ComponentConfig</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>base_cls</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><em>type</em></a><em>[</em><em>_T</em><em>]</em>) – the family root class.</p></li>
+<li><p><strong>registry_module</strong> (<em>None</em><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – dotted module path for lazy registration;
+defaults to the family root’s <code class="docutils literal notranslate"><span class="pre">__registry_module__</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the annotated field type.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><em>type</em></a>[_T]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-PyFlyt.base.hashing">
+<span id="pyflyt-base-hashing"></span><span id="pyflytbasehashing"></span><h2>PyFlyt.base.hashing<a class="headerlink" href="#module-PyFlyt.base.hashing" title="Link to this heading">#</a></h2>
+<p>Stable content hashing for pydantic models.</p>
+<p>A config’s hash is a SHA-256 over a canonicalized serialization of its
+<code class="docutils literal notranslate"><span class="pre">model_dump()</span></code>. Canonicalization sorts dictionary keys recursively, converts
+sets to sorted lists, and serializes classes and callables as their fully
+qualified <code class="docutils literal notranslate"><span class="pre">module.qualname</span></code> so that hashes are stable across processes and
+platforms.</p>
+<dl class="py data">
+<dt class="sig sig-object py" id="PyFlyt.base.hashing.Canonical">
+<span class="sig-prename descclassname"><span class="pre">PyFlyt.base.hashing.</span></span><span class="sig-name descname"><span class="pre">Canonical</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span> <span class="pre">|</span> <span class="pre">bool</span> <span class="pre">|</span> <span class="pre">int</span> <span class="pre">|</span> <span class="pre">float</span> <span class="pre">|</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">list['Canonical']</span> <span class="pre">|</span> <span class="pre">dict[str,</span> <span class="pre">'Canonical']</span></span><a class="headerlink" href="#PyFlyt.base.hashing.Canonical" title="Link to this definition">#</a></dt>
+<dd><p>what a config is hashed over.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A canonical, JSON-serializable value</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="PyFlyt.base.hashing.hash_basemodel">
+<span class="sig-prename descclassname"><span class="pre">PyFlyt.base.hashing.</span></span><span class="sig-name descname"><span class="pre">hash_basemodel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://pydantic.dev/docs/validation/latest/api/pydantic/base_model/#pydantic.BaseModel" title="(in Pydantic v0.0.0)"><span class="pre">BaseModel</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/PyFlyt/base/hashing.html#hash_basemodel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.hashing.hash_basemodel" title="Link to this definition">#</a></dt>
+<dd><p>Computes a stable SHA-256 content hash of a pydantic model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>model</strong> (<em>BaseModel</em>) – the model to hash.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>hex digest identifying the model’s content.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-PyFlyt.base.types">
+<span id="pyflyt-base-types"></span><span id="pyflytbasetypes"></span><h2>PyFlyt.base.types<a class="headerlink" href="#module-PyFlyt.base.types" title="Link to this heading">#</a></h2>
+<p>Shared field types for PyFlyt configs.</p>
+<p>Type policy (a deliberate deviation from fully-strict pydantic):</p>
+<ul class="simple">
+<li><p>Strings and bools are <strong>strict</strong> (<code class="docutils literal notranslate"><span class="pre">StrictStr</span></code>/<code class="docutils literal notranslate"><span class="pre">StrictBool</span></code>) — coercion
+there hides real bugs.</p></li>
+<li><p>Physics quantities are <strong>lax floats</strong> — <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">0,</span> <span class="pre">1)</span></code> must be accepted where
+a vector is expected; int -&gt; float coercion is harmless for physical values.</p></li>
+<li><p>Unit vectors use <a class="reference internal" href="#PyFlyt.base.types.UnitVec3" title="PyFlyt.base.types.UnitVec3"><code class="xref py py-data docutils literal notranslate"><span class="pre">UnitVec3</span></code></a>, which normalizes on validation. This
+replaces PyFlyt 1.0’s scattered warn-and-normalize blocks with a single
+well-defined behavior.</p></li>
+</ul>
+<p>Sequence-valued fields use <a class="reference internal" href="#PyFlyt.base.types.FrozenSequence" title="PyFlyt.base.types.FrozenSequence"><code class="xref py py-data docutils literal notranslate"><span class="pre">FrozenSequence</span></code></a>, which stores a tuple.</p>
+<p>Runtime array aliases (<a class="reference internal" href="#PyFlyt.base.types.FloatArray" title="PyFlyt.base.types.FloatArray"><code class="xref py py-data docutils literal notranslate"><span class="pre">FloatArray</span></code></a>, <a class="reference internal" href="#PyFlyt.base.types.IntArray" title="PyFlyt.base.types.IntArray"><code class="xref py py-data docutils literal notranslate"><span class="pre">IntArray</span></code></a>,
+<a class="reference internal" href="#PyFlyt.base.types.BoolArray" title="PyFlyt.base.types.BoolArray"><code class="xref py py-data docutils literal notranslate"><span class="pre">BoolArray</span></code></a>, <a class="reference internal" href="#PyFlyt.base.types.VectorLike" title="PyFlyt.base.types.VectorLike"><code class="xref py py-data docutils literal notranslate"><span class="pre">VectorLike</span></code></a>) annotate live numpy arrays in instances and functions. They
+are never config field types: a config holds plain Python values (<code class="docutils literal notranslate"><span class="pre">Vec3</span></code>
+tuples, floats), and arrays exist only at runtime.</p>
+<dl class="py data">
+<dt class="sig sig-object py" id="PyFlyt.base.types.BoolArray">
+<span class="sig-prename descclassname"><span class="pre">PyFlyt.base.types.</span></span><span class="sig-name descname"><span class="pre">BoolArray</span></span><a class="headerlink" href="#PyFlyt.base.types.BoolArray" title="Link to this definition">#</a></dt>
+<dd><p>masks and flags (e.g. the aviary’s contact matrix).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A boolean array</p>
+</dd>
+</dl>
+<p>alias of <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Any</span></code></a>, …], <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.dtype.html#numpy.dtype" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dtype</span></code></a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.bool" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>]]</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="PyFlyt.base.types.FloatArray">
+<span class="sig-prename descclassname"><span class="pre">PyFlyt.base.types.</span></span><span class="sig-name descname"><span class="pre">FloatArray</span></span><a class="headerlink" href="#PyFlyt.base.types.FloatArray" title="Link to this definition">#</a></dt>
+<dd><p>states, positions, velocities, forces, commands.</p>
+<p>Use in place of a bare <code class="docutils literal notranslate"><span class="pre">np.ndarray</span></code> in annotations; put the shape in the
+docstring (<code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">3)</span> <span class="pre">array</span> <span class="pre">of</span> <span class="pre">...</span></code>), since the alias fixes only the dtype.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A float64 array</p>
+</dd>
+</dl>
+<p>alias of <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Any</span></code></a>, …], <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.dtype.html#numpy.dtype" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dtype</span></code></a>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float64</span></code>]]</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="PyFlyt.base.types.FrozenSequence">
+<span class="sig-prename descclassname"><span class="pre">PyFlyt.base.types.</span></span><span class="sig-name descname"><span class="pre">FrozenSequence</span></span><a class="headerlink" href="#PyFlyt.base.types.FrozenSequence" title="Link to this definition">#</a></dt>
+<dd><p>any sequence in, a tuple stored.</p>
+<p>Use in place of <code class="docutils literal notranslate"><span class="pre">list[X]</span></code> for a config field, so that a frozen config
+is immutable all the way down. Pydantic coerces a list (or any other
+sequence) to the tuple that is stored. To change one element, build a new
+sequence and pass it to <code class="docutils literal notranslate"><span class="pre">config.replace</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A sequence-valued config field</p>
+</dd>
+</dl>
+<p>alias of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">_T</span></code>, …]</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="PyFlyt.base.types.IntArray">
+<span class="sig-prename descclassname"><span class="pre">PyFlyt.base.types.</span></span><span class="sig-name descname"><span class="pre">IntArray</span></span><a class="headerlink" href="#PyFlyt.base.types.IntArray" title="Link to this definition">#</a></dt>
+<dd><p>indices and counts (e.g. link ids, step counters).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>An int64 array</p>
+</dd>
+</dl>
+<p>alias of <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Any</span></code></a>, …], <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.dtype.html#numpy.dtype" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dtype</span></code></a>[<code class="xref py py-class docutils literal notranslate"><span class="pre">int64</span></code>]]</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="PyFlyt.base.types.UnitVec3">
+<span class="sig-prename descclassname"><span class="pre">PyFlyt.base.types.</span></span><span class="sig-name descname"><span class="pre">UnitVec3</span></span><a class="headerlink" href="#PyFlyt.base.types.UnitVec3" title="Link to this definition">#</a></dt>
+<dd><p>A 3-vector normalized to unit length at validation time.</p>
+<p>alias of <code class="xref py py-class docutils literal notranslate"><span class="pre">Annotated</span></code>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>], <a class="reference external" href="https://pydantic.dev/docs/validation/latest/api/pydantic/functional_validators/#pydantic.functional_validators.AfterValidator" title="(in Pydantic v0.0.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">AfterValidator</span></code></a>(func=<code class="xref py py-class docutils literal notranslate"><span class="pre">_normalized</span></code>)]</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="PyFlyt.base.types.VectorLike">
+<span class="sig-prename descclassname"><span class="pre">PyFlyt.base.types.</span></span><span class="sig-name descname"><span class="pre">VectorLike</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">collections.abc.Sequence[float]</span> <span class="pre">|</span> <span class="pre">numpy.ndarray[tuple[typing.Any,</span> <span class="pre">...],</span> <span class="pre">numpy.dtype[numpy.float64]]</span></span><a class="headerlink" href="#PyFlyt.base.types.VectorLike" title="Link to this definition">#</a></dt>
+<dd><p>any float sequence or a float array.</p>
+<p>Use for a parameter that accepts a tuple, a list or an array alike (e.g. a
+force handed to PyBullet). Return and attribute types should be exact:
+<code class="docutils literal notranslate"><span class="pre">FloatArray</span></code> or a <code class="docutils literal notranslate"><span class="pre">Vec3</span></code> tuple.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A vector argument that is only read</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="pyflyt-base-randomize">
+<span id="pyflytbaserandomize"></span><h2>PyFlyt.base.randomize<a class="headerlink" href="#pyflyt-base-randomize" title="Link to this heading">#</a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">Randomizer</span></code> samples new Configs from a base Config and rules.
+The <a class="reference internal" href="../concepts/domain_randomization.html"><span class="doc std std-doc">domain randomization page</span></a> explains it.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFlyt.base.randomize.Randomizer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.base.randomize.</span></span><span class="sig-name descname"><span class="pre">Randomizer</span></span><a class="reference internal" href="../_modules/PyFlyt/base/randomize.html#Randomizer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.randomize.Randomizer" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#PyFlyt.base.config.FrozenModel" title="PyFlyt.base.config.FrozenModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">FrozenModel</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Generic" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Generic</span></code></a>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">T</span></code>]</p>
+<p>Samples fresh configs from a base config and per-field distributions.</p>
+<p>The randomizer is typed by its base config, so the sampled config is that
+exact type — <code class="docutils literal notranslate"><span class="pre">Randomizer[MultirotorConfig].sample(...)</span></code> returns a
+<code class="docutils literal notranslate"><span class="pre">MultirotorConfig</span></code>. It is a plain serializable model; its inherited
+<code class="docutils literal notranslate"><span class="pre">hash</span></code> (over the base and the rules) identifies the randomization.</p>
+<div class="pyflyt-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field and type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">base</span></code><span class="pyflyt-field-type">T</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The config all samples derive from.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">rules</span></code><span class="pyflyt-field-type">dict[str, AnyDistributionConfig]</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Dotted field paths (<code class="docutils literal notranslate"><span class="pre">*</span></code> matches every list element) mapped to their sampling distribution.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFlyt.base.randomize.Randomizer.sample">
+<span class="sig-name descname"><span class="pre">sample</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">np_random</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="(in NumPy v2.5)"><span class="pre">Generator</span></a></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">T</span></span></span><a class="reference internal" href="../_modules/PyFlyt/base/randomize.html#Randomizer.sample"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.randomize.Randomizer.sample" title="Link to this definition">#</a></dt>
+<dd><p>Produces one randomized config.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>np_random</strong> (<em>np.random.Generator</em>) – the simulation’s generator; the
+same seed yields the same sampled config.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>a freshly sampled config of the base’s type.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>T</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFlyt.base.randomize.DistributionConfig">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.base.randomize.</span></span><span class="sig-name descname"><span class="pre">DistributionConfig</span></span><a class="reference internal" href="../_modules/PyFlyt/base/randomize.html#DistributionConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.randomize.DistributionConfig" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#PyFlyt.base.config.ClassConfig" title="PyFlyt.base.config.ClassConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClassConfig</span></code></a></p>
+<p>Family root for scalar sampling distributions.</p>
+<p>A distribution’s live form is itself (it is pure data with a <code class="docutils literal notranslate"><span class="pre">sample</span></code>
+method), so <code class="docutils literal notranslate"><span class="pre">instantiate</span></code> returns <code class="docutils literal notranslate"><span class="pre">self</span></code>; subclasses implement
+<code class="docutils literal notranslate"><span class="pre">sample</span></code>.</p>
+<div class="pyflyt-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field and type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-type">str</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">''</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.<span class="pyflyt-constraint">Constraint: no type conversion</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFlyt.base.randomize.DistributionConfig.instantiate">
+<span class="sig-name descname"><span class="pre">instantiate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#PyFlyt.base.randomize.DistributionConfig" title="PyFlyt.base.randomize.DistributionConfig"><span class="pre">DistributionConfig</span></a></span></span><a class="reference internal" href="../_modules/PyFlyt/base/randomize.html#DistributionConfig.instantiate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.randomize.DistributionConfig.instantiate" title="Link to this definition">#</a></dt>
+<dd><p>Returns self — a distribution config is its own live form.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>this config.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#PyFlyt.base.randomize.DistributionConfig" title="PyFlyt.base.randomize.DistributionConfig"><em>DistributionConfig</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFlyt.base.randomize.DistributionConfig.sample">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">sample</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">np_random</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="(in NumPy v2.5)"><span class="pre">Generator</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">base</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></span><a class="reference internal" href="../_modules/PyFlyt/base/randomize.html#DistributionConfig.sample"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.randomize.DistributionConfig.sample" title="Link to this definition">#</a></dt>
+<dd><p>Draws one sample for a field.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>np_random</strong> (<em>np.random.Generator</em>) – the simulation’s generator.</p></li>
+<li><p><strong>base</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a>) – the field’s current (base-config) value; used by
+relative distributions, ignored by absolute ones.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the sampled value.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFlyt.base.randomize.BoundedDistributionConfig">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.base.randomize.</span></span><span class="sig-name descname"><span class="pre">BoundedDistributionConfig</span></span><a class="reference internal" href="../_modules/PyFlyt/base/randomize.html#BoundedDistributionConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.randomize.BoundedDistributionConfig" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#PyFlyt.base.randomize.DistributionConfig" title="PyFlyt.base.randomize.DistributionConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">DistributionConfig</span></code></a></p>
+<p>Intermediate base for distributions drawing from <code class="docutils literal notranslate"><span class="pre">U(low,</span> <span class="pre">high)</span></code>.</p>
+<div class="pyflyt-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field and type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">low</span></code><span class="pyflyt-field-type">float</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Lower bound.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">high</span></code><span class="pyflyt-field-type">float</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Upper bound; must not be below <code class="docutils literal notranslate"><span class="pre">low</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-type">str</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">''</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.<span class="pyflyt-constraint">Constraint: no type conversion</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFlyt.base.randomize.UniformConfig">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.base.randomize.</span></span><span class="sig-name descname"><span class="pre">UniformConfig</span></span><a class="reference internal" href="../_modules/PyFlyt/base/randomize.html#UniformConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.randomize.UniformConfig" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#PyFlyt.base.randomize.BoundedDistributionConfig" title="PyFlyt.base.randomize.BoundedDistributionConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">BoundedDistributionConfig</span></code></a></p>
+<p>Absolute uniform sample in <code class="docutils literal notranslate"><span class="pre">[low,</span> <span class="pre">high]</span></code> (ignores the base value).</p>
+<div class="pyflyt-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field and type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">low</span></code><span class="pyflyt-field-type">float</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Lower bound.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">high</span></code><span class="pyflyt-field-type">float</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Upper bound.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-type">Literal[‘uniform’]</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'uniform'</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFlyt.base.randomize.UniformConfig.sample">
+<span class="sig-name descname"><span class="pre">sample</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">np_random</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="(in NumPy v2.5)"><span class="pre">Generator</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">base</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></span><a class="reference internal" href="../_modules/PyFlyt/base/randomize.html#UniformConfig.sample"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.randomize.UniformConfig.sample" title="Link to this definition">#</a></dt>
+<dd><p>Draws <code class="docutils literal notranslate"><span class="pre">U(low,</span> <span class="pre">high)</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>np_random</strong> (<em>np.random.Generator</em>) – the generator.</p></li>
+<li><p><strong>base</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a>) – unused.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the sampled value.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFlyt.base.randomize.NormalConfig">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.base.randomize.</span></span><span class="sig-name descname"><span class="pre">NormalConfig</span></span><a class="reference internal" href="../_modules/PyFlyt/base/randomize.html#NormalConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.randomize.NormalConfig" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#PyFlyt.base.randomize.DistributionConfig" title="PyFlyt.base.randomize.DistributionConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">DistributionConfig</span></code></a></p>
+<p>Absolute normal sample <code class="docutils literal notranslate"><span class="pre">N(mean,</span> <span class="pre">std)</span></code> (ignores the base value).</p>
+<div class="pyflyt-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field and type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">mean</span></code><span class="pyflyt-field-type">float</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Distribution mean.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">std</span></code><span class="pyflyt-field-type">PositiveFloat</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Standard deviation.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-type">Literal[‘normal’]</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'normal'</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFlyt.base.randomize.NormalConfig.sample">
+<span class="sig-name descname"><span class="pre">sample</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">np_random</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="(in NumPy v2.5)"><span class="pre">Generator</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">base</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></span><a class="reference internal" href="../_modules/PyFlyt/base/randomize.html#NormalConfig.sample"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.randomize.NormalConfig.sample" title="Link to this definition">#</a></dt>
+<dd><p>Draws <code class="docutils literal notranslate"><span class="pre">N(mean,</span> <span class="pre">std)</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>np_random</strong> (<em>np.random.Generator</em>) – the generator.</p></li>
+<li><p><strong>base</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a>) – unused.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the sampled value.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFlyt.base.randomize.ScaledConfig">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.base.randomize.</span></span><span class="sig-name descname"><span class="pre">ScaledConfig</span></span><a class="reference internal" href="../_modules/PyFlyt/base/randomize.html#ScaledConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.randomize.ScaledConfig" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#PyFlyt.base.randomize.BoundedDistributionConfig" title="PyFlyt.base.randomize.BoundedDistributionConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">BoundedDistributionConfig</span></code></a></p>
+<p>Multiplies the base value by a factor drawn from <code class="docutils literal notranslate"><span class="pre">U(low,</span> <span class="pre">high)</span></code>.</p>
+<div class="pyflyt-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field and type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">low</span></code><span class="pyflyt-field-type">float</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Lower factor bound.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">high</span></code><span class="pyflyt-field-type">float</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Upper factor bound.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-type">Literal[‘scaled’]</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'scaled'</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFlyt.base.randomize.ScaledConfig.sample">
+<span class="sig-name descname"><span class="pre">sample</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">np_random</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="(in NumPy v2.5)"><span class="pre">Generator</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">base</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></span><a class="reference internal" href="../_modules/PyFlyt/base/randomize.html#ScaledConfig.sample"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.randomize.ScaledConfig.sample" title="Link to this definition">#</a></dt>
+<dd><p>Draws <code class="docutils literal notranslate"><span class="pre">base</span> <span class="pre">*</span> <span class="pre">U(low,</span> <span class="pre">high)</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>np_random</strong> (<em>np.random.Generator</em>) – the generator.</p></li>
+<li><p><strong>base</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a>) – the base value to scale.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the sampled value.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFlyt.base.randomize.ShiftedConfig">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.base.randomize.</span></span><span class="sig-name descname"><span class="pre">ShiftedConfig</span></span><a class="reference internal" href="../_modules/PyFlyt/base/randomize.html#ShiftedConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.randomize.ShiftedConfig" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#PyFlyt.base.randomize.BoundedDistributionConfig" title="PyFlyt.base.randomize.BoundedDistributionConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">BoundedDistributionConfig</span></code></a></p>
+<p>Adds an offset drawn from <code class="docutils literal notranslate"><span class="pre">U(low,</span> <span class="pre">high)</span></code> to the base value.</p>
+<div class="pyflyt-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field and type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">low</span></code><span class="pyflyt-field-type">float</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Lower offset bound.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">high</span></code><span class="pyflyt-field-type">float</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Upper offset bound.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-type">Literal[‘shifted’]</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'shifted'</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFlyt.base.randomize.ShiftedConfig.sample">
+<span class="sig-name descname"><span class="pre">sample</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">np_random</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="(in NumPy v2.5)"><span class="pre">Generator</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">base</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></span><a class="reference internal" href="../_modules/PyFlyt/base/randomize.html#ShiftedConfig.sample"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.randomize.ShiftedConfig.sample" title="Link to this definition">#</a></dt>
+<dd><p>Draws <code class="docutils literal notranslate"><span class="pre">base</span> <span class="pre">+</span> <span class="pre">U(low,</span> <span class="pre">high)</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>np_random</strong> (<em>np.random.Generator</em>) – the generator.</p></li>
+<li><p><strong>base</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a>) – the base value to shift.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the sampled value.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFlyt.base.randomize.ChoiceConfig">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.base.randomize.</span></span><span class="sig-name descname"><span class="pre">ChoiceConfig</span></span><a class="reference internal" href="../_modules/PyFlyt/base/randomize.html#ChoiceConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.randomize.ChoiceConfig" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#PyFlyt.base.randomize.DistributionConfig" title="PyFlyt.base.randomize.DistributionConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">DistributionConfig</span></code></a></p>
+<p>Uniformly picks one of a fixed set of values (ignores the base value).</p>
+<div class="pyflyt-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field and type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">choices</span></code><span class="pyflyt-field-type">FrozenSequence[float]</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The candidate values; at least one.<span class="pyflyt-constraint">Constraint: min length 1</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-type">Literal[‘choice’]</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'choice'</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFlyt.base.randomize.ChoiceConfig.sample">
+<span class="sig-name descname"><span class="pre">sample</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">np_random</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="(in NumPy v2.5)"><span class="pre">Generator</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">base</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></span><a class="reference internal" href="../_modules/PyFlyt/base/randomize.html#ChoiceConfig.sample"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.randomize.ChoiceConfig.sample" title="Link to this definition">#</a></dt>
+<dd><p>Uniformly picks a value from <code class="docutils literal notranslate"><span class="pre">choices</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>np_random</strong> (<em>np.random.Generator</em>) – the generator.</p></li>
+<li><p><strong>base</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a>) – unused.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the chosen value.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="flight_modes.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Flight modes and state</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="simulation.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Simulation</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-PyFlyt.base.config">PyFlyt.base.config</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.config.FrozenModel"><code class="docutils literal notranslate"><span class="pre">FrozenModel</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.config.FrozenModel.hash"><code class="docutils literal notranslate"><span class="pre">FrozenModel.hash</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.config.FrozenModel.replace"><code class="docutils literal notranslate"><span class="pre">FrozenModel.replace()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.config.FrozenModel.model_copy"><code class="docutils literal notranslate"><span class="pre">FrozenModel.model_copy()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.config.ClassConfig"><code class="docutils literal notranslate"><span class="pre">ClassConfig</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.config.ClassConfig.resolve"><code class="docutils literal notranslate"><span class="pre">ClassConfig.resolve()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.config.ClassConfig.instantiate"><code class="docutils literal notranslate"><span class="pre">ClassConfig.instantiate()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.config.ClassInstance"><code class="docutils literal notranslate"><span class="pre">ClassInstance</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-PyFlyt.base.auto_variant">PyFlyt.base.auto_variant</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.auto_variant.ConfigRegistrationError"><code class="docutils literal notranslate"><span class="pre">ConfigRegistrationError</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.auto_variant.derive_variant"><code class="docutils literal notranslate"><span class="pre">derive_variant()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.auto_variant.register_auto_variant"><code class="docutils literal notranslate"><span class="pre">register_auto_variant()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.auto_variant.resolve_variant_class"><code class="docutils literal notranslate"><span class="pre">resolve_variant_class()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.auto_variant.AnyVariant"><code class="docutils literal notranslate"><span class="pre">AnyVariant()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-PyFlyt.base.hashing">PyFlyt.base.hashing</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.hashing.Canonical"><code class="docutils literal notranslate"><span class="pre">Canonical</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.hashing.hash_basemodel"><code class="docutils literal notranslate"><span class="pre">hash_basemodel()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-PyFlyt.base.types">PyFlyt.base.types</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.types.BoolArray"><code class="docutils literal notranslate"><span class="pre">BoolArray</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.types.FloatArray"><code class="docutils literal notranslate"><span class="pre">FloatArray</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.types.FrozenSequence"><code class="docutils literal notranslate"><span class="pre">FrozenSequence</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.types.IntArray"><code class="docutils literal notranslate"><span class="pre">IntArray</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.types.UnitVec3"><code class="docutils literal notranslate"><span class="pre">UnitVec3</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.types.VectorLike"><code class="docutils literal notranslate"><span class="pre">VectorLike</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pyflyt-base-randomize">PyFlyt.base.randomize</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.randomize.Randomizer"><code class="docutils literal notranslate"><span class="pre">Randomizer</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.randomize.Randomizer.sample"><code class="docutils literal notranslate"><span class="pre">Randomizer.sample()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.randomize.DistributionConfig"><code class="docutils literal notranslate"><span class="pre">DistributionConfig</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.randomize.DistributionConfig.instantiate"><code class="docutils literal notranslate"><span class="pre">DistributionConfig.instantiate()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.randomize.DistributionConfig.sample"><code class="docutils literal notranslate"><span class="pre">DistributionConfig.sample()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.randomize.BoundedDistributionConfig"><code class="docutils literal notranslate"><span class="pre">BoundedDistributionConfig</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.randomize.UniformConfig"><code class="docutils literal notranslate"><span class="pre">UniformConfig</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.randomize.UniformConfig.sample"><code class="docutils literal notranslate"><span class="pre">UniformConfig.sample()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.randomize.NormalConfig"><code class="docutils literal notranslate"><span class="pre">NormalConfig</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.randomize.NormalConfig.sample"><code class="docutils literal notranslate"><span class="pre">NormalConfig.sample()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.randomize.ScaledConfig"><code class="docutils literal notranslate"><span class="pre">ScaledConfig</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.randomize.ScaledConfig.sample"><code class="docutils literal notranslate"><span class="pre">ScaledConfig.sample()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.randomize.ShiftedConfig"><code class="docutils literal notranslate"><span class="pre">ShiftedConfig</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.randomize.ShiftedConfig.sample"><code class="docutils literal notranslate"><span class="pre">ShiftedConfig.sample()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.randomize.ChoiceConfig"><code class="docutils literal notranslate"><span class="pre">ChoiceConfig</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.randomize.ChoiceConfig.sample"><code class="docutils literal notranslate"><span class="pre">ChoiceConfig.sample()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/jjshoots/PyFlyt/edit/v2/docs_source/reference/base.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2023, Jet.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

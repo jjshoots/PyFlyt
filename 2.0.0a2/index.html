@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="PyFlyt" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://taijunjet.com/PyFlyt/2.0.0a2/index.html" />
+<meta property="og:site_name" content="PyFlyt" />
+<meta property="og:description" content="PyFlyt is a flight simulator for reinforcement learning research on uncrewed aerial vehicles (UAV). It uses the PyBullet physics engine. It supplies Gymnasium and PettingZoo environments. Each vehi..." />
+<meta property="og:image" content="https://taijunjet.com/PyFlyt/2.0.0a2/_static/img/pyflyt_cover.jpg" />
+<meta property="og:image:alt" content="PyFlyt" />
+<meta name="description" content="PyFlyt is a flight simulator for reinforcement learning research on uncrewed aerial vehicles (UAV). It uses the PyBullet physics engine. It supplies Gymnasium and PettingZoo environments. Each vehi..." />
+
+    <title>PyFlyt &#8212; PyFlyt</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=7b302b08" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="_static/documentation_options.js?v=a3b72308"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/PyFlyt/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.0.0a2';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/pyflyt.js?v=9167e7e8"></script>
+    <link rel="canonical" href="https://taijunjet.com/PyFlyt/2.0.0a2/index.html" />
+    <link rel="icon" href="_static/favicon.svg"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Tutorials" href="tutorials.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0a2" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">This is the documentation of PyFlyt 2.0.0a2, a pre-release. For the documentation of the stable release, go to <a href="/PyFlyt/stable/">stable</a>.</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="#">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.svg" class="logo__image only-light" alt="PyFlyt documentation, home"/>
+    <img src="_static/logo.svg" class="logo__image only-dark pst-js-only" alt="PyFlyt documentation, home"/>
+  
+  
+    <p class="title logo__title">PyFlyt</p>
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="reference.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="reference.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="pyflyt">
+<h1>PyFlyt<a class="headerlink" href="#pyflyt" title="Link to this heading">#</a></h1>
+<div class="toctree-wrapper compound">
+</div>
+<div class="pyflyt-hero docutils">
+<div class="docutils">
+<div class="pyflyt-lead docutils">
+<p>PyFlyt is a flight simulator for reinforcement learning research on uncrewed aerial vehicles (UAV).</p>
+</div>
+<p>It uses the <a class="reference external" href="https://pybullet.org/wordpress/">PyBullet</a> physics engine.
+It supplies <a class="reference external" href="https://gymnasium.farama.org/">Gymnasium</a> and <a class="reference external" href="https://pettingzoo.farama.org/">PettingZoo</a> environments.
+Each vehicle and each environment is a typed <a class="reference internal" href="concepts/config_instance.html"><span class="doc std std-doc">Config</span></a>: one object that holds each parameter of the vehicle or the task.
+You can save a Config to a file, compare two Configs by their hash and sample random Configs for domain randomization.</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;pyflyt&gt;=2.0.0a1&quot;</span>
+</pre></div>
+</div>
+<p>PyFlyt 2.0 is an alpha (a pre-release).
+The API can change between alphas.
+<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">pyflyt</span></code> without a version installs the stable PyFlyt 1.0.
+The <a class="reference external" href="https://taijunjet.com/PyFlyt/stable/">documentation of PyFlyt 1.0</a> is the stable version.
+The twelve environments marked “Unverified” have no trained policy.
+To get the newest development version, install <code class="docutils literal notranslate"><span class="pre">pyflyt</span> <span class="pre">&#64;</span> <span class="pre">git+https://github.com/jjshoots/PyFlyt&#64;v2</span></code>.</p>
+<div class="pyflyt-hero-actions docutils">
+<p><a class="reference internal" href="tutorials/installation.html"><span class="doc std std-doc">Install PyFlyt</span></a> <a class="reference internal" href="tutorials/first_environment.html"><span class="doc std std-doc">Run your first environment</span></a> <a class="reference internal" href="tutorials/first_simulation.html"><span class="doc std std-doc">Fly your first simulation</span></a> <a class="reference internal" href="environments.html"><span class="doc std std-doc">See the environments</span></a></p>
+</div>
+</div>
+<div class="docutils">
+<div class="pyflyt-clip docutils container">
+<img class="pyflyt-clip-video" src="_static/clips/hero.jpg" alt="A quadrotor, a fixed-wing plane, a tall yellow rocket and three small quadrotors on a checkered floor between temple buildings." loading="lazy" width="480" height="360"><p class="pyflyt-diagram-caption">Vehicles of PyFlyt in one Aviary: a quadrotor, a fixed-wing plane, a rocket and three small quadrotors.</p>
+</div>
+</div>
+</div>
+<section id="quick-start">
+<h2>Quick start<a class="headerlink" href="#quick-start" title="Link to this heading">#</a></h2>
+<p>Each snippet runs as it is, with no display.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" for="sd-tab-item-0">
+Simulation</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">AviaryConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles</span><span class="w"> </span><span class="kn">import</span> <span class="n">QUADX_CF2X</span>
+
+<span class="n">aviary</span> <span class="o">=</span> <span class="n">AviaryConfig</span><span class="p">(</span><span class="n">drones</span><span class="o">=</span><span class="p">[</span><span class="n">QUADX_CF2X</span><span class="p">])</span><span class="o">.</span><span class="n">instantiate</span><span class="p">()</span>
+<span class="n">aviary</span><span class="o">.</span><span class="n">set_mode</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>  <span class="c1"># position control: x, y, yaw, z</span>
+<span class="n">aviary</span><span class="o">.</span><span class="n">set_setpoint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]))</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">480</span><span class="p">):</span>
+    <span class="n">aviary</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">aviary</span><span class="o">.</span><span class="n">state</span><span class="p">(</span><span class="mi">0</span><span class="p">)[</span><span class="mi">3</span><span class="p">])</span>  <span class="c1"># the position, near (1, 0, 2)</span>
+<span class="n">aviary</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" for="sd-tab-item-1">
+Gymnasium environment</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gymnasium</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span>  <span class="c1"># noqa: F401, registers the environments</span>
+
+<span class="n">env</span> <span class="o">=</span> <span class="n">gymnasium</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">&quot;PyFlyt/QuadX-Hover-v5&quot;</span><span class="p">)</span>
+<span class="n">observation</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">termination</span><span class="p">,</span> <span class="n">truncation</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span>
+<span class="k">while</span> <span class="ow">not</span> <span class="p">(</span><span class="n">termination</span> <span class="ow">or</span> <span class="n">truncation</span><span class="p">):</span>
+    <span class="n">action</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">action_space</span><span class="o">.</span><span class="n">sample</span><span class="p">()</span>
+    <span class="n">observation</span><span class="p">,</span> <span class="n">reward</span><span class="p">,</span> <span class="n">termination</span><span class="p">,</span> <span class="n">truncation</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">action</span><span class="p">)</span>
+<span class="n">env</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The first snippet makes a config tree with one preset, then makes the Aviary from it.
+The second snippet runs one episode of an environment with a random policy.</p>
+</section>
+<section id="documentation">
+<h2>Documentation<a class="headerlink" href="#documentation" title="Link to this heading">#</a></h2>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-4 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm pyflyt-section-card docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Tutorials</div>
+<p class="sd-card-text">Learn PyFlyt step by step.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="tutorials/installation.html"><span class="doc std std-doc">Install PyFlyt</span></a></p></li>
+<li><p><a class="reference internal" href="tutorials/first_simulation.html"><span class="doc std std-doc">Fly your first simulation</span></a></p></li>
+<li><p><a class="reference internal" href="tutorials/first_environment.html"><span class="doc std std-doc">Run your first environment</span></a></p></li>
+<li><p><a class="reference internal" href="tutorials/first_vehicle.html"><span class="doc std std-doc">Build your first vehicle</span></a></p></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm pyflyt-section-card docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+How-to guides</div>
+<p class="sd-card-text">Do one task.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="how_to/custom_vehicle.html"><span class="doc std std-doc">Write a new vehicle class</span></a></p></li>
+<li><p><a class="reference internal" href="how_to/custom_mode_controller.html"><span class="doc std std-doc">Add a mode controller</span></a></p></li>
+<li><p><a class="reference internal" href="how_to/custom_environment.html"><span class="doc std std-doc">Write a custom environment</span></a></p></li>
+<li><p><a class="reference internal" href="how_to.html"><span class="doc std std-doc">All how-to guides</span></a></p></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm pyflyt-section-card docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Concepts</div>
+<p class="sd-card-text">Understand the design.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="concepts/config_instance.html"><span class="doc std std-doc">Config, instantiate, Instance</span></a></p></li>
+<li><p><a class="reference internal" href="concepts/vehicles.html"><span class="doc std std-doc">Vehicles</span></a></p></li>
+<li><p><a class="reference internal" href="concepts/aviary.html"><span class="doc std std-doc">The Aviary</span></a></p></li>
+<li><p><a class="reference internal" href="concepts.html"><span class="doc std std-doc">All concepts</span></a></p></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm pyflyt-section-card docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Reference</div>
+<p class="sd-card-text">Find a fact.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="reference.html"><span class="doc std std-doc">API reference</span></a></p></li>
+<li><p><a class="reference internal" href="reference/presets.html"><span class="doc std std-doc">Presets</span></a></p></li>
+<li><p><a class="reference internal" href="reference/flight_modes.html"><span class="doc std std-doc">Flight modes</span></a></p></li>
+<li><p><a class="reference internal" href="reference/glossary.html"><span class="doc std std-doc">Glossary</span></a></p></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="environments">
+<h2>Environments<a class="headerlink" href="#environments" title="Link to this heading">#</a></h2>
+<p>PyFlyt supplies 16 Gymnasium environments and 6 PettingZoo environments.
+12 of them are unverified environments: no trained policy confirms their tasks yet.
+The <a class="reference internal" href="environments.html"><span class="doc std std-doc">environments page</span></a> gives the full list.</p>
+<div class="pyflyt-strip" role="list" aria-label="Environment gallery">
+<a role="listitem" href="environments/quadx_hover.html"><img src="_static/clips/quadx_hover.jpg" alt="A quadrotor that holds a point above the floor" loading="lazy" width="208" height="156"><span>QuadX-Hover</span></a>
+<a role="listitem" href="environments/quadx_waypoints.html"><img src="_static/clips/quadx_waypoints.jpg" alt="A small red quadrotor that flies above a checkered floor" loading="lazy" width="208" height="156"><span>QuadX-Waypoints</span></a>
+<a role="listitem" href="environments/quadx_gates.html"><img src="_static/clips/quadx_gates.jpg" alt="A quadrotor near a green gate and a yellow gate" loading="lazy" width="208" height="156"><span>QuadX-Gates</span></a>
+<a role="listitem" href="environments/quadx_pole_balance.html"><img src="_static/clips/quadx_pole_balance.jpg" alt="A quadrotor that balances a vertical pole" loading="lazy" width="208" height="156"><span>QuadX-Pole-Balance</span></a>
+<a role="listitem" href="environments/quadx_pole_waypoints.html"><img src="_static/clips/quadx_pole_waypoints.jpg" alt="A quadrotor that balances a thin vertical pole while it flies" loading="lazy" width="208" height="156"><span>QuadX-Pole-Waypoints</span></a>
+<a role="listitem" href="environments/quadx_ball_in_cup.html"><img src="_static/clips/quadx_ball_in_cup.jpg" alt="A quadrotor with a red cup and a ball on a string" loading="lazy" width="208" height="156"><span>QuadX-Ball-In-Cup</span></a>
+<a role="listitem" href="environments/fixedwing_waypoints.html"><img src="_static/clips/fixedwing_waypoints.jpg" alt="A fixed-wing plane with blue wing tips in flight" loading="lazy" width="208" height="156"><span>Fixedwing-Waypoints</span></a>
+<a role="listitem" href="environments/rocket_landing.html"><img src="_static/clips/rocket_landing.jpg" alt="A yellow rocket that descends high above the floor" loading="lazy" width="208" height="156"><span>Rocket-Landing</span></a>
+<a role="listitem" href="environments/ma_quadx_hover.html"><img src="_static/clips/ma_quadx_hover.jpg" alt="Four quadrotors that each hold a point" loading="lazy" width="208" height="156"><span>MAQuadXHover</span></a>
+<a role="listitem" href="environments/ma_fixedwing_dogfight.html"><img src="_static/clips/ma_fixedwing_dogfight.jpg" alt="Two teams of fixed-wing planes in flight" loading="lazy" width="208" height="156"><span>MAFixedwingDogfight</span></a>
+<a role="listitem" href="environments/quadx_obstacle_avoidance.html"><img src="_static/clips/quadx_obstacle_avoidance.jpg" alt="A quadrotor that flies between grey pillars, seen from above" loading="lazy" width="208" height="156"><span>QuadX-Obstacle-Avoidance (unverified)</span></a>
+<a role="listitem" href="environments/quadx_platform_landing.html"><img src="_static/clips/quadx_platform_landing.jpg" alt="A quadrotor above a grey platform that moves" loading="lazy" width="208" height="156"><span>QuadX-Platform-Landing (unverified)</span></a>
+<a role="listitem" href="environments/multirotor_waypoints.html"><img src="_static/clips/multirotor_waypoints.jpg" alt="An octorotor that flies above a checkered floor" loading="lazy" width="208" height="156"><span>Multirotor-Waypoints (unverified)</span></a>
+<a role="listitem" href="environments/multirotor_rotor_fault.html"><img src="_static/clips/multirotor_rotor_fault.jpg" alt="A hexarotor above the floor" loading="lazy" width="208" height="156"><span>Multirotor-Rotor-Fault (unverified)</span></a>
+<a role="listitem" href="environments/fixedwing_thermal_soaring.html"><img src="_static/clips/fixedwing_thermal_soaring.jpg" alt="A glider with blue wing tips in a banked turn" loading="lazy" width="208" height="156"><span>Fixedwing-Thermal-Soaring (unverified)</span></a>
+<a role="listitem" href="environments/quadplane_transition.html"><img src="_static/clips/quadplane.jpg" alt="A quadplane that hovers on its lift rotors" loading="lazy" width="208" height="156"><span>Quadplane-Transition (unverified)</span></a>
+<a role="listitem" href="environments/rocket_landing_wind.html"><img src="_static/clips/rocket_landing_wind.jpg" alt="A yellow rocket that descends in wind toward a grey pad" loading="lazy" width="208" height="156"><span>Rocket-Landing-Wind (unverified)</span></a>
+<a role="listitem" href="environments/airship_station_keeping.html"><img src="_static/clips/airship_station_keeping.jpg" alt="An airship that holds a point above the floor" loading="lazy" width="208" height="156"><span>Airship-Station-Keeping (unverified)</span></a>
+<a role="listitem" href="environments/ma_quadx_formation.html"><img src="_static/clips/ma_quadx_formation.jpg" alt="Four quadrotors in a square that fly together" loading="lazy" width="208" height="156"><span>MAQuadXFormation (unverified)</span></a>
+<a role="listitem" href="environments/ma_quadx_pursuit_evasion.html"><img src="_static/clips/ma_quadx_pursuit_evasion.jpg" alt="Two quadrotors that fly toward a third quadrotor" loading="lazy" width="208" height="156"><span>MAQuadXPursuitEvasion (unverified)</span></a>
+<a role="listitem" href="environments/ma_quadx_slung_load.html"><img src="_static/clips/ma_quadx_slung_load.jpg" alt="Two quadrotors that carry a ball on ropes" loading="lazy" width="208" height="156"><span>MAQuadXSlungLoad (unverified)</span></a>
+<a role="listitem" href="environments/ma_relay_scout.html"><img src="_static/clips/ma_relay_scout.jpg" alt="An airship and two small quadrotors that fly to targets" loading="lazy" width="208" height="156"><span>MARelayScout (unverified)</span></a>
+</div></section>
+<section id="cite-pyflyt">
+<h2>Cite PyFlyt<a class="headerlink" href="#cite-pyflyt" title="Link to this heading">#</a></h2>
+<p>If you use PyFlyt in your research, cite the paper.
+The <a class="reference internal" href="cite.html"><span class="doc std std-doc">citation page</span></a> gives the BibTeX entry.</p>
+<p>PyFlyt 1.0 users: read the <a class="reference internal" href="migration.html"><span class="doc std std-doc">migration guide</span></a>.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="right-next"
+       href="tutorials.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Tutorials</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2023, Jet.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
