@@ -6,9 +6,11 @@
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
+from packaging.version import Version
 from pydantic import BaseModel
 from sphinx.application import Sphinx
 
@@ -25,6 +27,39 @@ copyright = "2023, Jet"
 author = "Jet"
 release = PyFlyt.__version__
 version = release
+
+# -- Site version ------------------------------------------------------------
+# The published site has one folder for each version (`tools/docs_site.py`):
+# `stable/`, one folder for each release such as `2.0.0a1/`, and `dev/`.
+# PYFLYT_DOCS_VERSION names the folder that this build is for: `dev` (the
+# default, also for a local build) or the PEP 440 version of a release tag
+# without its `v`. The version selects the switcher entry, the canonical URLs
+# and the banner: a dev build and a pre-release show a banner with a link to
+# `stable/`; a final release shows none.
+
+# the public address of the project site; jjshoots.github.io/PyFlyt/ redirects here
+SITE_URL = "https://taijunjet.com/PyFlyt/"
+# the site path; the switcher and the banner link use it, so that a local
+# preview served under the same path works like the public site
+SITE_PATH = "/PyFlyt/"
+
+docs_version = os.environ.get("PYFLYT_DOCS_VERSION", "dev").strip() or "dev"
+if docs_version == "dev":
+    docs_banner = (
+        "This is the documentation of the development version of PyFlyt. "
+        f'For the documentation of the stable release, go to <a href="{SITE_PATH}stable/">stable</a>.'
+    )
+else:
+    if str(Version(docs_version)) != docs_version:
+        raise ValueError(
+            f"PYFLYT_DOCS_VERSION={docs_version!r} is not a canonical PEP 440 version"
+        )
+    docs_banner = (
+        f"This is the documentation of PyFlyt {docs_version}, a pre-release. "
+        f'For the documentation of the stable release, go to <a href="{SITE_PATH}stable/">stable</a>.'
+        if Version(docs_version).is_prerelease
+        else ""
+    )
 
 # -- General configuration ---------------------------------------------------
 
@@ -43,7 +78,6 @@ extensions = [
 ]
 
 source_suffix = [".rst", ".md"]
-templates_path = ["_templates"]
 # readme.md, STYLE.md and the environment page template are for writers;
 # _diagrams holds SVG sources that the `pyflyt-diagram` directive puts inline
 exclude_patterns = [
@@ -101,7 +135,8 @@ copybutton_prompt_is_regexp = True
 
 # -- Open Graph and sitemap --------------------------------------------------
 
-html_baseurl = "https://jjshoots.github.io/PyFlyt/"
+# the canonical URL of each page is in the folder of this build
+html_baseurl = f"{SITE_URL}{docs_version}/"
 ogp_site_url = html_baseurl
 ogp_image = "_static/img/pyflyt_cover.jpg"
 ogp_enable_meta_description = True
@@ -207,7 +242,15 @@ html_theme_options = {
         "image_dark": "_static/logo.svg",
         "alt_text": "PyFlyt documentation, home",
     },
-    "navbar_start": ["navbar-logo", "pyflyt-version"],
+    "navbar_start": ["navbar-logo", "version-switcher"],
+    # the site root holds switcher.json, written by tools/docs_site.py; the
+    # build does not read it, so that it needs no network and no site
+    "switcher": {
+        "json_url": f"{SITE_PATH}switcher.json",
+        "version_match": docs_version,
+    },
+    "check_switcher": False,
+    "announcement": docs_banner,
     "navbar_align": "left",
     "header_links_before_dropdown": 5,
     "icon_links": [

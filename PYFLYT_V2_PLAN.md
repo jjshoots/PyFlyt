@@ -65,7 +65,7 @@ destructive unless marked.
 | Docs build (scratch output) | `cd docs_source && uv run --with-requirements requirements.txt sphinx-build -b html -W --keep-going . /tmp/pyflyt_docs` | About 1 min. Instantiates envs headless. |
 | Docs checks | `uv run python tools/docs_style_check.py` ; `uv run python tools/docs_run_snippets.py` | Seconds; about 1 min. |
 | Re-render docs clips | `uv run python tools/docs_render_clips.py --help` | Minutes. Overwrites `docs_source/_static/clips/` and `readme_assets/posters/`; regenerable. |
-| Rebuild the published site | `docs_source/build_docs.sh` | **Overwrites `docs/`**, which GitHub Pages serves. Do it only at release. Recovery: `git checkout docs`. |
+| Preview the versioned site | `docs_source/build_docs.sh` | About 1 min. Writes `docs_source/build/site/PyFlyt/` only (ignored). Publishing is the `deploy` job of `docs.yml`, never by hand. |
 | Regenerate the JSON example | `uv run python tools/generate_example_experiment.py` | Needed when a preset or config field changes; `tests/test_config_driven.py` fails until it is rerun. |
 
 Paths safe to change freely: anything under the session scratchpad; `build/`,
@@ -106,7 +106,7 @@ The twelve-environment protocol is complete (superseded 2026-12-10 by the result
    a trained policy solves it. Start with the ones a scripted controller already solves
    (findings 1.8); `Rocket-Landing-Wind-v0` has no scripted solution and is the most
    likely to need a task change.
-3. Rebuild `docs/` (the committed HTML is still the 1.0 site) at release time.
+3. Docs publish themselves: the `deploy` job of `docs.yml` adds `<version>/` for each release and replaces `stable/` for a final release (2026-12-11).
 
 Model rule for every agent: Opus by default, Sonnet for mechanical work, Fable only for
 extremely complex work; always set the model explicitly. `pre-commit run --all-files`
@@ -149,9 +149,12 @@ Other:
   publisher for this repository and `build-publish.yml`; set `id-token: write` on the
   publish job; drop the `password` input; delete the `PYPI_API_TOKEN` secret. Until
   then the token publish stays as it was.
-- **Docs deploy from CI** needs owner-side settings. Steps: set the Pages source to
-  "GitHub Actions"; add `upload-pages-artifact` and `deploy-pages` to `docs.yml`; stop
-  committing `docs/`. Until then `docs.yml` only builds.
+- **Docs deploy from CI.** Settled 2026-12-11: the `gh-pages` branch with one folder
+  for each version (`stable/` = newest final release, today the 1.0 site; `<version>/`
+  for each release tag; `dev/` = tip of `v2`), a version switcher and a pre-release /
+  dev banner. `docs.yml` job `deploy` runs `tools/docs_site.py` on push to `v2` and on
+  `release: published`. `docs/` is removed from `v2`. Owner step: push the `gh-pages`
+  branch, then switch the Pages source to it.
 
 ### Deliberately skipped
 
@@ -209,7 +212,7 @@ contract that new code is checked against is the pattern library,
 | **Gym envs** | `PyFlyt/gym_envs/` | Family bases `QuadXBaseEnv` / `FixedwingBaseEnv` / `RocketBaseEnv` with `QuadXEnvConfig` / `FixedwingEnvConfig` / `RocketEnvConfig`; 8 task envs, each with its own `<Env>Config` and `instantiate(render_mode)`; `WaypointHandlerConfig` / `WaypointHandler`; `FlattenWaypointEnv` |
 | **PettingZoo envs** | `PyFlyt/pz_envs/` | `ma_base_env.py`: `MAEnvConfig`, `MAPyFlytBaseEnv`. `MAQuadXHoverEnv` and `MAFixedwingDogfightEnv` with their configs; per-agent domain randomization |
 | **Tooling** | repo root | `Makefile` (`install`, `format`, `test-fast`, `test`, `ruler`), `.pre-commit-config.yaml` (ruff, codespell, pyright, import-linter, drift ratchet in `precommit/`), `.ruler/` (source of `AGENTS.md` / `CLAUDE.md` and of the `fanout-gardener` skill), `tests/conftest.py` (`--fast`, `--gui`) |
-| **Docs** | `docs_source/`, repo root | Sphinx source for 2.0 (getting started, concepts, how-to, environments, reference); `MIGRATION.md`, `CHANGELOG.md`, `CONTRIBUTING.md`. `docs/` is the committed built HTML and still holds the 1.0 build |
+| **Docs** | `docs_source/`, repo root | Sphinx source for 2.0 (getting started, concepts, how-to, environments, reference); `MIGRATION.md`, `CHANGELOG.md`, `CONTRIBUTING.md`. The built HTML is on the `gh-pages` branch (versioned folders, `tools/docs_site.py`), not on `v2` |
 
 **Each configurable thing is a Config/Instance pair.** A config is a frozen pydantic model
 (serializable, hashable, the *only* construction input); its `.instantiate(ctx)` returns
@@ -408,8 +411,9 @@ underwater, flapping wing.
       how-to guides, one page per environment, autodoc reference. Every snippet is run
       headless. `MIGRATION.md`, `CHANGELOG.md`, `readme.md` and `CONTRIBUTING.md` are
       updated with it.
-- [ ] **Published docs.** `docs/` (the HTML that GitHub Pages serves) is still the 1.0
-      build. Rebuild it with `docs_source/build_docs.sh` at the 2.0 release.
+- [x] **Published docs** (2026-12-11). Versioned folders on `gh-pages`: `stable/` (the
+      1.0 site until 2.0.0 final), `2.0.0a1/`, `dev/`; CI deploys them. Open on the
+      owner side: push `gh-pages`, then switch the Pages source to it.
 - [x] **Commit the working tree**: `97c373c` and `ec5eef6` (2026-12-10).
 - [ ] **Release.** Merge `v2` into `master` and tag `2.0.0` (decision D3). Date: owner
       decision pending.

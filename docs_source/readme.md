@@ -42,7 +42,21 @@ Do not write these by hand. The local extension `_ext/pyflyt_docs.py` generates 
 `tools/docs_render_clips.py` renders the clips and the poster images from the real presets and environments.
 It needs `ffmpeg`. Run it again when a preset or an environment changes how it looks.
 
-## Publish
+## Versions
 
-`./build_docs.sh` builds `../docs/` again. GitHub Pages serves that directory.
-Do this only for a release of the documentation, because it replaces the committed HTML.
+The public site has one folder for each version. GitHub Pages serves the `gh-pages` branch under `/PyFlyt/`.
+
+| Folder | Content |
+| --- | --- |
+| `stable/` | The newest release that is not a pre-release |
+| `2.0.0a1/` | One frozen folder for each release tag |
+| `dev/` | The tip of the `v2` branch |
+
+The root `index.html` goes to `stable/`. Each old page path of the 1.0 site at the root goes to the same page of the 1.0 site in its folder. The root `switcher.json` lists the versions for the version switcher.
+`tools/docs_site.py` writes these files. The CI workflow `.github/workflows/docs.yml` runs it after each push to `v2` and after each release.
+
+The environment variable `PYFLYT_DOCS_VERSION` gives the version of a build: `dev` (the default) or the version of a release tag without the `v`.
+A `dev` build and a pre-release build show a banner with a link to `stable/`.
+
+To see a local preview of the site, run `./build_docs.sh`.
+The script does not change the public site.

@@ -1589,6 +1589,7 @@ dev = [
     { name = "import-linter", version = "2.17", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "matplotlib", version = "3.10.9", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "matplotlib", version = "3.11.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "packaging" },
     { name = "pre-commit" },
     { name = "pyright" },
     { name = "pytest" },
@@ -1614,6 +1615,7 @@ requires-dist = [
 dev = [
     { name = "import-linter", specifier = ">=2.3" },
     { name = "matplotlib" },
+    { name = "packaging" },
     { name = "pre-commit" },
     { name = "pyright", specifier = "==1.1.403" },
     { name = "pytest" },

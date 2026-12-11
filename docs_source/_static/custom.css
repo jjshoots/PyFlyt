@@ -115,15 +115,8 @@ body {
   margin-bottom: var(--pf-space-3);
 }
 
-.pyflyt-version {
-  font-family: var(--pst-font-family-monospace);
-  font-size: 0.75rem;
-  color: var(--pf-ink-muted);
-  border: 1px solid var(--pf-line);
-  border-radius: 999px;
-  padding: 0.1rem 0.55rem;
+.version-switcher__container {
   margin-left: var(--pf-space-2);
-  white-space: nowrap;
 }
 
 .navbar-brand.logo .logo__image {

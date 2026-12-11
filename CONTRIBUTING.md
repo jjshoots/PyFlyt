@@ -199,7 +199,7 @@ The pattern library that it checks against is the same `patterns.md` that the de
 ## Building the docs
 
 The documentation source is in `docs_source/` (Sphinx, MyST markdown, the pydata theme).
-`docs/` holds the built HTML that GitHub Pages serves.
+GitHub Pages serves the built HTML from the `gh-pages` branch, one folder for each version: `stable/`, one folder for each release, and `dev/`.
 
 The prose is written in Simplified Technical English with a controlled vocabulary.
 Read [`docs_source/STYLE.md`](docs_source/STYLE.md) before you write.
@@ -217,8 +217,10 @@ make -C docs_source check
 Field tables, observation and action spaces, info keys, the presets table and the glossary are generated from the live code by `docs_source/_ext/pyflyt_docs.py`; do not write them by hand.
 `tools/docs_render_clips.py` renders the clips and poster images from the real presets and envs (needs `ffmpeg`).
 
-To publish, `docs_source/build_docs.sh` rebuilds `docs/` in place.
-Only do this for a release of the documentation: it replaces the committed HTML.
+Nobody publishes by hand. The `deploy` job of `.github/workflows/docs.yml` builds the docs and runs `tools/docs_site.py` on the `gh-pages` branch:
+a push to `v2` updates `dev/`; a published release adds the folder of its version (tag `v2.0.0a1` -> `2.0.0a1/`), and a release that is not a pre-release also replaces `stable/`.
+`PYFLYT_DOCS_VERSION` gives the version of a build (`dev` by default); `dev` and pre-release builds show a banner that links to `stable/`.
+`docs_source/build_docs.sh` builds a local preview of the versioned site into `docs_source/build/site/PyFlyt/`.
 
 ## Changelog
 

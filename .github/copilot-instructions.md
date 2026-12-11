@@ -91,9 +91,9 @@ sampled = rand.sample(np_random)  # a new MultirotorConfig
 | `PyFlyt/models/` | URDFs and meshes, shipped as package data |
 | `tests/` | `test_*.py`, `conftest.py` (tiers, headless guard), `tiers.py`, the golden fixtures in `tests/golden/` |
 | `examples/core/` | Numbered example scripts; `tests/test_examples.py` runs each one |
-| `tools/` | Generator scripts (vehicle URDFs, the JSON example experiment), `benchmark.py`, docs checks |
+| `tools/` | Generator scripts (vehicle URDFs, the JSON example experiment), `benchmark.py`, docs checks, `docs_site.py` (the versioned docs site) |
 | `precommit/` | `check_drift.py` (the drift ratchet) and its baseline `drift_allowlist.json` |
-| `docs_source/`, `docs/` | Documentation source and the committed HTML; both excluded from ruff, `docs/` from pre-commit |
+| `docs_source/` | Documentation source, excluded from ruff; the built HTML is on the `gh-pages` branch, not on `v2` |
 | `CHANGELOG.md`, `MIGRATION.md` | User-visible changes; the map from every 1.0 name to its replacement |
 | `PYFLYT_V2_PLAN.md` | Living plan, architecture map and decision log |
 
@@ -140,7 +140,7 @@ A behaviour that waits for an owner decision has a test marked `@pytest.mark.xfa
 uv run --locked --with-requirements docs_source/requirements.txt sphinx-build -W --keep-going -b html docs_source <output dir>
 ```
 
-`docs/` holds the committed HTML. Do not edit it by hand; `docs_source/build_docs.sh` rebuilds it, for a documentation release only.
+The built HTML is not committed on `v2`. GitHub Pages serves the `gh-pages` branch, one folder for each version (`stable/`, `<release>/`, `dev/`). The `deploy` job of `docs.yml` writes it with `tools/docs_site.py`: a push to `v2` updates `dev/`, a release adds its folder and, if it is not a pre-release, replaces `stable/`. `PYFLYT_DOCS_VERSION` (default `dev`) labels a build. `docs_source/build_docs.sh` builds a local preview. Do not commit to `gh-pages` by hand.
 
 **Changelog.** Add a line to `CHANGELOG.md` under the unreleased version for every change that a user can notice. If the change breaks an API, also add a row to `MIGRATION.md`.
 

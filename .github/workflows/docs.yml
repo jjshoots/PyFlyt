@@ -1,6 +1,12 @@
 # Checks the prose, runs the snippets and builds the Sphinx documentation with
-# warnings as errors. Build only: nothing is
-# deployed, and the committed HTML in docs/ is not touched.
+# warnings as errors (job `build`, the gate for every push and pull request).
+#
+# Job `deploy` publishes the build to the gh-pages branch, which GitHub Pages
+# serves under /PyFlyt/ (tools/docs_site.py describes the layout):
+#   - a push to v2 publishes dev/;
+#   - a published release publishes <version>/ (tag v2.0.0a1 -> 2.0.0a1/), and
+#     a release that is not a pre-release also replaces stable/.
+# A deploy replaces only its own folders; it never deletes another version.
 ---
 name: docs
 
@@ -8,6 +14,8 @@ on:
   push:
     branches: [master, v2]
   pull_request:
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -15,7 +23,8 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # never cancel a release run that is about to publish
+  cancel-in-progress: ${{ github.event_name != 'release' }}
 
 env:
   # pybullet 3.2.7 has no wheel for these runners and builds from source; GCC 14
@@ -50,3 +59,81 @@ jobs:
         run: >
           uv run --locked --with-requirements docs_source/requirements.txt
           sphinx-build -W --keep-going -b html docs_source "$RUNNER_TEMP/docs-html"
+
+  deploy:
+    name: publish to gh-pages
+    needs: build
+    if: >
+      github.event_name == 'release'
+      || (github.event_name == 'push' && github.ref == 'refs/heads/v2')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    # one deploy at a time; a waiting deploy is never cancelled by a newer one
+    # of another trigger, and a push that loses a race publishes again
+    concurrency:
+      group: docs-deploy-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - name: Install dependencies
+        run: uv sync --locked
+      # the folder name: dev for v2, the tag without its "v" for a release
+      - name: Select the version
+        env:
+          EVENT: ${{ github.event_name }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if [ "$EVENT" = "release" ]; then
+            version="${TAG#v}"
+            package="$(uv run --locked python -c 'import PyFlyt; print(PyFlyt.__version__)')"
+            if [ "$version" != "$package" ]; then
+              echo "tag $TAG does not match the package version $package" >&2
+              exit 1
+            fi
+          else
+            version=dev
+          fi
+          echo "PYFLYT_DOCS_VERSION=$version" >> "$GITHUB_ENV"
+      - name: Build HTML (warnings are errors)
+        run: >
+          uv run --locked --with-requirements docs_source/requirements.txt
+          sphinx-build -W --keep-going -b html docs_source "$RUNNER_TEMP/docs-html"
+      # the branch must exist: a deploy never creates it, so that it can never
+      # start a site without the other versions
+      - name: Check out the site
+        uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: site
+          fetch-depth: 1
+      - name: Publish
+        working-directory: site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            uv run --locked --project "$GITHUB_WORKSPACE" python \
+              "$GITHUB_WORKSPACE/tools/docs_site.py" publish \
+              --site . --html "$RUNNER_TEMP/docs-html" --version "$PYFLYT_DOCS_VERSION"
+            git add -A
+            if git diff --cached --quiet; then
+              echo "no change to publish"
+              exit 0
+            fi
+            git commit -q -m "docs: publish $PYFLYT_DOCS_VERSION from ${GITHUB_SHA::7}"
+            if git push origin HEAD:gh-pages; then
+              exit 0
+            fi
+            # another deploy pushed first: start again from its result
+            git fetch -q --depth 1 origin gh-pages
+            git reset -q --hard FETCH_HEAD
+          done
+          echo "gh-pages moved during each of 5 attempts" >&2
+          exit 1

@@ -36,6 +36,7 @@ pip install "pyflyt>=2.0.0a1"
 PyFlyt 2.0 is an alpha (a pre-release).
 The API can change between alphas.
 `pip install pyflyt` without a version installs the stable PyFlyt 1.0.
+The [documentation of PyFlyt 1.0](https://taijunjet.com/PyFlyt/stable/) is the stable version.
 The twelve environments marked "Unverified" have no trained policy.
 To get the newest development version, install `pyflyt @ git+https://github.com/jjshoots/PyFlyt@v2`.
 

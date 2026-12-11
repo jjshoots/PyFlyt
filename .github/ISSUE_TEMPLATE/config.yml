@@ -1,7 +1,7 @@
 blank_issues_enabled: true
 contact_links:
   - name: Documentation
-    url: https://jjshoots.github.io/PyFlyt/documentation.html
+    url: https://jjshoots.github.io/PyFlyt/stable/
     about: Check the documentation before you open an issue.
   - name: Security vulnerability
     url: https://github.com/jjshoots/PyFlyt/security/advisories/new

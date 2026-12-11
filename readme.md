@@ -7,7 +7,10 @@ It supplies [Gymnasium](https://gymnasium.farama.org/) and [PettingZoo](https://
     <img src="readme_assets/pyflyt_cover_photo.png" alt="A quadrotor, a fixed-wing vehicle and a rocket that fly above a checkered floor in PyFlyt" width="600"/>
 </p>
 
-#### [Read the documentation](https://jjshoots.github.io/PyFlyt/)
+#### [Read the documentation](https://jjshoots.github.io/PyFlyt/2.0.0a1/)
+
+This link goes to the documentation of PyFlyt 2.0 (`2.0.0a1`).
+The [documentation of PyFlyt 1.0](https://jjshoots.github.io/PyFlyt/stable/) is the stable version.
 
 PyFlyt uses the [PyBullet](https://pybullet.org/wordpress/) physics engine.
 The project is in development.
@@ -131,7 +134,7 @@ env.close()
 ```
 
 To see the rollout in the PyBullet window, set `render_mode="human"`.
-The [environment pages](https://jjshoots.github.io/PyFlyt/environments.html) give the spaces, the reward and the Config of each environment.
+The [environment pages](https://jjshoots.github.io/PyFlyt/2.0.0a1/environments.html) give the spaces, the reward and the Config of each environment.
 
 ### PettingZoo
 
@@ -151,17 +154,17 @@ env.close()
 ```
 
 The multi-agent environments use the PettingZoo parallel API.
-The [environment pages](https://jjshoots.github.io/PyFlyt/environments.html) include them.
+The [environment pages](https://jjshoots.github.io/PyFlyt/2.0.0a1/environments.html) include them.
 
 ## Where to go next
 
 | Aim | Section of the documentation |
 | --- | --- |
-| Learn PyFlyt step by step | [Tutorials](https://jjshoots.github.io/PyFlyt/tutorials.html) |
-| Do one task, for example build a vehicle | [How-to guides](https://jjshoots.github.io/PyFlyt/how_to.html) |
-| Understand the design | [Concepts](https://jjshoots.github.io/PyFlyt/concepts.html) |
-| Find the facts about one environment | [Environments](https://jjshoots.github.io/PyFlyt/environments.html) |
-| Find a class or a function | [Reference](https://jjshoots.github.io/PyFlyt/reference.html) |
+| Learn PyFlyt step by step | [Tutorials](https://jjshoots.github.io/PyFlyt/2.0.0a1/tutorials.html) |
+| Do one task, for example build a vehicle | [How-to guides](https://jjshoots.github.io/PyFlyt/2.0.0a1/how_to.html) |
+| Understand the design | [Concepts](https://jjshoots.github.io/PyFlyt/2.0.0a1/concepts.html) |
+| Find the facts about one environment | [Environments](https://jjshoots.github.io/PyFlyt/2.0.0a1/environments.html) |
+| Find a class or a function | [Reference](https://jjshoots.github.io/PyFlyt/2.0.0a1/reference.html) |
 
 [`examples/core`](examples/core) contains scripts that you can run.
 The scripts show cameras, mode controllers, custom vehicles, wind, a VTOL transition and an airship.
@@ -186,34 +189,34 @@ An environment marked "unverified" has no trained policy that confirms its task 
 
 <table>
   <tr>
-    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/quadx_hover.html"><img src="readme_assets/posters/quadx_hover.jpg" alt="A quadrotor that holds a position above the floor" width="160"/><br/><sub>PyFlyt/QuadX-Hover-v5</sub></a></td>
-    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/quadx_waypoints.html"><img src="readme_assets/posters/quadx_waypoints.jpg" alt="A quadrotor that flies to green waypoint markers" width="160"/><br/><sub>PyFlyt/QuadX-Waypoints-v5</sub></a></td>
-    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/quadx_gates.html"><img src="readme_assets/posters/quadx_gates.jpg" alt="A quadrotor in front of a row of square gates" width="160"/><br/><sub>PyFlyt/QuadX-Gates-v4</sub></a></td>
-    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/quadx_pole_balance.html"><img src="readme_assets/posters/quadx_pole_balance.jpg" alt="A quadrotor that balances a vertical pole" width="160"/><br/><sub>PyFlyt/QuadX-Pole-Balance-v5</sub></a></td>
-    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/quadx_pole_waypoints.html"><img src="readme_assets/posters/quadx_pole_waypoints.jpg" alt="A quadrotor that carries a pole to a waypoint marker" width="160"/><br/><sub>PyFlyt/QuadX-Pole-Waypoints-v5</sub></a></td>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/2.0.0a1/environments/quadx_hover.html"><img src="readme_assets/posters/quadx_hover.jpg" alt="A quadrotor that holds a position above the floor" width="160"/><br/><sub>PyFlyt/QuadX-Hover-v5</sub></a></td>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/2.0.0a1/environments/quadx_waypoints.html"><img src="readme_assets/posters/quadx_waypoints.jpg" alt="A quadrotor that flies to green waypoint markers" width="160"/><br/><sub>PyFlyt/QuadX-Waypoints-v5</sub></a></td>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/2.0.0a1/environments/quadx_gates.html"><img src="readme_assets/posters/quadx_gates.jpg" alt="A quadrotor in front of a row of square gates" width="160"/><br/><sub>PyFlyt/QuadX-Gates-v4</sub></a></td>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/2.0.0a1/environments/quadx_pole_balance.html"><img src="readme_assets/posters/quadx_pole_balance.jpg" alt="A quadrotor that balances a vertical pole" width="160"/><br/><sub>PyFlyt/QuadX-Pole-Balance-v5</sub></a></td>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/2.0.0a1/environments/quadx_pole_waypoints.html"><img src="readme_assets/posters/quadx_pole_waypoints.jpg" alt="A quadrotor that carries a pole to a waypoint marker" width="160"/><br/><sub>PyFlyt/QuadX-Pole-Waypoints-v5</sub></a></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/quadx_ball_in_cup.html"><img src="readme_assets/posters/quadx_ball_in_cup.jpg" alt="A quadrotor with a ball that hangs below it on a string" width="160"/><br/><sub>PyFlyt/QuadX-Ball-In-Cup-v5</sub></a></td>
-    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/fixedwing_waypoints.html"><img src="readme_assets/posters/fixedwing_waypoints.jpg" alt="A fixed-wing vehicle that flies to waypoint markers" width="160"/><br/><sub>PyFlyt/Fixedwing-Waypoints-v5</sub></a></td>
-    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/rocket_landing.html"><img src="readme_assets/posters/rocket_landing.jpg" alt="A rocket that descends to a landing pad" width="160"/><br/><sub>PyFlyt/Rocket-Landing-v5</sub></a></td>
-    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/ma_quadx_hover.html"><img src="readme_assets/posters/ma_quadx_hover.jpg" alt="Several quadrotors that each hold a position" width="160"/><br/><sub>MAQuadXHoverEnv</sub></a></td>
-    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/ma_fixedwing_dogfight.html"><img src="readme_assets/posters/ma_fixedwing_dogfight.jpg" alt="Two teams of fixed-wing vehicles in a dogfight" width="160"/><br/><sub>MAFixedwingDogfightEnv</sub></a></td>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/2.0.0a1/environments/quadx_ball_in_cup.html"><img src="readme_assets/posters/quadx_ball_in_cup.jpg" alt="A quadrotor with a ball that hangs below it on a string" width="160"/><br/><sub>PyFlyt/QuadX-Ball-In-Cup-v5</sub></a></td>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/2.0.0a1/environments/fixedwing_waypoints.html"><img src="readme_assets/posters/fixedwing_waypoints.jpg" alt="A fixed-wing vehicle that flies to waypoint markers" width="160"/><br/><sub>PyFlyt/Fixedwing-Waypoints-v5</sub></a></td>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/2.0.0a1/environments/rocket_landing.html"><img src="readme_assets/posters/rocket_landing.jpg" alt="A rocket that descends to a landing pad" width="160"/><br/><sub>PyFlyt/Rocket-Landing-v5</sub></a></td>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/2.0.0a1/environments/ma_quadx_hover.html"><img src="readme_assets/posters/ma_quadx_hover.jpg" alt="Several quadrotors that each hold a position" width="160"/><br/><sub>MAQuadXHoverEnv</sub></a></td>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/2.0.0a1/environments/ma_fixedwing_dogfight.html"><img src="readme_assets/posters/ma_fixedwing_dogfight.jpg" alt="Two teams of fixed-wing vehicles in a dogfight" width="160"/><br/><sub>MAFixedwingDogfightEnv</sub></a></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/quadx_obstacle_avoidance.html"><img src="readme_assets/posters/quadx_obstacle_avoidance.jpg" alt="A quadrotor that flies between grey pillars, seen from above" width="160"/><br/><sub>PyFlyt/QuadX-Obstacle-Avoidance-v0 (unverified)</sub></a></td>
-    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/quadx_platform_landing.html"><img src="readme_assets/posters/quadx_platform_landing.jpg" alt="A quadrotor above a grey platform that moves" width="160"/><br/><sub>PyFlyt/QuadX-Platform-Landing-v0 (unverified)</sub></a></td>
-    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/multirotor_waypoints.html"><img src="readme_assets/posters/multirotor_waypoints.jpg" alt="An octorotor that flies above a checkered floor" width="160"/><br/><sub>PyFlyt/Multirotor-Waypoints-v0 (unverified)</sub></a></td>
-    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/multirotor_rotor_fault.html"><img src="readme_assets/posters/multirotor_rotor_fault.jpg" alt="A hexarotor above the floor" width="160"/><br/><sub>PyFlyt/Multirotor-Rotor-Fault-v0 (unverified)</sub></a></td>
-    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/fixedwing_thermal_soaring.html"><img src="readme_assets/posters/fixedwing_thermal_soaring.jpg" alt="A glider with blue wing tips in a banked turn" width="160"/><br/><sub>PyFlyt/Fixedwing-Thermal-Soaring-v0 (unverified)</sub></a></td>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/2.0.0a1/environments/quadx_obstacle_avoidance.html"><img src="readme_assets/posters/quadx_obstacle_avoidance.jpg" alt="A quadrotor that flies between grey pillars, seen from above" width="160"/><br/><sub>PyFlyt/QuadX-Obstacle-Avoidance-v0 (unverified)</sub></a></td>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/2.0.0a1/environments/quadx_platform_landing.html"><img src="readme_assets/posters/quadx_platform_landing.jpg" alt="A quadrotor above a grey platform that moves" width="160"/><br/><sub>PyFlyt/QuadX-Platform-Landing-v0 (unverified)</sub></a></td>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/2.0.0a1/environments/multirotor_waypoints.html"><img src="readme_assets/posters/multirotor_waypoints.jpg" alt="An octorotor that flies above a checkered floor" width="160"/><br/><sub>PyFlyt/Multirotor-Waypoints-v0 (unverified)</sub></a></td>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/2.0.0a1/environments/multirotor_rotor_fault.html"><img src="readme_assets/posters/multirotor_rotor_fault.jpg" alt="A hexarotor above the floor" width="160"/><br/><sub>PyFlyt/Multirotor-Rotor-Fault-v0 (unverified)</sub></a></td>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/2.0.0a1/environments/fixedwing_thermal_soaring.html"><img src="readme_assets/posters/fixedwing_thermal_soaring.jpg" alt="A glider with blue wing tips in a banked turn" width="160"/><br/><sub>PyFlyt/Fixedwing-Thermal-Soaring-v0 (unverified)</sub></a></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/rocket_landing_wind.html"><img src="readme_assets/posters/rocket_landing_wind.jpg" alt="A yellow rocket that descends in wind toward a grey pad" width="160"/><br/><sub>PyFlyt/Rocket-Landing-Wind-v0 (unverified)</sub></a></td>
-    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/airship_station_keeping.html"><img src="readme_assets/posters/airship_station_keeping.jpg" alt="An airship that holds a point above the floor" width="160"/><br/><sub>PyFlyt/Airship-Station-Keeping-v0 (unverified)</sub></a></td>
-    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/ma_quadx_formation.html"><img src="readme_assets/posters/ma_quadx_formation.jpg" alt="Four quadrotors in a square that fly together" width="160"/><br/><sub>MAQuadXFormationEnv (unverified)</sub></a></td>
-    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/ma_quadx_pursuit_evasion.html"><img src="readme_assets/posters/ma_quadx_pursuit_evasion.jpg" alt="Two quadrotors that fly toward a third quadrotor" width="160"/><br/><sub>MAQuadXPursuitEvasionEnv (unverified)</sub></a></td>
-    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/ma_quadx_slung_load.html"><img src="readme_assets/posters/ma_quadx_slung_load.jpg" alt="Two quadrotors that carry a ball on ropes" width="160"/><br/><sub>MAQuadXSlungLoadEnv (unverified)</sub></a></td>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/2.0.0a1/environments/rocket_landing_wind.html"><img src="readme_assets/posters/rocket_landing_wind.jpg" alt="A yellow rocket that descends in wind toward a grey pad" width="160"/><br/><sub>PyFlyt/Rocket-Landing-Wind-v0 (unverified)</sub></a></td>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/2.0.0a1/environments/airship_station_keeping.html"><img src="readme_assets/posters/airship_station_keeping.jpg" alt="An airship that holds a point above the floor" width="160"/><br/><sub>PyFlyt/Airship-Station-Keeping-v0 (unverified)</sub></a></td>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/2.0.0a1/environments/ma_quadx_formation.html"><img src="readme_assets/posters/ma_quadx_formation.jpg" alt="Four quadrotors in a square that fly together" width="160"/><br/><sub>MAQuadXFormationEnv (unverified)</sub></a></td>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/2.0.0a1/environments/ma_quadx_pursuit_evasion.html"><img src="readme_assets/posters/ma_quadx_pursuit_evasion.jpg" alt="Two quadrotors that fly toward a third quadrotor" width="160"/><br/><sub>MAQuadXPursuitEvasionEnv (unverified)</sub></a></td>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/2.0.0a1/environments/ma_quadx_slung_load.html"><img src="readme_assets/posters/ma_quadx_slung_load.jpg" alt="Two quadrotors that carry a ball on ropes" width="160"/><br/><sub>MAQuadXSlungLoadEnv (unverified)</sub></a></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/environments/ma_relay_scout.html"><img src="readme_assets/posters/ma_relay_scout.jpg" alt="An airship and two small quadrotors that fly to targets" width="160"/><br/><sub>MARelayScoutEnv (unverified)</sub></a></td>
+    <td align="center"><a href="https://jjshoots.github.io/PyFlyt/2.0.0a1/environments/ma_relay_scout.html"><img src="readme_assets/posters/ma_relay_scout.jpg" alt="An airship and two small quadrotors that fly to targets" width="160"/><br/><sub>MARelayScoutEnv (unverified)</sub></a></td>
   </tr>
 </table>

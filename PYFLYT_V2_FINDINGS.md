@@ -217,6 +217,22 @@ CI result. `continue-on-error` was then removed from the macOS job.
 - Unrelated, seen on the way: GitHub lists a release `0.30.0` (2026-12-10) as latest, but
   PyPI's newest stable version is 0.29.0.
 
+### 1.11 Versioned documentation site
+
+- Built 2026-12-11. Branch `gh-pages` (first commit `43f0085`, 780 files, 51 MB) holds:
+  `stable/` (the 1.0 site, copied from `master:docs/`; four absolute links rewritten to
+  relative), `2.0.0a1/`, `dev/`, a root redirect to `stable/`, `switcher.json`, and 32
+  redirect stubs at the old 1.0 page paths (`legacy_redirects.json`).
+- Checked on localhost under the `/PyFlyt/` prefix: the root, the three version folders,
+  `switcher.json`, every switcher URL and three old deep links return 200.
+- CI (`docs.yml`, deploy job): a push to `v2` publishes `dev/`; a published release
+  publishes `<version>/`; only a final release replaces `stable/` (the old stable site is
+  kept in its own folder). Tool: `tools/docs_site.py`; tests: `tests/test_docs_site.py`.
+- `docs/` (built 1.0 HTML) is removed from `v2`. `master` is unchanged.
+- **Not live.** GitHub Pages still serves `master:/docs`. The owner switches the Pages
+  source to the `gh-pages` branch (root) in the repository settings. The deploy job has
+  not run on GitHub before this push.
+
 ## 2. Hypotheses
 
 | Hypothesis | Verdict | Evidence |
@@ -278,3 +294,6 @@ Rulings the main session made that the owner has **not** confirmed are in the pl
 20. **Publish 2.0 as an alpha** (owner, 2026-12-11): version `2.0.0a1`, a GitHub
     pre-release from `v2`, which uploads to PyPI; stable users stay on 0.29.0. Do it once
     the vehicle pool has landed and nothing is in flight.
+21. **Versioned docs on `gh-pages`** (owner, 2026-12-11): one folder per release, `dev/`
+    for `v2`, the 1.0 site stays `stable/` until 2.0.0 final, alpha docs carry a
+    pre-release banner. The owner switches the Pages source himself.
