@@ -32,6 +32,7 @@ print(QUADX_CF2X.rotors.rotors[0].thrust_coef)  # the base does not change
 ```
 
 The same seed gives the same Config.
+The snippets of this page run in order as one script.
 
 ## Field paths
 

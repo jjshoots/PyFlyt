@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a968484f" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d3882196" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -48,7 +48,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=07cfa711"></script>
+    <script src="../_static/documentation_options.js?v=cc4637dc"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -68,12 +68,12 @@
     <link rel="icon" href="../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Environment Configs and info models" href="env_configs.html" />
-    <link rel="prev" title="Wind" href="wind.html" />
+    <link rel="next" title="Environments" href="../environments.html" />
+    <link rel="prev" title="Environment Configs and info models" href="env_configs.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a3" />
+  <meta name="docsearch:version" content="2.0.0a4" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -118,7 +118,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
+  <div class="bd-header-announcement__content">Development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API.</div>
 </aside>
 
   
@@ -483,15 +483,15 @@
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="config_instance.html">Config, instantiate, Instance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="variant_families.html">Variant families</a></li>
-<li class="toctree-l1"><a class="reference internal" href="components.html">Components</a></li>
-<li class="toctree-l1"><a class="reference internal" href="vehicles.html">Vehicles</a></li>
-<li class="toctree-l1"><a class="reference internal" href="controllers.html">Controllers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="aviary.html">The Aviary</a></li>
-<li class="toctree-l1"><a class="reference internal" href="wind.html">Wind</a></li>
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Domain randomization</a></li>
-<li class="toctree-l1"><a class="reference internal" href="env_configs.html">Environment Configs and info models</a></li>
 <li class="toctree-l1"><a class="reference internal" href="serialization.html">Serialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="aviary.html">The Aviary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vehicles.html">Vehicles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="components.html">Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="controllers.html">Controllers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wind.html">Wind</a></li>
 <li class="toctree-l1"><a class="reference internal" href="axes.html">Axis conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="env_configs.html">Environment Configs and info models</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Domain randomization</a></li>
 </ul>
 </div>
 </nav></div>
@@ -581,7 +581,8 @@ The new Config has the same class as the base.</p>
 <span class="nb">print</span><span class="p">(</span><span class="n">QUADX_CF2X</span><span class="o">.</span><span class="n">rotors</span><span class="o">.</span><span class="n">rotors</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">thrust_coef</span><span class="p">)</span>  <span class="c1"># the base does not change</span>
 </pre></div>
 </div>
-<p>The same seed gives the same Config.</p>
+<p>The same seed gives the same Config.
+The snippets of this page run in order as one script.</p>
 <section id="field-paths">
 <h2>Field paths<a class="headerlink" href="#field-paths" title="Link to this heading">#</a></h2>
 <p>A field path is a list of field names with a dot between them.
@@ -729,20 +730,20 @@ Thus the randomization is a part of the identity of an experiment.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="wind.html"
+       href="env_configs.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Wind</p>
+        <p class="prev-next-title">Environment Configs and info models</p>
       </div>
     </a>
     <a class="right-next"
-       href="env_configs.html"
+       href="../environments.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Environment Configs and info models</p>
+        <p class="prev-next-title">Environments</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

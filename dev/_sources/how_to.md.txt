@@ -6,7 +6,6 @@ If you are new to PyFlyt, do the [tutorials](tutorials) first.
 
 ```{toctree}
 :hidden:
-how_to/install_platforms
 how_to/custom_vehicle
 how_to/custom_mode_controller
 how_to/custom_wind
@@ -16,6 +15,7 @@ how_to/raw_pybullet
 how_to/cameras
 how_to/custom_environment
 how_to/multi_agent
+how_to/install_platforms
 ```
 
 ## Vehicles and control

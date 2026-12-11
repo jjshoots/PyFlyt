@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a968484f" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d3882196" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -48,7 +48,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=07cfa711"></script>
+    <script src="../_static/documentation_options.js?v=cc4637dc"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -73,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a3" />
+  <meta name="docsearch:version" content="2.0.0a4" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -118,7 +118,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
+  <div class="bd-header-announcement__content">Development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API.</div>
 </aside>
 
   
@@ -481,7 +481,6 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="install_platforms.html">Install on macOS, on Windows or from source</a></li>
 <li class="toctree-l1"><a class="reference internal" href="custom_vehicle.html">Write a new vehicle class</a></li>
 <li class="toctree-l1"><a class="reference internal" href="custom_mode_controller.html">Add a mode controller</a></li>
 <li class="toctree-l1"><a class="reference internal" href="custom_wind.html">Add a wind field</a></li>
@@ -491,6 +490,7 @@
 <li class="toctree-l1"><a class="reference internal" href="cameras.html">Use cameras and render headless</a></li>
 <li class="toctree-l1"><a class="reference internal" href="custom_environment.html">Write a custom environment</a></li>
 <li class="toctree-l1"><a class="reference internal" href="multi_agent.html">Run a multi-agent environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install_platforms.html">Install on macOS, on Windows or from source</a></li>
 </ul>
 </div>
 </nav></div>
@@ -555,7 +555,8 @@
 <h1>Randomize a Config<a class="headerlink" href="#randomize-a-config" title="Link to this heading">#</a></h1>
 <p>This guide shows how to sample new Configs from a base Config for domain randomization.
 A <code class="docutils literal notranslate"><span class="pre">Randomizer</span></code> holds a base Config and rules. Each rule is a field path and a distribution.
-<a class="reference internal" href="../concepts/domain_randomization.html"><span class="doc std std-doc">Domain randomization</span></a> explains the design.</p>
+<a class="reference internal" href="../concepts/domain_randomization.html"><span class="doc std std-doc">Domain randomization</span></a> explains the design.
+The snippets of this page run in order as one script.</p>
 <section id="find-the-path-of-a-field">
 <h2>Find the path of a field<a class="headerlink" href="#find-the-path-of-a-field" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
@@ -605,26 +606,23 @@ A <code class="docutils literal notranslate"><span class="pre">Randomizer</span>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Meaning</p></th>
 <th class="head"><p>Effect of a scale <code class="docutils literal notranslate"><span class="pre">k</span></code></p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">thrust_coef</span></code></p></td>
-<td><p>The thrust for each rpm squared</p></td>
 <td><p>The thrust at each throttle changes by <code class="docutils literal notranslate"><span class="pre">k</span></code>. The yaw torque does not change.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_rpm</span></code></p></td>
-<td><p>The rpm at full throttle</p></td>
 <td><p>The thrust and the yaw torque at each throttle change by <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">**</span> <span class="pre">2</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">torque_coef</span></code></p></td>
-<td><p>The yaw torque for each rpm squared</p></td>
 <td><p>The yaw torque changes by <code class="docutils literal notranslate"><span class="pre">k</span></code>. The thrust does not change.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
+<p><a class="reference internal" href="../reference/components.html#PyFlyt.core.components.motors.RotorSpec" title="PyFlyt.core.components.motors.RotorSpec"><code class="xref py py-class docutils literal notranslate"><span class="pre">RotorSpec</span></code></a> gives the meaning of each field.</p>
 <p>To change only the strength of a rotor, use <code class="docutils literal notranslate"><span class="pre">thrust_coef</span></code>.</p>
 </section>
 <section id="make-one-rotor-weak">

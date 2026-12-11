@@ -10,10 +10,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://taijunjet.com/PyFlyt/dev/concepts/serialization.html" />
 <meta property="og:site_name" content="PyFlyt" />
-<meta property="og:description" content="A Config is a pydantic model, thus you can dump it to plain Python data and to JSON. A field that accepts a variant family dumps the variant of its value. Thus a full config tree loads again into t..." />
+<meta property="og:description" content="A Config is a pydantic model, thus you can dump it to plain Python data and to JSON. You can load the data again with no loss: the loaded Config is equal to the original and has the same hash. Save..." />
 <meta property="og:image" content="https://taijunjet.com/PyFlyt/dev/_static/img/pyflyt_cover.jpg" />
 <meta property="og:image:alt" content="PyFlyt" />
-<meta name="description" content="A Config is a pydantic model, thus you can dump it to plain Python data and to JSON. A field that accepts a variant family dumps the variant of its value. Thus a full config tree loads again into t..." />
+<meta name="description" content="A Config is a pydantic model, thus you can dump it to plain Python data and to JSON. You can load the data again with no loss: the loaded Config is equal to the original and has the same hash. Save..." />
 
     <title>Serialization &#8212; PyFlyt</title>
   
@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a968484f" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d3882196" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -48,7 +48,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=07cfa711"></script>
+    <script src="../_static/documentation_options.js?v=cc4637dc"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -68,12 +68,12 @@
     <link rel="icon" href="../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Axis conventions" href="axes.html" />
-    <link rel="prev" title="Environment Configs and info models" href="env_configs.html" />
+    <link rel="next" title="The Aviary" href="aviary.html" />
+    <link rel="prev" title="Variant families" href="variant_families.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a3" />
+  <meta name="docsearch:version" content="2.0.0a4" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -118,7 +118,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
+  <div class="bd-header-announcement__content">Development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API.</div>
 </aside>
 
   
@@ -483,15 +483,15 @@
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="config_instance.html">Config, instantiate, Instance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="variant_families.html">Variant families</a></li>
-<li class="toctree-l1"><a class="reference internal" href="components.html">Components</a></li>
-<li class="toctree-l1"><a class="reference internal" href="vehicles.html">Vehicles</a></li>
-<li class="toctree-l1"><a class="reference internal" href="controllers.html">Controllers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="aviary.html">The Aviary</a></li>
-<li class="toctree-l1"><a class="reference internal" href="wind.html">Wind</a></li>
-<li class="toctree-l1"><a class="reference internal" href="domain_randomization.html">Domain randomization</a></li>
-<li class="toctree-l1"><a class="reference internal" href="env_configs.html">Environment Configs and info models</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Serialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="aviary.html">The Aviary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vehicles.html">Vehicles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="components.html">Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="controllers.html">Controllers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wind.html">Wind</a></li>
 <li class="toctree-l1"><a class="reference internal" href="axes.html">Axis conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="env_configs.html">Environment Configs and info models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="domain_randomization.html">Domain randomization</a></li>
 </ul>
 </div>
 </nav></div>
@@ -554,30 +554,11 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="serialization">
 <h1>Serialization<a class="headerlink" href="#serialization" title="Link to this heading">#</a></h1>
-<p>A Config is a pydantic model, thus you can dump it to plain Python data and to JSON.</p>
+<p>A Config is a pydantic model, thus you can dump it to plain Python data and to JSON.
+You can load the data again with no loss: the loaded Config is equal to the original and has the same <a class="reference internal" href="config_instance.html#the-hash"><span class="std std-ref">hash</span></a>.
+<a class="reference internal" href="../how_to/save_load_config.html"><span class="doc std std-doc">Save and load a Config</span></a> gives the procedure.</p>
 <p>A field that accepts a variant family dumps the <code class="docutils literal notranslate"><span class="pre">variant</span></code> of its value.
 Thus a full config tree loads again into the correct classes.</p>
-<section id="a-round-trip">
-<h2>A round trip<a class="headerlink" href="#a-round-trip" title="Link to this heading">#</a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">AviaryConfig</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles</span><span class="w"> </span><span class="kn">import</span> <span class="n">FIXEDWING_DEFAULT</span><span class="p">,</span> <span class="n">QUADX_CF2X</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.wind</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConstantWindConfig</span>
-
-<span class="n">config</span> <span class="o">=</span> <span class="n">AviaryConfig</span><span class="p">(</span>
-    <span class="n">drones</span><span class="o">=</span><span class="p">[</span><span class="n">QUADX_CF2X</span><span class="p">,</span> <span class="n">FIXEDWING_DEFAULT</span><span class="o">.</span><span class="n">with_pose</span><span class="p">(</span><span class="n">start_pos</span><span class="o">=</span><span class="p">(</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">))],</span>
-    <span class="n">wind</span><span class="o">=</span><span class="n">ConstantWindConfig</span><span class="p">(</span><span class="n">velocity</span><span class="o">=</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)),</span>
-<span class="p">)</span>
-
-<span class="n">text</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">model_dump_json</span><span class="p">(</span><span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
-<span class="n">loaded</span> <span class="o">=</span> <span class="n">AviaryConfig</span><span class="o">.</span><span class="n">model_validate_json</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="n">loaded</span> <span class="o">==</span> <span class="n">config</span><span class="p">)</span>  <span class="c1"># True</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">loaded</span><span class="o">.</span><span class="n">hash</span> <span class="o">==</span> <span class="n">config</span><span class="o">.</span><span class="n">hash</span><span class="p">)</span>  <span class="c1"># True</span>
-<span class="nb">print</span><span class="p">([</span><span class="nb">type</span><span class="p">(</span><span class="n">drone</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span> <span class="k">for</span> <span class="n">drone</span> <span class="ow">in</span> <span class="n">loaded</span><span class="o">.</span><span class="n">drones</span><span class="p">])</span>
-</pre></div>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">model_dump()</span></code> gives the same config tree as dicts, lists and tuples.</p>
-</section>
 <section id="which-method-loads-the-data">
 <h2>Which method loads the data<a class="headerlink" href="#which-method-loads-the-data" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -596,34 +577,7 @@ Thus a full config tree loads again into the correct classes.</p>
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles</span><span class="w"> </span><span class="kn">import</span> <span class="n">DroneConfig</span>
-
-<span class="n">vehicle</span> <span class="o">=</span> <span class="n">DroneConfig</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">loaded</span><span class="o">.</span><span class="n">drones</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">model_dump</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">vehicle</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>  <span class="c1"># FixedwingConfig</span>
-</pre></div>
-</div>
 <p><a class="reference internal" href="variant_families.html"><span class="doc std std-doc">Variant families</span></a> explains why <code class="docutils literal notranslate"><span class="pre">model_validate</span></code> on a root does not work.</p>
-</section>
-<section id="environment-configs">
-<h2>Environment Configs<a class="headerlink" href="#environment-configs" title="Link to this heading">#</a></h2>
-<p>An environment Config serializes in the same way.
-The dump includes the vehicle and the Randomizer.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXHoverEnvConfig</span>
-
-<span class="n">env_config</span> <span class="o">=</span> <span class="n">QuadXHoverEnvConfig</span><span class="p">(</span><span class="n">sparse_reward</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">loaded_env_config</span> <span class="o">=</span> <span class="n">QuadXHoverEnvConfig</span><span class="o">.</span><span class="n">model_validate_json</span><span class="p">(</span><span class="n">env_config</span><span class="o">.</span><span class="n">model_dump_json</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">loaded_env_config</span> <span class="o">==</span> <span class="n">env_config</span><span class="p">)</span>  <span class="c1"># True</span>
-</pre></div>
-</div>
-</section>
-<section id="infinite-values">
-<h2>Infinite values<a class="headerlink" href="#infinite-values" title="Link to this heading">#</a></h2>
-<p>The JSON standard has no value for infinity.
-PyFlyt writes an infinite field as <code class="docutils literal notranslate"><span class="pre">Infinity</span></code>, and reads it again without loss.
-<code class="docutils literal notranslate"><span class="pre">QuadXGatesEnvConfig</span></code> has such a default in its <code class="docutils literal notranslate"><span class="pre">flight_dome_size</span></code> field.</p>
-<p>The Python <code class="docutils literal notranslate"><span class="pre">json</span></code> module also reads <code class="docutils literal notranslate"><span class="pre">Infinity</span></code>.
-A strict JSON parser in a different language can refuse it.
-If you need strict JSON, set the field to a finite value before you dump.</p>
 </section>
 <section id="your-own-classes">
 <h2>Your own classes<a class="headerlink" href="#your-own-classes" title="Link to this heading">#</a></h2>
@@ -666,30 +620,6 @@ Then <code class="docutils literal notranslate"><span class="pre">gymnasium.make
 <li><p>The render mode of an environment.</p></li>
 </ul>
 </section>
-<section id="the-hash">
-<h2>The hash<a class="headerlink" href="#the-hash" title="Link to this heading">#</a></h2>
-<p>PyFlyt calculates <code class="docutils literal notranslate"><span class="pre">config.hash</span></code> from <code class="docutils literal notranslate"><span class="pre">model_dump()</span></code>.
-It sorts the keys, serializes the data to JSON and applies SHA-256.
-The hash is the same in each process and on each platform.
-The hash changes when a field in the config tree changes.</p>
-<p>The hash identifies the Config, not the trajectory.
-Two machines with the same Config and the same seed can give trajectories that are not equal bit for bit.
-The golden tests of the repository (<code class="docutils literal notranslate"><span class="pre">tests/golden/</span></code>) measure this difference.
-They run 33 seeded rollouts of 1 to 120 control steps, that is 1 s or less, and compare them with saved trajectories.
-The tolerance of the comparison is <code class="docutils literal notranslate"><span class="pre">rtol=atol=1e-11</span></code>.
-The largest measured difference was <code class="docutils literal notranslate"><span class="pre">9.99e-14</span></code> with GCC 14 on Linux and <code class="docutils literal notranslate"><span class="pre">2.3e-13</span></code> on macOS arm64.
-The tests do not measure longer flights.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">hash</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;physics_hz&quot;</span><span class="p">:</span> <span class="mi">480</span><span class="p">})</span><span class="o">.</span><span class="n">hash</span> <span class="o">==</span> <span class="n">config</span><span class="o">.</span><span class="n">hash</span><span class="p">)</span>  <span class="c1"># False</span>
-</pre></div>
-</div>
-</section>
-<section id="related-pages">
-<h2>Related pages<a class="headerlink" href="#related-pages" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p><a class="reference internal" href="../how_to/save_load_config.html"><span class="doc std std-doc">Save and load a Config</span></a> gives the procedure for files.</p></li>
-</ul>
-</section>
 </section>
 
 
@@ -703,20 +633,20 @@ The tests do not measure longer flights.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="env_configs.html"
+       href="variant_families.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Environment Configs and info models</p>
+        <p class="prev-next-title">Variant families</p>
       </div>
     </a>
     <a class="right-next"
-       href="axes.html"
+       href="aviary.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Axis conventions</p>
+        <p class="prev-next-title">The Aviary</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -739,15 +669,10 @@ The tests do not measure longer flights.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-round-trip">A round trip</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-method-loads-the-data">Which method loads the data</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-configs">Environment Configs</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#infinite-values">Infinite values</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#your-own-classes">Your own classes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pickle-and-multiprocessing">Pickle and multiprocessing</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-pyflyt-does-not-serialize">What PyFlyt does not serialize</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hash">The hash</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#related-pages">Related pages</a></li>
 </ul>
   </nav></div>
 

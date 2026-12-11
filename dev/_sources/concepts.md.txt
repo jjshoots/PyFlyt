@@ -7,15 +7,15 @@ PyFlyt 2.0 has one idea: a Config describes an object, and an Instance is the li
 :hidden:
 concepts/config_instance
 concepts/variant_families
-concepts/components
-concepts/vehicles
-concepts/controllers
-concepts/aviary
-concepts/wind
-concepts/domain_randomization
-concepts/env_configs
 concepts/serialization
+concepts/aviary
+concepts/vehicles
+concepts/components
+concepts/controllers
+concepts/wind
 concepts/axes
+concepts/env_configs
+concepts/domain_randomization
 ```
 
 ## The pattern

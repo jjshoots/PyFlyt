@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a968484f" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d3882196" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -48,7 +48,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=07cfa711"></script>
+    <script src="../_static/documentation_options.js?v=cc4637dc"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -68,12 +68,12 @@
     <link rel="icon" href="../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Serialization" href="serialization.html" />
-    <link rel="prev" title="Domain randomization" href="domain_randomization.html" />
+    <link rel="next" title="Domain randomization" href="domain_randomization.html" />
+    <link rel="prev" title="Axis conventions" href="axes.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a3" />
+  <meta name="docsearch:version" content="2.0.0a4" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -118,7 +118,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
+  <div class="bd-header-announcement__content">Development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API.</div>
 </aside>
 
   
@@ -483,15 +483,15 @@
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="config_instance.html">Config, instantiate, Instance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="variant_families.html">Variant families</a></li>
-<li class="toctree-l1"><a class="reference internal" href="components.html">Components</a></li>
-<li class="toctree-l1"><a class="reference internal" href="vehicles.html">Vehicles</a></li>
-<li class="toctree-l1"><a class="reference internal" href="controllers.html">Controllers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="aviary.html">The Aviary</a></li>
-<li class="toctree-l1"><a class="reference internal" href="wind.html">Wind</a></li>
-<li class="toctree-l1"><a class="reference internal" href="domain_randomization.html">Domain randomization</a></li>
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Environment Configs and info models</a></li>
 <li class="toctree-l1"><a class="reference internal" href="serialization.html">Serialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="aviary.html">The Aviary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vehicles.html">Vehicles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="components.html">Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="controllers.html">Controllers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wind.html">Wind</a></li>
 <li class="toctree-l1"><a class="reference internal" href="axes.html">Axis conventions</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Environment Configs and info models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="domain_randomization.html">Domain randomization</a></li>
 </ul>
 </div>
 </nav></div>
@@ -557,7 +557,8 @@
 <p>An environment follows the same pattern as the simulation: an environment Config describes a task, and <code class="docutils literal notranslate"><span class="pre">instantiate</span></code> builds the environment.</p>
 <p>The data that goes through the environment API also has types.
 This data is the info and the options of <code class="docutils literal notranslate"><span class="pre">reset</span></code>.
-The <a class="reference internal" href="../reference/glossary.html"><span class="std std-doc">glossary</span></a> explains the words episode, agent step, termination and truncation.</p>
+The <a class="reference internal" href="../reference/glossary.html"><span class="std std-doc">glossary</span></a> explains the words episode, agent step, termination and truncation.
+The snippets of this page run in order as one script.</p>
 <section id="one-config-for-each-environment">
 <h2>One Config for each environment<a class="headerlink" href="#one-config-for-each-environment" title="Link to this heading">#</a></h2>
 <p>Each environment has a Config class with its name.
@@ -595,7 +596,7 @@ This is the same division as Config and context in the simulation.</p>
 <section id="the-class-tree-of-the-environment-configs">
 <h2>The class tree of the environment Configs<a class="headerlink" href="#the-class-tree-of-the-environment-configs" title="Link to this heading">#</a></h2>
 <div class="pyflyt-diagram pyflyt-diagram-environment_layers docutils container">
-<div class="pyflyt-diagram-svg"><svg role="img" aria-labelledby="diagram-environment_layers-title" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 420" width="780" height="420"><title id="diagram-environment_layers-title">Two columns of three layers each. The Gymnasium column has the task environment, the family base and PyFlytBaseEnv. The PettingZoo column has the task environment, the family base and MAPyFlytBaseEnv. Each layer has a Config class. The two columns share BaseEnvConfig, and each reset builds a new Aviary below it.</title>
+<div class="pyflyt-diagram-svg"><svg role="img" aria-labelledby="diagram-environment_layers-title" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 420" width="780" height="420"><title id="diagram-environment_layers-title">Two columns of three layers each. The Gymnasium column has the environment of the task, the family base and PyFlytBaseEnv. The PettingZoo column has the environment of the task, the family base and MAPyFlytBaseEnv. Each layer has a Config class. The two columns share BaseEnvConfig, and each reset builds a new Aviary below it.</title>
   <defs><marker id="environment_layers-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="pf-head" d="M0 0L10 5L0 10z"/></marker><marker id="environment_layers-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="pf-head-accent" d="M0 0L10 5L0 10z"/></marker></defs>
   <text x="16" y="22" text-anchor="start" class="pf-title">Gymnasium API: 1 vehicle</text>
   <text x="404" y="22" text-anchor="start" class="pf-title">PettingZoo API: many vehicles</text>
@@ -640,52 +641,64 @@ This is the same division as Config and context in the simulation.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
+<th class="head"><p>Derives from</p></th>
 <th class="head"><p>API</p></th>
 <th class="head"><p>Fields that the class adds</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BaseEnvConfig</span></code></p></td>
+<td><p>-</p></td>
 <td><p>Both</p></td>
 <td><p>The fields that each environment has</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">EnvConfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BaseEnvConfig</span></code></p></td>
 <td><p>Gymnasium, one vehicle</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">start_pos</span></code>, <code class="docutils literal notranslate"><span class="pre">start_orn</span></code>, <code class="docutils literal notranslate"><span class="pre">render_resolution</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">QuadXEnvConfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EnvConfig</span></code></p></td>
 <td><p>Gymnasium</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">flight_mode</span></code>, <code class="docutils literal notranslate"><span class="pre">flight_dome_size</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FixedwingEnvConfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EnvConfig</span></code></p></td>
 <td><p>Gymnasium</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">flight_mode</span></code>, <code class="docutils literal notranslate"><span class="pre">flight_dome_size</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RocketEnvConfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EnvConfig</span></code></p></td>
 <td><p>Gymnasium</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ceiling</span></code>, <code class="docutils literal notranslate"><span class="pre">max_displacement</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">QuadplaneEnvConfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EnvConfig</span></code></p></td>
 <td><p>Gymnasium</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">flight_dome_size</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AirshipEnvConfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EnvConfig</span></code></p></td>
 <td><p>Gymnasium</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">flight_mode</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MAEnvConfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BaseEnvConfig</span></code></p></td>
 <td><p>PettingZoo, many vehicles</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">flight_dome_size</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MAQuadXFleetEnvConfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MAEnvConfig</span></code></p></td>
 <td><p>PettingZoo</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">flight_mode</span></code>, <code class="docutils literal notranslate"><span class="pre">max_setpoint_velocity</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MAQuadXEnvConfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MAQuadXFleetEnvConfig</span></code></p></td>
 <td><p>PettingZoo, fixed spawn poses</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">start_pos</span></code>, <code class="docutils literal notranslate"><span class="pre">start_orn</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MAFixedwingEnvConfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MAEnvConfig</span></code></p></td>
 <td><p>PettingZoo</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">assisted_flight</span></code></p></td>
 </tr>
@@ -707,15 +720,15 @@ For example, <code class="docutils literal notranslate"><span class="pre">QuadXH
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">vehicle_pool</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[DroneT | Randomizer[DroneT], …]</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">vehicle_pool</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[DroneT | Randomizer[<wbr>Drone<wbr>T], …]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The vehicles to fly, at least one. Write one vehicle as a one-entry tuple, <code class="docutils literal notranslate"><span class="pre">(HEX_X,)</span></code>. Repeat an entry to weight it. Every entry must share one <code class="docutils literal notranslate"><span class="pre">control_hz</span></code> and keep its default pose.<span class="pyflyt-constraint">Constraint: min length 1</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">max_duration_seconds</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">max_</span><wbr><span class="pre">duration_</span><wbr><span class="pre">seconds</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">10.0</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Simulated time after which an episode is truncated.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">angle_representation</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘euler’ | ‘quaternion’</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">angle_</span><wbr><span class="pre">representation</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘euler’ | ‘quaternion’</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'quaternion'</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Whether the observation carries the orientation as Euler angles (3 values) or as a quaternion (4 values).</p></td>
 </tr>
@@ -728,52 +741,23 @@ For example, <code class="docutils literal notranslate"><span class="pre">QuadXH
 <td><p><span class="pyflyt-cell-label">Description</span> Size factor of the ground plane only: at 1.0 a flat floor 200 m x 200 m centred on the origin, top face at z = 0. It scales nothing else (vehicles, distances, gravity).<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">camera</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">CameraConfig</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">CameraConfig()</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">Camera</span><wbr><span class="pre">Config()</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The onboard camera, mounted when the env renders or when the task observes images. Its <code class="docutils literal notranslate"><span class="pre">fps</span></code> must be left unset: the env captures one image per agent step.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">wind</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | WindFieldConfig</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">wind</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | Wind<wbr>Field<wbr>Config</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The wind field of every episode; <code class="docutils literal notranslate"><span class="pre">None</span></code> is still air.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | Randomizer[WindFieldConfig]</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">wind_</span><wbr><span class="pre">randomizer</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | Randomizer[<wbr>Wind<wbr>Field<wbr>Config]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> When set, a new wind is sampled from it on every reset, from the env’s generator. Set at most one of <code class="docutils literal notranslate"><span class="pre">wind</span></code> and <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code>.</p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> When set, a new wind is sampled from it on every reset, from the env’s generator. Set at most one of <code class="docutils literal notranslate"><span class="pre">wind</span></code> and <code class="docutils literal notranslate"><span class="pre">wind_</span><wbr><span class="pre">randomizer</span></code>.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 </section>
-<p>A Gymnasium environment Config also has the fields of <code class="docutils literal notranslate"><span class="pre">EnvConfig</span></code>.</p>
-<section class="pyflyt-config-section" id="envconfig">
-<h3><code class="docutils literal notranslate"><span class="pre">EnvConfig</span></code><a class="headerlink" href="#envconfig" title="Link to this heading">#</a></h3>
-<p>What every single-vehicle PyFlyt env is built from, whatever the task.</p>
-<div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-EnvConfig table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Field and type</p></th>
-<th class="head"><p>Default</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">start_pos</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">1.0)</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Spawn position of the vehicle.</p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">start_orn</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Spawn orientation of the vehicle, in Euler angles (radians).</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">render_resolution</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[int, int]</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(480,</span> <span class="pre">480)</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> [height, width] of the frames returned by <code class="docutils literal notranslate"><span class="pre">render()</span></code>.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</section>
+<p>A Gymnasium environment Config also has the fields of <a class="reference internal" href="../reference/env_base.html#PyFlyt.env_base.env_config.EnvConfig" title="PyFlyt.env_base.env_config.EnvConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">EnvConfig</span></code></a>.</p>
 <p>A task Config changes a default where the task needs a different value.
 For example, the hover task sets <code class="docutils literal notranslate"><span class="pre">agent_hz</span></code> to 40.
 A task Config also adds its own fields.
@@ -783,13 +767,19 @@ Each <a class="reference internal" href="../environments.html"><span class="doc 
 <h2>The vehicle is a field<a class="headerlink" href="#the-vehicle-is-a-field" title="Link to this heading">#</a></h2>
 <p>The vehicles are the <code class="docutils literal notranslate"><span class="pre">vehicle_pool</span></code> field: a tuple with one or more entries.
 Each entry is a vehicle Config, or a Randomizer of a vehicle Config.
-Thus a task runs with each vehicle of the correct class.
-On each <code class="docutils literal notranslate"><span class="pre">reset</span></code>, the environment uses one entry. If the pool has more than one entry, the environment selects one entry at random.
-If the entry is a Randomizer, the environment samples a new vehicle from it.
-The spawn pose of the vehicle comes from the <code class="docutils literal notranslate"><span class="pre">start_pos</span></code> and <code class="docutils literal notranslate"><span class="pre">start_orn</span></code> fields of the environment Config.
-An environment Config does not accept a vehicle with a pose that is not the default pose.
-An environment Config also does not accept a <code class="docutils literal notranslate"><span class="pre">flight_mode</span></code> that a vehicle of the pool does not have.
-The entries of a pool must give the same spaces. A QuadX pool can mix rotor counts: the auxiliary state has zeros for the missing rotors.</p>
+Thus a task runs with each vehicle of the correct class.</p>
+<p>On each reset:</p>
+<ul class="simple">
+<li><p>The environment uses one entry. If the pool has more than one entry, the environment selects one entry at random.</p></li>
+<li><p>If the entry is a Randomizer, the environment samples a new vehicle from it.</p></li>
+<li><p>The spawn pose comes from the <code class="docutils literal notranslate"><span class="pre">start_pos</span></code> and <code class="docutils literal notranslate"><span class="pre">start_orn</span></code> fields of the environment Config.</p></li>
+</ul>
+<p>The Config rejects a pool when:</p>
+<ul class="simple">
+<li><p>A vehicle has a pose that is not the default pose.</p></li>
+<li><p>A vehicle does not have the <code class="docutils literal notranslate"><span class="pre">flight_mode</span></code> of the Config.</p></li>
+<li><p>The entries give different spaces. A QuadX pool can mix rotor counts: the auxiliary state has zeros for the missing rotors.</p></li>
+</ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles</span><span class="w"> </span><span class="kn">import</span> <span class="n">QUADX_CF2X</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXHoverEnvConfig</span>
 
@@ -911,33 +901,11 @@ Thus each environment has a fixed set of info keys, and each key is always prese
 <section id="reset-options">
 <h2>Reset options<a class="headerlink" href="#reset-options" title="Link to this heading">#</a></h2>
 <p>The environment also converts the <code class="docutils literal notranslate"><span class="pre">options</span></code> of <code class="docutils literal notranslate"><span class="pre">reset</span></code> into a model.
-An unknown key raises an error.
-The rocket environments take options. Some other environments also take options. Each environment page lists its options.</p>
-<section class="pyflyt-config-section" id="rocketresetoptions">
-<h3><code class="docutils literal notranslate"><span class="pre">RocketResetOptions</span></code><a class="headerlink" href="#rocketresetoptions" title="Link to this heading">#</a></h3>
-<p>The options a Rocket env’s <code class="docutils literal notranslate"><span class="pre">reset</span></code> accepts.</p>
-<div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-RocketResetOptions table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Field and type</p></th>
-<th class="head"><p>Default</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">randomize_drop</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">bool</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Spawn at a random position near the ceiling with a random tilt, instead of at the configured pose.<span class="pyflyt-constraint">Constraint: <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code> only, not <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">1</span></code></span></p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">accelerate_drop</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">bool</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Start with a downward velocity of 100 m/s, instead of at rest.<span class="pyflyt-constraint">Constraint: <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code> only, not <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">1</span></code></span></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</section>
+A Gymnasium environment raises an error on an unknown key.
+A PettingZoo environment ignores an unknown key, because the PettingZoo API test requires it.</p>
+<p>These environments take options:
+<a class="reference internal" href="../environments/rocket_landing.html"><span class="doc std std-doc">Rocket-Landing</span></a>, <a class="reference internal" href="../environments/rocket_landing_wind.html"><span class="doc std std-doc">Rocket-Landing-Wind</span></a>, <a class="reference internal" href="../environments/multirotor_waypoints.html"><span class="doc std std-doc">Multirotor-Waypoints</span></a> and <a class="reference internal" href="../environments/ma_quadx_slung_load.html"><span class="doc std std-doc"><code class="docutils literal notranslate"><span class="pre">MAQuadXSlungLoadEnv</span></code></span></a>.
+Each of these pages lists its options.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pydantic</span>
 
 <span class="n">env</span> <span class="o">=</span> <span class="n">QuadXHoverEnvConfig</span><span class="p">()</span><span class="o">.</span><span class="n">instantiate</span><span class="p">()</span>
@@ -976,20 +944,20 @@ The rocket environments take options. Some other environments also take options.
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="domain_randomization.html"
+       href="axes.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Domain randomization</p>
+        <p class="prev-next-title">Axis conventions</p>
       </div>
     </a>
     <a class="right-next"
-       href="serialization.html"
+       href="domain_randomization.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Serialization</p>
+        <p class="prev-next-title">Domain randomization</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1015,17 +983,13 @@ The rocket environments take options. Some other environments also take options.
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-config-for-each-environment">One Config for each environment</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-class-tree-of-the-environment-configs">The class tree of the environment Configs</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#baseenvconfig"><code class="docutils literal notranslate"><span class="pre">BaseEnvConfig</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#envconfig"><code class="docutils literal notranslate"><span class="pre">EnvConfig</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-vehicle-is-a-field">The vehicle is a field</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wind">Wind</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-live-simulation-env-aviary">The live simulation: <code class="docutils literal notranslate"><span class="pre">env.aviary</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#info-models">Info models</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reset-options">Reset options</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rocketresetoptions"><code class="docutils literal notranslate"><span class="pre">RocketResetOptions</span></code></a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reset-options">Reset options</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hooks">Hooks</a></li>
 </ul>
   </nav></div>

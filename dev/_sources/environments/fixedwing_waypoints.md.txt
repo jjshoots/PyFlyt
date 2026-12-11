@@ -29,34 +29,17 @@ env.close()
 
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
-## Config
-
-Each field of `FixedwingWaypointsEnvConfig` has a default.
-
-```{pyflyt-config} PyFlyt.gymnasium_envs.FixedwingWaypointsEnvConfig
-```
-
-The `waypoints` field is a `WaypointHandlerConfig`:
-
-```{pyflyt-config} PyFlyt.env_base.WaypointHandlerConfig
-```
-
 ## Observation space
 
 ```{pyflyt-space} PyFlyt.gymnasium_envs.FixedwingWaypointsEnv
 :kind: observation
 ```
 
-With `angle_representation="euler"`, the orientation has 3 Euler angles in place of the 4 values of the quaternion: 1 value less.
-
-The `attitude` entry is one vector with these parts, in this order:
+The `attitude` entry holds more than the attitude. It is one vector with these parts, in this order:
 
 | Part | Size | Content |
 | --- | --- | --- |
-| Angular velocity | 3 | Body frame, in rad/s |
-| Orientation | 4 or 3 | Quaternion. Euler angles if `angle_representation="euler"`. |
-| Linear velocity | 3 | Body frame, in m/s |
-| Position | 3 | Ground frame, in m |
+| Attitude | 13, or 12 if `angle_representation="euler"` | The [vehicle state](../reference/flight_modes.md#state): angular velocity, orientation, linear velocity, position. The orientation is a quaternion, or 3 Euler angles if `angle_representation="euler"`. |
 | Previous action | 4 | The action of the previous agent step |
 | Auxiliary state | 6 | The actuation of the 5 surfaces, then the throttle of the motor |
 
@@ -66,6 +49,7 @@ The `target_deltas` entry is an `(n, 3)` array.
 It has one row for each waypoint that the plane did not reach, the next waypoint first.
 A row is the vector from the plane to the waypoint, in the body frame.
 The array becomes shorter when the plane reaches a waypoint.
+Its bounds are `-2 * flight_dome_size` and `2 * flight_dome_size`: `-200` and `200` m with the default Config.
 
 ## Action space
 
@@ -73,15 +57,13 @@ The array becomes shorter when the plane reaches a waypoint.
 :kind: action
 ```
 
-The action is `roll, pitch, yaw, thrust`.
-The environment maps the thrust from `[-1, 1]` to `[0, 1]`.
-Then it gives the 4 values to the vehicle as the setpoint of flight mode `0`.
-The [flight modes](../reference/flight_modes) page gives the meaning of each flight mode.
+The action is `roll, pitch, yaw, thrust`, the setpoint of [fixed-wing flight mode `0`](../reference/flight_modes.md#fixed-wing).
+`roll`, `pitch` and `yaw` are surface commands, not angles or rates: `1` and `-1` give the full deflection of the surfaces of that axis.
+The environment maps `thrust` from `[-1, 1]` to the pwm of the motor, `[0, 1]`: `-1` is no thrust.
+The environment does not clip the action. Keep each value in the action space: a surface or motor command outside `[-1, 1]` raises an `AssertionError`.
 
 ## Reward
 
-One agent step contains `control_hz / agent_hz` control steps.
-With the default Config, that is 4 control steps.
 The reward of an agent step starts at `-0.1`.
 After each control step, the environment adds the terms below.
 
@@ -101,8 +83,8 @@ The plane reaches a waypoint when the distance to the waypoint is less than `goa
 | --- | --- | --- |
 | A body touches a different body. | Termination and failure. The reward of the agent step is `-100`. | `collision` |
 | The plane is more than `flight_dome_size` from the origin. | Termination and failure. The reward of the agent step is `-100`. | `out_of_bounds` |
-| The plane reaches the last waypoint. | Truncation. The reward of the control step becomes `100`. | `env_complete` |
-| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation. | none |
+| The plane reaches the last waypoint. | Truncation, not termination. The reward of the control step becomes `100`. | `env_complete` |
+| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation. | No key of `info` changes. |
 
 ## Info keys
 
@@ -112,12 +94,23 @@ The plane reaches a waypoint when the distance to the waypoint is less than `goa
 The key `num_targets_reached` is an integer.
 It counts the waypoints that the plane reached in the episode.
 
+## Config
+
+Each field of `FixedwingWaypointsEnvConfig` has a default.
+
+```{pyflyt-config} PyFlyt.gymnasium_envs.FixedwingWaypointsEnvConfig
+```
+
+The `waypoints` field is a `WaypointHandlerConfig`.
+The table below gives the defaults of that class. The default of this environment is different: `goal_reach_distance=2.0` and `min_height=0.5`.
+
+```{pyflyt-config} PyFlyt.env_base.WaypointHandlerConfig
+```
+
 ## Notes
 
-- The environment applies the failure penalty last. It replaces the dense terms and each bonus of that agent step.
 - The reward of `100` for a waypoint replaces all other terms of that control step, but not a failure penalty.
 - If the plane reaches a waypoint in an agent step that ends in a failure, the reward is `-100`. `num_targets_reached` counts the waypoint.
 - The plane starts at `start_pos`, 10 m above the floor. Its start velocity is 20 m/s forward.
 - The Config rejects `waypoints.use_yaw_targets=True`. This environment does not observe yaw targets.
-- The default `waypoints` field sets `goal_reach_distance=2.0` and `min_height=0.5`.
 - `FlattenWaypointEnv` in `PyFlyt.gymnasium_envs` changes the observation into one vector of fixed size.

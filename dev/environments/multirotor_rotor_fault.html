@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a968484f" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d3882196" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -48,7 +48,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=07cfa711"></script>
+    <script src="../_static/documentation_options.js?v=cc4637dc"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -73,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a3" />
+  <meta name="docsearch:version" content="2.0.0a4" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -118,7 +118,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
+  <div class="bd-header-announcement__content">Development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API.</div>
 </aside>
 
   
@@ -618,163 +618,6 @@
 </div>
 <p>The <a class="reference internal" href="../environments.html#rules-for-each-environment"><span class="std std-ref">rules for each environment</span></a> give the arguments, the render modes and the reset.</p>
 </section>
-<section id="config">
-<h2>Config<a class="headerlink" href="#config" title="Link to this heading">#</a></h2>
-<p>Each field of <code class="docutils literal notranslate"><span class="pre">MultirotorRotorFaultEnvConfig</span></code> has a default.</p>
-<section class="pyflyt-config-section" id="multirotorrotorfaultenvconfig">
-<h3><code class="docutils literal notranslate"><span class="pre">MultirotorRotorFaultEnvConfig</span></code><a class="headerlink" href="#multirotorrotorfaultenvconfig" title="Link to this heading">#</a></h3>
-<p>Config of the multirotor rotor fault task.</p>
-<div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-MultirotorRotorFaultEnvConfig table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Field and type</p></th>
-<th class="head"><p>Default</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">sparse_reward</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">bool</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Whether to use sparse rewards or not.<span class="pyflyt-constraint">Constraint: <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code> only, not <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">1</span></code></span></p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">faults</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">RotorFaultSampler</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">RotorFaultSampler()</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The rotor fault schedule drawn for each episode.</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">observe_faults</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">bool</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Append one 0/1 fault flag per rotor to the observation.<span class="pyflyt-constraint">Constraint: <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code> only, not <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">1</span></code></span></p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">flight_mode</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The flight mode of the vehicle; -1 (the default) commands the pwm of each rotor.<span class="pyflyt-constraint">Constraint: an <code class="docutils literal notranslate"><span class="pre">int</span></code> only, not <code class="docutils literal notranslate"><span class="pre">1.0</span></code> or <code class="docutils literal notranslate"><span class="pre">'1'</span></code></span></p></td>
-</tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">flight_dome_size</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">3.0</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Radius of the flight dome, m: a sphere centred on the origin. The episode ends as a failure (<code class="docutils literal notranslate"><span class="pre">out_of_bounds</span></code>) when the vehicle is farther than this from the origin.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">max_setpoint_velocity</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">pi</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The bound of a linear-velocity action, m/s; the action is in [-<code class="docutils literal notranslate"><span class="pre">max_setpoint_velocity</span></code>, <code class="docutils literal notranslate"><span class="pre">max_setpoint_velocity</span></code>].<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
-</tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">start_pos</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">1.0)</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Spawn position of the vehicle.</p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">start_orn</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Spawn orientation of the vehicle, in Euler angles (radians).</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">render_resolution</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[int, int]</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(480,</span> <span class="pre">480)</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> [height, width] of the frames returned by <code class="docutils literal notranslate"><span class="pre">render()</span></code>.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">vehicle_pool</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[MultirotorConfig | Randomizer[MultirotorConfig], …]</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(HEX_X,)</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The vehicles, one per episode; any multirotor works, and every entry must have the same rotor count. Defaults to the hexarotor <code class="docutils literal notranslate"><span class="pre">HEX_X</span></code> alone.<span class="pyflyt-constraint">Constraint: min length 1</span></p></td>
-</tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">max_duration_seconds</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">10.0</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Simulated time after which an episode is truncated.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">angle_representation</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘euler’ | ‘quaternion’</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'quaternion'</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Whether the observation carries the orientation as Euler angles (3 values) or as a quaternion (4 values).</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">agent_hz</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">40</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Looprate of the agent to environment interaction.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">world_scale</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Size factor of the ground plane only: at 1.0 a flat floor 200 m x 200 m centred on the origin, top face at z = 0. It scales nothing else (vehicles, distances, gravity).<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
-</tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">camera</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">CameraConfig</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">CameraConfig()</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The onboard camera, mounted when the env renders or when the task observes images. Its <code class="docutils literal notranslate"><span class="pre">fps</span></code> must be left unset: the env captures one image per agent step.</p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">wind</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | WindFieldConfig</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The wind field of every episode; <code class="docutils literal notranslate"><span class="pre">None</span></code> is still air.</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | Randomizer[WindFieldConfig]</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> When set, a new wind is sampled from it on every reset, from the env’s generator. Set at most one of <code class="docutils literal notranslate"><span class="pre">wind</span></code> and <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code>.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</section>
-<p>The <code class="docutils literal notranslate"><span class="pre">faults</span></code> field is a <code class="docutils literal notranslate"><span class="pre">RotorFaultSampler</span></code>.
-At each <code class="docutils literal notranslate"><span class="pre">reset</span></code>, <code class="docutils literal notranslate"><span class="pre">RotorFaultSampler</span></code> selects <code class="docutils literal notranslate"><span class="pre">num_faults</span></code> different rotors.
-It gives each selected rotor one rotor fault.
-The onset and the effectiveness of each rotor fault are uniform in their ranges.</p>
-<section class="pyflyt-config-section" id="rotorfaultsampler">
-<h3><code class="docutils literal notranslate"><span class="pre">RotorFaultSampler</span></code><a class="headerlink" href="#rotorfaultsampler" title="Link to this heading">#</a></h3>
-<p>Draws a rotor fault schedule for each episode and writes it into the vehicle.</p>
-<div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-RotorFaultSampler table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Field and type</p></th>
-<th class="head"><p>Default</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">num_faults</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> How many rotors fault each episode.<span class="pyflyt-constraint">Constraint: ≥ 0</span></p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">onset_range</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float]</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(1.0,</span> <span class="pre">3.0)</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> (low, high) simulation time of each onset, s.<span class="pyflyt-constraint">Constraint: ≥ 0</span></p></td>
-</tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">effectiveness_range</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float]</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(0.0,</span> <span class="pre">0.0)</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> (low, high) effectiveness of each faulted rotor; (0, 0) is a full loss.<span class="pyflyt-constraint">Constraint: 0 to 1</span></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</section>
-<p>A rotor fault is a <code class="docutils literal notranslate"><span class="pre">RotorFaultSpec</span></code> on one rotor of the vehicle.
-These are the three kinds of rotor fault:</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Kind</p></th>
-<th class="head"><p>Fields of <code class="docutils literal notranslate"><span class="pre">RotorFaultSpec</span></code></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Full loss</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">effectiveness=0</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>Partial loss</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">&lt;</span> <span class="pre">effectiveness</span> <span class="pre">&lt;</span> <span class="pre">1</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>Stuck motor</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">stuck_pwm</span></code> has a value. Only a fixed schedule can make a stuck motor.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>To fly a fixed schedule, set <code class="docutils literal notranslate"><span class="pre">num_faults=0</span></code> and put the rotor fault on the vehicle in <code class="docutils literal notranslate"><span class="pre">vehicle_pool</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.components</span><span class="w"> </span><span class="kn">import</span> <span class="n">RotorFaultSpec</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles.presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">HEX_X</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.env_base</span><span class="w"> </span><span class="kn">import</span> <span class="n">RotorFaultSampler</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultirotorRotorFaultEnvConfig</span>
-
-<span class="n">specs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">HEX_X</span><span class="o">.</span><span class="n">rotors</span><span class="o">.</span><span class="n">rotors</span><span class="p">)</span>
-<span class="n">specs</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">specs</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;fault&quot;</span><span class="p">:</span> <span class="n">RotorFaultSpec</span><span class="p">(</span><span class="n">onset</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">stuck_pwm</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)})</span>
-<span class="n">vehicle</span> <span class="o">=</span> <span class="n">HEX_X</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;rotors&quot;</span><span class="p">:</span> <span class="n">HEX_X</span><span class="o">.</span><span class="n">rotors</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;rotors&quot;</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">specs</span><span class="p">)})})</span>
-<span class="n">config</span> <span class="o">=</span> <span class="n">MultirotorRotorFaultEnvConfig</span><span class="p">(</span>
-    <span class="n">vehicle_pool</span><span class="o">=</span><span class="p">(</span><span class="n">vehicle</span><span class="p">,),</span> <span class="n">faults</span><span class="o">=</span><span class="n">RotorFaultSampler</span><span class="p">(</span><span class="n">num_faults</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-</section>
 <section id="observation-space">
 <h2>Observation space<a class="headerlink" href="#observation-space" title="Link to this heading">#</a></h2>
 <p class="pyflyt-table-caption">Observation space with the default config.</p>
@@ -831,31 +674,19 @@ These are the three kinds of rotor fault:</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Angular velocity</p></td>
-<td><p>3</p></td>
-<td><p>Body frame, in rad/s</p></td>
+<tr class="row-even"><td><p>Attitude</p></td>
+<td><p>13, or 12 if <code class="docutils literal notranslate"><span class="pre">angle_representation=&quot;euler&quot;</span></code></p></td>
+<td><p>The <a class="reference internal" href="../reference/flight_modes.html#state"><span class="std std-ref">vehicle state</span></a>: angular velocity, orientation, linear velocity, position. The orientation is a quaternion, or 3 Euler angles if <code class="docutils literal notranslate"><span class="pre">angle_representation=&quot;euler&quot;</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Orientation</p></td>
-<td><p>4 or 3</p></td>
-<td><p>Quaternion. Euler angles if <code class="docutils literal notranslate"><span class="pre">angle_representation=&quot;euler&quot;</span></code>.</p></td>
-</tr>
-<tr class="row-even"><td><p>Linear velocity</p></td>
-<td><p>3</p></td>
-<td><p>Body frame, in m/s</p></td>
-</tr>
-<tr class="row-odd"><td><p>Position</p></td>
-<td><p>3</p></td>
-<td><p>Ground frame, in m</p></td>
-</tr>
-<tr class="row-even"><td><p>Previous action</p></td>
+<tr class="row-odd"><td><p>Previous action</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">n</span></code>, or 4</p></td>
 <td><p>The action of the previous agent step. Its size is <code class="docutils literal notranslate"><span class="pre">n</span></code> in flight mode <code class="docutils literal notranslate"><span class="pre">-1</span></code> and 4 in the other flight modes.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Auxiliary state</p></td>
+<tr class="row-even"><td><p>Auxiliary state</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">n</span></code></p></td>
 <td><p>The throttle of each rotor</p></td>
 </tr>
-<tr class="row-even"><td><p>Fault flags</p></td>
+<tr class="row-odd"><td><p>Fault flags</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">n</span></code></p></td>
 <td><p>One value for each rotor: 1 if the onset of its rotor fault is in the past, else 0. Only if <code class="docutils literal notranslate"><span class="pre">observe_faults=True</span></code>.</p></td>
 </tr>
@@ -891,36 +722,36 @@ It can lead the physical fault by less than 1 physics step.</p>
 </div>
 </div>
 <p>The action is the setpoint of the flight mode that <code class="docutils literal notranslate"><span class="pre">flight_mode</span></code> selects.
-The <a class="reference internal" href="../reference/flight_modes.html"><span class="doc std std-doc">flight modes</span></a> page gives the meaning of each flight mode.</p>
-<div class="pst-scrollable-table-container"><table class="table">
+The <a class="reference internal" href="../reference/flight_modes.html"><span class="doc std std-doc">flight modes page</span></a> gives the meaning of each flight mode.</p>
+<p class="pyflyt-table-caption">Action of each flight mode, with the default Config: <code class="docutils literal notranslate"><span class="pre">flight_dome_size=3.0</span></code>, <code class="docutils literal notranslate"><span class="pre">max_setpoint_velocity=pi</span></code>, 6 rotors. The environment does not clip an action.</p>
+<div class="pyflyt-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-flight-modes-table table">
 <thead>
-<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">flight_mode</span></code></p></th>
+<tr class="row-odd"><th class="head"><p>flight_mode</p></th>
 <th class="head"><p>Action</p></th>
 <th class="head"><p>Low</p></th>
 <th class="head"><p>High</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code> (default)</p></td>
-<td><p>The pwm of each of the <code class="docutils literal notranslate"><span class="pre">n</span></code> rotors</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code> for each rotor</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">0.8</span></code> for each rotor</p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">flight_mode</span> <code class="docutils literal notranslate"><span class="pre">-1</span></code> (default)</p></td>
+<td><p><span class="pyflyt-cell-label">Action</span> The pwm of each rotor, a fraction of <code class="docutils literal notranslate"><span class="pre">max_rpm</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Low</span> <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">for</span> <span class="pre">each</span> <span class="pre">rotor</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">High</span> <code class="docutils literal notranslate"><span class="pre">0.8</span> <span class="pre">for</span> <span class="pre">each</span> <span class="pre">rotor</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">vp,</span> <span class="pre">vq,</span> <span class="pre">vr,</span> <span class="pre">T</span></code>: body rates in rad/s, then the thrust command, a fraction of the full thrust</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">-pi,</span> <span class="pre">-pi,</span> <span class="pre">-pi,</span> <span class="pre">0</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">pi,</span> <span class="pre">pi,</span> <span class="pre">pi,</span> <span class="pre">0.8</span></code></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">flight_mode</span> <code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Action</span> <code class="docutils literal notranslate"><span class="pre">vp,</span> <span class="pre">vq,</span> <span class="pre">vr,</span> <span class="pre">T</span></code>: 3 angular rates in rad/s, then a thrust command</p></td>
+<td><p><span class="pyflyt-cell-label">Low</span> <code class="docutils literal notranslate"><span class="pre">-pi,</span> <span class="pre">-pi,</span> <span class="pre">-pi,</span> <span class="pre">0</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">High</span> <code class="docutils literal notranslate"><span class="pre">pi,</span> <span class="pre">pi,</span> <span class="pre">pi,</span> <span class="pre">0.8</span></code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Other flight modes use the bounds on the <a class="reference internal" href="quadx_hover.html"><span class="doc std std-doc">QuadX hover</span></a> page.</p>
+</div>
 </section>
 <section id="reward">
 <h2>Reward<a class="headerlink" href="#reward" title="Link to this heading">#</a></h2>
-<p>One agent step contains <code class="docutils literal notranslate"><span class="pre">control_hz</span> <span class="pre">/</span> <span class="pre">agent_hz</span></code> control steps.
-With the default Config, that is 3 control steps.
-The reward of an agent step starts at <code class="docutils literal notranslate"><span class="pre">-0.1</span></code>.
+<p>The reward of an agent step starts at <code class="docutils literal notranslate"><span class="pre">-0.1</span></code>.
 After each control step, the environment adds the terms below.</p>
 <p>If <code class="docutils literal notranslate"><span class="pre">sparse_reward=False</span></code>:</p>
 <ul class="simple">
@@ -951,7 +782,7 @@ After each control step, the environment adds the terms below.</p>
 </tr>
 <tr class="row-even"><td><p>The count of agent steps is equal to <code class="docutils literal notranslate"><span class="pre">max_duration_seconds</span> <span class="pre">*</span> <span class="pre">agent_hz</span></code>.</p></td>
 <td><p>Truncation.</p></td>
-<td><p>none</p></td>
+<td><p>No key of <code class="docutils literal notranslate"><span class="pre">info</span></code> changes.</p></td>
 </tr>
 <tr class="row-odd"><td><p>The onset of a rotor fault is in the past.</p></td>
 <td><p>The episode continues. The fault flag of that rotor becomes 1.</p></td>
@@ -974,7 +805,7 @@ After each control step, the environment adds the terms below.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Key</span> <code class="docutils literal notranslate"><span class="pre">out_of_bounds</span></code></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Key</span> <code class="docutils literal notranslate"><span class="pre">out_</span><wbr><span class="pre">of_</span><wbr><span class="pre">bounds</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Type</span> <code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Value after reset</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The vehicle left the allowed flying area.</p></td>
@@ -982,7 +813,7 @@ After each control step, the environment adds the terms below.</p>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Key</span> <code class="docutils literal notranslate"><span class="pre">env_complete</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Type</span> <code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Value after reset</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Never set by this task.</p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Never set by this task. This environment never sets it.</p></td>
 </tr>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Key</span> <code class="docutils literal notranslate"><span class="pre">collision</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Type</span> <code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
@@ -994,7 +825,7 @@ After each control step, the environment adds the terms below.</p>
 <td><p><span class="pyflyt-cell-label">Value after reset</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> At least one scheduled rotor fault has passed its onset.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Key</span> <code class="docutils literal notranslate"><span class="pre">num_faults_active</span></code></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Key</span> <code class="docutils literal notranslate"><span class="pre">num_</span><wbr><span class="pre">faults_</span><wbr><span class="pre">active</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Type</span> <code class="docutils literal notranslate"><span class="pre">int</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Value after reset</span> <code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> How many scheduled rotor faults have passed their onset.</p></td>
@@ -1003,12 +834,168 @@ After each control step, the environment adds the terms below.</p>
 </table>
 </div>
 </div>
-<p>This environment does not set <code class="docutils literal notranslate"><span class="pre">env_complete</span></code>.</p>
+</section>
+<section id="config">
+<h2>Config<a class="headerlink" href="#config" title="Link to this heading">#</a></h2>
+<p>Each field of <code class="docutils literal notranslate"><span class="pre">MultirotorRotorFaultEnvConfig</span></code> has a default.</p>
+<section class="pyflyt-config-section" id="multirotorrotorfaultenvconfig">
+<h3><code class="docutils literal notranslate"><span class="pre">MultirotorRotorFaultEnvConfig</span></code><a class="headerlink" href="#multirotorrotorfaultenvconfig" title="Link to this heading">#</a></h3>
+<p>Config of the multirotor rotor fault task.</p>
+<p class="pyflyt-table-caption">With the default Config, the agent acts at <code class="docutils literal notranslate"><span class="pre">agent_hz=40</span></code> and the vehicle at <code class="docutils literal notranslate"><span class="pre">control_hz=120</span></code>. Thus one agent step contains 3 control steps (<code class="docutils literal notranslate"><span class="pre">env_step_ratio</span></code>).</p>
+<div class="pyflyt-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-MultirotorRotorFaultEnvConfig table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field and type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">vehicle_pool</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[<wbr>Multirotor<wbr>Config | Randomizer[<wbr>Multirotor<wbr>Config], …]</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(HEX_X,)</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The vehicles, one per episode; any multirotor works, and every entry must have the same rotor count. Defaults to the hexarotor <code class="docutils literal notranslate"><span class="pre">HEX_X</span></code> alone.<span class="pyflyt-constraint">Constraint: min length 1</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">agent_hz</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">40</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Looprate of the agent to environment interaction.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">flight_mode</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The flight mode of the vehicle; -1 (the default) commands the pwm of each rotor.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">flight_</span><wbr><span class="pre">dome_</span><wbr><span class="pre">size</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">3.0</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Radius of the flight dome, m: a sphere centred on the origin. The episode ends as a failure (<code class="docutils literal notranslate"><span class="pre">out_</span><wbr><span class="pre">of_</span><wbr><span class="pre">bounds</span></code>) when the vehicle is farther than this from the origin.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">sparse_</span><wbr><span class="pre">reward</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">bool</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Whether to use sparse rewards or not.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">faults</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">Rotor<wbr>Fault<wbr>Sampler</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">Rotor</span><wbr><span class="pre">Fault</span><wbr><span class="pre">Sampler()</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The rotor fault schedule drawn for each episode.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">observe_</span><wbr><span class="pre">faults</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">bool</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Append one 0/1 fault flag per rotor to the observation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">max_</span><wbr><span class="pre">setpoint_</span><wbr><span class="pre">velocity</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">pi</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The bound of a linear-velocity action, m/s; the action is in [-<code class="docutils literal notranslate"><span class="pre">max_</span><wbr><span class="pre">setpoint_</span><wbr><span class="pre">velocity</span></code>, <code class="docutils literal notranslate"><span class="pre">max_</span><wbr><span class="pre">setpoint_</span><wbr><span class="pre">velocity</span></code>].<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">start_pos</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">1.0)</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Spawn position of the vehicle.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">start_orn</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Spawn orientation of the vehicle, in Euler angles (radians).</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">render_</span><wbr><span class="pre">resolution</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[int, int]</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(480,</span> <span class="pre">480)</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> [height, width] of the frames returned by <code class="docutils literal notranslate"><span class="pre">render()</span></code>.<span class="pyflyt-constraint">Constraint: each value &gt; 0</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">max_</span><wbr><span class="pre">duration_</span><wbr><span class="pre">seconds</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">10.0</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Simulated time after which an episode is truncated.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">angle_</span><wbr><span class="pre">representation</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘euler’ | ‘quaternion’</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'quaternion'</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Whether the observation carries the orientation as Euler angles (3 values) or as a quaternion (4 values).</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">world_scale</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Size factor of the ground plane only: at 1.0 a flat floor 200 m x 200 m centred on the origin, top face at z = 0. It scales nothing else (vehicles, distances, gravity).<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">camera</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">CameraConfig</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">Camera</span><wbr><span class="pre">Config()</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The onboard camera, mounted when the env renders or when the task observes images. Its <code class="docutils literal notranslate"><span class="pre">fps</span></code> must be left unset: the env captures one image per agent step.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">wind</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | Wind<wbr>Field<wbr>Config</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The wind field of every episode; <code class="docutils literal notranslate"><span class="pre">None</span></code> is still air.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">wind_</span><wbr><span class="pre">randomizer</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | Randomizer[<wbr>Wind<wbr>Field<wbr>Config]</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> When set, a new wind is sampled from it on every reset, from the env’s generator. Set at most one of <code class="docutils literal notranslate"><span class="pre">wind</span></code> and <code class="docutils literal notranslate"><span class="pre">wind_</span><wbr><span class="pre">randomizer</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<p>The <code class="docutils literal notranslate"><span class="pre">faults</span></code> field is a <code class="docutils literal notranslate"><span class="pre">RotorFaultSampler</span></code>.
+At each <code class="docutils literal notranslate"><span class="pre">reset</span></code>, <code class="docutils literal notranslate"><span class="pre">RotorFaultSampler</span></code> selects <code class="docutils literal notranslate"><span class="pre">num_faults</span></code> different rotors.
+It gives each selected rotor one rotor fault.
+The onset and the effectiveness of each rotor fault are uniform in their ranges.</p>
+<section class="pyflyt-config-section" id="rotorfaultsampler">
+<h3><code class="docutils literal notranslate"><span class="pre">RotorFaultSampler</span></code><a class="headerlink" href="#rotorfaultsampler" title="Link to this heading">#</a></h3>
+<p>Draws a rotor fault schedule for each episode and writes it into the vehicle.</p>
+<div class="pyflyt-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-RotorFaultSampler table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field and type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">num_faults</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> How many rotors fault each episode.<span class="pyflyt-constraint">Constraint: ≥ 0</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">onset_range</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float]</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(1.0,</span> <span class="pre">3.0)</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> (low, high) simulation time of each onset, s.<span class="pyflyt-constraint">Constraint: each value ≥ 0</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">effectiveness_</span><wbr><span class="pre">range</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float]</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(0.0,</span> <span class="pre">0.0)</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> (low, high) effectiveness of each faulted rotor; (0, 0) is a full loss.<span class="pyflyt-constraint">Constraint: each value 0 to 1</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<p>A rotor fault is a <code class="docutils literal notranslate"><span class="pre">RotorFaultSpec</span></code> on one rotor of the vehicle.
+These are the three kinds of rotor fault:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Kind</p></th>
+<th class="head"><p>Fields of <code class="docutils literal notranslate"><span class="pre">RotorFaultSpec</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Full loss</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">effectiveness=0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Partial loss</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">&lt;</span> <span class="pre">effectiveness</span> <span class="pre">&lt;</span> <span class="pre">1</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Stuck motor</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">stuck_pwm</span></code> has a value. Only a fixed schedule can make a stuck motor.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>To fly a fixed schedule, set <code class="docutils literal notranslate"><span class="pre">num_faults=0</span></code> and put the rotor fault on the vehicle in <code class="docutils literal notranslate"><span class="pre">vehicle_pool</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.components</span><span class="w"> </span><span class="kn">import</span> <span class="n">RotorFaultSpec</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles.presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">HEX_X</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.env_base</span><span class="w"> </span><span class="kn">import</span> <span class="n">RotorFaultSampler</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultirotorRotorFaultEnvConfig</span>
+
+<span class="n">specs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">HEX_X</span><span class="o">.</span><span class="n">rotors</span><span class="o">.</span><span class="n">rotors</span><span class="p">)</span>
+<span class="n">specs</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">specs</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;fault&quot;</span><span class="p">:</span> <span class="n">RotorFaultSpec</span><span class="p">(</span><span class="n">onset</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">stuck_pwm</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)})</span>
+<span class="n">vehicle</span> <span class="o">=</span> <span class="n">HEX_X</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;rotors&quot;</span><span class="p">:</span> <span class="n">HEX_X</span><span class="o">.</span><span class="n">rotors</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;rotors&quot;</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">specs</span><span class="p">)})})</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">MultirotorRotorFaultEnvConfig</span><span class="p">(</span>
+    <span class="n">vehicle_pool</span><span class="o">=</span><span class="p">(</span><span class="n">vehicle</span><span class="p">,),</span> <span class="n">faults</span><span class="o">=</span><span class="n">RotorFaultSampler</span><span class="p">(</span><span class="n">num_faults</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="p">)</span>
+</pre></div>
+</div>
 </section>
 <section id="notes">
 <h2>Notes<a class="headerlink" href="#notes" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>The environment applies the failure penalty last. It replaces the dense terms and each bonus of that agent step.</p></li>
 <li><p>The mixer and the flight controller do not see the rotor fault. They use the nominal geometry of the vehicle.</p></li>
 <li><p>The seed of <code class="docutils literal notranslate"><span class="pre">reset</span></code> sets the rotor fault schedule.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">env.unwrapped.fault_onsets</span></code> gives the onset of each rotor fault of the current episode. A healthy rotor has the value <code class="docutils literal notranslate"><span class="pre">inf</span></code>.</p></li>
@@ -1079,16 +1066,16 @@ A success is a truncation with a mean distance to <code class="docutils literal 
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-start">Quick start</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#config">Config</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multirotorrotorfaultenvconfig"><code class="docutils literal notranslate"><span class="pre">MultirotorRotorFaultEnvConfig</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rotorfaultsampler"><code class="docutils literal notranslate"><span class="pre">RotorFaultSampler</span></code></a></li>
-</ul>
-</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#observation-space">Observation space</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#action-space">Action space</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reward">Reward</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#termination-and-truncation">Termination and truncation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#info-keys">Info keys</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#config">Config</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multirotorrotorfaultenvconfig"><code class="docutils literal notranslate"><span class="pre">MultirotorRotorFaultEnvConfig</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rotorfaultsampler"><code class="docutils literal notranslate"><span class="pre">RotorFaultSampler</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#notes">Notes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verification">Verification</a></li>
 </ul>

@@ -2,6 +2,7 @@
 
 This guide shows how to call PyBullet directly on a live simulation and how to read contacts.
 The Aviary owns its PyBullet client. The client is `aviary.client`.
+The snippets of this page run in order as one script.
 
 ## Call PyBullet through the client
 

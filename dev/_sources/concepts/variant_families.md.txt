@@ -4,6 +4,7 @@ Some fields accept more than one Config class. A variant family makes this possi
 
 For example, the `drones` field of an `AviaryConfig` accepts multirotors, fixed-wing vehicles and rockets.
 Its `wind` field accepts each wind field Config.
+The snippets of this page run in order as one script.
 
 ## The `variant` field
 

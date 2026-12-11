@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a968484f" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d3882196" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -48,7 +48,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=07cfa711"></script>
+    <script src="../_static/documentation_options.js?v=cc4637dc"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -73,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a3" />
+  <meta name="docsearch:version" content="2.0.0a4" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -118,7 +118,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
+  <div class="bd-header-announcement__content">Development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API.</div>
 </aside>
 
   
@@ -620,7 +620,10 @@ If a value is bad, the Config raises an error that names the field.</p>
 <li><p>Run the file.</p></li>
 <li><p>Make sure that the message contains <code class="docutils literal notranslate"><span class="pre">agent_hz</span></code> and <code class="docutils literal notranslate"><span class="pre">control_hz</span></code>.</p></li>
 </ol>
-<p>The message says that <code class="docutils literal notranslate"><span class="pre">agent_hz</span></code> (50) must divide the <code class="docutils literal notranslate"><span class="pre">control_hz</span></code> of the vehicle (120).</p>
+<p>The message says that <code class="docutils literal notranslate"><span class="pre">agent_hz</span></code> (50) must divide the <code class="docutils literal notranslate"><span class="pre">control_hz</span></code> of the vehicle (120).
+<code class="docutils literal notranslate"><span class="pre">control_hz</span></code> is the <a class="reference internal" href="../reference/glossary.html#term-control-step"><span class="xref std std-term">control step</span></a> rate, a field of the vehicle Config. The preset <code class="docutils literal notranslate"><span class="pre">QUADX_CF2X</span></code>, a Crazyflie 2.X quadrotor, sets 120.
+To change it, give a changed vehicle: <code class="docutils literal notranslate"><span class="pre">vehicle_pool=(QUADX_CF2X.replace({&quot;control_hz&quot;:</span> <span class="pre">240}),)</span></code>.
+The <a class="reference internal" href="../reference/glossary.html#term-physics-step"><span class="xref std std-term">physics step</span></a> rate is <code class="docutils literal notranslate"><span class="pre">physics_hz</span></code> of the <a class="reference internal" href="../reference/glossary.html#term-Aviary"><span class="xref std std-term">Aviary</span></a>, 240 Hz.</p>
 </section>
 <section id="get-frames">
 <h2>Get frames<a class="headerlink" href="#get-frames" title="Link to this heading">#</a></h2>
@@ -651,8 +654,8 @@ The <a class="reference internal" href="../environments.html"><span class="doc s
 <section id="next">
 <h2>Next<a class="headerlink" href="#next" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>If you only use the environments, read the <a class="reference internal" href="../environments.html"><span class="doc std std-doc">Environments</span></a> section and the <a class="reference internal" href="../how_to.html"><span class="doc std std-doc">how-to guides</span></a>. For example, <a class="reference internal" href="../how_to/custom_environment.html"><span class="doc std std-doc">Write a custom environment</span></a> adds a task.</p></li>
-<li><p>If you also build vehicles, do <a class="reference internal" href="first_vehicle.html"><span class="doc std std-doc">Build your first vehicle</span></a>. It uses the Aviary of <a class="reference internal" href="first_simulation.html"><span class="doc std std-doc">Fly your first simulation</span></a>.</p></li>
+<li><p><strong>Use the environments:</strong> read the <a class="reference internal" href="../environments.html"><span class="doc std std-doc">Environments</span></a> section and the <a class="reference internal" href="../how_to.html"><span class="doc std std-doc">how-to guides</span></a>. For example, <a class="reference internal" href="../how_to/custom_environment.html"><span class="doc std std-doc">Write a custom environment</span></a> adds a task.</p></li>
+<li><p><strong>Build simulations and vehicles:</strong> do <a class="reference internal" href="first_simulation.html"><span class="doc std std-doc">Fly your first simulation</span></a>, then <a class="reference internal" href="first_vehicle.html"><span class="doc std std-doc">Build your first vehicle</span></a>.</p></li>
 </ul>
 </section>
 </section>

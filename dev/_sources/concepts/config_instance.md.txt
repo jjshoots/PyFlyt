@@ -16,7 +16,7 @@ The [components page](components) gives the name of each component Instance.
 ```{pyflyt-diagram} config_tree
 :alt: A config tree on the left: AviaryConfig contains a MultirotorConfig, a FixedwingConfig and a GustWindConfig, and each vehicle Config contains component Configs. An arrow labelled instantiate goes from each Config to its Instance on the right, such as Aviary, Multirotor and Motors.
 
-The config tree of one simulation and the Instances that it builds. Each arrow shows the context that `instantiate` receives. You call `instantiate` on the `AviaryConfig` only. The Aviary calls it on each vehicle Config, and each vehicle calls it on its component Configs.
+The config tree of one simulation and the Instances that it builds.
 ```
 
 ```python
@@ -33,6 +33,7 @@ aviary.disconnect()
 The Config is the only construction input of its Instance.
 Thus a Config fully identifies the object that it builds.
 [Serialization](serialization), the hash and [domain randomization](domain_randomization) all rely on this rule.
+The snippets of this page run in order as one script.
 
 ## The config tree
 
@@ -74,12 +75,12 @@ A Config also rejects an unknown field. It does not drop the field silently.
 import pydantic
 
 try:
-    QUADX_CF2X.control_hz = 60  # pyright: ignore[reportAttributeAccessIssue]
+    QUADX_CF2X.control_hz = 60
 except pydantic.ValidationError as error:
     print("frozen:", error.errors()[0]["type"])  # frozen_instance
 
 try:
-    AviaryConfig(drones=[QUADX_CF2X], physics_hzz=240)  # pyright: ignore[reportCallIssue]
+    AviaryConfig(drones=[QUADX_CF2X], physics_hzz=240)
 except pydantic.ValidationError as error:
     print("unknown field:", error.errors()[0]["type"])  # extra_forbidden
 ```
@@ -132,7 +133,7 @@ Do not use `model_copy(update=...)` from pydantic. It does not validate the new 
 
 ## The hash
 
-`config.hash` is a SHA-256 of the canonical `model_dump()` of the Config.
+`config.hash` is a SHA-256 of the canonical `model_dump()` of the Config: PyFlyt sorts the keys and serializes the data to JSON.
 Two Configs with the same content have the same hash.
 The hash is the same in each process and on each platform.
 
@@ -149,6 +150,14 @@ print(AviaryConfig(drones=[QUADX_CF2X]).hash[:16])
 The hash of an `AviaryConfig` or of an environment Config is a good label for a run.
 The hash changes only when the description of the experiment changes.
 The hash does not include the PyFlyt version. A new PyFlyt version can change the physics with the same Config. Record the hash and the PyFlyt version of each run.
+
+The hash identifies the Config, not the trajectory.
+Two machines with the same Config and the same seed can give trajectories that are not equal bit for bit.
+
+The golden tests of the repository (`tests/golden/`) measure this difference.
+They run 33 seeded rollouts of 1 to 120 control steps, that is 1 s or less, and compare them with saved trajectories.
+The tolerance of the comparison is `rtol=atol=1e-11`.
+The largest measured difference was `9.99e-14` with GCC 14 on Linux and `2.3e-13` on macOS arm64. The tests do not measure longer flights.
 
 ## Field types and validation
 

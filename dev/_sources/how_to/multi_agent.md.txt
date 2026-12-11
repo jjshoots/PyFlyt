@@ -7,32 +7,21 @@ They use the PettingZoo [parallel API](https://pettingzoo.farama.org/api/paralle
 All live agents act in each agent step.
 The observations, the rewards and the flags are dicts with the agent name as the key.
 
-| Environment | Config | Task |
-| --- | --- | --- |
-| [`MAQuadXHoverEnv`](../environments/ma_quadx_hover) | `MAQuadXHoverEnvConfig` | Each quadrotor stays at its own point. |
-| [`MAFixedwingDogfightEnv`](../environments/ma_fixedwing_dogfight) | `MAFixedwingDogfightEnvConfig` | 2 teams of fixed-wing vehicles fight. |
-
-The environments in the next table are unverified environments. No trained policy confirms that an agent can learn their tasks.
-
-| Environment | Config | Task |
-| --- | --- | --- |
-| [`MAQuadXFormationEnv`](../environments/ma_quadx_formation) | `MAQuadXFormationEnvConfig` | The quadrotors keep a shape and fly it through waypoints. |
-| [`MAQuadXPursuitEvasionEnv`](../environments/ma_quadx_pursuit_evasion) | `MAQuadXPursuitEvasionEnvConfig` | Pursuer quadrotors try to come near one evader quadrotor. |
-| [`MAQuadXSlungLoadEnv`](../environments/ma_quadx_slung_load) | `MAQuadXSlungLoadEnvConfig` | A team of quadrotors carries one payload on tethers to a goal. |
-| [`MARelayScoutEnv`](../environments/ma_relay_scout) | `MARelayScoutEnvConfig` | An airship relay and quadrotor scouts go to targets as one team. |
+The [environments page](../environments.md#pettingzoo-environments) lists each PettingZoo environment.
+The snippets of this page run in order as one script.
 
 ## Run one episode
 
-1. Make the environment from its Config and a render mode.
+1. Make the environment with `instantiate` on its Config.
 2. Call `reset`.
 3. Give one action for each agent in `env.agents` until the list is empty.
 
 ```python
 import numpy as np
 
-from PyFlyt.pettingzoo_envs import MAQuadXHoverEnv, MAQuadXHoverEnvConfig
+from PyFlyt.pettingzoo_envs import MAQuadXHoverEnvConfig
 
-env = MAQuadXHoverEnv(MAQuadXHoverEnvConfig(), render_mode=None)
+env = MAQuadXHoverEnvConfig().instantiate()
 observations, infos = env.reset(seed=0)
 print(env.agents)  # ['uav_0', 'uav_1', 'uav_2', 'uav_3']
 
@@ -44,8 +33,8 @@ while env.agents:
 env.close()
 ```
 
-`config.instantiate(render_mode)` returns the same environment.
-The only render mode opens the PyBullet window. Use `render_mode=None` for a headless run.
+With no render mode, the run is headless.
+The only render mode, `"human"`, opens the PyBullet window.
 
 The agent names are `uav_0`, `uav_1` and so on, in the order of the vehicles in the Aviary.
 After termination or truncation, an agent goes out of `env.agents`.
@@ -132,9 +121,14 @@ aec_env.close()
 ## Write a multi-agent task
 
 `MAPyFlytBaseEnv` supplies `reset` and `step`, as `PyFlytBaseEnv` does for Gymnasium.
-`MAQuadXFleetEnv` and `MAFixedwingBaseEnv` add the action space of one vehicle type.
-`MAQuadXBaseEnv` adds the spawn poses of `MAQuadXEnvConfig` to `MAQuadXFleetEnv`.
-A QuadX task that samples its own spawn poses derives from `MAQuadXFleetEnv` and `MAQuadXFleetEnvConfig`.
+Derive your classes from the bases of your task:
+
+| Task | Environment base | Config base |
+| --- | --- | --- |
+| QuadX, spawn poses from the Config | `MAQuadXBaseEnv` | `MAQuadXEnvConfig` |
+| QuadX, spawn poses that the task samples | `MAQuadXFleetEnv` | `MAQuadXFleetEnvConfig` |
+| Fixed-wing | `MAFixedwingBaseEnv` | `MAFixedwingEnvConfig` |
+
 Implement these hooks in your environment class:
 
 | Hook | Your task |
@@ -143,8 +137,8 @@ Implement these hooks in your environment class:
 | `spawn_poses()` | Return the `(n, 3)` spawn positions and orientations. The QuadX base reads them from the Config. |
 | `compute_observation_by_id(agent_id)` | Return the observation of one agent. |
 | `compute_term_trunc_reward_by_id(agent_id)` | Return `(termination, truncation, reward)` of one agent. Set the fields of `self.infos[agent_id]`. |
+| Optional: `configure_drone`, `uses_camera`, `post_spawn`, `reset_task`, `update_states`, `actions_to_setpoints`, `post_step` | Override a hook only if your task needs it. |
 
 On a failure of an agent, call `self.mark_failure(agent_id)`. The base then sets the reward of that agent to `failure_penalty` at the end of the agent step.
-These hooks are optional: `configure_drone`, `uses_camera`, `post_spawn`, `reset_task`, `update_states`, `actions_to_setpoints` and `post_step`.
 `MAQuadXHoverEnv` is the smallest complete example.
 The [PettingZoo reference](../reference/pettingzoo_envs) describes each hook.

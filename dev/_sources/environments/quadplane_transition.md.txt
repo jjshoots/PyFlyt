@@ -33,34 +33,17 @@ env.close()
 A full episode has 4500 agent steps.
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
-## Config
-
-Each field of `QuadplaneTransitionEnvConfig` has a default.
-
-```{pyflyt-config} PyFlyt.gymnasium_envs.QuadplaneTransitionEnvConfig
-```
-
-The `waypoints` field is a `WaypointHandlerConfig`:
-
-```{pyflyt-config} PyFlyt.env_base.WaypointHandlerConfig
-```
-
 ## Observation space
 
 ```{pyflyt-space} PyFlyt.gymnasium_envs.QuadplaneTransitionEnv
 :kind: observation
 ```
 
-With `angle_representation="euler"`, the orientation has 3 Euler angles in place of the 4 values of the quaternion: 1 value less.
-
-The `attitude` entry is one vector with these parts, in this order:
+The `attitude` entry holds more than the attitude. It is one vector with these parts, in this order:
 
 | Part | Size | Content |
 | --- | --- | --- |
-| Angular velocity | 3 | Body frame, in rad/s |
-| Orientation | 4 or 3 | Quaternion. Euler angles if `angle_representation="euler"`. |
-| Linear velocity | 3 | Body frame, in m/s |
-| Position | 3 | Ground frame, in m |
+| Attitude | 13, or 12 if `angle_representation="euler"` | The [vehicle state](../reference/flight_modes.md#state): angular velocity, orientation, linear velocity, position. The orientation is a quaternion, or 3 Euler angles if `angle_representation="euler"`. |
 | Previous action | 10 | The action of the previous agent step |
 | Auxiliary state | 10 | The throttle of the 4 lift rotors and of the cruise rotor, then the actuation of the 5 surfaces |
 
@@ -68,6 +51,7 @@ The `target_deltas` entry is an `(n, 3)` array.
 It has one row for each waypoint that the vehicle did not reach, the next waypoint first.
 A row is the vector from the vehicle to the waypoint, in the body frame.
 The array becomes shorter when the vehicle reaches a waypoint.
+Its bounds are `-2 * flight_dome_size` and `2 * flight_dome_size`: `-300` and `300` m with the default Config.
 If the vehicle reached each waypoint, the array has 0 rows. Then the vehicle must land on the pad.
 
 ## Action space
@@ -86,14 +70,12 @@ If the vehicle reached each waypoint, the array has 0 rows. Then the vehicle mus
 | 8 | The left aileron | `[-1, 1]` |
 | 9 | The right aileron | `[-1, 1]` |
 
-The environment gives the 10 values to the vehicle as the setpoint of flight mode `-1`.
-The [flight modes](../reference/flight_modes) page gives the meaning of each flight mode.
-The main wing has a deflection limit of 0 degrees. Its value has no effect.
+The action is the setpoint of [quadplane flight mode `-1`](../reference/flight_modes.md#quadplane).
+A surface command of `1` or `-1` gives the full deflection of the surface. The main wing has a deflection limit of 0 degrees, thus its value has no effect.
+The environment does not clip the action. Keep each value in the action space: a rotor or surface command outside `[-1, 1]` raises an `AssertionError`.
 
 ## Reward
 
-One agent step contains `control_hz / agent_hz` control steps.
-With the default Config, that is 4 control steps.
 The reward of an agent step starts at `-0.01`.
 After each control step, the environment adds the terms below.
 
@@ -120,7 +102,7 @@ After the last waypoint, a soft contact with the pad sets the reward of the cont
 | The vehicle touches the floor or the pad. Its speed at the control step before is more than `max_touchdown_speed`, or its tilt is more than `max_touchdown_tilt`. | Termination and failure. The reward of the agent step is `-100`. | `collision` |
 | The vehicle is more than `flight_dome_size` from the origin. | Termination and failure. The reward of the agent step is `-100`. | `out_of_bounds` |
 | The vehicle reached each waypoint. Then it touches the pad, and the contact is not a failure. | Termination. The reward of the control step becomes `100`. | `env_complete` |
-| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation. | none |
+| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation. | No key of `info` changes. |
 
 ## Info keys
 
@@ -131,9 +113,21 @@ The key `num_targets_reached` is an integer. It counts the waypoints that the ve
 The key `wing_borne` is `True` if the vehicle was in wing-borne flight at the last control step.
 The key `transitioned` is `True` if the vehicle was in wing-borne flight one time or more in the episode.
 
+## Config
+
+Each field of `QuadplaneTransitionEnvConfig` has a default.
+
+```{pyflyt-config} PyFlyt.gymnasium_envs.QuadplaneTransitionEnvConfig
+```
+
+The `waypoints` field is a `WaypointHandlerConfig`.
+The table below gives the defaults of that class. The default of this environment is different: `num_targets=2`, `goal_reach_distance=4.0` and `min_height=10.0`.
+
+```{pyflyt-config} PyFlyt.env_base.WaypointHandlerConfig
+```
+
 ## Notes
 
-- The environment applies the failure penalty last. It replaces the dense terms and each bonus of that agent step.
 - The reward of `100` for a waypoint or for the landing replaces all other terms of that control step, but not a failure penalty.
 - The vehicle starts at rest on the landing pad, at `start_pos`.
 - A soft contact before the last waypoint is not a failure and not a success.

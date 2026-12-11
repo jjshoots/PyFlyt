@@ -2,38 +2,8 @@
 
 PyFlyt supplies 16 Gymnasium environments and 6 PettingZoo environments.
 12 of them are unverified environments: 8 Gymnasium environments and 4 PettingZoo environments. Each unverified environment has the mark Unverified on its card and on its page.
-Each environment page has the same sections: Config, observation space, action space, reward, termination and info keys.
-The [performance page](reference/performance) gives the steps per second of an environment.
-
-## Names and versions
-
-A Gymnasium id has the form `PyFlyt/<Task>-v<N>`.
-The version `N` increases when the behaviour of the environment changes.
-Each task of PyFlyt 1.0 has its PyFlyt 1.0 version plus 1.
-The versions are not all equal, because each task had its own version in PyFlyt 1.0.
-For example, `PyFlyt/QuadX-Hover-v4` became `PyFlyt/QuadX-Hover-v5`, and `PyFlyt/QuadX-Gates-v3` became `PyFlyt/QuadX-Gates-v4`.
-A task that is new in PyFlyt 2.0 starts at `v0`.
-
-The PettingZoo environments have no id. Their names start with `MA`, for multi-agent, and `metadata["name"]` holds the version.
-PyFlyt 1.0 had 2 PettingZoo environments at version 2, `MAQuadXHoverEnvV2` and `MAFixedwingDogfightEnvV2`. Thus their PyFlyt 2.0 names end in `v3`, for example `ma_quadx_hover_v3`.
-
-## Rules for each environment
-
-| Topic | Rule |
-| --- | --- |
-| Arguments | An environment accepts 2 arguments: a `config` and a `render_mode`. Each parameter of the task is a field of the Config. A `config` of a different class raises `TypeError`. |
-| Default Config | The `config` argument is optional. If you do not give it, the environment uses the default Config of its class. |
-| Render mode | A Gymnasium environment accepts `None`, `"human"` (the PyBullet window) or `"rgb_array"` (frames from `env.render()`). A PettingZoo environment accepts `None` or `"human"`, and raises an error for each other value. |
-| Rates | The agent acts at `agent_hz`. One agent step contains `env_step_ratio` control steps: `env_step_ratio` is the `control_hz` of the vehicle divided by `agent_hz`, a property of the Config. `metadata["render_fps"]` is `agent_hz`. |
-| Reset | Each `reset` makes a new Aviary and sets the flight mode. Then it runs 10 control steps before the first observation. A Gymnasium `reset` rejects an unknown option key; a PettingZoo `reset` ignores it. |
-| Seed | `reset(seed=...)` seeds the one random generator of the environment. The task, the Randomizer and the simulation use this generator. |
-| Info | Each environment has a fixed set of keys in `info`. Each key is present after each `reset` and each `step`. |
-| Failure | A crash or a limit ends the episode with a termination. The page of each environment gives the penalty and the events in its termination table. |
-| Vehicle | The `vehicle_pool` field sets the vehicles. Each entry is a vehicle Config or a Randomizer. Each episode uses one entry. Each pose must be the default pose: `start_pos` and `start_orn` set the start. |
-| Simulation | `env.unwrapped.aviary` is the Aviary of the current episode. |
-
-The [environment Configs page](concepts/env_configs) explains the design.
-If you have code for PyFlyt 1.0, read the [migration guide](migration). The constructor arguments are different.
+Each environment page has these sections, in this order: quick start, observation space, action space, reward, termination and truncation, info keys, Config and notes.
+The [rules for each environment](#rules-for-each-environment) below the cards apply to each page.
 
 ```{toctree}
 :hidden:
@@ -311,3 +281,28 @@ An airship relay and quadrotor scouts go to targets as one team.
 :::
 
 ::::
+
+## Rules for each environment
+
+| Topic | Rule |
+| --- | --- |
+| Arguments | An environment accepts 2 arguments: a `config` and a `render_mode`. Each parameter of the task is a field of the Config. A `config` of a different class raises `TypeError`. |
+| Default Config | The `config` argument is optional. If you do not give it, the environment uses the default Config of its class. |
+| Render mode | A Gymnasium environment accepts `None`, `"human"` (the PyBullet window) or `"rgb_array"` (frames from `env.render()`). A PettingZoo environment accepts `None` or `"human"`, and raises an error for each other value. |
+| Rates | The agent acts at `agent_hz`. One agent step contains `env_step_ratio` control steps: `env_step_ratio` is the `control_hz` of the vehicle divided by `agent_hz`, a property of the Config. `metadata["render_fps"]` is `agent_hz`. |
+| Reset | Each `reset` makes a new Aviary, that is a new simulation, and sets the flight mode. Then it runs 10 control steps before the first observation. A Gymnasium `reset` rejects an unknown option key; a PettingZoo `reset` ignores it. |
+| Seed | `reset(seed=...)` seeds the one random generator of the environment. The task, the Randomizer and the simulation use this generator. |
+| Info | Each environment has a fixed set of keys in `info`. Each key is present after each `reset` and each `step`. |
+| Failure | A crash or a limit ends the episode with a termination and a failure. The failure penalty is the reward of that agent step: the environment applies it last, in place of each other term and bonus. The termination table of each page gives the penalty and the events. |
+| Vehicle | The `vehicle_pool` field sets the vehicles. Each entry is a vehicle Config or a Randomizer, and each episode uses one entry. The environment sets the spawn pose. Each entry must keep the default pose of its vehicle Config. |
+| Simulation | `env.unwrapped.aviary` is the Aviary of the current episode. |
+
+The [environment Configs page](concepts/env_configs) explains the design.
+
+## Names and versions
+
+A Gymnasium id has the form `PyFlyt/<Task>-v<N>`.
+A PettingZoo name has the form `ma_<task>_v<N>`, in `metadata["name"]`.
+The version `N` increases when the behaviour of the environment changes.
+A new task starts at `v0`.
+The [migration guide](migration.md#gymnasium-environments-pyflyt-gymnasium-envs) gives the PyFlyt 1.0 name of each environment.

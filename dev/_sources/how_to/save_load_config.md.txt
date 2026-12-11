@@ -2,6 +2,7 @@
 
 This guide shows how to write a Config to JSON and how to load it again.
 [Serialization](../concepts/serialization) explains why the round trip is exact.
+The snippets of this page run in order as one script.
 
 ## Convert a Config to JSON and back
 
@@ -99,6 +100,7 @@ print(QuadXHoverEnvConfig.model_validate_json(text) == env_config)  # True
 The JSON standard has no value for infinity. PyFlyt writes an infinite field as `Infinity`.
 PyFlyt and the Python `json` module read `Infinity`. A strict JSON parser in a different language can refuse it.
 `QuadXGatesEnvConfig` is the only environment Config of PyFlyt with an infinite default: `flight_dome_size`.
+If you need strict JSON, set the field to a finite value before you dump.
 ```
 
 ```python
@@ -112,6 +114,5 @@ print(QuadXGatesEnvConfig.model_validate_json(text) == gates)  # True
 
 ## Know what the JSON does not contain
 
-- The runtime state: the PyBullet client, the arrays and the random generator. Give the seed when you instantiate.
-- Changes to a live object: a function that you registered with `register_wind_field_function`, or a body that you added through `aviary.client`.
-- The render mode of an environment.
+The JSON does not contain the runtime state or the changes to a live object.
+[Serialization](../concepts/serialization.md#what-pyflyt-does-not-serialize) gives the list.

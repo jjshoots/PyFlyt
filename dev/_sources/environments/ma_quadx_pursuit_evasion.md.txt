@@ -32,13 +32,6 @@ env.close()
 
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
-## Config
-
-Each field of `MAQuadXPursuitEvasionEnvConfig` has a default.
-
-```{pyflyt-config} PyFlyt.pettingzoo_envs.MAQuadXPursuitEvasionEnvConfig
-```
-
 ## Observation space
 
 ```{pyflyt-space} PyFlyt.pettingzoo_envs.MAQuadXPursuitEvasionEnv
@@ -82,15 +75,16 @@ With the default Config, the observation has 35 values.
 ```
 
 The action is the setpoint of the flight mode that `flight_mode` selects.
-With the default `flight_mode=6`, the action is `vx, vy, vr, vz`: linear velocities in the ground frame, in m/s, and the yaw rate, in rad/s.
-A bound of a linear velocity is `max_setpoint_velocity`, 2 m/s by default. The bound of the yaw rate is pi rad/s.
-The [flight modes](../reference/flight_modes) page gives the meaning of each flight mode.
+The [flight modes page](../reference/flight_modes) gives the meaning of each flight mode.
+
+```{pyflyt-flight-modes} PyFlyt.pettingzoo_envs.MAQuadXPursuitEvasionEnv
+:modes: 6 0
+```
+
 Each agent has the same action space. The pursuers and the evader have the same speed.
 
 ## Reward
 
-One agent step contains `control_hz / agent_hz` control steps.
-With the default Config, that is 3 control steps.
 The environment computes the reward one time in each agent step, after the control steps.
 
 For a pursuer, the reward of an agent step is the sum of these terms:
@@ -116,16 +110,23 @@ The environment checks each event after each control step of the agent step.
 | The quadrotor of the agent is more than `flight_dome_size` from the origin. | Termination and failure of that agent. Its reward for the agent step is `-100`. | `out_of_bounds` |
 | The evader has a failure, in this agent step or before. | Termination of each live pursuer. The pursuers get no bonus. | `opponents_down` |
 | Each pursuer has a failure. | Termination of the evader. The evader gets no bonus. | `opponents_down` |
-| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation of each live agent. | none |
+| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation of each live agent. | No key of `info` changes. |
 
 ## Info keys
 
 ```{pyflyt-info} PyFlyt.pettingzoo_envs.MAQuadXPursuitEvasionEnv
+:unset: env_complete
 ```
 
-This environment does not set `env_complete`.
 The `evader_distance` of a pursuer is its distance to the evader, in m.
 The `evader_distance` of the evader is the distance to the nearest pursuer in the game, in m.
+
+## Config
+
+Each field of `MAQuadXPursuitEvasionEnvConfig` has a default.
+
+```{pyflyt-config} PyFlyt.pettingzoo_envs.MAQuadXPursuitEvasionEnvConfig
+```
 
 ## Notes
 
@@ -134,7 +135,6 @@ The `evader_distance` of the evader is the distance to the nearest pursuer in th
 - The pursuers start at equal intervals on a horizontal circle. The evader starts in a horizontal disc at the center.
 - An agent is in the game if it is in `env.agents` and it has no failure.
 - After a failure, the vehicle of the agent stays in the simulation. It gets a zero action. In `flight_mode=6`, a zero action holds the horizontal position, but the vehicle sinks slowly.
-- The environment applies the failure penalty last. It replaces the other terms of that agent step.
 
 ## Verification
 

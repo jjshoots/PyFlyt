@@ -34,29 +34,17 @@ The environment renders the image of the observation in software, thus it is hea
 Give `render_mode="rgb_array"` to also get frames from `env.render()`.
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
-## Config
-
-Each field of `QuadXGatesEnvConfig` has a default.
-
-```{pyflyt-config} PyFlyt.gymnasium_envs.QuadXGatesEnvConfig
-```
-
 ## Observation space
 
 ```{pyflyt-space} PyFlyt.gymnasium_envs.QuadXGatesEnv
 :kind: observation
 ```
 
-With `angle_representation="euler"`, the orientation has 3 Euler angles in place of the 4 values of the quaternion: 1 value less.
-
-`attitude` is one vector with these parts, in this order:
+`attitude` holds more than the attitude. It is one vector with these parts, in this order:
 
 | Part | Size | Content |
 | --- | --- | --- |
-| Angular velocity | 3 | Body frame, in rad/s |
-| Orientation | 4 or 3 | Quaternion. Euler angles if `angle_representation="euler"`. |
-| Linear velocity | 3 | Body frame, in m/s |
-| Position | 3 | Ground frame, in m |
+| Attitude | 13, or 12 if `angle_representation="euler"` | The [vehicle state](../reference/flight_modes.md#state): angular velocity, orientation, linear velocity, position. The orientation is a quaternion, or 3 Euler angles if `angle_representation="euler"`. |
 | Previous action | 4, or 1 for each rotor in flight mode `-1` | The action of the previous agent step |
 | Auxiliary state | 1 for each rotor, 4 for a quadrotor | The throttle of each rotor |
 
@@ -75,26 +63,16 @@ The first row is the next gate.
 ```
 
 The action is the setpoint of the flight mode that `flight_mode` selects.
-The [flight modes](../reference/flight_modes) page gives the meaning of each flight mode.
+The [flight modes page](../reference/flight_modes) gives the meaning of each flight mode.
 
-| `flight_mode` | Action | Low | High |
-| --- | --- | --- | --- |
-| `0` (default) | `vp, vq, vr, T`: body rates in rad/s, then the thrust command, a fraction of the full thrust | `-pi, -pi, -pi, 0` | `pi, pi, pi, 0.8` |
-| `-1` | The pwm of each rotor, a fraction of `max_rpm` | `0, 0, 0, 0` | `0.8, 0.8, 0.8, 0.8` |
-| `2` | `vp, vq, vr, z`: angular velocities in rad/s, then the height in m | `-pi, -pi, -pi, 0` | `pi, pi, pi, D` |
+```{pyflyt-flight-modes} PyFlyt.gymnasium_envs.QuadXGatesEnv
+:modes: 0 -1 2
+```
 
-The [flight modes page](../reference/flight_modes.md#action-bounds-of-the-quadx-environments) gives the action and the bounds of each other flight mode.
-
-Each flight mode has its own bounds, and each bound is finite.
-`D` is `flight_dome_size`, in m.
-If a flight mode has a position or a height, the Config must have a finite `flight_dome_size`.
-The default `flight_dome_size` of this environment is `inf`.
-Thus, set `flight_dome_size` to use flight mode `2`, `3`, `4` or `7`.
+The default `flight_dome_size` of this environment is `inf`. Set a finite value to use flight mode `2`, `3`, `4` or `7`.
 
 ## Reward
 
-One agent step contains `control_hz / agent_hz` control steps.
-With the default Config, that is 3 control steps.
 The reward of an agent step starts at `-0.1`.
 After each control step, the environment adds the terms below.
 
@@ -110,11 +88,18 @@ This environment has no dense reward and no `sparse_reward` field.
 | The vehicle is more than `flight_dome_size` from the origin. The default is `inf`, thus this event does not occur. | Termination and failure. The reward of the agent step is `-100`. | `out_of_bounds` |
 | The distance to the next gate is more than `2 * max_gate_distance`. | Termination and failure. The reward of the agent step is `-100`. | `out_of_bounds` |
 | The vehicle reaches the last gate. | Termination. The environment adds `+100` to the reward. | `env_complete` |
-| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation. | none |
+| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation. | No key of `info` changes. |
 
 ## Info keys
 
 ```{pyflyt-info} PyFlyt.gymnasium_envs.QuadXGatesEnv
+```
+
+## Config
+
+Each field of `QuadXGatesEnvConfig` has a default.
+
+```{pyflyt-config} PyFlyt.gymnasium_envs.QuadXGatesEnvConfig
 ```
 
 ## Notes
@@ -125,5 +110,4 @@ This environment has no dense reward and no `sparse_reward` field.
 - Each next gate is at a random distance and a random angle from the gate before it. `max_gate_angles` gives the largest angle.
 - The next gate is green. The other gates are yellow. A gate that the vehicle reached is red.
 - The vehicle reaches a gate when it is near the centre. The environment does not examine the direction of the flight.
-- The environment applies the failure penalty last. It replaces the dense terms and each bonus of that agent step.
 - If the vehicle reaches a gate in an agent step that ends in a failure, the reward is `-100`.

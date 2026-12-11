@@ -32,16 +32,6 @@ env.close()
 
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
-## Config
-
-Each field of `MAQuadXSlungLoadEnvConfig` has a default.
-
-```{pyflyt-config} PyFlyt.pettingzoo_envs.MAQuadXSlungLoadEnvConfig
-```
-
-The `tether` field is a `TetherHandlerConfig`.
-It sets the length, the mass and the two attachment points of each rope.
-
 ## Observation space
 
 ```{pyflyt-space} PyFlyt.pettingzoo_envs.MAQuadXSlungLoadEnv
@@ -77,9 +67,11 @@ The other vehicles of agent `i` come in the order `i + 1`, `i + 2`, and so on, m
 ```
 
 The action is the setpoint of the flight mode that `flight_mode` selects.
-With the default `flight_mode=6`, the action is `vx, vy, vr, vz`: ground frame velocities in m/s, and a yaw rate in rad/s.
-A bound of a linear velocity is `max_setpoint_velocity`, in m/s.
-The [flight modes](../reference/flight_modes) page gives the meaning of each flight mode.
+The [flight modes page](../reference/flight_modes) gives the meaning of each flight mode.
+
+```{pyflyt-flight-modes} PyFlyt.pettingzoo_envs.MAQuadXSlungLoadEnv
+:modes: 6 0
+```
 
 ## Reward
 
@@ -98,7 +90,7 @@ The reward of an agent step is the sum of the terms below.
 | The payload touches the floor in the agent step. | Termination and failure of each agent. The reward of the agent step is `-100`. | `payload_collision` |
 | A vehicle is more than `flight_dome_size` from the origin in the agent step. | Termination and failure of each agent. The reward of the agent step is `-100`. | `out_of_bounds` |
 | The payload is less than `goal_reach_distance` from the goal and slower than `goal_reach_speed`, with no failure. | Termination of each agent. The environment adds `+100`. | `env_complete` |
-| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation of each agent. | none |
+| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation of each agent. | No key of `info` changes. |
 
 ## Info keys
 
@@ -107,6 +99,16 @@ The reward of an agent step is the sum of the terms below.
 
 Each agent has the same values.
 The value of `distance_to_goal` is the distance from the payload to the goal, in m.
+
+## Config
+
+Each field of `MAQuadXSlungLoadEnvConfig` has a default.
+
+```{pyflyt-config} PyFlyt.pettingzoo_envs.MAQuadXSlungLoadEnvConfig
+```
+
+The `tether` field is a `TetherHandlerConfig`.
+It sets the length, the mass and the two attachment points of each rope.
 
 ## Notes
 

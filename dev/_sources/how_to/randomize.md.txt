@@ -3,6 +3,7 @@
 This guide shows how to sample new Configs from a base Config for domain randomization.
 A `Randomizer` holds a base Config and rules. Each rule is a field path and a distribution.
 [Domain randomization](../concepts/domain_randomization) explains the design.
+The snippets of this page run in order as one script.
 
 ## Find the path of a field
 
@@ -51,11 +52,13 @@ print([round(rotor.max_rpm) for rotor in sampled.rotors.rotors])
 
 A rotor turns at `throttle * max_rpm`. Its thrust is `thrust_coef * rpm ** 2`, and its yaw torque is `torque_coef * rpm ** 2`.
 
-| Field | Meaning | Effect of a scale `k` |
-| --- | --- | --- |
-| `thrust_coef` | The thrust for each rpm squared | The thrust at each throttle changes by `k`. The yaw torque does not change. |
-| `max_rpm` | The rpm at full throttle | The thrust and the yaw torque at each throttle change by `k ** 2`. |
-| `torque_coef` | The yaw torque for each rpm squared | The yaw torque changes by `k`. The thrust does not change. |
+| Field | Effect of a scale `k` |
+| --- | --- |
+| `thrust_coef` | The thrust at each throttle changes by `k`. The yaw torque does not change. |
+| `max_rpm` | The thrust and the yaw torque at each throttle change by `k ** 2`. |
+| `torque_coef` | The yaw torque changes by `k`. The thrust does not change. |
+
+{py:class}`~PyFlyt.core.components.motors.RotorSpec` gives the meaning of each field.
 
 To change only the strength of a rotor, use `thrust_coef`.
 

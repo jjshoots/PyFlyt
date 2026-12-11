@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a968484f" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d3882196" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -48,7 +48,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=07cfa711"></script>
+    <script src="../_static/documentation_options.js?v=cc4637dc"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -73,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a3" />
+  <meta name="docsearch:version" content="2.0.0a4" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -118,7 +118,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
+  <div class="bd-header-announcement__content">Development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API.</div>
 </aside>
 
   
@@ -483,15 +483,15 @@
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Config, instantiate, Instance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="variant_families.html">Variant families</a></li>
-<li class="toctree-l1"><a class="reference internal" href="components.html">Components</a></li>
-<li class="toctree-l1"><a class="reference internal" href="vehicles.html">Vehicles</a></li>
-<li class="toctree-l1"><a class="reference internal" href="controllers.html">Controllers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="aviary.html">The Aviary</a></li>
-<li class="toctree-l1"><a class="reference internal" href="wind.html">Wind</a></li>
-<li class="toctree-l1"><a class="reference internal" href="domain_randomization.html">Domain randomization</a></li>
-<li class="toctree-l1"><a class="reference internal" href="env_configs.html">Environment Configs and info models</a></li>
 <li class="toctree-l1"><a class="reference internal" href="serialization.html">Serialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="aviary.html">The Aviary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vehicles.html">Vehicles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="components.html">Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="controllers.html">Controllers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wind.html">Wind</a></li>
 <li class="toctree-l1"><a class="reference internal" href="axes.html">Axis conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="env_configs.html">Environment Configs and info models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="domain_randomization.html">Domain randomization</a></li>
 </ul>
 </div>
 </nav></div>
@@ -634,7 +634,7 @@ The <a class="reference internal" href="components.html"><span class="doc std st
   <text x="16" y="416" text-anchor="start" class="pf-sub">Serialize, hash, replace and randomize the left side.</text>
   <text x="548" y="416" text-anchor="start" class="pf-sub">The right side holds the runtime state.</text>
 </svg>
-</div><p class="pyflyt-diagram-caption">The config tree of one simulation and the Instances that it builds. Each arrow shows the context that <code class="docutils literal notranslate"><span class="pre">instantiate</span></code> receives. You call <code class="docutils literal notranslate"><span class="pre">instantiate</span></code> on the <code class="docutils literal notranslate"><span class="pre">AviaryConfig</span></code> only. The Aviary calls it on each vehicle Config, and each vehicle calls it on its component Configs.</p>
+</div><p class="pyflyt-diagram-caption">The config tree of one simulation and the Instances that it builds.</p>
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">AviaryConfig</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles</span><span class="w"> </span><span class="kn">import</span> <span class="n">QUADX_CF2X</span>
@@ -648,7 +648,8 @@ The <a class="reference internal" href="components.html"><span class="doc std st
 </div>
 <p>The Config is the only construction input of its Instance.
 Thus a Config fully identifies the object that it builds.
-<a class="reference internal" href="serialization.html"><span class="doc std std-doc">Serialization</span></a>, the hash and <a class="reference internal" href="domain_randomization.html"><span class="doc std std-doc">domain randomization</span></a> all rely on this rule.</p>
+<a class="reference internal" href="serialization.html"><span class="doc std std-doc">Serialization</span></a>, the hash and <a class="reference internal" href="domain_randomization.html"><span class="doc std std-doc">domain randomization</span></a> all rely on this rule.
+The snippets of this page run in order as one script.</p>
 <section id="the-config-tree">
 <h2>The config tree<a class="headerlink" href="#the-config-tree" title="Link to this heading">#</a></h2>
 <p>A Config can contain other Configs.
@@ -714,12 +715,12 @@ A Config also rejects an unknown field. It does not drop the field silently.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pydantic</span>
 
 <span class="k">try</span><span class="p">:</span>
-    <span class="n">QUADX_CF2X</span><span class="o">.</span><span class="n">control_hz</span> <span class="o">=</span> <span class="mi">60</span>  <span class="c1"># pyright: ignore[reportAttributeAccessIssue]</span>
+    <span class="n">QUADX_CF2X</span><span class="o">.</span><span class="n">control_hz</span> <span class="o">=</span> <span class="mi">60</span>
 <span class="k">except</span> <span class="n">pydantic</span><span class="o">.</span><span class="n">ValidationError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;frozen:&quot;</span><span class="p">,</span> <span class="n">error</span><span class="o">.</span><span class="n">errors</span><span class="p">()[</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;type&quot;</span><span class="p">])</span>  <span class="c1"># frozen_instance</span>
 
 <span class="k">try</span><span class="p">:</span>
-    <span class="n">AviaryConfig</span><span class="p">(</span><span class="n">drones</span><span class="o">=</span><span class="p">[</span><span class="n">QUADX_CF2X</span><span class="p">],</span> <span class="n">physics_hzz</span><span class="o">=</span><span class="mi">240</span><span class="p">)</span>  <span class="c1"># pyright: ignore[reportCallIssue]</span>
+    <span class="n">AviaryConfig</span><span class="p">(</span><span class="n">drones</span><span class="o">=</span><span class="p">[</span><span class="n">QUADX_CF2X</span><span class="p">],</span> <span class="n">physics_hzz</span><span class="o">=</span><span class="mi">240</span><span class="p">)</span>
 <span class="k">except</span> <span class="n">pydantic</span><span class="o">.</span><span class="n">ValidationError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;unknown field:&quot;</span><span class="p">,</span> <span class="n">error</span><span class="o">.</span><span class="n">errors</span><span class="p">()[</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;type&quot;</span><span class="p">])</span>  <span class="c1"># extra_forbidden</span>
 </pre></div>
@@ -765,7 +766,7 @@ A partial dict for an inner Config raises <code class="docutils literal notransl
 </section>
 <section id="the-hash">
 <h2>The hash<a class="headerlink" href="#the-hash" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">config.hash</span></code> is a SHA-256 of the canonical <code class="docutils literal notranslate"><span class="pre">model_dump()</span></code> of the Config.
+<p><code class="docutils literal notranslate"><span class="pre">config.hash</span></code> is a SHA-256 of the canonical <code class="docutils literal notranslate"><span class="pre">model_dump()</span></code> of the Config: PyFlyt sorts the keys and serializes the data to JSON.
 Two Configs with the same content have the same hash.
 The hash is the same in each process and on each platform.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles.presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">quadx_cf2x</span>
@@ -780,6 +781,12 @@ The hash is the same in each process and on each platform.</p>
 <p>The hash of an <code class="docutils literal notranslate"><span class="pre">AviaryConfig</span></code> or of an environment Config is a good label for a run.
 The hash changes only when the description of the experiment changes.
 The hash does not include the PyFlyt version. A new PyFlyt version can change the physics with the same Config. Record the hash and the PyFlyt version of each run.</p>
+<p>The hash identifies the Config, not the trajectory.
+Two machines with the same Config and the same seed can give trajectories that are not equal bit for bit.</p>
+<p>The golden tests of the repository (<code class="docutils literal notranslate"><span class="pre">tests/golden/</span></code>) measure this difference.
+They run 33 seeded rollouts of 1 to 120 control steps, that is 1 s or less, and compare them with saved trajectories.
+The tolerance of the comparison is <code class="docutils literal notranslate"><span class="pre">rtol=atol=1e-11</span></code>.
+The largest measured difference was <code class="docutils literal notranslate"><span class="pre">9.99e-14</span></code> with GCC 14 on Linux and <code class="docutils literal notranslate"><span class="pre">2.3e-13</span></code> on macOS arm64. The tests do not measure longer flights.</p>
 </section>
 <section id="field-types-and-validation">
 <h2>Field types and validation<a class="headerlink" href="#field-types-and-validation" title="Link to this heading">#</a></h2>

@@ -10,10 +10,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://taijunjet.com/PyFlyt/dev/reference.html" />
 <meta property="og:site_name" content="PyFlyt" />
-<meta property="og:description" content="The reference pages list facts. The build generates the API pages from the docstrings and from the live pydantic models. Tables: Presets Each vehicle preset, its class and its built-in flight modes..." />
+<meta property="og:description" content="The reference pages list facts. The build generates the API pages from the docstrings and from the live pydantic models. Presets, flight modes, terms and speed: Presets Each vehicle preset, its cla..." />
 <meta property="og:image" content="https://taijunjet.com/PyFlyt/dev/_static/img/pyflyt_cover.jpg" />
 <meta property="og:image:alt" content="PyFlyt" />
-<meta name="description" content="The reference pages list facts. The build generates the API pages from the docstrings and from the live pydantic models. Tables: Presets Each vehicle preset, its class and its built-in flight modes..." />
+<meta name="description" content="The reference pages list facts. The build generates the API pages from the docstrings and from the live pydantic models. Presets, flight modes, terms and speed: Presets Each vehicle preset, its cla..." />
 
     <title>Reference &#8212; PyFlyt</title>
   
@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a968484f" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=d3882196" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -48,7 +48,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=07cfa711"></script>
+    <script src="_static/documentation_options.js?v=cc4637dc"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -73,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a3" />
+  <meta name="docsearch:version" content="2.0.0a4" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -118,7 +118,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
+  <div class="bd-header-announcement__content">Development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API.</div>
 </aside>
 
   
@@ -483,6 +483,7 @@
   <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="reference/presets.html">Presets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="reference/flight_modes.html">Flight modes and state</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference/glossary.html">Glossary</a></li>
 <li class="toctree-l1"><a class="reference internal" href="reference/performance.html">Performance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="reference/base.html">Kernel</a></li>
 <li class="toctree-l1"><a class="reference internal" href="reference/simulation.html">Simulation</a></li>
@@ -491,9 +492,8 @@
 <li class="toctree-l1"><a class="reference internal" href="reference/controllers.html">Controllers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="reference/wind.html">Wind</a></li>
 <li class="toctree-l1"><a class="reference internal" href="reference/env_base.html">Shared environment parts</a></li>
-<li class="toctree-l1"><a class="reference internal" href="reference/gymnasium_envs.html">Gymnasium environments</a></li>
-<li class="toctree-l1"><a class="reference internal" href="reference/pettingzoo_envs.html">PettingZoo environments</a></li>
-<li class="toctree-l1"><a class="reference internal" href="reference/glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference/gymnasium_envs.html">Gymnasium environment API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference/pettingzoo_envs.html">PettingZoo environment API</a></li>
 </ul>
 </div>
 </nav></div>
@@ -557,8 +557,8 @@
 The build generates the API pages from the docstrings and from the live pydantic models.</p>
 <div class="toctree-wrapper compound">
 </div>
-<section id="tables">
-<h2>Tables<a class="headerlink" href="#tables" title="Link to this heading">#</a></h2>
+<section id="presets-flight-modes-terms-and-speed">
+<h2>Presets, flight modes, terms and speed<a class="headerlink" href="#presets-flight-modes-terms-and-speed" title="Link to this heading">#</a></h2>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-3 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-row docutils">
@@ -640,11 +640,11 @@ The constructor of a Config class accepts those fields as keyword arguments.</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.env_base</span></code></p></td>
 <td><p>Root environment Configs, info models, reset options, action bounds, task handlers</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="reference/gymnasium_envs.html"><span class="doc std std-doc">Gymnasium environments</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/gymnasium_envs.html"><span class="doc std std-doc">Gymnasium environment API</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs</span></code></p></td>
 <td><p>Base classes, registration, each environment</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="reference/pettingzoo_envs.html"><span class="doc std std-doc">PettingZoo environments</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/pettingzoo_envs.html"><span class="doc std std-doc">PettingZoo environment API</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.pettingzoo_envs</span></code></p></td>
 <td><p>The multi-agent base classes and environments</p></td>
 </tr>
@@ -701,7 +701,7 @@ The constructor of a Config class accepts those fields as keyword arguments.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tables">Tables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#presets-flight-modes-terms-and-speed">Presets, flight modes, terms and speed</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#api">API</a></li>
 </ul>
   </nav></div>

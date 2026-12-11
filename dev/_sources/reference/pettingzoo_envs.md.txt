@@ -1,6 +1,7 @@
-# PettingZoo environments
+# PettingZoo environment API
 
-The API of `PyFlyt.pettingzoo_envs`. The build generates this page from the code.
+The [environments page](../environments.md#pettingzoo-environments) describes each task: its spaces, its reward and its Config.
+This page gives the classes of `PyFlyt.pettingzoo_envs`. The build generates it from the code.
 
 ## PyFlyt.pettingzoo_envs.ma_base_env
 

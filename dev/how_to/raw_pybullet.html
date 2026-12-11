@@ -10,10 +10,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://taijunjet.com/PyFlyt/dev/how_to/raw_pybullet.html" />
 <meta property="og:site_name" content="PyFlyt" />
-<meta property="og:description" content="This guide shows how to call PyBullet directly on a live simulation and how to read contacts. The Aviary owns its PyBullet client. The client is aviary.client. Call PyBullet through the client: Bui..." />
+<meta property="og:description" content="This guide shows how to call PyBullet directly on a live simulation and how to read contacts. The Aviary owns its PyBullet client. The client is aviary.client. The snippets of this page run in orde..." />
 <meta property="og:image" content="https://taijunjet.com/PyFlyt/dev/_static/img/pyflyt_cover.jpg" />
 <meta property="og:image:alt" content="PyFlyt" />
-<meta name="description" content="This guide shows how to call PyBullet directly on a live simulation and how to read contacts. The Aviary owns its PyBullet client. The client is aviary.client. Call PyBullet through the client: Bui..." />
+<meta name="description" content="This guide shows how to call PyBullet directly on a live simulation and how to read contacts. The Aviary owns its PyBullet client. The client is aviary.client. The snippets of this page run in orde..." />
 
     <title>Use raw PyBullet calls and read collisions &#8212; PyFlyt</title>
   
@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a968484f" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d3882196" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -48,7 +48,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=07cfa711"></script>
+    <script src="../_static/documentation_options.js?v=cc4637dc"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -73,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a3" />
+  <meta name="docsearch:version" content="2.0.0a4" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -118,7 +118,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
+  <div class="bd-header-announcement__content">Development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API.</div>
 </aside>
 
   
@@ -481,7 +481,6 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="install_platforms.html">Install on macOS, on Windows or from source</a></li>
 <li class="toctree-l1"><a class="reference internal" href="custom_vehicle.html">Write a new vehicle class</a></li>
 <li class="toctree-l1"><a class="reference internal" href="custom_mode_controller.html">Add a mode controller</a></li>
 <li class="toctree-l1"><a class="reference internal" href="custom_wind.html">Add a wind field</a></li>
@@ -491,6 +490,7 @@
 <li class="toctree-l1"><a class="reference internal" href="cameras.html">Use cameras and render headless</a></li>
 <li class="toctree-l1"><a class="reference internal" href="custom_environment.html">Write a custom environment</a></li>
 <li class="toctree-l1"><a class="reference internal" href="multi_agent.html">Run a multi-agent environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install_platforms.html">Install on macOS, on Windows or from source</a></li>
 </ul>
 </div>
 </nav></div>
@@ -554,7 +554,8 @@
   <section class="tex2jax_ignore mathjax_ignore" id="use-raw-pybullet-calls-and-read-collisions">
 <h1>Use raw PyBullet calls and read collisions<a class="headerlink" href="#use-raw-pybullet-calls-and-read-collisions" title="Link to this heading">#</a></h1>
 <p>This guide shows how to call PyBullet directly on a live simulation and how to read contacts.
-The Aviary owns its PyBullet client. The client is <code class="docutils literal notranslate"><span class="pre">aviary.client</span></code>.</p>
+The Aviary owns its PyBullet client. The client is <code class="docutils literal notranslate"><span class="pre">aviary.client</span></code>.
+The snippets of this page run in order as one script.</p>
 <section id="call-pybullet-through-the-client">
 <h2>Call PyBullet through the client<a class="headerlink" href="#call-pybullet-through-the-client" title="Link to this heading">#</a></h2>
 <ol class="arabic">

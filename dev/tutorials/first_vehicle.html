@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a968484f" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d3882196" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -48,7 +48,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=07cfa711"></script>
+    <script src="../_static/documentation_options.js?v=cc4637dc"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -73,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a3" />
+  <meta name="docsearch:version" content="2.0.0a4" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -118,7 +118,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
+  <div class="bd-header-announcement__content">Development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API.</div>
 </aside>
 
   
@@ -551,7 +551,7 @@
 You write data only. You do not write a new class.</p>
 <p>A multirotor is a <code class="docutils literal notranslate"><span class="pre">MultirotorConfig</span></code>.
 It contains a URDF file, one <code class="docutils literal notranslate"><span class="pre">RotorSpec</span></code> for each rotor, a mixer, a flight controller and a drag body.
-The <a class="reference internal" href="../reference/glossary.html#term-mixer"><span class="xref std std-term">mixer</span></a> changes the <code class="docutils literal notranslate"><span class="pre">[roll,</span> <span class="pre">pitch,</span> <span class="pre">yaw,</span> <span class="pre">thrust]</span></code> command of the flight controller into one pwm for each rotor.
+The <a class="reference internal" href="../reference/glossary.html#term-mixer"><span class="xref std std-term">mixer</span></a> changes the <code class="docutils literal notranslate"><span class="pre">[roll,</span> <span class="pre">pitch,</span> <span class="pre">yaw,</span> <span class="pre">thrust]</span></code> command of the flight controller into one <a class="reference internal" href="../reference/glossary.html#term-pwm"><span class="xref std std-term">pwm</span></a> for each rotor: a command from 0 to 1.
 A <a class="reference internal" href="../reference/glossary.html#term-drag-body"><span class="xref std std-term">drag body</span></a> is a link that feels only aerodynamic drag. Its Config is a <code class="docutils literal notranslate"><span class="pre">BoringBodiesConfig</span></code>.
 This tutorial uses the Crazyflie URDF file that PyFlyt supplies.</p>
 <section id="describe-the-rotors">
@@ -629,6 +629,7 @@ The sign of <code class="docutils literal notranslate"><span class="pre">torque_
 <li><p>Run the file.</p></li>
 <li><p>Make sure that the new output is <code class="docutils literal notranslate"><span class="pre">multirotor</span> <span class="pre">[-1,</span> <span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">2,</span> <span class="pre">3,</span> <span class="pre">4,</span> <span class="pre">5,</span> <span class="pre">6,</span> <span class="pre">7]</span></code>.</p></li>
 </ol>
+<p><code class="docutils literal notranslate"><span class="pre">multirotor</span></code> is the <a class="reference internal" href="../reference/glossary.html#term-variant"><span class="xref std std-term">variant</span></a> of the Config: the name of its class in its family. The list gives the flight modes.</p>
 <p>The Config has 4 parts:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">urdf_path</span></code> is a path in the <code class="docutils literal notranslate"><span class="pre">models</span></code> directory of PyFlyt. For your own URDF file, give an absolute path.</p></li>

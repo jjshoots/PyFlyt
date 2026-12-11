@@ -5,7 +5,7 @@ You write data only. You do not write a new class.
 
 A multirotor is a `MultirotorConfig`.
 It contains a URDF file, one `RotorSpec` for each rotor, a mixer, a flight controller and a drag body.
-The {term}`mixer` changes the `[roll, pitch, yaw, thrust]` command of the flight controller into one pwm for each rotor.
+The {term}`mixer` changes the `[roll, pitch, yaw, thrust]` command of the flight controller into one {term}`pwm` for each rotor: a command from 0 to 1.
 A {term}`drag body` is a link that feels only aerodynamic drag. Its Config is a `BoringBodiesConfig`.
 This tutorial uses the Crazyflie URDF file that PyFlyt supplies.
 
@@ -83,6 +83,8 @@ The sign of `torque_coef` is the direction of the spin.
 
 2. Run the file.
 3. Make sure that the new output is `multirotor [-1, 0, 1, 2, 3, 4, 5, 6, 7]`.
+
+`multirotor` is the {term}`variant` of the Config: the name of its class in its family. The list gives the flight modes.
 
 The Config has 4 parts:
 

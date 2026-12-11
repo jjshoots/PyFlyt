@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a968484f" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d3882196" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -48,7 +48,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=07cfa711"></script>
+    <script src="../_static/documentation_options.js?v=cc4637dc"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -73,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a3" />
+  <meta name="docsearch:version" content="2.0.0a4" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -118,7 +118,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
+  <div class="bd-header-announcement__content">Development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API.</div>
 </aside>
 
   
@@ -481,7 +481,6 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="install_platforms.html">Install on macOS, on Windows or from source</a></li>
 <li class="toctree-l1"><a class="reference internal" href="custom_vehicle.html">Write a new vehicle class</a></li>
 <li class="toctree-l1"><a class="reference internal" href="custom_mode_controller.html">Add a mode controller</a></li>
 <li class="toctree-l1"><a class="reference internal" href="custom_wind.html">Add a wind field</a></li>
@@ -491,6 +490,7 @@
 <li class="toctree-l1"><a class="reference internal" href="cameras.html">Use cameras and render headless</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Write a custom environment</a></li>
 <li class="toctree-l1"><a class="reference internal" href="multi_agent.html">Run a multi-agent environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install_platforms.html">Install on macOS, on Windows or from source</a></li>
 </ul>
 </div>
 </nav></div>
@@ -559,7 +559,8 @@ The task: climb to a target height and stay there.</p>
 The base classes supply <code class="docutils literal notranslate"><span class="pre">reset</span></code>, <code class="docutils literal notranslate"><span class="pre">step</span></code>, the render functions and the simulation.
 You supply the observation and the reward.
 <a class="reference internal" href="../concepts/env_configs.html"><span class="doc std std-doc">Environment Configs</span></a> explains the design.
-Import the base classes from <code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs</span></code>. Import the shared parts, for example <code class="docutils literal notranslate"><span class="pre">AircraftEnvInfo</span></code> and <code class="docutils literal notranslate"><span class="pre">RenderMode</span></code>, from <code class="docutils literal notranslate"><span class="pre">PyFlyt.env_base</span></code>.</p>
+Import the base classes from <code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs</span></code>. Import the shared parts, for example <code class="docutils literal notranslate"><span class="pre">AircraftEnvInfo</span></code> and <code class="docutils literal notranslate"><span class="pre">RenderMode</span></code>, from <code class="docutils literal notranslate"><span class="pre">PyFlyt.env_base</span></code>.
+The snippets of this page run in order as one script.</p>
 <section id="hooks-of-the-base-classes">
 <h2>Hooks of the base classes<a class="headerlink" href="#hooks-of-the-base-classes" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">PyFlytBaseEnv</span></code> is the base of each Gymnasium environment.
@@ -674,16 +675,9 @@ Each field becomes a key of the info.</p>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">AltitudeEnvInfo</span><span class="p">(</span><span class="n">AircraftEnvInfo</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Info of the altitude task.</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Info of the altitude task.&quot;&quot;&quot;</span>
 
-<span class="sd">    Attributes:</span>
-<span class="sd">        out_of_bounds (StrictBool): the vehicle left the flight dome.</span>
-<span class="sd">        env_complete (StrictBool): the vehicle held the target height.</span>
-<span class="sd">        collision (StrictBool): the vehicle hit the floor.</span>
-<span class="sd">        height_error (float): distance to the target height, in metres.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-
-    <span class="n">height_error</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">height_error</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>  <span class="c1"># distance to the target height, in m</span>
 </pre></div>
 </div>
 </section>
@@ -696,32 +690,15 @@ Each field becomes a key of the info.</p>
 <li><p>Implement <code class="docutils literal notranslate"><span class="pre">instantiate</span></code> in one line.</p></li>
 </ol>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">QuadXAltitudeEnvConfig</span><span class="p">(</span><span class="n">QuadXEnvConfig</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Config of the altitude task.</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Config of the altitude task.&quot;&quot;&quot;</span>
 
-<span class="sd">    Attributes:</span>
-<span class="sd">        target_height_range (tuple[PositiveFloat, PositiveFloat]): lowest and</span>
-<span class="sd">            highest target height, in metres.</span>
-<span class="sd">        reach_distance (PositiveFloat): height error below which the target</span>
-<span class="sd">            counts as held.</span>
-<span class="sd">        sparse_reward (StrictBool): whether to drop the shaping reward.</span>
-<span class="sd">        flight_dome_size (PositiveFloat): radius of the allowable flying area.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-
-    <span class="n">target_height_range</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">PositiveFloat</span><span class="p">,</span> <span class="n">PositiveFloat</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">)</span>
-    <span class="n">reach_distance</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">0.1</span>
+    <span class="n">target_height_range</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">PositiveFloat</span><span class="p">,</span> <span class="n">PositiveFloat</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">)</span>  <span class="c1"># m</span>
+    <span class="n">reach_distance</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">0.1</span>  <span class="c1"># the height error that counts as held, m</span>
     <span class="n">sparse_reward</span><span class="p">:</span> <span class="n">StrictBool</span> <span class="o">=</span> <span class="kc">False</span>
-    <span class="n">flight_dome_size</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">5.0</span>
+    <span class="n">flight_dome_size</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">5.0</span>  <span class="c1"># a new default for an inherited field</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">instantiate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">render_mode</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">RenderMode</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuadXAltitudeEnv</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Instantiates the environment.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            render_mode (None | RenderMode): how to render, or ``None`` to</span>
-<span class="sd">                not render.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            QuadXAltitudeEnv: the environment.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Instantiates the environment.&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="n">QuadXAltitudeEnv</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">render_mode</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -742,14 +719,7 @@ Each field becomes a key of the info.</p>
         <span class="n">config</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">QuadXAltitudeEnvConfig</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">render_mode</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">RenderMode</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Builds the environment from its Config.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            config (None | QuadXAltitudeEnvConfig): the Config of this</span>
-<span class="sd">                environment; ``None`` is the default Config.</span>
-<span class="sd">            render_mode (None | RenderMode): how to render, or ``None`` to</span>
-<span class="sd">                not render.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Builds the environment from its Config.&quot;&quot;&quot;</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
             <span class="n">config</span><span class="o">=</span><span class="n">config</span> <span class="k">if</span> <span class="n">config</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">QuadXAltitudeEnvConfig</span><span class="p">(),</span>
             <span class="n">render_mode</span><span class="o">=</span><span class="n">render_mode</span><span class="p">,</span>
@@ -822,8 +792,7 @@ A field that only <code class="docutils literal notranslate"><span class="pre">c
 After a termination, an algorithm that bootstraps uses no value of the next state.
 A truncation tells it that the episode can continue, thus it adds the value of the next state.
 The built-in environments do not all use the same flag.
-On a success, these environments set <code class="docutils literal notranslate"><span class="pre">self.truncation</span></code>: <code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Waypoints-v5</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Pole-Waypoints-v5</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Ball-In-Cup-v5</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt/Fixedwing-Waypoints-v5</span></code> and <code class="docutils literal notranslate"><span class="pre">PyFlyt/Rocket-Landing-v5</span></code>.
-On a success, these environments set <code class="docutils literal notranslate"><span class="pre">self.termination</span></code>: <code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Gates-v4</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Obstacle-Avoidance-v0</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Platform-Landing-v0</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt/Multirotor-Waypoints-v0</span></code> and <code class="docutils literal notranslate"><span class="pre">PyFlyt/Quadplane-Transition-v0</span></code>.</p>
+The section “Termination and truncation” of each environment page gives its flag.</p>
 </section>
 <section id="run-the-environment">
 <span id="4-run-the-environment"></span><h2>4. Run the environment<a class="headerlink" href="#run-the-environment" title="Link to this heading">#</a></h2>

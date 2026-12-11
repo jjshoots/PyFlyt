@@ -1,8 +1,10 @@
 # Tutorials
 
-The tutorials teach PyFlyt step by step.
-Do them in order. Each tutorial takes 5 to 10 minutes, and each snippet runs with no display.
-If you only use the Gymnasium or PettingZoo environments, do tutorial 1 and then tutorial 3.
+The tutorials teach PyFlyt step by step. Each tutorial takes 5 to 10 minutes, and each snippet runs with no display.
+Choose one of 2 routes:
+
+- **Use the environments:** do tutorial 1, then tutorial 3.
+- **Build simulations and vehicles:** do tutorials 1, 2, 3 and 4 in order.
 
 ```{toctree}
 :hidden:
@@ -26,7 +28,7 @@ Install the package and make sure that it works.
 :link: tutorials/first_simulation
 :link-type: doc
 
-Make an Aviary with one quadrotor. Give it a setpoint and read its state.
+Make an Aviary, the live simulation, with one quadrotor. Give it a setpoint and read its state.
 :::
 
 :::{grid-item-card} 3. Run your first environment

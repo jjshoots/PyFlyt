@@ -30,14 +30,9 @@ In flight modes 0 to 7, the controller mixes `T` and the attitude commands into 
 `u` and `v` are the velocities along the x axis and the y axis of the body frame, in m/s. `vx`, `vy` and `vz` are velocities in the ground frame, in m/s. `x`, `y` and `z` are positions in the ground frame, in m.
 If a `MultirotorConfig` has `controller=None`, it has flight mode `-1` only.
 
-In flight modes 1 to 7, the height controller adds the hover thrust to its output.
-The hover thrust is the value of `T` that holds the weight of the vehicle when the vehicle is level.
-The vehicle calculates it from the mass of its body, the gravity and its rotors, when the Aviary builds the vehicle.
-Thus the vehicle does not fall below a height setpoint at the start.
-For example, `QUADX_CF2X` in flight mode 7 with the setpoint `(1, 0, 0, 2)` is near `(1.10, 0.00, 1.99)` after 4 s and near `(1.00, 0.00, 2.00)` after 10 s.
-The hover thrust does not include the tilt, the battery, the ground effect, a rotor fault or a load on a tether. The integral term of the height controller corrects these.
+In flight modes 1 to 7, the height controller adds the hover thrust to its output. The [controllers page](../concepts/controllers.md#flight-controllers) explains the hover thrust.
 
-### Action bounds of the QuadX environments
+## Action bounds of the QuadX environments
 
 In a QuadX environment, the action is the setpoint of the flight mode.
 `QUADX_SETPOINT_KINDS` in `PyFlyt.env_base.action_bounds` gives the kind of each value.
@@ -52,11 +47,16 @@ The Gymnasium and the PettingZoo QuadX environments use the same table.
 | Horizontal position `x` or `y` | `-flight_dome_size` | `flight_dome_size` |
 | Height `z` | `0` | `flight_dome_size` |
 
-The thrust bound `0.8` is the same as in PyFlyt 1.0. In flight mode `-1`, a pwm of `0.8` gives `0.64` of the full thrust of the rotor.
-The default `max_setpoint_velocity` is `pi` m/s, the same bound as PyFlyt 1.0.
+In flight mode `-1`, a pwm of `0.8` gives `0.64` of the full thrust of the rotor.
+The thrust bound `0.8` and the default `max_setpoint_velocity`, `pi` m/s, are the same as in PyFlyt 1.0.
 If a flight mode has a position or a height, the Config must have a finite `flight_dome_size`.
 If not, the Config raises a `ValueError`.
 The environment does not clip an action to its bounds.
+
+For example, `PyFlyt/QuadX-Hover-v5` has these bounds:
+
+```{pyflyt-flight-modes} PyFlyt.gymnasium_envs.QuadXHoverEnv
+```
 
 ## Quadplane
 
@@ -73,6 +73,11 @@ The order is: lift rotors, cruise rotor, surfaces.
 | --- | --- |
 | `-1` | 1 command for each actuator, each in `[-1, 1]`. The surfaces come first and the motor comes last. The presets have 6 actuators. |
 | `0` | `roll, pitch, yaw, thrust`. The `actuation_map` field maps these values to the actuators. |
+
+In flight mode `0`, `roll`, `pitch` and `yaw` are surface commands in `[-1, 1]`, not angles or rates.
+`1` or `-1` gives the full deflection of each surface of that axis: the `deflection_limit` of the surface, in degrees.
+`thrust` is the pwm of the motor, in `[0, 1]`. A fixed-wing environment maps its thrust action from `[-1, 1]` to `[0, 1]`.
+A surface command outside `[-1, 1]` raises an `AssertionError`.
 
 ## Rocket
 

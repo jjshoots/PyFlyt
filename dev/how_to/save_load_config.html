@@ -10,10 +10,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://taijunjet.com/PyFlyt/dev/how_to/save_load_config.html" />
 <meta property="og:site_name" content="PyFlyt" />
-<meta property="og:description" content="This guide shows how to write a Config to JSON and how to load it again. Serialization explains why the round trip is exact. Convert a Config to JSON and back: Build the Config., Dump the Config to..." />
+<meta property="og:description" content="This guide shows how to write a Config to JSON and how to load it again. Serialization explains why the round trip is exact. The snippets of this page run in order as one script. Convert a Config t..." />
 <meta property="og:image" content="https://taijunjet.com/PyFlyt/dev/_static/img/pyflyt_cover.jpg" />
 <meta property="og:image:alt" content="PyFlyt" />
-<meta name="description" content="This guide shows how to write a Config to JSON and how to load it again. Serialization explains why the round trip is exact. Convert a Config to JSON and back: Build the Config., Dump the Config to..." />
+<meta name="description" content="This guide shows how to write a Config to JSON and how to load it again. Serialization explains why the round trip is exact. The snippets of this page run in order as one script. Convert a Config t..." />
 
     <title>Save and load a Config &#8212; PyFlyt</title>
   
@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a968484f" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d3882196" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -48,7 +48,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=07cfa711"></script>
+    <script src="../_static/documentation_options.js?v=cc4637dc"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -73,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a3" />
+  <meta name="docsearch:version" content="2.0.0a4" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -118,7 +118,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
+  <div class="bd-header-announcement__content">Development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API.</div>
 </aside>
 
   
@@ -481,7 +481,6 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="install_platforms.html">Install on macOS, on Windows or from source</a></li>
 <li class="toctree-l1"><a class="reference internal" href="custom_vehicle.html">Write a new vehicle class</a></li>
 <li class="toctree-l1"><a class="reference internal" href="custom_mode_controller.html">Add a mode controller</a></li>
 <li class="toctree-l1"><a class="reference internal" href="custom_wind.html">Add a wind field</a></li>
@@ -491,6 +490,7 @@
 <li class="toctree-l1"><a class="reference internal" href="cameras.html">Use cameras and render headless</a></li>
 <li class="toctree-l1"><a class="reference internal" href="custom_environment.html">Write a custom environment</a></li>
 <li class="toctree-l1"><a class="reference internal" href="multi_agent.html">Run a multi-agent environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install_platforms.html">Install on macOS, on Windows or from source</a></li>
 </ul>
 </div>
 </nav></div>
@@ -554,7 +554,8 @@
   <section class="tex2jax_ignore mathjax_ignore" id="save-and-load-a-config">
 <h1>Save and load a Config<a class="headerlink" href="#save-and-load-a-config" title="Link to this heading">#</a></h1>
 <p>This guide shows how to write a Config to JSON and how to load it again.
-<a class="reference internal" href="../concepts/serialization.html"><span class="doc std std-doc">Serialization</span></a> explains why the round trip is exact.</p>
+<a class="reference internal" href="../concepts/serialization.html"><span class="doc std std-doc">Serialization</span></a> explains why the round trip is exact.
+The snippets of this page run in order as one script.</p>
 <section id="convert-a-config-to-json-and-back">
 <h2>Convert a Config to JSON and back<a class="headerlink" href="#convert-a-config-to-json-and-back" title="Link to this heading">#</a></h2>
 <ol class="arabic">
@@ -647,7 +648,8 @@ The JSON text includes the vehicle and the Randomizer.</p>
 <p class="admonition-title">Note</p>
 <p>The JSON standard has no value for infinity. PyFlyt writes an infinite field as <code class="docutils literal notranslate"><span class="pre">Infinity</span></code>.
 PyFlyt and the Python <code class="docutils literal notranslate"><span class="pre">json</span></code> module read <code class="docutils literal notranslate"><span class="pre">Infinity</span></code>. A strict JSON parser in a different language can refuse it.
-<code class="docutils literal notranslate"><span class="pre">QuadXGatesEnvConfig</span></code> is the only environment Config of PyFlyt with an infinite default: <code class="docutils literal notranslate"><span class="pre">flight_dome_size</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">QuadXGatesEnvConfig</span></code> is the only environment Config of PyFlyt with an infinite default: <code class="docutils literal notranslate"><span class="pre">flight_dome_size</span></code>.
+If you need strict JSON, set the field to a finite value before you dump.</p>
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXGatesEnvConfig</span>
 
@@ -660,11 +662,8 @@ PyFlyt and the Python <code class="docutils literal notranslate"><span class="pr
 </section>
 <section id="know-what-the-json-does-not-contain">
 <h2>Know what the JSON does not contain<a class="headerlink" href="#know-what-the-json-does-not-contain" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p>The runtime state: the PyBullet client, the arrays and the random generator. Give the seed when you instantiate.</p></li>
-<li><p>Changes to a live object: a function that you registered with <code class="docutils literal notranslate"><span class="pre">register_wind_field_function</span></code>, or a body that you added through <code class="docutils literal notranslate"><span class="pre">aviary.client</span></code>.</p></li>
-<li><p>The render mode of an environment.</p></li>
-</ul>
+<p>The JSON does not contain the runtime state or the changes to a live object.
+<a class="reference internal" href="../concepts/serialization.html#what-pyflyt-does-not-serialize"><span class="std std-ref">Serialization</span></a> gives the list.</p>
 </section>
 </section>
 

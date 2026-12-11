@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a968484f" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d3882196" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -48,7 +48,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=07cfa711"></script>
+    <script src="../_static/documentation_options.js?v=cc4637dc"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -68,12 +68,12 @@
     <link rel="icon" href="../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="The Aviary" href="aviary.html" />
-    <link rel="prev" title="Vehicles" href="vehicles.html" />
+    <link rel="next" title="Wind" href="wind.html" />
+    <link rel="prev" title="Components" href="components.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a3" />
+  <meta name="docsearch:version" content="2.0.0a4" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -118,7 +118,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
+  <div class="bd-header-announcement__content">Development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API.</div>
 </aside>
 
   
@@ -483,15 +483,15 @@
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="config_instance.html">Config, instantiate, Instance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="variant_families.html">Variant families</a></li>
-<li class="toctree-l1"><a class="reference internal" href="components.html">Components</a></li>
-<li class="toctree-l1"><a class="reference internal" href="vehicles.html">Vehicles</a></li>
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Controllers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="aviary.html">The Aviary</a></li>
-<li class="toctree-l1"><a class="reference internal" href="wind.html">Wind</a></li>
-<li class="toctree-l1"><a class="reference internal" href="domain_randomization.html">Domain randomization</a></li>
-<li class="toctree-l1"><a class="reference internal" href="env_configs.html">Environment Configs and info models</a></li>
 <li class="toctree-l1"><a class="reference internal" href="serialization.html">Serialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="aviary.html">The Aviary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vehicles.html">Vehicles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="components.html">Components</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Controllers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wind.html">Wind</a></li>
 <li class="toctree-l1"><a class="reference internal" href="axes.html">Axis conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="env_configs.html">Environment Configs and info models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="domain_randomization.html">Domain randomization</a></li>
 </ul>
 </div>
 </nav></div>
@@ -573,6 +573,10 @@ PyFlyt has 2 variant families of controllers, in <code class="docutils literal n
 <td><p><code class="docutils literal notranslate"><span class="pre">ModeController</span></code></p></td>
 <td><p>Adds one custom flight mode above a built-in flight mode</p></td>
 </tr>
+<tr class="row-even"><td><p>The snippets of this page run in order as one script.</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -580,51 +584,9 @@ PyFlyt has 2 variant families of controllers, in <code class="docutils literal n
 <h2>Flight controllers<a class="headerlink" href="#flight-controllers" title="Link to this heading">#</a></h2>
 <p>In each control step, a flight controller changes a setpoint into a normalized command.</p>
 <p><code class="docutils literal notranslate"><span class="pre">QuadXCascadeConfig</span></code> is the flight controller that PyFlyt supplies.
-It is a cascade of PID controllers.
 It supplies flight modes 0 to 7 of each multirotor preset.
-It has one <code class="docutils literal notranslate"><span class="pre">PIDConfig</span></code> for each loop of the cascade.</p>
-<section class="pyflyt-config-section" id="quadxcascadeconfig">
-<h3><code class="docutils literal notranslate"><span class="pre">QuadXCascadeConfig</span></code><a class="headerlink" href="#quadxcascadeconfig" title="Link to this heading">#</a></h3>
-<p>Config for the QuadX cascaded PID controller (variant <code class="docutils literal notranslate"><span class="pre">quad_x_cascade</span></code>).</p>
-<p class="pyflyt-variant"><a class="reference internal" href="variant_families.html"><span class="doc">Variant</span></a>: <code class="docutils literal notranslate"><span class="pre">quad_x_cascade</span></code></p>
-<div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-QuadXCascadeConfig table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Field and type</p></th>
-<th class="head"><p>Default</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">ang_vel</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">PIDConfig</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Angular-velocity loop; outputs normalized body torque. Three-dimensional.</p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">ang_pos</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">PIDConfig</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Angular-position loop; outputs an angular-velocity command. Three-dimensional.</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">lin_vel</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">PIDConfig</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Horizontal linear-velocity loop; outputs an angular-position command. Two-dimensional.</p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">lin_pos</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">PIDConfig</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Horizontal linear-position loop; outputs a linear-velocity command. Two-dimensional.</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">z_pos</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">PIDConfig</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Height-position loop; outputs a z-velocity command. One-dimensional.</p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">z_vel</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">PIDConfig</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Z-velocity loop; outputs a normalized thrust command. One-dimensional.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</section>
+It is a cascade of PID loops, and each loop has one <code class="docutils literal notranslate"><span class="pre">PIDConfig</span></code>.
+A <code class="docutils literal notranslate"><span class="pre">PIDConfig</span></code> has 4 tuples of the same length: the gains <code class="docutils literal notranslate"><span class="pre">kp</span></code>, <code class="docutils literal notranslate"><span class="pre">ki</span></code>, <code class="docutils literal notranslate"><span class="pre">kd</span></code> and the output limit <code class="docutils literal notranslate"><span class="pre">lim</span></code>.</p>
 <p>Each loop gives its output to the next loop as a setpoint:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -671,45 +633,12 @@ It has one <code class="docutils literal notranslate"><span class="pre">PIDConfi
 <p>In flight modes 1 to 7, the cascade adds the hover thrust to the output of <code class="docutils literal notranslate"><span class="pre">z_vel</span></code>.
 The hover thrust is the thrust command that holds the weight of the vehicle when the vehicle is level.
 The vehicle calculates it when the Aviary builds the vehicle, and gives it to <code class="docutils literal notranslate"><span class="pre">instantiate</span></code> with the control period.
-Thus the integral term of <code class="docutils literal notranslate"><span class="pre">z_vel</span></code> corrects only the remaining error.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">PIDConfig</span></code> has 4 tuples of the same length.</p>
-<section class="pyflyt-config-section" id="pidconfig">
-<h3><code class="docutils literal notranslate"><span class="pre">PIDConfig</span></code><a class="headerlink" href="#pidconfig" title="Link to this heading">#</a></h3>
-<p>Gains for one PID loop.</p>
-<div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-PIDConfig table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Field and type</p></th>
-<th class="head"><p>Default</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">kp</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, …]</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Proportional gains.</p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">ki</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, …]</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Integral gains.</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">kd</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, …]</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Derivative gains.</p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">lim</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, …]</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Symmetric output/integral limits.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</section>
-<p>The gains are fields, thus you change them with <code class="docutils literal notranslate"><span class="pre">replace</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
-
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">AviaryConfig</span>
+Thus the vehicle does not fall below a height setpoint at the start, and the integral term of <code class="docutils literal notranslate"><span class="pre">z_vel</span></code> corrects only the remaining error.
+The hover thrust does not include the tilt, the battery, the ground effect, a rotor fault or a load on a tether. The integral term corrects these.
+For example, <code class="docutils literal notranslate"><span class="pre">QUADX_CF2X</span></code> in flight mode 7 with the setpoint <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">2)</span></code> is near <code class="docutils literal notranslate"><span class="pre">(1.10,</span> <span class="pre">0.00,</span> <span class="pre">1.99)</span></code> after 4 s and near <code class="docutils literal notranslate"><span class="pre">(1.00,</span> <span class="pre">0.00,</span> <span class="pre">2.00)</span></code> after 10 s.</p>
+<p>The reference pages give the fields and the defaults of <a class="reference internal" href="../reference/controllers.html#PyFlyt.core.vehicles.controllers.quadx_cascade.QuadXCascadeConfig" title="PyFlyt.core.vehicles.controllers.quadx_cascade.QuadXCascadeConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuadXCascadeConfig</span></code></a> and <a class="reference internal" href="../reference/controllers.html#PyFlyt.core.vehicles.controllers.pid.PIDConfig" title="PyFlyt.core.vehicles.controllers.pid.PIDConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">PIDConfig</span></code></a>.
+The gains are fields, thus you change them with <code class="docutils literal notranslate"><span class="pre">replace</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">AviaryConfig</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles</span><span class="w"> </span><span class="kn">import</span> <span class="n">QUADX_CF2X</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles.controllers</span><span class="w"> </span><span class="kn">import</span> <span class="n">PIDConfig</span>
 
@@ -740,122 +669,33 @@ Thus the integral term of <code class="docutils literal notranslate"><span class
 <section id="mode-controllers">
 <h2>Mode controllers<a class="headerlink" href="#mode-controllers" title="Link to this heading">#</a></h2>
 <p>A mode controller adds one flight mode to a vehicle.
-Its Config has 2 fields.</p>
-<section class="pyflyt-config-section" id="modecontrollerconfig">
-<h3><code class="docutils literal notranslate"><span class="pre">ModeControllerConfig</span></code><a class="headerlink" href="#modecontrollerconfig" title="Link to this heading">#</a></h3>
-<p>Family root for custom flight-mode controllers.</p>
-<p class="pyflyt-variant">The root of a <a class="reference internal" href="variant_families.html"><span class="doc">variant family</span></a>. Each member sets its own <code class="docutils literal notranslate"><span class="pre">variant</span></code>.</p>
-<div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-ModeControllerConfig table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Field and type</p></th>
-<th class="head"><p>Default</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">mode</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The flight mode id this controller is selected by; must not collide with one of the vehicle’s built-in modes.<span class="pyflyt-constraint">Constraint: an <code class="docutils literal notranslate"><span class="pre">int</span></code> only, not <code class="docutils literal notranslate"><span class="pre">1.0</span></code> or <code class="docutils literal notranslate"><span class="pre">'1'</span></code></span></p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">base_mode</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The built-in mode this controller’s output is interpreted in.<span class="pyflyt-constraint">Constraint: an <code class="docutils literal notranslate"><span class="pre">int</span></code> only, not <code class="docutils literal notranslate"><span class="pre">1.0</span></code> or <code class="docutils literal notranslate"><span class="pre">'1'</span></code></span></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</section>
+Its Config, a subclass of <a class="reference internal" href="../reference/controllers.html#PyFlyt.core.vehicles.controllers.base.ModeControllerConfig" title="PyFlyt.core.vehicles.controllers.base.ModeControllerConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">ModeControllerConfig</span></code></a>, has 2 fields: the new flight mode <code class="docutils literal notranslate"><span class="pre">mode</span></code>, and the built-in flight mode <code class="docutils literal notranslate"><span class="pre">base_mode</span></code> below it.</p>
 <p>When you select the new flight mode, the vehicle resets the mode controller.
 Then, in each control step, the vehicle calls <code class="docutils literal notranslate"><span class="pre">controller.step(state,</span> <span class="pre">setpoint)</span></code>.
 The vehicle gives the result to the flight mode <code class="docutils literal notranslate"><span class="pre">base_mode</span></code> as its setpoint.</p>
 <p>A vehicle lists its mode controllers in the <code class="docutils literal notranslate"><span class="pre">mode_controllers</span></code> field.
 Thus the mode controllers are in the config tree.
-The vehicle Config validates them at construction with 3 rules:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">mode</span></code> must not be a built-in flight mode of the vehicle.</p></li>
-<li><p>Two mode controllers cannot have the same <code class="docutils literal notranslate"><span class="pre">mode</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">base_mode</span></code> must be a built-in flight mode of the vehicle.</p></li>
-</ul>
-<p>The <code class="docutils literal notranslate"><span class="pre">instantiate</span></code> method of the Config names the Instance class before Python defines it.
-Thus the module needs <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">__future__</span> <span class="pre">import</span> <span class="pre">annotations</span></code> as its first line.
-The first snippet of this page has that line.</p>
+The vehicle Config validates them at construction with <a class="reference internal" href="../how_to/custom_mode_controller.html#rules"><span class="std std-ref">3 rules</span></a>.
+For example, <code class="docutils literal notranslate"><span class="pre">mode</span></code> cannot be a built-in flight mode:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pydantic</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">FloatArray</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles.controllers</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModeController</span><span class="p">,</span> <span class="n">ModeControllerConfig</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">ClimbConfig</span><span class="p">(</span><span class="n">ModeControllerConfig</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Climbs at a fixed rate and ignores the setpoint.</span>
-
-<span class="sd">    Attributes:</span>
-<span class="sd">        rate (float): the climb rate in m/s.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Climbs at a fixed rate.&quot;&quot;&quot;</span>
 
     <span class="n">rate</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">instantiate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">control_period</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Climb</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Instantiates the live mode controller.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">instantiate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">control_period</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ModeController</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Builds the live mode controller. The how-to guide writes it.&quot;&quot;&quot;</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
 
-<span class="sd">        Args:</span>
-<span class="sd">            control_period (float): seconds per control step.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            Climb: the live mode controller.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="n">Climb</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">control_period</span><span class="p">)</span>
-
-
-<span class="k">class</span><span class="w"> </span><span class="nc">Climb</span><span class="p">(</span><span class="n">ModeController</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The live climb mode controller.&quot;&quot;&quot;</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">ClimbConfig</span><span class="p">,</span> <span class="n">control_period</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Stores the Config.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            config (ClimbConfig): the Config of this mode controller.</span>
-<span class="sd">            control_period (float): seconds per control step.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">control_period</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">:</span> <span class="n">ClimbConfig</span> <span class="o">=</span> <span class="n">config</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">reset</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Resets the mode controller; it has no state.&quot;&quot;&quot;</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">setpoint</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns a mode 6 setpoint: no horizontal velocity, a fixed climb.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            state (FloatArray): the (4, 3) state of the vehicle.</span>
-<span class="sd">            setpoint (FloatArray): the setpoint given to this mode, unused.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            FloatArray: ``[vx, vy, yaw rate, vz]``.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">rate</span><span class="p">])</span>
-
-
-<span class="n">climber</span> <span class="o">=</span> <span class="n">QUADX_CF2X</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
-    <span class="p">{</span><span class="s2">&quot;mode_controllers&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">ClimbConfig</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">base_mode</span><span class="o">=</span><span class="mi">6</span><span class="p">)]}</span>
-<span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">climber</span><span class="o">.</span><span class="n">mode_controllers</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">variant</span><span class="p">)</span>  <span class="c1"># climb</span>
 
 <span class="k">try</span><span class="p">:</span>
     <span class="n">QUADX_CF2X</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;mode_controllers&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">ClimbConfig</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">base_mode</span><span class="o">=</span><span class="mi">6</span><span class="p">)]})</span>
 <span class="k">except</span> <span class="n">pydantic</span><span class="o">.</span><span class="n">ValidationError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="o">.</span><span class="n">errors</span><span class="p">()[</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;msg&quot;</span><span class="p">])</span>  <span class="c1"># mode 7 is a built-in mode</span>
-</pre></div>
-</div>
-<p>The live vehicle accepts the new flight mode in <code class="docutils literal notranslate"><span class="pre">set_mode</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">aviary</span> <span class="o">=</span> <span class="n">AviaryConfig</span><span class="p">(</span><span class="n">drones</span><span class="o">=</span><span class="p">[</span><span class="n">climber</span><span class="p">])</span><span class="o">.</span><span class="n">instantiate</span><span class="p">()</span>
-<span class="n">aviary</span><span class="o">.</span><span class="n">set_mode</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">240</span><span class="p">):</span>
-    <span class="n">aviary</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="n">aviary</span><span class="o">.</span><span class="n">state</span><span class="p">(</span><span class="mi">0</span><span class="p">)[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">1.5</span><span class="p">)</span>  <span class="c1"># True: the vehicle went up from 1 m</span>
-<span class="n">aviary</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
 </pre></div>
 </div>
 </section>
@@ -879,20 +719,20 @@ The first snippet of this page has that line.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="vehicles.html"
+       href="components.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Vehicles</p>
+        <p class="prev-next-title">Components</p>
       </div>
     </a>
     <a class="right-next"
-       href="aviary.html"
+       href="wind.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">The Aviary</p>
+        <p class="prev-next-title">Wind</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -915,15 +755,8 @@ The first snippet of this page has that line.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flight-controllers">Flight controllers</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quadxcascadeconfig"><code class="docutils literal notranslate"><span class="pre">QuadXCascadeConfig</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pidconfig"><code class="docutils literal notranslate"><span class="pre">PIDConfig</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mode-controllers">Mode controllers</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modecontrollerconfig"><code class="docutils literal notranslate"><span class="pre">ModeControllerConfig</span></code></a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flight-controllers">Flight controllers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mode-controllers">Mode controllers</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#related-pages">Related pages</a></li>
 </ul>
   </nav></div>

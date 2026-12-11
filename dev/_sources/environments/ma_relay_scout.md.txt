@@ -32,13 +32,6 @@ env.close()
 
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
-## Config
-
-Each field of `MARelayScoutEnvConfig` has a default.
-
-```{pyflyt-config} PyFlyt.pettingzoo_envs.MARelayScoutEnvConfig
-```
-
 ## Observation space
 
 The relay and the scouts have different observation spaces.
@@ -58,10 +51,7 @@ The observation of the relay, `uav_0`, has these parts, in this order:
 
 | Part | Size | Content |
 | --- | --- | --- |
-| Angular velocity | 3 | Body frame, in rad/s |
-| Orientation | 4 or 3 | Quaternion. Euler angles if `angle_representation="euler"`. |
-| Linear velocity | 3 | Body frame, in m/s |
-| Position | 3 | Ground frame, in m |
+| Attitude | 13, or 12 if `angle_representation="euler"` | The [vehicle state](../reference/flight_modes.md#state): angular velocity, orientation, linear velocity, position. The orientation is a quaternion, or 3 Euler angles if `angle_representation="euler"`. |
 | Auxiliary state | 6 | The throttle of each thruster, then 2 angles of each gimbal |
 | Previous action | 3 | The action of the relay in the previous agent step |
 | Scouts | `5 * num_scouts` | For each scout: its position minus the relay position (3), alive (1), linked (1) |
@@ -71,10 +61,7 @@ The observation of a scout, `uav_1` and higher, has these parts, in this order:
 
 | Part | Size | Content |
 | --- | --- | --- |
-| Angular velocity | 3 | Body frame, in rad/s |
-| Orientation | 4 or 3 | Quaternion. Euler angles if `angle_representation="euler"`. |
-| Linear velocity | 3 | Body frame, in m/s |
-| Position | 3 | Ground frame, in m |
+| Attitude | 13, or 12 if `angle_representation="euler"` | The [vehicle state](../reference/flight_modes.md#state): angular velocity, orientation, linear velocity, position. The orientation is a quaternion, or 3 Euler angles if `angle_representation="euler"`. |
 | Auxiliary state | 4 | The throttle of each rotor |
 | Previous action | 4 | The action of the scout in the previous agent step |
 | Relay offset | 3 | The relay position minus the scout position |
@@ -95,15 +82,14 @@ The observation of a scout, `uav_1` and higher, has these parts, in this order:
 :agent: uav_1
 ```
 
-| Agent | Flight mode | Action | Low | High |
-| --- | --- | --- | --- | --- |
-| Relay `uav_0` | 0 | `forward, yaw, climb` | `-1` each | `1` each |
-| Scout, `flight_mode=4` (default) | 4 | `u, v, vr, z` | `-v, -v, -pi, 0` | `v, v, pi, flight_dome_size` |
-| Scout, other `flight_mode` | `flight_mode` | The setpoint of that flight mode | The QuadX bound | The QuadX bound |
+The relay `uav_0` uses airship flight mode `0`: `forward, yaw, climb`, each in `[-1, 1]`.
+The [Airship-Station-Keeping](airship_station_keeping.md#action-space) page explains these values.
+Each scout uses the QuadX flight mode that `flight_mode` selects.
+The [flight modes page](../reference/flight_modes) gives the meaning of each flight mode.
 
-In the table, `v` is `max_setpoint_velocity`, in m/s.
-The [flight modes](../reference/flight_modes) page gives the meaning of each flight mode.
-The [QuadX-Hover](quadx_hover) page gives the bounds of each QuadX flight mode.
+```{pyflyt-flight-modes} PyFlyt.pettingzoo_envs.MARelayScoutEnv
+:modes: 4 0 7
+```
 
 ## Reward
 
@@ -132,7 +118,7 @@ If the agent step ends in a failure of an agent, the reward of that agent is exa
 | The relay has a failure. | Termination of each live scout. No penalty. | `team_lost` |
 | Each live scout has a failure. | Termination of the relay. No penalty. | `team_lost` |
 | The team scores each target. | Termination of each live agent. | `env_complete` |
-| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation of each live agent. | none |
+| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation of each live agent. | No key of `info` changes. |
 
 The environment checks contacts, the flight dome and the links after each control step.
 
@@ -144,6 +130,13 @@ The environment checks contacts, the flight dome and the links after each contro
 
 `num_targets_reached` is the number of targets that the team scored.
 `num_linked_scouts` is the number of live scouts within `link_range` of the relay.
+
+## Config
+
+Each field of `MARelayScoutEnvConfig` has a default.
+
+```{pyflyt-config} PyFlyt.pettingzoo_envs.MARelayScoutEnvConfig
+```
 
 ## Notes
 

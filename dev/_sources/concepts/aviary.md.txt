@@ -3,6 +3,7 @@
 `AviaryConfig` is the root of the config tree, and the `Aviary` is the live simulation that it builds.
 
 Both classes are in `PyFlyt.core`.
+The snippets of this page run in order as one script.
 
 ## `AviaryConfig`
 
@@ -96,23 +97,21 @@ aviary.disconnect()
 
 ## One physics step
 
-In each physics step, the Aviary does these operations in this order:
+In each physics step, the Aviary does these 5 stages in this order:
 
 1. It calls `update_control` on each armed vehicle. The flight controller runs if a control step is due.
 2. It calls `update_physics` on each armed vehicle. Each component applies its forces.
 3. It tells PyBullet to integrate one physics step.
 4. It calls `update_state` on each armed vehicle. The vehicle reads its state from the simulation.
 5. It calls `update_last` on each armed vehicle. The camera takes an image if one is due.
-6. It records the contacts in `contact_array`.
+
+Then the Aviary records the contacts in `contact_array`.
 
 ## Obstacles
 
 The `obstacles` field of `AviaryConfig` holds static obstacles.
-Each obstacle is an `ObstacleSpec`: a box, a cylinder or a sphere.
+Each obstacle is an {py:class}`~PyFlyt.core.simulation.ObstacleSpec`: a box, a cylinder or a sphere.
 An obstacle is a fixed body. It does not move, and a vehicle can hit it.
-
-```{pyflyt-config} PyFlyt.core.ObstacleSpec
-```
 
 The Aviary spawns the obstacles after the vehicles.
 Thus the vehicles keep the body ids 1 to N.

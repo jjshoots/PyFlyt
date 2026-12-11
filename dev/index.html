@@ -10,10 +10,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://taijunjet.com/PyFlyt/dev/index.html" />
 <meta property="og:site_name" content="PyFlyt" />
-<meta property="og:description" content="PyFlyt is a flight simulator for reinforcement learning research on uncrewed aerial vehicles (UAV). It supplies Gymnasium and PettingZoo environments. The physics engine is PyBullet. One typed obje..." />
+<meta property="og:description" content="PyFlyt is a flight simulator for reinforcement learning research on uncrewed aerial vehicles (UAV), with Gymnasium and PettingZoo environments. This command installs the newest PyFlyt 2.0 alpha, no..." />
 <meta property="og:image" content="https://taijunjet.com/PyFlyt/dev/_static/img/pyflyt_cover.jpg" />
 <meta property="og:image:alt" content="PyFlyt" />
-<meta name="description" content="PyFlyt is a flight simulator for reinforcement learning research on uncrewed aerial vehicles (UAV). It supplies Gymnasium and PettingZoo environments. The physics engine is PyBullet. One typed obje..." />
+<meta name="description" content="PyFlyt is a flight simulator for reinforcement learning research on uncrewed aerial vehicles (UAV), with Gymnasium and PettingZoo environments. This command installs the newest PyFlyt 2.0 alpha, no..." />
 
     <title>PyFlyt &#8212; PyFlyt</title>
   
@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a968484f" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=d3882196" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -48,7 +48,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=07cfa711"></script>
+    <script src="_static/documentation_options.js?v=cc4637dc"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -72,7 +72,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a3" />
+  <meta name="docsearch:version" content="2.0.0a4" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -117,7 +117,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
+  <div class="bd-header-announcement__content">Development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API.</div>
 </aside>
 
   
@@ -499,33 +499,12 @@
 <div class="pyflyt-hero docutils">
 <div class="docutils">
 <div class="pyflyt-lead docutils">
-<p>PyFlyt is a flight simulator for reinforcement learning research on uncrewed aerial vehicles (UAV).</p>
+<p>PyFlyt is a flight simulator for reinforcement learning research on uncrewed aerial vehicles (UAV), with <a class="reference external" href="https://gymnasium.farama.org/">Gymnasium</a> and <a class="reference external" href="https://pettingzoo.farama.org/">PettingZoo</a> environments.</p>
 </div>
-<p>It supplies <a class="reference external" href="https://gymnasium.farama.org/">Gymnasium</a> and <a class="reference external" href="https://pettingzoo.farama.org/">PettingZoo</a> environments.
-The physics engine is <a class="reference external" href="https://pybullet.org/wordpress/">PyBullet</a>.
-One typed object, the <a class="reference internal" href="concepts/config_instance.html"><span class="doc std std-doc">Config</span></a> of the environment, holds each parameter of the task and of the vehicle.
-You can save a Config to a file, compare two Configs by their hash and sample random Configs for domain randomization.</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;pyflyt&gt;=2.0.0a1&quot;</span>
 </pre></div>
 </div>
-<p>This command installs the newest PyFlyt 2.0 pre-release. <code class="docutils literal notranslate"><span class="pre">&gt;=2.0.0a1</span></code> is the lowest version that it accepts, not the version that it installs.
-PyFlyt 2.0 is an alpha: the API can change between alphas.
-<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">pyflyt</span></code> with no version installs PyFlyt 1.0, an earlier API that these pages do not describe.
-<a class="reference internal" href="tutorials/installation.html"><span class="doc std std-doc">Install PyFlyt</span></a> explains the versions.</p>
-</div>
-<div class="docutils">
-<div class="pyflyt-clip docutils container">
-<img class="pyflyt-clip-video" src="_static/clips/hero.jpg" alt="A quadrotor, a fixed-wing plane, a tall yellow rocket and three small quadrotors on a checkered floor between temple buildings." loading="lazy" width="480" height="360"><p class="pyflyt-diagram-caption">Vehicles of PyFlyt in one simulation: a quadrotor, a fixed-wing plane, a rocket and three small quadrotors.</p>
-</div>
-</div>
-</div>
-<section id="quick-start">
-<h2>Quick start<a class="headerlink" href="#quick-start" title="Link to this heading">#</a></h2>
-<p>Each snippet runs as it is, with no display.</p>
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
-<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" for="sd-tab-item-0">
-Gymnasium environment</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<p>This command installs the newest PyFlyt 2.0 alpha, not PyFlyt 1.0: <a class="reference internal" href="tutorials/installation.html"><span class="doc std std-doc">Install PyFlyt</span></a> explains the versions.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gymnasium</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span>  <span class="c1"># noqa: F401, registers the environments</span>
 
@@ -539,34 +518,41 @@ Gymnasium environment</label><div class="sd-tab-content docutils" id="sd-tab-ite
 </pre></div>
 </div>
 </div>
-<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
-<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" for="sd-tab-item-1">
-Change the task</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXHoverEnvConfig</span>
+<div class="docutils">
+<div class="pyflyt-clip docutils container">
+<img class="pyflyt-clip-video" src="_static/clips/hero.jpg" alt="A quadrotor, a fixed-wing plane, a tall yellow rocket and three small quadrotors on a checkered floor between temple buildings." loading="lazy" width="480" height="360"><p class="pyflyt-diagram-caption">Vehicles of PyFlyt in one simulation: a quadrotor, a fixed-wing plane, a rocket and three small quadrotors. The physics engine is [PyBullet](https://pybullet.org/wordpress/).</p>
+</div>
+</div>
+</div>
+<p>Each snippet of this page runs as it is, with no display.</p>
+<section id="change-the-task">
+<h2>Change the task<a class="headerlink" href="#change-the-task" title="Link to this heading">#</a></h2>
+<p>PyFlyt 2.0 has one idea: a <a class="reference internal" href="concepts/config_instance.html"><span class="doc std std-doc">Config</span></a> describes an object, and an Instance is the live object.
+The Config of an environment holds each parameter of the task and of the vehicle.
+You can save a Config to a file, compare two Configs by their hash and sample random Configs.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gymnasium</span>
 
-<span class="c1"># the Config of the environment: each field is one parameter of the task</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span>  <span class="c1"># noqa: F401, registers the environments</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXHoverEnvConfig</span>
+
+<span class="c1"># each field of the Config is one parameter of the task</span>
 <span class="n">config</span> <span class="o">=</span> <span class="n">QuadXHoverEnvConfig</span><span class="p">(</span><span class="n">sparse_reward</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">max_duration_seconds</span><span class="o">=</span><span class="mf">20.0</span><span class="p">)</span>
 <span class="n">env</span> <span class="o">=</span> <span class="n">gymnasium</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">&quot;PyFlyt/QuadX-Hover-v5&quot;</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span>
 <span class="n">observation</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">env</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 </pre></div>
 </div>
-</div>
-</div>
 <p>PyFlyt also runs a simulation with no environment. <a class="reference internal" href="tutorials/first_simulation.html"><span class="doc std std-doc">Fly your first simulation</span></a> shows it.</p>
 </section>
 <section id="learn-pyflyt">
 <h2>Learn PyFlyt<a class="headerlink" href="#learn-pyflyt" title="Link to this heading">#</a></h2>
-<p>If you only use the environments, do 2 tutorials: <a class="reference internal" href="tutorials/installation.html"><span class="doc std std-doc">Install PyFlyt</span></a>, then <a class="reference internal" href="tutorials/first_environment.html"><span class="doc std std-doc">Run your first environment</span></a>.
-To build simulations and vehicles, do <a class="reference internal" href="tutorials.html"><span class="doc std std-doc">all 4 tutorials</span></a> in order.
+<p>The <a class="reference internal" href="tutorials.html"><span class="doc std std-doc">tutorials</span></a> give 2 routes: one to use the environments, and one to build simulations and vehicles.
 The <a class="reference internal" href="reference/flight_modes.html"><span class="doc std std-doc">flight modes page</span></a> gives the meaning of each flight mode and each action value.</p>
 </section>
 <section id="environments">
 <h2>Environments<a class="headerlink" href="#environments" title="Link to this heading">#</a></h2>
-<p>PyFlyt supplies 16 Gymnasium environments and 6 PettingZoo environments.
-12 of them are unverified environments: no trained policy confirms their tasks yet.
-The unverified environments are 8 Gymnasium environments and 4 PettingZoo environments.
-The <a class="reference internal" href="environments.html"><span class="doc std std-doc">environments page</span></a> gives the full list, with a clip of each environment.</p>
+<p>The <a class="reference internal" href="environments.html"><span class="doc std std-doc">environments page</span></a> lists each Gymnasium and PettingZoo environment, with a clip of each environment.
+It also marks the unverified environments: no trained policy confirms their tasks yet.</p>
 </section>
 <section id="cite-pyflyt">
 <h2>Cite PyFlyt<a class="headerlink" href="#cite-pyflyt" title="Link to this heading">#</a></h2>

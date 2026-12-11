@@ -10,10 +10,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://taijunjet.com/PyFlyt/dev/concepts/aviary.html" />
 <meta property="og:site_name" content="PyFlyt" />
-<meta property="og:description" content="AviaryConfig is the root of the config tree, and the Aviary is the live simulation that it builds. Both classes are in PyFlyt.core. AviaryConfig: One AviaryConfig describes one full simulation: the..." />
+<meta property="og:description" content="AviaryConfig is the root of the config tree, and the Aviary is the live simulation that it builds. Both classes are in PyFlyt.core. The snippets of this page run in order as one script. AviaryConfi..." />
 <meta property="og:image" content="https://taijunjet.com/PyFlyt/dev/_static/img/pyflyt_cover.jpg" />
 <meta property="og:image:alt" content="PyFlyt" />
-<meta name="description" content="AviaryConfig is the root of the config tree, and the Aviary is the live simulation that it builds. Both classes are in PyFlyt.core. AviaryConfig: One AviaryConfig describes one full simulation: the..." />
+<meta name="description" content="AviaryConfig is the root of the config tree, and the Aviary is the live simulation that it builds. Both classes are in PyFlyt.core. The snippets of this page run in order as one script. AviaryConfi..." />
 
     <title>The Aviary &#8212; PyFlyt</title>
   
@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a968484f" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d3882196" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -48,7 +48,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=07cfa711"></script>
+    <script src="../_static/documentation_options.js?v=cc4637dc"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -68,12 +68,12 @@
     <link rel="icon" href="../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Wind" href="wind.html" />
-    <link rel="prev" title="Controllers" href="controllers.html" />
+    <link rel="next" title="Vehicles" href="vehicles.html" />
+    <link rel="prev" title="Serialization" href="serialization.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a3" />
+  <meta name="docsearch:version" content="2.0.0a4" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -118,7 +118,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
+  <div class="bd-header-announcement__content">Development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API.</div>
 </aside>
 
   
@@ -483,15 +483,15 @@
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="config_instance.html">Config, instantiate, Instance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="variant_families.html">Variant families</a></li>
-<li class="toctree-l1"><a class="reference internal" href="components.html">Components</a></li>
-<li class="toctree-l1"><a class="reference internal" href="vehicles.html">Vehicles</a></li>
-<li class="toctree-l1"><a class="reference internal" href="controllers.html">Controllers</a></li>
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">The Aviary</a></li>
-<li class="toctree-l1"><a class="reference internal" href="wind.html">Wind</a></li>
-<li class="toctree-l1"><a class="reference internal" href="domain_randomization.html">Domain randomization</a></li>
-<li class="toctree-l1"><a class="reference internal" href="env_configs.html">Environment Configs and info models</a></li>
 <li class="toctree-l1"><a class="reference internal" href="serialization.html">Serialization</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">The Aviary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vehicles.html">Vehicles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="components.html">Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="controllers.html">Controllers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wind.html">Wind</a></li>
 <li class="toctree-l1"><a class="reference internal" href="axes.html">Axis conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="env_configs.html">Environment Configs and info models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="domain_randomization.html">Domain randomization</a></li>
 </ul>
 </div>
 </nav></div>
@@ -555,7 +555,8 @@
   <section class="tex2jax_ignore mathjax_ignore" id="the-aviary">
 <h1>The Aviary<a class="headerlink" href="#the-aviary" title="Link to this heading">#</a></h1>
 <p><code class="docutils literal notranslate"><span class="pre">AviaryConfig</span></code> is the root of the config tree, and the <code class="docutils literal notranslate"><span class="pre">Aviary</span></code> is the live simulation that it builds.</p>
-<p>Both classes are in <code class="docutils literal notranslate"><span class="pre">PyFlyt.core</span></code>.</p>
+<p>Both classes are in <code class="docutils literal notranslate"><span class="pre">PyFlyt.core</span></code>.
+The snippets of this page run in order as one script.</p>
 <section id="aviaryconfig">
 <h2><code class="docutils literal notranslate"><span class="pre">AviaryConfig</span></code><a class="headerlink" href="#aviaryconfig" title="Link to this heading">#</a></h2>
 <p>One <code class="docutils literal notranslate"><span class="pre">AviaryConfig</span></code> describes one full simulation: the vehicles, the physics rate and the wind.</p>
@@ -568,7 +569,7 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">drones</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[DroneConfig, …]</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">drones</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[<wbr>Drone<wbr>Config, …]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The vehicles to spawn, any mix of variants; spawn poses live on each vehicle config.<span class="pyflyt-constraint">Constraint: min length 1</span></p></td>
 </tr>
@@ -582,13 +583,13 @@
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">render</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">bool</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Whether to run the GUI client.<span class="pyflyt-constraint">Constraint: <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code> only, not <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">1</span></code></span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Whether to run the GUI client.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">wind</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | WindFieldConfig</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">wind</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | Wind<wbr>Field<wbr>Config</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Optional wind field; <code class="docutils literal notranslate"><span class="pre">None</span></code> is still air.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">obstacles</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[ObstacleSpec, …]</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">obstacles</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[<wbr>Obstacle<wbr>Spec, …]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">()</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Static bodies that the vehicles collide with, spawned after the vehicles; empty by default.</p></td>
 </tr>
@@ -779,58 +780,21 @@ In that case, each rate must be a multiple of each slower rate.</p>
 </section>
 <section id="one-physics-step">
 <h2>One physics step<a class="headerlink" href="#one-physics-step" title="Link to this heading">#</a></h2>
-<p>In each physics step, the Aviary does these operations in this order:</p>
+<p>In each physics step, the Aviary does these 5 stages in this order:</p>
 <ol class="arabic simple">
 <li><p>It calls <code class="docutils literal notranslate"><span class="pre">update_control</span></code> on each armed vehicle. The flight controller runs if a control step is due.</p></li>
 <li><p>It calls <code class="docutils literal notranslate"><span class="pre">update_physics</span></code> on each armed vehicle. Each component applies its forces.</p></li>
 <li><p>It tells PyBullet to integrate one physics step.</p></li>
 <li><p>It calls <code class="docutils literal notranslate"><span class="pre">update_state</span></code> on each armed vehicle. The vehicle reads its state from the simulation.</p></li>
 <li><p>It calls <code class="docutils literal notranslate"><span class="pre">update_last</span></code> on each armed vehicle. The camera takes an image if one is due.</p></li>
-<li><p>It records the contacts in <code class="docutils literal notranslate"><span class="pre">contact_array</span></code>.</p></li>
 </ol>
+<p>Then the Aviary records the contacts in <code class="docutils literal notranslate"><span class="pre">contact_array</span></code>.</p>
 </section>
 <section id="obstacles">
 <h2>Obstacles<a class="headerlink" href="#obstacles" title="Link to this heading">#</a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">obstacles</span></code> field of <code class="docutils literal notranslate"><span class="pre">AviaryConfig</span></code> holds static obstacles.
-Each obstacle is an <code class="docutils literal notranslate"><span class="pre">ObstacleSpec</span></code>: a box, a cylinder or a sphere.
+Each obstacle is an <a class="reference internal" href="../reference/simulation.html#PyFlyt.core.simulation.ObstacleSpec" title="PyFlyt.core.simulation.ObstacleSpec"><code class="xref py py-class docutils literal notranslate"><span class="pre">ObstacleSpec</span></code></a>: a box, a cylinder or a sphere.
 An obstacle is a fixed body. It does not move, and a vehicle can hit it.</p>
-<section class="pyflyt-config-section" id="obstaclespec">
-<h3><code class="docutils literal notranslate"><span class="pre">ObstacleSpec</span></code><a class="headerlink" href="#obstaclespec" title="Link to this heading">#</a></h3>
-<p>One static obstacle: a fixed body that vehicles collide with.</p>
-<div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-ObstacleSpec table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Field and type</p></th>
-<th class="head"><p>Default</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">shape</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘box’ | ‘cylinder’ | ‘sphere’</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The geometry.</p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">position</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The centre of the body in the ground frame, m.</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">orientation</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Euler angles of the body, rad.</p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">half_extents</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">_HalfExtents</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(0.5,</span> <span class="pre">0.5,</span> <span class="pre">0.5)</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Half the size of the body along its own x, y and z axes, m. A box uses all three. A cylinder (axis along z) has radius <code class="docutils literal notranslate"><span class="pre">half_extents[0]</span></code>, which must equal <code class="docutils literal notranslate"><span class="pre">half_extents[1]</span></code>, and height <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">half_extents[2]</span></code>. A sphere has radius <code class="docutils literal notranslate"><span class="pre">half_extents[0]</span></code>, and all three must be equal.</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">rgba</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float, float]</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(0.5,</span> <span class="pre">0.5,</span> <span class="pre">0.5,</span> <span class="pre">1.0)</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Colour of the visual shape.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</section>
 <p>The Aviary spawns the obstacles after the vehicles.
 Thus the vehicles keep the body ids 1 to N.
 <code class="docutils literal notranslate"><span class="pre">aviary.obstacle_ids</span></code> holds the body ids of the obstacles, in the order of <code class="docutils literal notranslate"><span class="pre">config.obstacles</span></code>.</p>
@@ -876,20 +840,20 @@ Thus <code class="docutils literal notranslate"><span class="pre">config.hash</s
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="controllers.html"
+       href="serialization.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Controllers</p>
+        <p class="prev-next-title">Serialization</p>
       </div>
     </a>
     <a class="right-next"
-       href="wind.html"
+       href="vehicles.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Wind</p>
+        <p class="prev-next-title">Vehicles</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -916,10 +880,7 @@ Thus <code class="docutils literal notranslate"><span class="pre">config.hash</s
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">The <code class="docutils literal notranslate"><span class="pre">Aviary</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rates">Rates</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-physics-step">One physics step</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#obstacles">Obstacles</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#obstaclespec"><code class="docutils literal notranslate"><span class="pre">ObstacleSpec</span></code></a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#obstacles">Obstacles</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-config-tree-does-not-contain">What the config tree does not contain</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#related-pages">Related pages</a></li>
 </ul>

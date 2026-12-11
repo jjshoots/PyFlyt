@@ -35,51 +35,22 @@ env.close()
 
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
-## Config
-
-Each field of `MultirotorWaypointsEnvConfig` has a default.
-
-```{pyflyt-config} PyFlyt.gymnasium_envs.MultirotorWaypointsEnvConfig
-```
-
-Each entry of the default `vehicle_pool` is a `Randomizer` of a `MultirotorConfig`.
-An entry can also be a `MultirotorConfig` with no Randomizer.
-On each `reset`, the environment selects one entry, with equal probability for each entry.
-If the entry is a `Randomizer`, the environment samples a new Config from it.
-To make a vehicle more frequent, put its entry in `vehicle_pool` two or more times.
-
-Each entry of the default pool has these rules:
-
-| Field path | Distribution | Range |
-| --- | --- | --- |
-| `rotors.rotors.*.thrust_coef` | `ScaledConfig` | 0.9 to 1.1 times the preset value |
-| `rotors.rotors.*.tau` | `ScaledConfig` | 0.8 to 1.2 times the preset value |
-| `rotational_drag_coef` | `ScaledConfig` | 0.5 to 1.5 times the preset value |
-
-Each vehicle of the pool must have the same `control_hz`.
-Each vehicle of the pool must keep its default spawn pose.
-
 ## Observation space
 
 ```{pyflyt-space} PyFlyt.gymnasium_envs.MultirotorWaypointsEnv
 :kind: observation
 ```
 
-With `angle_representation="euler"`, the orientation has 3 Euler angles in place of the 4 values of the quaternion: 1 value less.
-
 ```{pyflyt-space} PyFlyt.gymnasium_envs.MultirotorWaypointsEnv
 :kind: observation
 :config: {"waypoints": {"use_yaw_targets": true}}
 ```
 
-`attitude` is one vector with these parts, in this order:
+`attitude` holds more than the attitude. It is one vector with these parts, in this order:
 
 | Part | Size | Content |
 | --- | --- | --- |
-| Angular velocity | 3 | Body frame, in rad/s |
-| Orientation | 4 or 3 | Quaternion. Euler angles if `angle_representation="euler"`. |
-| Linear velocity | 3 | Body frame, in m/s |
-| Position | 3 | Ground frame, in m |
+| Attitude | 13, or 12 if `angle_representation="euler"` | The [vehicle state](../reference/flight_modes.md#state): angular velocity, orientation, linear velocity, position. The orientation is a quaternion, or 3 Euler angles if `angle_representation="euler"`. |
 | Previous action | 4 | The action of the previous agent step |
 | Auxiliary state | 8 | The throttle of each rotor. Zeros fill the slots after the last rotor. |
 
@@ -104,23 +75,17 @@ The bounds of `target_deltas` are `-2 * flight_dome_size` and `2 * flight_dome_s
 ```
 
 The action is the setpoint of the flight mode that `flight_mode` selects.
-The [flight modes](../reference/flight_modes) page gives the meaning of each flight mode.
+The [flight modes page](../reference/flight_modes) gives the meaning of each flight mode.
 The action has 4 values for each vehicle of the pool.
 
-| `flight_mode` | Action | Low | High |
-| --- | --- | --- | --- |
-| `0` (default) | `vp, vq, vr, T`: body rates in rad/s, then the thrust command, a fraction of the full thrust | `-pi, -pi, -pi, 0` | `pi, pi, pi, 0.8` |
-| `7` | `x, y, r, z`: the position in m, the yaw angle `r` in rad, the height in m | `-D, -D, -pi, 0` | `D, D, pi, D` |
+```{pyflyt-flight-modes} PyFlyt.gymnasium_envs.MultirotorWaypointsEnv
+:modes: 0 7
+```
 
-The [flight modes page](../reference/flight_modes.md#action-bounds-of-the-quadx-environments) gives the action and the bounds of each other flight mode.
-
-`D` is `flight_dome_size`, in m.
 The Config does not accept the flight mode `-1` or a custom flight mode.
 
 ## Reward
 
-One agent step contains `control_hz / agent_hz` control steps.
-With the default Config, that is 4 control steps.
 The reward of an agent step starts at `-0.1`.
 After each control step, the environment adds the terms below.
 
@@ -143,7 +108,7 @@ If `use_yaw_targets=True`, the yaw error must also be less than `goal_reach_angl
 | A body touches the floor. | Termination and failure. The reward of the agent step is `-100`. | `collision` |
 | The vehicle is more than `flight_dome_size` from the origin. | Termination and failure. The reward of the agent step is `-100`. | `out_of_bounds` |
 | The vehicle reaches the last waypoint. | Termination. The reward of the control step becomes `100`. | `env_complete` |
-| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation. | none |
+| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation. | No key of `info` changes. |
 
 ## Info keys
 
@@ -152,6 +117,30 @@ If `use_yaw_targets=True`, the yaw error must also be less than `goal_reach_angl
 
 `num_targets_reached` is the count of waypoints that the vehicle reached in the episode.
 `frame_index` is the index in `vehicle_pool` of the vehicle of the episode.
+
+## Config
+
+Each field of `MultirotorWaypointsEnvConfig` has a default.
+
+```{pyflyt-config} PyFlyt.gymnasium_envs.MultirotorWaypointsEnvConfig
+```
+
+Each entry of the default `vehicle_pool` is a `Randomizer` of a `MultirotorConfig`.
+An entry can also be a `MultirotorConfig` with no Randomizer.
+On each `reset`, the environment selects one entry, with equal probability for each entry.
+If the entry is a `Randomizer`, the environment samples a new Config from it.
+To make a vehicle more frequent, put its entry in `vehicle_pool` two or more times.
+
+Each entry of the default pool has these rules:
+
+| Field path | Distribution | Range |
+| --- | --- | --- |
+| `rotors.rotors.*.thrust_coef` | `ScaledConfig` | 0.9 to 1.1 times the preset value |
+| `rotors.rotors.*.tau` | `ScaledConfig` | 0.8 to 1.2 times the preset value |
+| `rotational_drag_coef` | `ScaledConfig` | 0.5 to 1.5 times the preset value |
+
+Each vehicle of the pool must have the same `control_hz`.
+Each vehicle of the pool must keep its default spawn pose.
 
 ## Notes
 

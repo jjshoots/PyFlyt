@@ -37,6 +37,73 @@ env.close()
 
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
+## Observation space
+
+```{pyflyt-space} PyFlyt.gymnasium_envs.MultirotorRotorFaultEnv
+:kind: observation
+```
+
+```{pyflyt-space} PyFlyt.gymnasium_envs.MultirotorRotorFaultEnv
+:kind: observation
+:config: {"observe_faults": false}
+```
+
+The observation is one vector with these parts, in this order.
+`n` is the count of rotors: 6 for `HEX_X`, 8 for `OCT_X`.
+
+| Part | Size | Content |
+| --- | --- | --- |
+| Attitude | 13, or 12 if `angle_representation="euler"` | The [vehicle state](../reference/flight_modes.md#state): angular velocity, orientation, linear velocity, position. The orientation is a quaternion, or 3 Euler angles if `angle_representation="euler"`. |
+| Previous action | `n`, or 4 | The action of the previous agent step. Its size is `n` in flight mode `-1` and 4 in the other flight modes. |
+| Auxiliary state | `n` | The throttle of each rotor |
+| Fault flags | `n` | One value for each rotor: 1 if the onset of its rotor fault is in the past, else 0. Only if `observe_faults=True`. |
+
+With the default Config, the observation has 31 values.
+A fault flag becomes 1 when the simulation time passes the onset.
+It can lead the physical fault by less than 1 physics step.
+
+## Action space
+
+```{pyflyt-space} PyFlyt.gymnasium_envs.MultirotorRotorFaultEnv
+:kind: action
+```
+
+The action is the setpoint of the flight mode that `flight_mode` selects.
+The [flight modes page](../reference/flight_modes) gives the meaning of each flight mode.
+
+```{pyflyt-flight-modes} PyFlyt.gymnasium_envs.MultirotorRotorFaultEnv
+:modes: -1 0
+```
+
+## Reward
+
+The reward of an agent step starts at `-0.1`.
+After each control step, the environment adds the terms below.
+
+If `sparse_reward=False`:
+
+- `+1.0`
+- `-` the distance to `start_pos`, in m
+- `-` the norm of the roll angle and the pitch angle, in rad
+- `-0.01 *` the square of the yaw rate
+
+If `sparse_reward=True`, the environment adds no term.
+
+## Termination and truncation
+
+| Event | Effect | Key of `info` that becomes `True` |
+| --- | --- | --- |
+| A body touches the floor. | Termination and failure. The reward of the agent step is `-100`. | `collision` |
+| The vehicle is more than `flight_dome_size` from the origin. | Termination and failure. The reward of the agent step is `-100`. | `out_of_bounds` |
+| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation. | No key of `info` changes. |
+| The onset of a rotor fault is in the past. | The episode continues. The fault flag of that rotor becomes 1. | `fault_active`. `num_faults_active` counts the rotor faults. |
+
+## Info keys
+
+```{pyflyt-info} PyFlyt.gymnasium_envs.MultirotorRotorFaultEnv
+:unset: env_complete
+```
+
 ## Config
 
 Each field of `MultirotorRotorFaultEnvConfig` has a default.
@@ -77,85 +144,8 @@ config = MultirotorRotorFaultEnvConfig(
 )
 ```
 
-## Observation space
-
-```{pyflyt-space} PyFlyt.gymnasium_envs.MultirotorRotorFaultEnv
-:kind: observation
-```
-
-```{pyflyt-space} PyFlyt.gymnasium_envs.MultirotorRotorFaultEnv
-:kind: observation
-:config: {"observe_faults": false}
-```
-
-The observation is one vector with these parts, in this order.
-`n` is the count of rotors: 6 for `HEX_X`, 8 for `OCT_X`.
-
-| Part | Size | Content |
-| --- | --- | --- |
-| Angular velocity | 3 | Body frame, in rad/s |
-| Orientation | 4 or 3 | Quaternion. Euler angles if `angle_representation="euler"`. |
-| Linear velocity | 3 | Body frame, in m/s |
-| Position | 3 | Ground frame, in m |
-| Previous action | `n`, or 4 | The action of the previous agent step. Its size is `n` in flight mode `-1` and 4 in the other flight modes. |
-| Auxiliary state | `n` | The throttle of each rotor |
-| Fault flags | `n` | One value for each rotor: 1 if the onset of its rotor fault is in the past, else 0. Only if `observe_faults=True`. |
-
-With the default Config, the observation has 31 values.
-A fault flag becomes 1 when the simulation time passes the onset.
-It can lead the physical fault by less than 1 physics step.
-
-## Action space
-
-```{pyflyt-space} PyFlyt.gymnasium_envs.MultirotorRotorFaultEnv
-:kind: action
-```
-
-The action is the setpoint of the flight mode that `flight_mode` selects.
-The [flight modes](../reference/flight_modes) page gives the meaning of each flight mode.
-
-| `flight_mode` | Action | Low | High |
-| --- | --- | --- | --- |
-| `-1` (default) | The pwm of each of the `n` rotors | `0` for each rotor | `0.8` for each rotor |
-| `0` | `vp, vq, vr, T`: body rates in rad/s, then the thrust command, a fraction of the full thrust | `-pi, -pi, -pi, 0` | `pi, pi, pi, 0.8` |
-
-Other flight modes use the bounds on the [QuadX hover](quadx_hover) page.
-
-## Reward
-
-One agent step contains `control_hz / agent_hz` control steps.
-With the default Config, that is 3 control steps.
-The reward of an agent step starts at `-0.1`.
-After each control step, the environment adds the terms below.
-
-If `sparse_reward=False`:
-
-- `+1.0`
-- `-` the distance to `start_pos`, in m
-- `-` the norm of the roll angle and the pitch angle, in rad
-- `-0.01 *` the square of the yaw rate
-
-If `sparse_reward=True`, the environment adds no term.
-
-## Termination and truncation
-
-| Event | Effect | Key of `info` that becomes `True` |
-| --- | --- | --- |
-| A body touches the floor. | Termination and failure. The reward of the agent step is `-100`. | `collision` |
-| The vehicle is more than `flight_dome_size` from the origin. | Termination and failure. The reward of the agent step is `-100`. | `out_of_bounds` |
-| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation. | none |
-| The onset of a rotor fault is in the past. | The episode continues. The fault flag of that rotor becomes 1. | `fault_active`. `num_faults_active` counts the rotor faults. |
-
-## Info keys
-
-```{pyflyt-info} PyFlyt.gymnasium_envs.MultirotorRotorFaultEnv
-```
-
-This environment does not set `env_complete`.
-
 ## Notes
 
-- The environment applies the failure penalty last. It replaces the dense terms and each bonus of that agent step.
 - The mixer and the flight controller do not see the rotor fault. They use the nominal geometry of the vehicle.
 - The seed of `reset` sets the rotor fault schedule.
 - `env.unwrapped.fault_onsets` gives the onset of each rotor fault of the current episode. A healthy rotor has the value `inf`.

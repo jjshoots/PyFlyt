@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a968484f" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d3882196" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -48,7 +48,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=07cfa711"></script>
+    <script src="../_static/documentation_options.js?v=cc4637dc"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -73,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a3" />
+  <meta name="docsearch:version" content="2.0.0a4" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -118,7 +118,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
+  <div class="bd-header-announcement__content">Development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API.</div>
 </aside>
 
   
@@ -483,6 +483,7 @@
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="presets.html">Presets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="flight_modes.html">Flight modes and state</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
 <li class="toctree-l1"><a class="reference internal" href="performance.html">Performance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="base.html">Kernel</a></li>
 <li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulation</a></li>
@@ -491,9 +492,8 @@
 <li class="toctree-l1"><a class="reference internal" href="controllers.html">Controllers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="wind.html">Wind</a></li>
 <li class="toctree-l1"><a class="reference internal" href="env_base.html">Shared environment parts</a></li>
-<li class="toctree-l1"><a class="reference internal" href="gymnasium_envs.html">Gymnasium environments</a></li>
-<li class="toctree-l1"><a class="reference internal" href="pettingzoo_envs.html">PettingZoo environments</a></li>
-<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gymnasium_envs.html">Gymnasium environment API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pettingzoo_envs.html">PettingZoo environment API</a></li>
 </ul>
 </div>
 </nav></div>
@@ -1166,7 +1166,7 @@ The mixer and the flight controller do not see the fault.</p>
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">effectiveness</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Multiplier on the rotor’s thrust, torque and rotor drag while the fault is active; 0 is a lost rotor.<span class="pyflyt-constraint">Constraint: ≥ 0, ≤ 1, 0 to 1</span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Multiplier on the rotor’s thrust, torque and rotor drag while the fault is active; 0 is a lost rotor.<span class="pyflyt-constraint">Constraint: 0 to 1</span></p></td>
 </tr>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">stuck_pwm</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
@@ -1198,7 +1198,7 @@ the right-hand rotation rule around <code class="docutils literal notranslate"><
 <tbody>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">link_id</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> URDF link ID where this rotor’s forces are applied.<span class="pyflyt-constraint">Constraint: an <code class="docutils literal notranslate"><span class="pre">int</span></code> only, not <code class="docutils literal notranslate"><span class="pre">1.0</span></code> or <code class="docutils literal notranslate"><span class="pre">'1'</span></code></span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> URDF link ID where this rotor’s forces are applied.</p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">thrust_coef</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
@@ -1214,7 +1214,7 @@ the right-hand rotation rule around <code class="docutils literal notranslate"><
 </tr>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">tau</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">0.01</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> First-order ramp time constant, seconds; must be nonzero (<code class="docutils literal notranslate"><span class="pre">tau</span> <span class="pre">=</span> <span class="pre">physics_period</span></code> is equivalent to instantaneous).<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> First-order ramp time constant, seconds; must be nonzero (<code class="docutils literal notranslate"><span class="pre">tau</span> <span class="pre">=</span> <span class="pre">physics_</span><wbr><span class="pre">period</span></code> is equivalent to instantaneous).<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">noise_ratio</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
@@ -1226,9 +1226,9 @@ the right-hand rotation rule around <code class="docutils literal notranslate"><
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">radius</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Rotor disc radius, meters; required only when the owning array enables <code class="docutils literal notranslate"><span class="pre">ground_effect</span></code>.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Rotor disc radius, meters; required only when the owning array enables <code class="docutils literal notranslate"><span class="pre">ground_</span><wbr><span class="pre">effect</span></code>.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">fault</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | RotorFaultSpec</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">fault</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | Rotor<wbr>Fault<wbr>Spec</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> An optional scheduled fault of this rotor; <code class="docutils literal notranslate"><span class="pre">None</span></code> is a healthy rotor.</p></td>
 </tr>
@@ -1258,15 +1258,15 @@ charge depletes as <code class="docutils literal notranslate"><span class="pre">
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">internal_resistance</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">internal_</span><wbr><span class="pre">resistance</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Voltage-ratio droop per unit normalized load (dimensionless); the <code class="docutils literal notranslate"><span class="pre">I</span> <span class="pre">R</span></code> sag term.<span class="pyflyt-constraint">Constraint: ≥ 0</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">discharge_rate</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">discharge_</span><wbr><span class="pre">rate</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> State-of-charge lost per unit load per second; <code class="docutils literal notranslate"><span class="pre">0</span></code> models an ideal, non-depleting pack.<span class="pyflyt-constraint">Constraint: ≥ 0</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">min_voltage_ratio</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">min_</span><wbr><span class="pre">voltage_</span><wbr><span class="pre">ratio</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Floor on the voltage ratio, so a sagging pack still turns the rotors; must be in <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">1]</span></code>.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
@@ -1291,19 +1291,19 @@ charge depletes as <code class="docutils literal notranslate"><span class="pre">
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">rotors</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[RotorSpec, …]</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">rotors</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[<wbr>Rotor<wbr>Spec, …]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> One spec per rotor; order defines the command (pwm) ordering.<span class="pyflyt-constraint">Constraint: min length 1</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">ground_effect</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">bool</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">ground_</span><wbr><span class="pre">effect</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">bool</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Enable Cheeseman-Bennett ground-effect thrust augmentation; requires every rotor to set <code class="docutils literal notranslate"><span class="pre">radius</span></code>.<span class="pyflyt-constraint">Constraint: <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code> only, not <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">1</span></code></span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Enable Cheeseman-Bennett ground-effect thrust augmentation; requires every rotor to set <code class="docutils literal notranslate"><span class="pre">radius</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">ground_effect_cap</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">ground_</span><wbr><span class="pre">effect_</span><wbr><span class="pre">cap</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">2.0</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Upper clamp on the ground-effect thrust multiplier, guarding the singularity at <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">-&gt;</span> <span class="pre">0</span></code>.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">rotor_drag_coef</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">rotor_</span><wbr><span class="pre">drag_</span><wbr><span class="pre">coef</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Faessler linear rotor-drag coefficient; <code class="docutils literal notranslate"><span class="pre">0</span></code> disables the in-plane drag force.<span class="pyflyt-constraint">Constraint: ≥ 0</span></p></td>
 </tr>
@@ -1439,7 +1439,7 @@ after normalization.</p>
 <tbody>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">link_id</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> URDF link ID where this surface’s forces are applied.<span class="pyflyt-constraint">Constraint: an <code class="docutils literal notranslate"><span class="pre">int</span></code> only, not <code class="docutils literal notranslate"><span class="pre">1.0</span></code> or <code class="docutils literal notranslate"><span class="pre">'1'</span></code></span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> URDF link ID where this surface’s forces are applied.</p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">lifting_unit</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">1.0)</span></code></p></td>
@@ -1461,7 +1461,7 @@ after normalization.</p>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Span of the lifting surface, meters.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">flap_to_chord</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">flap_</span><wbr><span class="pre">to_</span><wbr><span class="pre">chord</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Ratio of the wing that is an actuated flap, expected in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>.</p></td>
 </tr>
@@ -1473,11 +1473,11 @@ after normalization.</p>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Zero-lift angle-of-attack, degrees.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">alpha_stall_P_base</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">alpha_</span><wbr><span class="pre">stall_</span><wbr><span class="pre">P_</span><wbr><span class="pre">base</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Positive stall angle, degrees.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">alpha_stall_N_base</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">alpha_</span><wbr><span class="pre">stall_</span><wbr><span class="pre">N_</span><wbr><span class="pre">base</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Negative stall angle, degrees.</p></td>
 </tr>
@@ -1485,13 +1485,13 @@ after normalization.</p>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Drag coefficient at zero angle-of-attack.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">deflection_limit</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">deflection_</span><wbr><span class="pre">limit</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Maximum flap deflection limit, degrees.</p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">tau</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">0.01</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Actuation ramp time constant, seconds; must be nonzero (<code class="docutils literal notranslate"><span class="pre">tau</span> <span class="pre">=</span> <span class="pre">physics_period</span></code> is equivalent to instantaneous).<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Actuation ramp time constant, seconds; must be nonzero (<code class="docutils literal notranslate"><span class="pre">tau</span> <span class="pre">=</span> <span class="pre">physics_</span><wbr><span class="pre">period</span></code> is equivalent to instantaneous).<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
 </tbody>
 </table>
@@ -1514,9 +1514,9 @@ after normalization.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">surfaces</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[LiftingSurfaceSpec, …]</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">surfaces</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[<wbr>Lifting<wbr>Surface<wbr>Spec, …]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> One spec per surface; order defines the command ordering used by <code class="docutils literal notranslate"><span class="pre">physics_update</span></code>.<span class="pyflyt-constraint">Constraint: min length 1</span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> One spec per surface; order defines the command ordering used by <code class="docutils literal notranslate"><span class="pre">physics_</span><wbr><span class="pre">update</span></code>.<span class="pyflyt-constraint">Constraint: min length 1</span></p></td>
 </tr>
 </tbody>
 </table>
@@ -1656,15 +1656,15 @@ body axes for a link fixed without rotation to the base.</p>
 <tbody>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">link_id</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> URDF link ID representing the body.<span class="pyflyt-constraint">Constraint: an <code class="docutils literal notranslate"><span class="pre">int</span></code> only, not <code class="docutils literal notranslate"><span class="pre">1.0</span></code> or <code class="docutils literal notranslate"><span class="pre">'1'</span></code></span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> URDF link ID representing the body.</p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">drag_coefs</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Dimensionless drag coefficients, one per axis (x, y, z) of the vehicle’s body frame.<span class="pyflyt-constraint">Constraint: ≥ 0</span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Dimensionless drag coefficients, one per axis (x, y, z) of the vehicle’s body frame.<span class="pyflyt-constraint">Constraint: each value ≥ 0</span></p></td>
 </tr>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">normal_areas</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Reference areas, m^2, one per body axis (x, y, z): the area the body presents to air flowing along that axis.<span class="pyflyt-constraint">Constraint: ≥ 0</span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Reference areas, m^2, one per body axis (x, y, z): the area the body presents to air flowing along that axis.<span class="pyflyt-constraint">Constraint: each value ≥ 0</span></p></td>
 </tr>
 </tbody>
 </table>
@@ -1687,7 +1687,7 @@ body axes for a link fixed without rotation to the base.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">bodies</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[BoringBodySpec, …]</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">bodies</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[<wbr>Boring<wbr>Body<wbr>Spec, …]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> One spec per body.<span class="pyflyt-constraint">Constraint: min length 1</span></p></td>
 </tr>
@@ -1823,21 +1823,21 @@ reignitability.</p>
 <tbody>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">link_id</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> URDF link ID where this booster’s thrust is applied.<span class="pyflyt-constraint">Constraint: an <code class="docutils literal notranslate"><span class="pre">int</span></code> only, not <code class="docutils literal notranslate"><span class="pre">1.0</span></code> or <code class="docutils literal notranslate"><span class="pre">'1'</span></code></span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> URDF link ID where this booster’s thrust is applied.</p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">fueltank_id</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | int</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> URDF link ID of the fuel tank whose mass and inertia deplete with usage; <code class="docutils literal notranslate"><span class="pre">None</span></code> for a booster with no tank.<span class="pyflyt-constraint">Constraint: an <code class="docutils literal notranslate"><span class="pre">int</span></code> only, not <code class="docutils literal notranslate"><span class="pre">1.0</span></code> or <code class="docutils literal notranslate"><span class="pre">'1'</span></code></span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> URDF link ID of the fuel tank whose mass and inertia deplete with usage; <code class="docutils literal notranslate"><span class="pre">None</span></code> for a booster with no tank.</p></td>
 </tr>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">tau</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> First-order ramp time constant, seconds; must be nonzero (<code class="docutils literal notranslate"><span class="pre">tau</span> <span class="pre">=</span> <span class="pre">physics_period</span></code> is equivalent to instantaneous).<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> First-order ramp time constant, seconds; must be nonzero (<code class="docutils literal notranslate"><span class="pre">tau</span> <span class="pre">=</span> <span class="pre">physics_</span><wbr><span class="pre">period</span></code> is equivalent to instantaneous).<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">total_fuel_mass</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">total_</span><wbr><span class="pre">fuel_</span><wbr><span class="pre">mass</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Fuel mass of the tank at maximum fuel load.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">max_fuel_rate</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">max_</span><wbr><span class="pre">fuel_</span><wbr><span class="pre">rate</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Maximum fuel burn rate at full throttle.</p></td>
 </tr>
@@ -1859,7 +1859,7 @@ reignitability.</p>
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">reignitable</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">bool</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Whether the booster can be extinguished and then reignited.<span class="pyflyt-constraint">Constraint: <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code> only, not <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">1</span></code></span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Whether the booster can be extinguished and then reignited.</p></td>
 </tr>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">noise_ratio</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
@@ -1886,7 +1886,7 @@ reignitability.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">boosters</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[BoosterSpec, …]</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">boosters</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[<wbr>Booster<wbr>Spec, …]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> One spec per booster; order defines the command (ignition, pwm) ordering.<span class="pyflyt-constraint">Constraint: min length 1</span></p></td>
 </tr>
@@ -2021,19 +2021,19 @@ raises at construction time (see <code class="xref py py-meth docutils literal n
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">gimbal_unit_1</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">gimbal_</span><wbr><span class="pre">unit_</span><wbr><span class="pre">1</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> First unit vector the gimbal rotates around.<span class="pyflyt-constraint">Constraint: normalized to length 1</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">gimbal_unit_2</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">gimbal_</span><wbr><span class="pre">unit_</span><wbr><span class="pre">2</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Second unit vector the gimbal rotates around; must be orthogonal to <code class="docutils literal notranslate"><span class="pre">gimbal_unit_1</span></code>.<span class="pyflyt-constraint">Constraint: normalized to length 1</span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Second unit vector the gimbal rotates around; must be orthogonal to <code class="docutils literal notranslate"><span class="pre">gimbal_</span><wbr><span class="pre">unit_</span><wbr><span class="pre">1</span></code>.<span class="pyflyt-constraint">Constraint: normalized to length 1</span></p></td>
 </tr>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">gimbal_tau</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Gimbal actuation time constant, seconds; must be nonzero.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">gimbal_range_degrees</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float]</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">gimbal_</span><wbr><span class="pre">range_</span><wbr><span class="pre">degrees</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Actuation range in degrees for each axis; both entries must be nonnegative.</p></td>
 </tr>
@@ -2058,7 +2058,7 @@ raises at construction time (see <code class="xref py py-meth docutils literal n
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">gimbals</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[GimbalSpec, …]</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">gimbals</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[<wbr>Gimbal<wbr>Spec, …]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> One spec per gimbal; order defines the command ordering.<span class="pyflyt-constraint">Constraint: min length 1</span></p></td>
 </tr>
@@ -2189,7 +2189,7 @@ airship’s envelope stabilises its gondola.</p>
 <tbody>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">link_id</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> URDF link ID whose displaced volume is buoyant; <code class="docutils literal notranslate"><span class="pre">-1</span></code> addresses the base link. The lift acts at this link’s centre of mass, so for pendulum stability it should sit above the vehicle’s overall centre of mass.<span class="pyflyt-constraint">Constraint: an <code class="docutils literal notranslate"><span class="pre">int</span></code> only, not <code class="docutils literal notranslate"><span class="pre">1.0</span></code> or <code class="docutils literal notranslate"><span class="pre">'1'</span></code></span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> URDF link ID whose displaced volume is buoyant; <code class="docutils literal notranslate"><span class="pre">-1</span></code> addresses the base link. The lift acts at this link’s centre of mass, so for pendulum stability it should sit above the vehicle’s overall centre of mass.</p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">volume</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
@@ -2216,11 +2216,11 @@ airship’s envelope stabilises its gondola.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">bodies</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[BuoyancySpec, …]</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">bodies</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[<wbr>Buoyancy<wbr>Spec, …]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> One spec per buoyant body.<span class="pyflyt-constraint">Constraint: min length 1</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">fluid_density</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">fluid_</span><wbr><span class="pre">density</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">1.225</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Ambient fluid density, kg/m^3; the default <code class="docutils literal notranslate"><span class="pre">1.225</span></code> is sea-level air, so the *net* lift is the classic difference between displaced-air weight and the vehicle’s (URDF) weight. <code class="docutils literal notranslate"><span class="pre">0</span></code> disables buoyancy.<span class="pyflyt-constraint">Constraint: ≥ 0</span></p></td>
 </tr>

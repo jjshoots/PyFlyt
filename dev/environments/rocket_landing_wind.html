@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a968484f" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d3882196" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -48,7 +48,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=07cfa711"></script>
+    <script src="../_static/documentation_options.js?v=cc4637dc"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -73,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a3" />
+  <meta name="docsearch:version" content="2.0.0a4" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -118,7 +118,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
+  <div class="bd-header-announcement__content">Development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API.</div>
 </aside>
 
   
@@ -606,16 +606,112 @@
 <h2>Quick start<a class="headerlink" href="#quick-start" title="Link to this heading">#</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gymnasium</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">RocketLandingEnvConfig</span>
 
 <span class="n">env</span> <span class="o">=</span> <span class="n">gymnasium</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">&quot;PyFlyt/Rocket-Landing-Wind-v0&quot;</span><span class="p">)</span>
+<span class="n">default</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">unwrapped</span><span class="o">.</span><span class="n">config</span>
 <span class="n">env</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">default</span><span class="p">,</span> <span class="n">RocketLandingEnvConfig</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>This id makes the environment of <a class="reference internal" href="rocket_landing.html"><span class="doc std std-doc">PyFlyt/Rocket-Landing-v5</span></a>.
-The id has a default Config that sets <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code>.
-<code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs</span></code> registers the id. No other environment class or Config class is necessary.
+Its default Config <code class="docutils literal notranslate"><span class="pre">default</span></code> is different only in <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code>: a new wind field blows in each episode.
+A policy for <code class="docutils literal notranslate"><span class="pre">PyFlyt/Rocket-Landing-v5</span></code> runs in this environment with no change.
 The <a class="reference internal" href="../environments.html#rules-for-each-environment"><span class="std std-ref">rules for each environment</span></a> give the arguments, the render modes and the reset.</p>
+</section>
+<section id="observation-space">
+<h2>Observation space<a class="headerlink" href="#observation-space" title="Link to this heading">#</a></h2>
+<p class="pyflyt-table-caption">Observation space with the default config.</p>
+<div class="pyflyt-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-space-table table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Space</p></th>
+<th class="head"><p>Shape</p></th>
+<th class="head"><p>Dtype</p></th>
+<th class="head"><p>Low</p></th>
+<th class="head"><p>High</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Space</span> <code class="docutils literal notranslate"><span class="pre">Box</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Shape</span> <code class="docutils literal notranslate"><span class="pre">(30,)</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Dtype</span> <code class="docutils literal notranslate"><span class="pre">float64</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Low</span> <code class="docutils literal notranslate"><span class="pre">-inf;</span> <span class="pre">[29]:</span> <span class="pre">0</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">High</span> <code class="docutils literal notranslate"><span class="pre">inf;</span> <span class="pre">[29]:</span> <span class="pre">1</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The parts are the same as in <a class="reference internal" href="rocket_landing.html#observation-space"><span class="std std-ref">PyFlyt/Rocket-Landing-v5</span></a>.
+The observation does not contain the wind.</p>
+</section>
+<section id="action-space">
+<h2>Action space<a class="headerlink" href="#action-space" title="Link to this heading">#</a></h2>
+<p class="pyflyt-table-caption">Action space with the default config.</p>
+<div class="pyflyt-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-space-table table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Space</p></th>
+<th class="head"><p>Shape</p></th>
+<th class="head"><p>Dtype</p></th>
+<th class="head"><p>Low</p></th>
+<th class="head"><p>High</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Space</span> <code class="docutils literal notranslate"><span class="pre">Box</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Shape</span> <code class="docutils literal notranslate"><span class="pre">(7,)</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Dtype</span> <code class="docutils literal notranslate"><span class="pre">float64</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Low</span> <code class="docutils literal notranslate"><span class="pre">-1,</span> <span class="pre">-1,</span> <span class="pre">-1,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">-1,</span> <span class="pre">-1</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">High</span> <code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The action is the same as in <a class="reference internal" href="rocket_landing.html#action-space"><span class="std std-ref">PyFlyt/Rocket-Landing-v5</span></a>.</p>
+</section>
+<section id="reward">
+<h2>Reward<a class="headerlink" href="#reward" title="Link to this heading">#</a></h2>
+<p>The reward is the same as in <a class="reference internal" href="rocket_landing.html#reward"><span class="std std-ref">PyFlyt/Rocket-Landing-v5</span></a>.</p>
+</section>
+<section id="termination-and-truncation">
+<h2>Termination and truncation<a class="headerlink" href="#termination-and-truncation" title="Link to this heading">#</a></h2>
+<p>The events are the same as in <a class="reference internal" href="rocket_landing.html#termination-and-truncation"><span class="std std-ref">PyFlyt/Rocket-Landing-v5</span></a>.</p>
+</section>
+<section id="info-keys">
+<h2>Info keys<a class="headerlink" href="#info-keys" title="Link to this heading">#</a></h2>
+<p class="pyflyt-table-caption">Keys of <code class="docutils literal notranslate"><span class="pre">info</span></code>, from the info model <a class="reference internal" href="../reference/gymnasium_envs.html#PyFlyt.gymnasium_envs.rocket_envs.rocket_base_env.RocketEnvInfo" title="PyFlyt.gymnasium_envs.rocket_envs.rocket_base_env.RocketEnvInfo"><code class="docutils literal notranslate"><span class="pre">RocketEnvInfo</span></code></a>.</p>
+<div class="pyflyt-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-info-table table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Value after reset</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Key</span> <code class="docutils literal notranslate"><span class="pre">out_</span><wbr><span class="pre">of_</span><wbr><span class="pre">bounds</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Type</span> <code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Value after reset</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The vehicle left the allowed flying area.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Key</span> <code class="docutils literal notranslate"><span class="pre">env_complete</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Type</span> <code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Value after reset</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The task was completed.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Key</span> <code class="docutils literal notranslate"><span class="pre">fatal_</span><wbr><span class="pre">collision</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Type</span> <code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Value after reset</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The vehicle hit something it must not touch, or touched down too hard.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 </section>
 <section id="config">
 <h2>Config<a class="headerlink" href="#config" title="Link to this heading">#</a></h2>
@@ -623,6 +719,7 @@ The <a class="reference internal" href="../environments.html#rules-for-each-envi
 <section class="pyflyt-config-section" id="rocketlandingenvconfig">
 <h3><code class="docutils literal notranslate"><span class="pre">RocketLandingEnvConfig</span></code><a class="headerlink" href="#rocketlandingenvconfig" title="Link to this heading">#</a></h3>
 <p>Config of the Rocket landing task.</p>
+<p class="pyflyt-table-caption">With the default Config, the agent acts at <code class="docutils literal notranslate"><span class="pre">agent_hz=40</span></code> and the vehicle at <code class="docutils literal notranslate"><span class="pre">control_hz=120</span></code>. Thus one agent step contains 3 control steps (<code class="docutils literal notranslate"><span class="pre">env_step_ratio</span></code>).</p>
 <div class="pyflyt-table-wrap docutils container">
 <div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-RocketLandingEnvConfig table">
 <thead>
@@ -632,97 +729,84 @@ The <a class="reference internal" href="../environments.html#rules-for-each-envi
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">sparse_reward</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">bool</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Whether to use sparse rewards or not.<span class="pyflyt-constraint">Constraint: <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code> only, not <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">1</span></code></span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">max_</span><wbr><span class="pre">duration_</span><wbr><span class="pre">seconds</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">30.0</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Maximum simulation time of the environment.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">starting_fuel_ratio</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">0.05</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Fraction of full fuel the rocket starts every episode with; it overrides the vehicle’s own <code class="docutils literal notranslate"><span class="pre">starting_fuel_ratio</span></code>.<span class="pyflyt-constraint">Constraint: ≥ 0</span></p></td>
-</tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">ceiling</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">500.0</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The absolute ceiling of the flying area.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">max_displacement</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">200.0</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The maximum horizontal distance the rocket can go.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">agent_hz</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">40</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Looprate of the agent to environment interaction.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">start_pos</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">450.0)</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Spawn position of the vehicle when the drop is not randomized; must not be above <code class="docutils literal notranslate"><span class="pre">ceiling</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">start_orn</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">ceiling</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">500.0</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The absolute ceiling of the flying area.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">max_</span><wbr><span class="pre">displacement</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">200.0</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The maximum horizontal distance the rocket can go.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">sparse_</span><wbr><span class="pre">reward</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">bool</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Whether to use sparse rewards or not.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">starting_</span><wbr><span class="pre">fuel_</span><wbr><span class="pre">ratio</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">0.05</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Fraction of full fuel the rocket starts every episode with; it overrides the vehicle’s own <code class="docutils literal notranslate"><span class="pre">starting_</span><wbr><span class="pre">fuel_</span><wbr><span class="pre">ratio</span></code>.<span class="pyflyt-constraint">Constraint: ≥ 0</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">vehicle_pool</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[<wbr>Rocket<wbr>Config | Randomizer[<wbr>Rocket<wbr>Config], …]</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(</span><wbr><span class="pre">ROCKET_</span><wbr><span class="pre">DEFAULT,)</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The vehicles to fly, one per episode; defaults to the rocket (<code class="docutils literal notranslate"><span class="pre">ROCKET_</span><wbr><span class="pre">DEFAULT</span></code>, a Falcon 9 first stage at 1:10 length) alone.<span class="pyflyt-constraint">Constraint: min length 1</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">start_orn</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Spawn orientation of the vehicle, in Euler angles (radians).</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">render_resolution</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[int, int]</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">render_</span><wbr><span class="pre">resolution</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[int, int]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(480,</span> <span class="pre">480)</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> [height, width] of the frames returned by <code class="docutils literal notranslate"><span class="pre">render()</span></code>.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> [height, width] of the frames returned by <code class="docutils literal notranslate"><span class="pre">render()</span></code>.<span class="pyflyt-constraint">Constraint: each value &gt; 0</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">vehicle_pool</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[RocketConfig | Randomizer[RocketConfig], …]</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(ROCKET_DEFAULT,)</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The vehicles to fly, one per episode; defaults to the rocket (<code class="docutils literal notranslate"><span class="pre">ROCKET_DEFAULT</span></code>, a Falcon 9 first stage at 1:10 length) alone.<span class="pyflyt-constraint">Constraint: min length 1</span></p></td>
-</tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">max_duration_seconds</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">30.0</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Maximum simulation time of the environment.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">angle_representation</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘euler’ | ‘quaternion’</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">angle_</span><wbr><span class="pre">representation</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘euler’ | ‘quaternion’</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'quaternion'</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Whether the observation carries the orientation as Euler angles (3 values) or as a quaternion (4 values).</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">agent_hz</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">40</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Looprate of the agent to environment interaction.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">world_scale</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Size factor of the ground plane only: at 1.0 a flat floor 200 m x 200 m centred on the origin, top face at z = 0. It scales nothing else (vehicles, distances, gravity).<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">camera</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">CameraConfig</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">CameraConfig()</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">Camera</span><wbr><span class="pre">Config()</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The onboard camera, mounted when the env renders or when the task observes images. Its <code class="docutils literal notranslate"><span class="pre">fps</span></code> must be left unset: the env captures one image per agent step.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">wind</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | WindFieldConfig</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">wind</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | Wind<wbr>Field<wbr>Config</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The wind field of every episode; <code class="docutils literal notranslate"><span class="pre">None</span></code> is still air.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | Randomizer[WindFieldConfig]</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">wind_</span><wbr><span class="pre">randomizer</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | Randomizer[<wbr>Wind<wbr>Field<wbr>Config]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> When set, a new wind is sampled from it on every reset, from the env’s generator. Set at most one of <code class="docutils literal notranslate"><span class="pre">wind</span></code> and <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code>.</p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> When set, a new wind is sampled from it on every reset, from the env’s generator. Set at most one of <code class="docutils literal notranslate"><span class="pre">wind</span></code> and <code class="docutils literal notranslate"><span class="pre">wind_</span><wbr><span class="pre">randomizer</span></code>.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 </section>
-<p>The table gives the defaults of the class.
-The default Config of this id is different only in <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code>.
-If you give no <code class="docutils literal notranslate"><span class="pre">config</span></code> or <code class="docutils literal notranslate"><span class="pre">config=None</span></code> to <code class="docutils literal notranslate"><span class="pre">gymnasium.make</span></code>, the environment uses the default Config of the id.
-<code class="docutils literal notranslate"><span class="pre">env.unwrapped.config</span></code> is the Config of an environment.</p>
-<p>If you give a Config to <code class="docutils literal notranslate"><span class="pre">gymnasium.make</span></code>, your Config replaces the default Config of the id.
+<p>The table gives the defaults of the class, with no wind.
+If you give no <code class="docutils literal notranslate"><span class="pre">config</span></code> to <code class="docutils literal notranslate"><span class="pre">gymnasium.make</span></code>, the environment uses the default Config of the id.
+If you give a Config, it replaces the default Config of the id.
 To keep the wind, call <code class="docutils literal notranslate"><span class="pre">replace</span></code> on the default Config of the id:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">RocketLandingEnvConfig</span>
-
-<span class="n">probe</span> <span class="o">=</span> <span class="n">gymnasium</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">&quot;PyFlyt/Rocket-Landing-Wind-v0&quot;</span><span class="p">)</span>
-<span class="n">default</span> <span class="o">=</span> <span class="n">probe</span><span class="o">.</span><span class="n">unwrapped</span><span class="o">.</span><span class="n">config</span>
-<span class="n">probe</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
-<span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">default</span><span class="p">,</span> <span class="n">RocketLandingEnvConfig</span><span class="p">)</span>
-<span class="n">sparse</span> <span class="o">=</span> <span class="n">default</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;sparse_reward&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sparse</span> <span class="o">=</span> <span class="n">default</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;sparse_reward&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
 <span class="n">env</span> <span class="o">=</span> <span class="n">gymnasium</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">&quot;PyFlyt/Rocket-Landing-Wind-v0&quot;</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">sparse</span><span class="p">)</span>
 <span class="n">env</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 </pre></div>
 </div>
-</section>
-<section id="wind">
-<h2>Wind<a class="headerlink" href="#wind" title="Link to this heading">#</a></h2>
 <p>The default <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code> gives a power-law shear wind field.
 The reference height is 10 m, and the exponent is 1/7.
-At 10 m, the x velocity and the y velocity are each uniform between -3 m/s and 3 m/s.
-The vertical velocity is 0.
-Thus the speed at 10 m is 4.24 m/s maximum.
-At 450 m, the speed is 1.72 times the speed at 10 m: 7.3 m/s maximum.</p>
+At 10 m, the x velocity and the y velocity are each uniform between -3 m/s and 3 m/s. The vertical velocity is 0.
+Thus the speed at 10 m is 4.24 m/s maximum. At 450 m, the speed is 1.72 times the speed at 10 m: 7.3 m/s maximum.</p>
 <p>The environment samples the wind field at each <code class="docutils literal notranslate"><span class="pre">reset</span></code>, from the generator of the environment.
 The same seed gives the same wind field.
 <code class="docutils literal notranslate"><span class="pre">env.unwrapped.aviary.config.wind</span></code> is the wind field of the current episode.</p>
@@ -753,283 +837,12 @@ That Config is the same as the default Config of <code class="docutils literal n
 <p>To fly in one wind field for each episode, set <code class="docutils literal notranslate"><span class="pre">wind</span></code> and <code class="docutils literal notranslate"><span class="pre">wind_randomizer=None</span></code>.
 The Config rejects a <code class="docutils literal notranslate"><span class="pre">wind</span></code> together with a <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code>.</p>
 </section>
-<section id="observation-space">
-<h2>Observation space<a class="headerlink" href="#observation-space" title="Link to this heading">#</a></h2>
-<p class="pyflyt-table-caption">Observation space with the default config.</p>
-<div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-space-table table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Space</p></th>
-<th class="head"><p>Shape</p></th>
-<th class="head"><p>Dtype</p></th>
-<th class="head"><p>Low</p></th>
-<th class="head"><p>High</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Space</span> <code class="docutils literal notranslate"><span class="pre">Box</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Shape</span> <code class="docutils literal notranslate"><span class="pre">(30,)</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Dtype</span> <code class="docutils literal notranslate"><span class="pre">float64</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Low</span> <code class="docutils literal notranslate"><span class="pre">-inf;</span> <span class="pre">[29]:</span> <span class="pre">0</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">High</span> <code class="docutils literal notranslate"><span class="pre">inf;</span> <span class="pre">[29]:</span> <span class="pre">1</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<p>With <code class="docutils literal notranslate"><span class="pre">angle_representation=&quot;euler&quot;</span></code>, the orientation has 3 Euler angles in place of the 4 values of the quaternion: 1 value less.</p>
-<p>The observation is one vector with these parts, in this order:</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Part</p></th>
-<th class="head"><p>Size</p></th>
-<th class="head"><p>Content</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Angular velocity</p></td>
-<td><p>3</p></td>
-<td><p>Body frame, in rad/s</p></td>
-</tr>
-<tr class="row-odd"><td><p>Orientation</p></td>
-<td><p>4 or 3</p></td>
-<td><p>Quaternion. Euler angles if <code class="docutils literal notranslate"><span class="pre">angle_representation=&quot;euler&quot;</span></code>.</p></td>
-</tr>
-<tr class="row-even"><td><p>Linear velocity</p></td>
-<td><p>3</p></td>
-<td><p>Body frame, in m/s</p></td>
-</tr>
-<tr class="row-odd"><td><p>Position</p></td>
-<td><p>3</p></td>
-<td><p>Ground frame, in m</p></td>
-</tr>
-<tr class="row-even"><td><p>Previous action</p></td>
-<td><p>7</p></td>
-<td><p>The action of the previous agent step</p></td>
-</tr>
-<tr class="row-odd"><td><p>Auxiliary state</p></td>
-<td><p>9</p></td>
-<td><p>Actuation of the 4 finlets, booster ignition, fuel ratio, booster throttle, 2 gimbal angles</p></td>
-</tr>
-<tr class="row-even"><td><p>Pad contact</p></td>
-<td><p>1</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code> if the rocket touches the pad, <code class="docutils literal notranslate"><span class="pre">0.0</span></code> if not</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>Only the last value has bounds: <code class="docutils literal notranslate"><span class="pre">0</span></code> to <code class="docutils literal notranslate"><span class="pre">1</span></code>.
-The observation does not contain the wind.</p>
-</section>
-<section id="action-space">
-<h2>Action space<a class="headerlink" href="#action-space" title="Link to this heading">#</a></h2>
-<p class="pyflyt-table-caption">Action space with the default config.</p>
-<div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-space-table table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Space</p></th>
-<th class="head"><p>Shape</p></th>
-<th class="head"><p>Dtype</p></th>
-<th class="head"><p>Low</p></th>
-<th class="head"><p>High</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Space</span> <code class="docutils literal notranslate"><span class="pre">Box</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Shape</span> <code class="docutils literal notranslate"><span class="pre">(7,)</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Dtype</span> <code class="docutils literal notranslate"><span class="pre">float64</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Low</span> <code class="docutils literal notranslate"><span class="pre">-1,</span> <span class="pre">-1,</span> <span class="pre">-1,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">-1,</span> <span class="pre">-1</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">High</span> <code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<p>The action is the setpoint of flight mode <code class="docutils literal notranslate"><span class="pre">0</span></code> of the rocket.
-The <a class="reference internal" href="../reference/flight_modes.html"><span class="doc std std-doc">flight modes</span></a> page gives the meaning of each flight mode.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Index</p></th>
-<th class="head"><p>Meaning</p></th>
-<th class="head"><p>Low</p></th>
-<th class="head"><p>High</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>0</p></td>
-<td><p>Finlet deflection for a force along x</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>1</p></td>
-<td><p>Finlet deflection for a force along y</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>2</p></td>
-<td><p>Finlet deflection for a rotation about the long axis</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>3</p></td>
-<td><p>Booster ignition</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>4</p></td>
-<td><p>Booster throttle</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>5</p></td>
-<td><p>Booster gimbal, axis 1</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>6</p></td>
-<td><p>Booster gimbal, axis 2</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-<section id="reward">
-<h2>Reward<a class="headerlink" href="#reward" title="Link to this heading">#</a></h2>
-<p>One agent step contains <code class="docutils literal notranslate"><span class="pre">control_hz</span> <span class="pre">/</span> <span class="pre">agent_hz</span></code> control steps.
-With the default Config, that is 3 control steps.
-The reward of an agent step starts at <code class="docutils literal notranslate"><span class="pre">0</span></code>.
-After each control step, the environment adds the terms below.</p>
-<p>If <code class="docutils literal notranslate"><span class="pre">sparse_reward=False</span></code>:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">-0.3</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">0.3</span> <span class="pre">/</span> <span class="pre">(d</span> <span class="pre">+</span> <span class="pre">0.1)</span></code>. The <code class="docutils literal notranslate"><span class="pre">d</span></code> is the horizontal distance to the pad, in m.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">10</span> <span class="pre">*</span></code> the decrease of the horizontal distance to the pad, in m</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">0.2</span> <span class="pre">*</span></code> the decrease of the height, in m</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">4</span> <span class="pre">*</span> <span class="pre">s</span> <span class="pre">*</span> <span class="pre">(dv</span> <span class="pre">+</span> <span class="pre">1)</span> <span class="pre">/</span> <span class="pre">exp(z)</span></code>. The paragraph below defines <code class="docutils literal notranslate"><span class="pre">s</span></code>, <code class="docutils literal notranslate"><span class="pre">dv</span></code> and <code class="docutils literal notranslate"><span class="pre">z</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">-</span></code> the absolute rotation rate about the long axis, in rad/s</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">-</span></code> the norm of the roll angle and the pitch angle, in rad</p></li>
-</ul>
-<p>The <code class="docutils literal notranslate"><span class="pre">dv</span></code> is the change of the vertical velocity in the ground frame, in m/s.
-The <code class="docutils literal notranslate"><span class="pre">z</span></code> is the height, in m.
-The <code class="docutils literal notranslate"><span class="pre">s</span></code> is <code class="docutils literal notranslate"><span class="pre">1</span></code> if the rocket moves down, and <code class="docutils literal notranslate"><span class="pre">-1</span></code> if not.</p>
-<p>In the 2 reward modes, the environment adds these terms if the rocket touches the pad:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">5</span> <span class="pre">-</span> <span class="pre">0.3</span> <span class="pre">*</span></code> the absolute vertical velocity, in m/s</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">3</span></code> if the landing is complete</p></li>
-</ul>
-<p>The table below gives the conditions of a complete landing.</p>
-</section>
-<section id="termination-and-truncation">
-<h2>Termination and truncation<a class="headerlink" href="#termination-and-truncation" title="Link to this heading">#</a></h2>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Event</p></th>
-<th class="head"><p>Effect</p></th>
-<th class="head"><p>Key of <code class="docutils literal notranslate"><span class="pre">info</span></code> that becomes <code class="docutils literal notranslate"><span class="pre">True</span></code></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>A body touches a different body, and the pair is not the rocket and the pad.</p></td>
-<td><p>Termination and failure. The reward of the agent step is <code class="docutils literal notranslate"><span class="pre">-100</span></code>.</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">fatal_collision</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>The height of the rocket is less than 0.</p></td>
-<td><p>Termination and failure. The reward of the agent step is <code class="docutils literal notranslate"><span class="pre">-100</span></code>.</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">fatal_collision</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>The rocket touches the pad at more than 0.35 rad/s or more than 1 m/s.</p></td>
-<td><p>Termination and failure. The reward of the agent step is <code class="docutils literal notranslate"><span class="pre">-100</span></code>.</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">fatal_collision</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>The rocket is more than <code class="docutils literal notranslate"><span class="pre">max_displacement</span></code> from the vertical axis of the origin.</p></td>
-<td><p>Termination and failure. The reward of the agent step is <code class="docutils literal notranslate"><span class="pre">-100</span></code>.</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">out_of_bounds</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>The rocket is above <code class="docutils literal notranslate"><span class="pre">ceiling</span></code>.</p></td>
-<td><p>Termination and failure. The reward of the agent step is <code class="docutils literal notranslate"><span class="pre">-100</span></code>.</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">out_of_bounds</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>The rocket touches the pad at less than 0.02 rad/s and 0.02 m/s. Its tilt is less than 0.1 rad.</p></td>
-<td><p>Truncation. The environment adds <code class="docutils literal notranslate"><span class="pre">3</span></code> to the reward.</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">env_complete</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>The count of agent steps is equal to <code class="docutils literal notranslate"><span class="pre">max_duration_seconds</span> <span class="pre">*</span> <span class="pre">agent_hz</span></code>.</p></td>
-<td><p>Truncation.</p></td>
-<td><p>none</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>The velocities at the pad are the norms of the angular velocity and the linear velocity.
-The environment reads them from the control step before the contact.</p>
-</section>
-<section id="info-keys">
-<h2>Info keys<a class="headerlink" href="#info-keys" title="Link to this heading">#</a></h2>
-<p class="pyflyt-table-caption">Keys of <code class="docutils literal notranslate"><span class="pre">info</span></code>, from the info model <a class="reference internal" href="../reference/gymnasium_envs.html#PyFlyt.gymnasium_envs.rocket_envs.rocket_base_env.RocketEnvInfo" title="PyFlyt.gymnasium_envs.rocket_envs.rocket_base_env.RocketEnvInfo"><code class="docutils literal notranslate"><span class="pre">RocketEnvInfo</span></code></a>.</p>
-<div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-info-table table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Key</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Value after reset</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Key</span> <code class="docutils literal notranslate"><span class="pre">out_of_bounds</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Type</span> <code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Value after reset</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The vehicle left the allowed flying area.</p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Key</span> <code class="docutils literal notranslate"><span class="pre">env_complete</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Type</span> <code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Value after reset</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The task was completed.</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Key</span> <code class="docutils literal notranslate"><span class="pre">fatal_collision</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Type</span> <code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Value after reset</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The vehicle hit something it must not touch, or touched down too hard.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</section>
 <section id="notes">
 <h2>Notes<a class="headerlink" href="#notes" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>The environment applies the failure penalty last. It replaces the dense terms and each bonus of that agent step.</p></li>
-<li><p>The rocket starts each episode with the fuel ratio <code class="docutils literal notranslate"><span class="pre">starting_fuel_ratio</span></code>. This field replaces the value of the vehicle.</p></li>
-<li><p>The Config rejects a <code class="docutils literal notranslate"><span class="pre">start_pos</span></code> that is above <code class="docutils literal notranslate"><span class="pre">ceiling</span></code>.</p></li>
-<li><p>The pad is a fixed body at the origin.</p></li>
-<li><p>The environment class, the observation space and the action space are the same as in <code class="docutils literal notranslate"><span class="pre">PyFlyt/Rocket-Landing-v5</span></code>. A policy for that environment runs in this environment with no change.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">reset(options=...)</span></code> accepts the keys of <code class="docutils literal notranslate"><span class="pre">RocketResetOptions</span></code>. An unknown key raises an error.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs</span></code> registers the id. No other environment class or Config class is necessary.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">reset(options=...)</span></code> accepts the keys of <code class="docutils literal notranslate"><span class="pre">RocketResetOptions</span></code>. The <a class="reference internal" href="rocket_landing.html#reset-options"><span class="std std-ref">reset options</span></a> of <code class="docutils literal notranslate"><span class="pre">PyFlyt/Rocket-Landing-v5</span></code> apply.</p></li>
 </ul>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Key</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Effect if <code class="docutils literal notranslate"><span class="pre">True</span></code></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">randomize_drop</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
-<td><p>The rocket starts at a random position near <code class="docutils literal notranslate"><span class="pre">ceiling</span></code>, with a random tilt.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">accelerate_drop</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
-<td><p>The rocket starts with a velocity of 100 m/s down.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>If you give no options, the environment sets the 2 keys to <code class="docutils literal notranslate"><span class="pre">True</span></code>.
-If you give a dict, each key that is not in the dict is <code class="docutils literal notranslate"><span class="pre">False</span></code>.
-Then the rocket starts at <code class="docutils literal notranslate"><span class="pre">start_pos</span></code> with no velocity.</p>
 </section>
 <section id="verification">
 <h2>Verification<a class="headerlink" href="#verification" title="Link to this heading">#</a></h2>
@@ -1093,16 +906,15 @@ Train the same on <code class="docutils literal notranslate"><span class="pre">P
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-start">Quick start</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#config">Config</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rocketlandingenvconfig"><code class="docutils literal notranslate"><span class="pre">RocketLandingEnvConfig</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wind">Wind</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#observation-space">Observation space</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#action-space">Action space</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reward">Reward</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#termination-and-truncation">Termination and truncation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#info-keys">Info keys</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#config">Config</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rocketlandingenvconfig"><code class="docutils literal notranslate"><span class="pre">RocketLandingEnvConfig</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#notes">Notes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verification">Verification</a></li>
 </ul>

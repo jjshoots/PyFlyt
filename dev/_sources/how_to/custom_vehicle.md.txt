@@ -10,6 +10,7 @@ The tutorial [Build your first vehicle](../tutorials/first_vehicle) shows that p
 A new type of vehicle is 2 classes: a `DroneConfig` subclass and a `DroneInstance` subclass.
 You do not change PyFlyt, and you do not register the classes.
 [Vehicles](../concepts/vehicles) explains the design.
+The snippets of this page run in order as one script.
 
 ## 1. Write the Config class
 

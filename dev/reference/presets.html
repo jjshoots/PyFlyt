@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a968484f" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d3882196" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -48,7 +48,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=07cfa711"></script>
+    <script src="../_static/documentation_options.js?v=cc4637dc"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -73,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a3" />
+  <meta name="docsearch:version" content="2.0.0a4" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -118,7 +118,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
+  <div class="bd-header-announcement__content">Development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API.</div>
 </aside>
 
   
@@ -483,6 +483,7 @@
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Presets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="flight_modes.html">Flight modes and state</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
 <li class="toctree-l1"><a class="reference internal" href="performance.html">Performance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="base.html">Kernel</a></li>
 <li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulation</a></li>
@@ -491,9 +492,8 @@
 <li class="toctree-l1"><a class="reference internal" href="controllers.html">Controllers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="wind.html">Wind</a></li>
 <li class="toctree-l1"><a class="reference internal" href="env_base.html">Shared environment parts</a></li>
-<li class="toctree-l1"><a class="reference internal" href="gymnasium_envs.html">Gymnasium environments</a></li>
-<li class="toctree-l1"><a class="reference internal" href="pettingzoo_envs.html">PettingZoo environments</a></li>
-<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gymnasium_envs.html">Gymnasium environment API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pettingzoo_envs.html">PettingZoo environment API</a></li>
 </ul>
 </div>
 </nav></div>
@@ -573,93 +573,87 @@ Each preset has a builder function, which returns a new Config, and a constant, 
 <tbody>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Constant</span> <code class="docutils literal notranslate"><span class="pre">QUADX_CF2X</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Vehicle</span> A small quadrotor, a model of the Crazyflie 2.x. It has 4 rotors in an X.</p></td>
-<td><p><span class="pyflyt-cell-label">Class</span> <a class="reference internal" href="vehicles.html#PyFlyt.core.vehicles.multirotor.MultirotorConfig" title="PyFlyt.core.vehicles.multirotor.MultirotorConfig"><code class="docutils literal notranslate"><span class="pre">MultirotorConfig</span></code></a></p></td>
+<td><p><span class="pyflyt-cell-label">Class</span> <a class="reference internal" href="vehicles.html#PyFlyt.core.vehicles.multirotor.MultirotorConfig" title="PyFlyt.core.vehicles.multirotor.MultirotorConfig"><code class="docutils literal notranslate"><span class="pre">Multirotor</span><wbr><span class="pre">Config</span></code></a></p></td>
 <td><p><span class="pyflyt-cell-label">Built-in modes</span> <code class="docutils literal notranslate"><span class="pre">-1,</span> <span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">2,</span> <span class="pre">3,</span> <span class="pre">4,</span> <span class="pre">5,</span> <span class="pre">6,</span> <span class="pre">7</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Builder function</span> <code class="docutils literal notranslate"><span class="pre">quadx_cf2x()</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Import from</span> <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.vehicles</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Import from</span> <code class="docutils literal notranslate"><span class="pre">Py</span><wbr><span class="pre">Flyt.</span><wbr><span class="pre">core.</span><wbr><span class="pre">vehicles</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Constant</span> <code class="docutils literal notranslate"><span class="pre">HEX_X</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Vehicle</span> A hexarotor with 6 rotors in an X, all in one plane.</p></td>
-<td><p><span class="pyflyt-cell-label">Class</span> <a class="reference internal" href="vehicles.html#PyFlyt.core.vehicles.multirotor.MultirotorConfig" title="PyFlyt.core.vehicles.multirotor.MultirotorConfig"><code class="docutils literal notranslate"><span class="pre">MultirotorConfig</span></code></a></p></td>
+<td><p><span class="pyflyt-cell-label">Class</span> <a class="reference internal" href="vehicles.html#PyFlyt.core.vehicles.multirotor.MultirotorConfig" title="PyFlyt.core.vehicles.multirotor.MultirotorConfig"><code class="docutils literal notranslate"><span class="pre">Multirotor</span><wbr><span class="pre">Config</span></code></a></p></td>
 <td><p><span class="pyflyt-cell-label">Built-in modes</span> <code class="docutils literal notranslate"><span class="pre">-1,</span> <span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">2,</span> <span class="pre">3,</span> <span class="pre">4,</span> <span class="pre">5,</span> <span class="pre">6,</span> <span class="pre">7</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Builder function</span> <code class="docutils literal notranslate"><span class="pre">hex_x()</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Import from</span> <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.vehicles.presets</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Import from</span> <code class="docutils literal notranslate"><span class="pre">Py</span><wbr><span class="pre">Flyt.</span><wbr><span class="pre">core.</span><wbr><span class="pre">vehicles.</span><wbr><span class="pre">presets</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Constant</span> <code class="docutils literal notranslate"><span class="pre">OCT_X</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Vehicle</span> An octorotor with 8 rotors in an X, all in one plane.</p></td>
-<td><p><span class="pyflyt-cell-label">Class</span> <a class="reference internal" href="vehicles.html#PyFlyt.core.vehicles.multirotor.MultirotorConfig" title="PyFlyt.core.vehicles.multirotor.MultirotorConfig"><code class="docutils literal notranslate"><span class="pre">MultirotorConfig</span></code></a></p></td>
+<td><p><span class="pyflyt-cell-label">Class</span> <a class="reference internal" href="vehicles.html#PyFlyt.core.vehicles.multirotor.MultirotorConfig" title="PyFlyt.core.vehicles.multirotor.MultirotorConfig"><code class="docutils literal notranslate"><span class="pre">Multirotor</span><wbr><span class="pre">Config</span></code></a></p></td>
 <td><p><span class="pyflyt-cell-label">Built-in modes</span> <code class="docutils literal notranslate"><span class="pre">-1,</span> <span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">2,</span> <span class="pre">3,</span> <span class="pre">4,</span> <span class="pre">5,</span> <span class="pre">6,</span> <span class="pre">7</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Builder function</span> <code class="docutils literal notranslate"><span class="pre">oct_x()</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Import from</span> <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.vehicles.presets</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Import from</span> <code class="docutils literal notranslate"><span class="pre">Py</span><wbr><span class="pre">Flyt.</span><wbr><span class="pre">core.</span><wbr><span class="pre">vehicles.</span><wbr><span class="pre">presets</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Constant</span> <code class="docutils literal notranslate"><span class="pre">COAX_X8</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Vehicle</span> An octorotor with 4 arms. Each arm has 2 rotors, one above the other, that turn in opposite directions.</p></td>
-<td><p><span class="pyflyt-cell-label">Class</span> <a class="reference internal" href="vehicles.html#PyFlyt.core.vehicles.multirotor.MultirotorConfig" title="PyFlyt.core.vehicles.multirotor.MultirotorConfig"><code class="docutils literal notranslate"><span class="pre">MultirotorConfig</span></code></a></p></td>
+<td><p><span class="pyflyt-cell-label">Class</span> <a class="reference internal" href="vehicles.html#PyFlyt.core.vehicles.multirotor.MultirotorConfig" title="PyFlyt.core.vehicles.multirotor.MultirotorConfig"><code class="docutils literal notranslate"><span class="pre">Multirotor</span><wbr><span class="pre">Config</span></code></a></p></td>
 <td><p><span class="pyflyt-cell-label">Built-in modes</span> <code class="docutils literal notranslate"><span class="pre">-1,</span> <span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">2,</span> <span class="pre">3,</span> <span class="pre">4,</span> <span class="pre">5,</span> <span class="pre">6,</span> <span class="pre">7</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Builder function</span> <code class="docutils literal notranslate"><span class="pre">coax_x8()</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Import from</span> <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.vehicles.presets</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Import from</span> <code class="docutils literal notranslate"><span class="pre">Py</span><wbr><span class="pre">Flyt.</span><wbr><span class="pre">core.</span><wbr><span class="pre">vehicles.</span><wbr><span class="pre">presets</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Constant</span> <code class="docutils literal notranslate"><span class="pre">Y6</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Vehicle</span> A hexarotor with 3 arms, 120 degrees apart. Each arm has 2 rotors, one above the other, that turn in opposite directions.</p></td>
-<td><p><span class="pyflyt-cell-label">Class</span> <a class="reference internal" href="vehicles.html#PyFlyt.core.vehicles.multirotor.MultirotorConfig" title="PyFlyt.core.vehicles.multirotor.MultirotorConfig"><code class="docutils literal notranslate"><span class="pre">MultirotorConfig</span></code></a></p></td>
+<td><p><span class="pyflyt-cell-label">Class</span> <a class="reference internal" href="vehicles.html#PyFlyt.core.vehicles.multirotor.MultirotorConfig" title="PyFlyt.core.vehicles.multirotor.MultirotorConfig"><code class="docutils literal notranslate"><span class="pre">Multirotor</span><wbr><span class="pre">Config</span></code></a></p></td>
 <td><p><span class="pyflyt-cell-label">Built-in modes</span> <code class="docutils literal notranslate"><span class="pre">-1,</span> <span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">2,</span> <span class="pre">3,</span> <span class="pre">4,</span> <span class="pre">5,</span> <span class="pre">6,</span> <span class="pre">7</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Builder function</span> <code class="docutils literal notranslate"><span class="pre">y6()</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Import from</span> <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.vehicles.presets</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Import from</span> <code class="docutils literal notranslate"><span class="pre">Py</span><wbr><span class="pre">Flyt.</span><wbr><span class="pre">core.</span><wbr><span class="pre">vehicles.</span><wbr><span class="pre">presets</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Constant</span> <code class="docutils literal notranslate"><span class="pre">QUADPLANE_DEFAULT</span></code></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Constant</span> <code class="docutils literal notranslate"><span class="pre">QUADPLANE_</span><wbr><span class="pre">DEFAULT</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Vehicle</span> A plane that can also hover. It has 4 lift rotors for vertical flight, 1 cruise rotor for forward flight and a fixed wing.</p></td>
-<td><p><span class="pyflyt-cell-label">Class</span> <a class="reference internal" href="vehicles.html#PyFlyt.core.vehicles.quadplane.QuadplaneConfig" title="PyFlyt.core.vehicles.quadplane.QuadplaneConfig"><code class="docutils literal notranslate"><span class="pre">QuadplaneConfig</span></code></a></p></td>
+<td><p><span class="pyflyt-cell-label">Class</span> <a class="reference internal" href="vehicles.html#PyFlyt.core.vehicles.quadplane.QuadplaneConfig" title="PyFlyt.core.vehicles.quadplane.QuadplaneConfig"><code class="docutils literal notranslate"><span class="pre">Quadplane</span><wbr><span class="pre">Config</span></code></a></p></td>
 <td><p><span class="pyflyt-cell-label">Built-in modes</span> <code class="docutils literal notranslate"><span class="pre">-1,</span> <span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">2,</span> <span class="pre">3,</span> <span class="pre">4,</span> <span class="pre">5,</span> <span class="pre">6,</span> <span class="pre">7</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Builder function</span> <code class="docutils literal notranslate"><span class="pre">quadplane_default()</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Import from</span> <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.vehicles</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Builder function</span> <code class="docutils literal notranslate"><span class="pre">quadplane_</span><wbr><span class="pre">default()</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Import from</span> <code class="docutils literal notranslate"><span class="pre">Py</span><wbr><span class="pre">Flyt.</span><wbr><span class="pre">core.</span><wbr><span class="pre">vehicles</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Constant</span> <code class="docutils literal notranslate"><span class="pre">AIRSHIP_DEFAULT</span></code></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Constant</span> <code class="docutils literal notranslate"><span class="pre">AIRSHIP_</span><wbr><span class="pre">DEFAULT</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Vehicle</span> An airship that almost floats in the air. It has 2 thrusters that tilt to push forward or up.</p></td>
-<td><p><span class="pyflyt-cell-label">Class</span> <a class="reference internal" href="vehicles.html#PyFlyt.core.vehicles.airship.AirshipConfig" title="PyFlyt.core.vehicles.airship.AirshipConfig"><code class="docutils literal notranslate"><span class="pre">AirshipConfig</span></code></a></p></td>
+<td><p><span class="pyflyt-cell-label">Class</span> <a class="reference internal" href="vehicles.html#PyFlyt.core.vehicles.airship.AirshipConfig" title="PyFlyt.core.vehicles.airship.AirshipConfig"><code class="docutils literal notranslate"><span class="pre">Airship</span><wbr><span class="pre">Config</span></code></a></p></td>
 <td><p><span class="pyflyt-cell-label">Built-in modes</span> <code class="docutils literal notranslate"><span class="pre">-1,</span> <span class="pre">0</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Builder function</span> <code class="docutils literal notranslate"><span class="pre">airship_default()</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Import from</span> <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.vehicles</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Builder function</span> <code class="docutils literal notranslate"><span class="pre">airship_</span><wbr><span class="pre">default()</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Import from</span> <code class="docutils literal notranslate"><span class="pre">Py</span><wbr><span class="pre">Flyt.</span><wbr><span class="pre">core.</span><wbr><span class="pre">vehicles</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Constant</span> <code class="docutils literal notranslate"><span class="pre">FIXEDWING_DEFAULT</span></code></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Constant</span> <code class="docutils literal notranslate"><span class="pre">FIXEDWING_</span><wbr><span class="pre">DEFAULT</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Vehicle</span> A small plane with a fixed wing, a tail and 1 motor.</p></td>
-<td><p><span class="pyflyt-cell-label">Class</span> <a class="reference internal" href="vehicles.html#PyFlyt.core.vehicles.fixedwing.FixedwingConfig" title="PyFlyt.core.vehicles.fixedwing.FixedwingConfig"><code class="docutils literal notranslate"><span class="pre">FixedwingConfig</span></code></a></p></td>
+<td><p><span class="pyflyt-cell-label">Class</span> <a class="reference internal" href="vehicles.html#PyFlyt.core.vehicles.fixedwing.FixedwingConfig" title="PyFlyt.core.vehicles.fixedwing.FixedwingConfig"><code class="docutils literal notranslate"><span class="pre">Fixedwing</span><wbr><span class="pre">Config</span></code></a></p></td>
 <td><p><span class="pyflyt-cell-label">Built-in modes</span> <code class="docutils literal notranslate"><span class="pre">-1,</span> <span class="pre">0</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Builder function</span> <code class="docutils literal notranslate"><span class="pre">fixedwing_default()</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Import from</span> <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.vehicles</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Builder function</span> <code class="docutils literal notranslate"><span class="pre">fixedwing_</span><wbr><span class="pre">default()</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Import from</span> <code class="docutils literal notranslate"><span class="pre">Py</span><wbr><span class="pre">Flyt.</span><wbr><span class="pre">core.</span><wbr><span class="pre">vehicles</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Constant</span> <code class="docutils literal notranslate"><span class="pre">ACROWING</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Vehicle</span> A small plane for aerobatics. It has the same layout as <code class="docutils literal notranslate"><span class="pre">FIXEDWING_DEFAULT</span></code> with different wing and tail parameters.</p></td>
-<td><p><span class="pyflyt-cell-label">Class</span> <a class="reference internal" href="vehicles.html#PyFlyt.core.vehicles.fixedwing.FixedwingConfig" title="PyFlyt.core.vehicles.fixedwing.FixedwingConfig"><code class="docutils literal notranslate"><span class="pre">FixedwingConfig</span></code></a></p></td>
+<td><p><span class="pyflyt-cell-label">Vehicle</span> A small plane for aerobatics. It has the same layout as <code class="docutils literal notranslate"><span class="pre">FIXEDWING_</span><wbr><span class="pre">DEFAULT</span></code> with different wing and tail parameters.</p></td>
+<td><p><span class="pyflyt-cell-label">Class</span> <a class="reference internal" href="vehicles.html#PyFlyt.core.vehicles.fixedwing.FixedwingConfig" title="PyFlyt.core.vehicles.fixedwing.FixedwingConfig"><code class="docutils literal notranslate"><span class="pre">Fixedwing</span><wbr><span class="pre">Config</span></code></a></p></td>
 <td><p><span class="pyflyt-cell-label">Built-in modes</span> <code class="docutils literal notranslate"><span class="pre">-1,</span> <span class="pre">0</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Builder function</span> <code class="docutils literal notranslate"><span class="pre">acrowing()</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Import from</span> <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.vehicles</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Import from</span> <code class="docutils literal notranslate"><span class="pre">Py</span><wbr><span class="pre">Flyt.</span><wbr><span class="pre">core.</span><wbr><span class="pre">vehicles</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Constant</span> <code class="docutils literal notranslate"><span class="pre">GLIDER</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Vehicle</span> The plane of <code class="docutils literal notranslate"><span class="pre">FIXEDWING_DEFAULT</span></code> with no motor. It starts at 15 m/s.</p></td>
-<td><p><span class="pyflyt-cell-label">Class</span> <a class="reference internal" href="vehicles.html#PyFlyt.core.vehicles.fixedwing.FixedwingConfig" title="PyFlyt.core.vehicles.fixedwing.FixedwingConfig"><code class="docutils literal notranslate"><span class="pre">FixedwingConfig</span></code></a></p></td>
+<td><p><span class="pyflyt-cell-label">Vehicle</span> The plane of <code class="docutils literal notranslate"><span class="pre">FIXEDWING_</span><wbr><span class="pre">DEFAULT</span></code> with no motor. It starts at 15 m/s.</p></td>
+<td><p><span class="pyflyt-cell-label">Class</span> <a class="reference internal" href="vehicles.html#PyFlyt.core.vehicles.fixedwing.FixedwingConfig" title="PyFlyt.core.vehicles.fixedwing.FixedwingConfig"><code class="docutils literal notranslate"><span class="pre">Fixedwing</span><wbr><span class="pre">Config</span></code></a></p></td>
 <td><p><span class="pyflyt-cell-label">Built-in modes</span> <code class="docutils literal notranslate"><span class="pre">-1,</span> <span class="pre">0</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Builder function</span> <code class="docutils literal notranslate"><span class="pre">glider()</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Import from</span> <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.vehicles</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Import from</span> <code class="docutils literal notranslate"><span class="pre">Py</span><wbr><span class="pre">Flyt.</span><wbr><span class="pre">core.</span><wbr><span class="pre">vehicles</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Constant</span> <code class="docutils literal notranslate"><span class="pre">ROCKET_DEFAULT</span></code></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Constant</span> <code class="docutils literal notranslate"><span class="pre">ROCKET_</span><wbr><span class="pre">DEFAULT</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Vehicle</span> A rocket at 1:10 scale. It has 1 main engine (the booster) on a gimbal that tilts it, and 4 small fins near the top (the finlets).</p></td>
 <td><p><span class="pyflyt-cell-label">Class</span> <a class="reference internal" href="vehicles.html#PyFlyt.core.vehicles.rocket.RocketConfig" title="PyFlyt.core.vehicles.rocket.RocketConfig"><code class="docutils literal notranslate"><span class="pre">RocketConfig</span></code></a></p></td>
 <td><p><span class="pyflyt-cell-label">Built-in modes</span> <code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Builder function</span> <code class="docutils literal notranslate"><span class="pre">rocket_default()</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Import from</span> <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.vehicles</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Builder function</span> <code class="docutils literal notranslate"><span class="pre">rocket_</span><wbr><span class="pre">default()</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Import from</span> <code class="docutils literal notranslate"><span class="pre">Py</span><wbr><span class="pre">Flyt.</span><wbr><span class="pre">core.</span><wbr><span class="pre">vehicles</span></code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<p>The multirotor names give the rotor layout:</p>
-<ul class="simple">
-<li><p>CF2X: the Crazyflie 2.x, a small commercial quadrotor, in the X layout.</p></li>
-<li><p>Quad-X, hex-X and oct-X: 4, 6 or 8 rotors in one plane. The X layout has no arm on the x axis of the body frame: the front of the vehicle is between 2 arms.</p></li>
-<li><p>Coaxial X8: the arms of a quad-X, with 2 rotors on each arm, 8 in total.</p></li>
-<li><p>Y6: 3 arms, as the letter Y, with 2 rotors on each arm, 6 in total.</p></li>
-<li><p>Coaxial: 2 rotors on one arm, one above the other. They turn in opposite directions.</p></li>
-</ul>
+<p>In a multirotor name, <code class="docutils literal notranslate"><span class="pre">X</span></code> is the X layout. In the X layout, the front of the vehicle is between 2 arms.
+<code class="docutils literal notranslate"><span class="pre">CF2X</span></code> is the Crazyflie 2.x, a small commercial quadrotor, in the X layout.</p>
 <p><code class="docutils literal notranslate"><span class="pre">QUADX_CF2X</span></code>, <code class="docutils literal notranslate"><span class="pre">FIXEDWING_DEFAULT</span></code>, <code class="docutils literal notranslate"><span class="pre">ACROWING</span></code> and <code class="docutils literal notranslate"><span class="pre">ROCKET_DEFAULT</span></code> have the parameters of the same vehicles in PyFlyt 1.0.
 The other multirotor presets use the rotors and the flight controller gains of <code class="docutils literal notranslate"><span class="pre">QUADX_CF2X</span></code>.</p>
 <p>A Config is frozen, thus it is safe to use the constant in many places.
