@@ -334,3 +334,8 @@ Rulings the main session made that the owner has **not** confirmed are in the pl
     environments; config hooks write no task state; one shape for non-trivial defaults.
     "Record this design": they are in `patterns.md`.
 23. **Cut `2.0.0a2` once those fixes are done** (owner, 2026-12-11).
+24. **Fix the two known limits of `2.0.0a2`, then cut a release** (owner, 2026-12-11):
+    `config=None` on a variant id, and pickling a config that holds a `Randomizer`.
+    Released as `2.0.0a3`. Measured: pickle sweep over 47 configs x protocols 2-5; seeded
+    rollouts of all 22 envs bit-identical; 56 default hashes unchanged; `make test` 1901
+    passed, 1 xfailed.
