@@ -18,21 +18,31 @@ Covers:
 - frozen fields and rejected unknown fields, at every level of the tree
   (section 5)
 - no legacy 1.0 vehicle YAML file ships with the package (section 6)
+- ``pickle`` keeps the value, the hash and the exact class of every nested
+  config for every protocol, validates on load, and an env made through
+  ``gymnasium.make`` runs in a spawned ``AsyncVectorEnv`` (section 7)
 """
 
 from __future__ import annotations
 
+import copy
+import functools
 import importlib
 import inspect
 import json
 import os
 import pathlib
+import pickle
 import subprocess
 import sys
 from collections.abc import Callable, Iterator
 
+import cloudpickle
+import gymnasium as gym
+import numpy as np
 import pydantic
 import pytest
+from tiers import slow_except
 
 from PyFlyt.base import (
     ChoiceConfig,
@@ -46,6 +56,7 @@ from PyFlyt.base import (
     UniformConfig,
 )
 from PyFlyt.core import AviaryConfig, ObstacleSpec
+from PyFlyt.core.components import RotorSpec
 from PyFlyt.core.simulation import AnyWindFieldConfig
 from PyFlyt.core.vehicles import DroneConfig, MultirotorConfig, presets
 from PyFlyt.core.wind import (
@@ -56,8 +67,9 @@ from PyFlyt.core.wind import (
     ThermalWindConfig,
     WindFieldConfig,
 )
-from PyFlyt.gym_envs import QuadXHoverEnvConfig
-from PyFlyt.gym_envs.env_config import BaseEnvConfig
+from PyFlyt.gym_envs import QuadXHoverEnvConfig, _rocket_landing_wind_config
+from PyFlyt.gym_envs.base_env import PyFlytBaseEnv
+from PyFlyt.gym_envs.env_config import BaseEnvConfig, EnvConfig
 
 Path = tuple[str | int, ...]
 """Where a value sits in a ``model_dump()`` payload: dict keys and sequence indices."""
@@ -384,6 +396,7 @@ def _discover() -> dict[str, Callable[[], FrozenModel]]:
     cases["gym_env:randomized"] = _randomized_env
     cases["gym_env:mixed_pool"] = _mixed_pool_env
     cases["gym_env:wind_randomized"] = _wind_randomized_env
+    cases["gym_env:rocket_landing_wind"] = _rocket_landing_wind_config
     return cases
 
 
@@ -851,3 +864,239 @@ def test_no_unread_vehicle_yaml_ships_with_the_package() -> None:
     models = pathlib.Path(presets.__file__).parents[2] / "models" / "vehicles"
     assert models.is_dir()
     assert sorted(path.name for path in models.rglob("*.yaml")) == []
+
+
+# ===========================================================================
+# 7. pickle and multiprocessing
+# ===========================================================================
+
+_PICKLE_PROTOCOLS = range(2, pickle.HIGHEST_PROTOCOL + 1)
+
+# the cases that hold a parametrized generic class, which plain `pickle` could
+# not store before, and one of each other kind stay in the fast tier
+_PICKLE_FAST_CASES = {
+    "preset:quadx_cf2x",
+    "wind:power_law_wind",
+    "distribution:uniform",
+    "gym_env:QuadXHoverEnvConfig",
+    "pz_env:MAQuadXHoverEnvConfig",
+    "randomizer:fleet",
+    "gym_env:randomized",
+    "gym_env:mixed_pool",
+    "gym_env:wind_randomized",
+    "gym_env:rocket_landing_wind",
+}
+_PICKLE_CASE_IDS = slow_except(
+    _CASE_IDS,
+    [index for index, case_id in enumerate(_CASE_IDS) if case_id in _PICKLE_FAST_CASES],
+)
+
+
+def _exact_classes(node: object) -> list[type]:
+    """Lists the exact class of every config in a tree, parametrized generics included.
+
+    Args:
+        node (object): a model, a container of models, or a scalar.
+
+    Returns:
+        list[type]: the class of each model, in walk order.
+    """
+    return [type(model) for model in _models(node)]
+
+
+class _Reduced:
+    """Pickles as a given reduce tuple, to write a tampered config payload.
+
+    Args:
+        reduced (tuple[object, ...]): what ``__reduce__`` returns.
+    """
+
+    def __init__(self, reduced: tuple[object, ...]) -> None:
+        """Stores the reduce tuple.
+
+        Args:
+            reduced (tuple[object, ...]): what ``__reduce__`` returns.
+        """
+        self.reduced = reduced
+
+    def __reduce__(self) -> tuple[object, ...]:
+        """Returns the stored reduce tuple.
+
+        Returns:
+            tuple[object, ...]: the stored reduce tuple.
+        """
+        return self.reduced
+
+
+def _tampered(config: FrozenModel, updates: dict[str, object]) -> bytes:
+    """Pickles a config with some of its stored field values changed.
+
+    Args:
+        config (FrozenModel): the config to pickle.
+        updates (dict[str, object]): stored field values to add or change.
+
+    Returns:
+        bytes: the pickle.
+    """
+    rebuild, (ref, fields) = config.__reduce__()
+    return pickle.dumps(_Reduced((rebuild, (ref, {**fields, **updates}))))
+
+
+def test_discovery_includes_the_parametrized_generics():
+    """The pickle sweep holds a `Randomizer[...]` of a vehicle, an aviary and a wind."""
+    origins = {
+        (type(model).__pydantic_generic_metadata__["origin"], type(model))
+        for case_id in _PICKLE_FAST_CASES
+        for model in _models(_CASES[case_id]())
+    }
+    parametrized = {cls for origin, cls in origins if origin is Randomizer}
+    assert len(parametrized) >= 3, parametrized
+
+
+@pytest.mark.parametrize("case_id", _PICKLE_CASE_IDS)
+def test_pickle_round_trip(case_id: str):
+    """Every protocol gives back an equal, frozen config with the same exact classes."""
+    config = _CASES[case_id]()
+    for protocol in _PICKLE_PROTOCOLS:
+        restored = pickle.loads(pickle.dumps(config, protocol=protocol))
+
+        _assert_same(restored, config)
+        assert _exact_classes(restored) == _exact_classes(config)
+        assert restored.model_fields_set == config.model_fields_set
+        name = next(iter(type(restored).model_fields))
+        with pytest.raises(pydantic.ValidationError, match="frozen"):
+            setattr(restored, name, getattr(restored, name))
+
+
+@pytest.mark.parametrize(
+    "build", list(_pool_builders().values()), ids=list(_pool_builders())
+)
+def test_pickle_round_trip_of_a_vehicle_pool(build: Callable[[], object]):
+    """A preset vehicle pool (``MORPHOLOGY_FRAMES``) pickles to an equal pool."""
+    pool = build()
+    assert isinstance(pool, tuple)
+    for protocol in _PICKLE_PROTOCOLS:
+        restored = pickle.loads(pickle.dumps(pool, protocol=protocol))
+        assert restored == pool
+        assert [model.hash for model in restored] == [model.hash for model in pool]
+        assert _exact_classes(restored) == _exact_classes(pool)
+
+
+@pytest.mark.parametrize(
+    "case_id",
+    ["randomizer:fleet", "gym_env:mixed_pool", "gym_env:rocket_landing_wind"],
+)
+def test_copy_and_cloudpickle_keep_the_config(case_id: str):
+    """``copy.copy``, ``copy.deepcopy`` and ``cloudpickle`` give back the same config."""
+    config = _CASES[case_id]()
+    for restored in (
+        copy.deepcopy(config),
+        cloudpickle.loads(cloudpickle.dumps(config)),
+    ):
+        _assert_same(restored, config)
+        assert _exact_classes(restored) == _exact_classes(config)
+    shallow = copy.copy(config)
+    assert shallow == config and shallow.hash == config.hash
+
+
+def test_pickle_loads_in_a_fresh_process():
+    """A new interpreter loads a pickled parametrized randomizer with its hash."""
+    config = _rocket_landing_wind_config()
+    script = (
+        "import pickle, sys; config = pickle.loads(sys.stdin.buffer.read()); "
+        "print(config.hash); print(type(config.wind_randomizer).__name__)"
+    )
+    result = subprocess.run(
+        [sys.executable, "-c", script],
+        input=pickle.dumps(config),
+        capture_output=True,
+        check=True,
+    )
+    assert config.wind_randomizer is not None
+    assert result.stdout.decode().splitlines() == [
+        config.hash,
+        type(config.wind_randomizer).__name__,
+    ]
+
+
+def test_unpickling_rejects_an_unknown_field():
+    """Loading validates: a payload with a field the class does not declare raises."""
+    config = _rocket_landing_wind_config()
+    with pytest.raises(pydantic.ValidationError, match="not_a_field"):
+        pickle.loads(_tampered(config, {"not_a_field": 0}))
+
+    randomizer = config.wind_randomizer
+    assert randomizer is not None
+    with pytest.raises(pydantic.ValidationError, match="matches no field"):
+        pickle.loads(
+            _tampered(
+                randomizer,
+                {"rules": {"no_such_path": UniformConfig(low=0.0, high=1.0)}},
+            )
+        )
+
+
+def test_unpickling_keeps_the_validated_value_of_a_coerced_field():
+    """A stored value that validation changes (a list, a non-unit vector) is not kept."""
+    rotor = RotorSpec(link_id=0, thrust_coef=1.0, torque_coef=0.1, max_rpm=100.0)
+    restored = pickle.loads(_tampered(rotor, {"thrust_unit": [0.0, 0.0, 2.0]}))
+    assert restored.thrust_unit == (0.0, 0.0, 1.0)
+    assert type(restored.thrust_unit) is tuple
+
+
+def test_pickle_keeps_a_unit_vector_bit_identical():
+    """A unit vector that a second normalization would change pickles unchanged."""
+    rng = np.random.default_rng(0)
+    rotor = None
+    for _ in range(100):
+        x, y, z = rng.normal(size=3)
+        draft = RotorSpec(
+            link_id=0,
+            thrust_coef=1.0,
+            torque_coef=0.1,
+            max_rpm=100.0,
+            thrust_unit=(float(x), float(y), float(z)),
+        )
+        if draft.replace({"thrust_unit": draft.thrust_unit}) != draft:
+            rotor = draft
+            break
+    assert rotor is not None, "no unit vector changes when normalized again"
+
+    for protocol in _PICKLE_PROTOCOLS:
+        restored = pickle.loads(pickle.dumps(rotor, protocol=protocol))
+        assert restored.thrust_unit == rotor.thrust_unit
+        assert restored.hash == rotor.hash
+
+
+@pytest.mark.slow
+@pytest.mark.parametrize(
+    ("env_id", "config"),
+    [
+        ("PyFlyt/QuadX-Hover-v5", _randomized_env()),
+        ("PyFlyt/Rocket-Landing-Wind-v0", None),
+    ],
+    ids=["quadx_hover_randomized", "rocket_landing_wind"],
+)
+def test_gymnasium_make_runs_in_a_spawned_async_vector_env(
+    env_id: str, config: None | EnvConfig[DroneConfig]
+):
+    """Two envs from ``gymnasium.make`` step in ``spawn`` workers; the configs come back."""
+    make = functools.partial(gym.make, f"PyFlyt.gym_envs:{env_id}", config=config)
+    made = gym.make(env_id, config=config)
+    assert isinstance(made.unwrapped, PyFlytBaseEnv)
+    expected = made.unwrapped.config
+    made.close()
+    envs = gym.vector.AsyncVectorEnv([make, make], context="spawn")
+    try:
+        envs.reset(seed=0)
+        envs.action_space.seed(0)
+        for _ in range(5):
+            envs.step(envs.action_space.sample())
+        configs = envs.get_attr("config")
+        assert len(configs) == 2
+        for worker_config in configs:
+            assert worker_config == expected
+            assert worker_config.hash == expected.hash
+            assert _exact_classes(worker_config) == _exact_classes(expected)
+    finally:
+        envs.close()

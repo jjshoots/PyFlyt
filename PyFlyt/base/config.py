@@ -36,15 +36,17 @@ modified config is derived with :meth:`FrozenModel.replace`, which re-validates.
 
 from __future__ import annotations
 
+import math
 from abc import ABC, abstractmethod
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from functools import cached_property
 from importlib import import_module
 from typing import Any, ClassVar
 
 from pydantic import BaseModel, ConfigDict
-from typing_extensions import Self
+from typing_extensions import Self, TypeIs
 
+from PyFlyt.base._narrowing import is_tuple
 from PyFlyt.base.auto_variant import register_auto_variant, resolve_variant_class
 from PyFlyt.base.hashing import hash_basemodel
 from PyFlyt.base.types import StrictStr
@@ -68,6 +70,11 @@ class FrozenModel(BaseModel):
     tuple; do not declare a ``list`` field. A ``dict`` field (the rules of a
     ``Randomizer``) can still be mutated in place. Do not do that; derive a
     new config with :meth:`replace`.
+
+    A model pickles as its class and the fields it was given, and unpickles
+    through validation (:meth:`__reduce__`). This also covers a parametrized
+    generic class such as ``Randomizer[MultirotorConfig]``, which ``pickle``
+    cannot find by its name.
     """
 
     model_config = ConfigDict(frozen=True, extra="forbid", ser_json_inf_nan="constants")
@@ -129,6 +136,36 @@ class FrozenModel(BaseModel):
                 replaced.__dict__[name] = self.__dict__[name]
         return replaced
 
+    def __reduce__(
+        self,
+    ) -> tuple[
+        Callable[[ModelClassRef, dict[str, object]], FrozenModel],
+        tuple[ModelClassRef, dict[str, object]],
+    ]:
+        """Pickles the model as its class and the fields it was given.
+
+        Pydantic's default pickles the class by its qualified name and writes
+        the instance ``__dict__`` back without validation. A parametrized
+        generic class (``Randomizer[MultirotorConfig]``) has a name that no
+        module holds, so that fails. Here the class is stored by reference,
+        or as its generic origin and type arguments (:class:`ParametrizedClass`),
+        and :func:`_unpickle` validates the fields with the concrete class, so
+        an unknown field or a bad value raises. Nested models pickle the same
+        way. ``copy.copy`` and ``copy.deepcopy`` use pydantic's own hooks and
+        do not come here.
+
+        Returns:
+            tuple[Callable[[ModelClassRef, dict[str, object]], FrozenModel], tuple[ModelClassRef, dict[str, object]]]:
+                the function that rebuilds the model, and its arguments: the
+                class reference and the values of the fields that were set.
+        """
+        fields = {
+            name: self.__dict__[name]
+            for name in type(self).model_fields
+            if name in self.model_fields_set
+        }
+        return _unpickle, (_class_ref(type(self)), fields)
+
     def model_copy(
         self, *, update: Mapping[str, object] | None = None, deep: bool = False
     ) -> Self:
@@ -151,6 +188,159 @@ class FrozenModel(BaseModel):
         copied = super().model_copy(update=update, deep=deep)
         copied.__dict__.pop("hash", None)
         return copied
+
+
+class ParametrizedClass(FrozenModel):
+    """A parametrized generic model class, as data that ``pickle`` can store.
+
+    Pydantic names a class such as ``Randomizer[MultirotorConfig]`` by its
+    parameters, and no module holds that name, so ``pickle`` cannot find it.
+    This records the generic origin and the type arguments instead;
+    :func:`_class_from_ref` subscripts the origin again, and pydantic returns
+    its cached class for the same arguments. It is a pickle record, not a
+    config: it has no ``hash`` use and no JSON form.
+
+    Attributes:
+        origin (type[BaseModel]): the unparametrized generic class.
+        args (tuple[object, ...]): the type arguments; a parametrized model
+            class among them is itself a ``ParametrizedClass``.
+    """
+
+    origin: type[BaseModel]
+    args: tuple[object, ...]
+
+
+ModelClassRef = type[BaseModel] | ParametrizedClass
+"""A model class as ``pickle`` can store it: the class, or its parametrization."""
+
+
+def _class_ref(cls: type[BaseModel]) -> ModelClassRef:
+    """Describes a model class so that ``pickle`` can store it.
+
+    Args:
+        cls (type[BaseModel]): the concrete model class.
+
+    Returns:
+        ModelClassRef: ``cls`` itself, or its origin and type arguments if it
+            is a parametrized generic class.
+    """
+    metadata = cls.__pydantic_generic_metadata__
+    origin = metadata["origin"]
+    if origin is None:
+        return cls
+    args: tuple[object, ...] = tuple(_arg_ref(arg) for arg in metadata["args"])
+    return ParametrizedClass(origin=origin, args=args)
+
+
+def _arg_ref(arg: object) -> object:
+    """Describes one type argument so that ``pickle`` can store it.
+
+    Args:
+        arg (object): a type argument of a parametrized generic class.
+
+    Returns:
+        object: the class reference of a model class, else ``arg`` itself.
+    """
+    if _is_model_class(arg):
+        return _class_ref(arg)
+    return arg
+
+
+def _is_model_class(arg: object) -> TypeIs[type[BaseModel]]:
+    """Checks for a pydantic model class.
+
+    Args:
+        arg (object): the value to check.
+
+    Returns:
+        TypeIs[type[BaseModel]]: whether ``arg`` is a model class.
+    """
+    return isinstance(arg, type) and issubclass(arg, BaseModel)
+
+
+def _class_from_ref(ref: ModelClassRef) -> type[BaseModel]:
+    """Finds the model class that :func:`_class_ref` described.
+
+    Args:
+        ref (ModelClassRef): the stored class reference.
+
+    Returns:
+        type[BaseModel]: the model class.
+
+    Raises:
+        TypeError: if subscripting the origin does not give a model class.
+    """
+    if not isinstance(ref, ParametrizedClass):
+        return ref
+    args = tuple(
+        _class_from_ref(arg) if isinstance(arg, ParametrizedClass) else arg
+        for arg in ref.args
+    )
+    # pydantic types the arguments as classes, but an `Annotated` alias such as
+    # `AnyVariant(...)` is a valid argument too
+    cls = ref.origin.__class_getitem__(args)  # pyright: ignore[reportArgumentType]
+    if not isinstance(cls, type):
+        raise TypeError(f"{ref.origin.__name__}{list(args)} is not a model class.")
+    return cls
+
+
+def _agrees(stored: object, validated: object) -> bool:
+    """Checks that a stored field value is its validated value up to rounding.
+
+    Validation can change the last bits of a float that it computes again: a
+    :data:`~PyFlyt.base.types.UnitVec3` is divided by its norm on each pass.
+    A value agrees when it has the same type and shape as the validated one
+    and each float is within a relative ``1e-12`` of it.
+
+    Args:
+        stored (object): the value from the pickle.
+        validated (object): the value that validation made from it.
+
+    Returns:
+        bool: whether ``stored`` can be kept in place of ``validated``.
+    """
+    if stored is validated:
+        return True
+    if type(stored) is not type(validated):
+        return False
+    if isinstance(stored, float) and isinstance(validated, float):
+        return math.isclose(stored, validated, rel_tol=1e-12, abs_tol=0.0)
+    if is_tuple(stored) and is_tuple(validated):
+        return len(stored) == len(validated) and all(
+            _agrees(a, b) for a, b in zip(stored, validated)
+        )
+    return stored == validated
+
+
+def _unpickle(ref: ModelClassRef, fields: dict[str, object]) -> FrozenModel:
+    """Rebuilds a pickled model through validation.
+
+    The fields go through the concrete class's ``model_validate``, so
+    ``extra="forbid"``, strict types, field constraints and model validators
+    all apply: an unknown field or a bad value raises. A field then keeps its
+    pickled value where that agrees with the validated value up to float
+    rounding (:func:`_agrees`), as :meth:`FrozenModel.replace` keeps an
+    untouched field, so the model and its hash are bit-identical to the
+    pickled one; anything else keeps the validated value.
+
+    Args:
+        ref (ModelClassRef): the stored class reference.
+        fields (dict[str, object]): the values of the fields that were set.
+
+    Returns:
+        FrozenModel: the rebuilt model, of the pickled class.
+
+    Raises:
+        TypeError: if the class reference is not a ``FrozenModel`` class.
+    """
+    cls = _class_from_ref(ref)
+    if not issubclass(cls, FrozenModel):
+        raise TypeError(f"{cls.__name__} is not a FrozenModel.")
+    restored = cls.model_validate(fields)
+    for name, value in fields.items():
+        if _agrees(value, restored.__dict__[name]):
+            restored.__dict__[name] = value
+    return restored
 
 
 _FAMILY_ROOTS: list[type[ClassConfig]] = []

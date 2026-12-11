@@ -26,6 +26,7 @@ import warnings
 import gymnasium as gym
 import numpy as np
 import pytest
+from gymnasium.envs.registration import EnvSpec
 from gymnasium.error import Error
 from gymnasium.spaces import Box
 from gymnasium.utils.env_checker import check_env, data_equivalence
@@ -39,7 +40,7 @@ from PyFlyt.core.wind.models import (
     GustWindConfig,
     PowerLawWindConfig,
 )
-from PyFlyt.gym_envs import QuadXHoverEnvConfig
+from PyFlyt.gym_envs import QuadXHoverEnvConfig, _rocket_landing_wind_config
 from PyFlyt.gym_envs.env_config import FAILURE_PENALTY, RenderMode
 from PyFlyt.gym_envs.rocket_envs.rocket_landing_env import (
     RocketLandingEnv,
@@ -70,14 +71,13 @@ CHECK_ENV_IGNORE_WARNINGS = [
 
 
 def _registered_config() -> RocketLandingEnvConfig:
-    """The default config that `ENV_ID` is registered with.
+    """The default config of `ENV_ID`.
 
     Returns:
-        RocketLandingEnvConfig: the `config` of the registration kwargs.
+        RocketLandingEnvConfig: the config that the id's entry point builds
+            when it gets no config.
     """
-    config = gym.spec(ENV_ID).kwargs["config"]
-    assert isinstance(config, RocketLandingEnvConfig)
-    return config
+    return _rocket_landing_wind_config()
 
 
 def _strong_wind(velocity: Vec3) -> Randomizer[AnyWindFieldConfig]:
@@ -113,15 +113,13 @@ def _env(
     """Makes the registered env.
 
     Args:
-        config (None | RocketLandingEnvConfig): the config; ``None`` passes
-            none, so the registered default config is used.
+        config (None | RocketLandingEnvConfig): the config; ``None`` is the
+            default config of the id.
         render_mode (None | RenderMode): the render mode.
 
     Returns:
         gym.Env: the wrapped env.
     """
-    if config is None:
-        return gym.make(ENV_ID, render_mode=render_mode)
     return gym.make(ENV_ID, config=config, render_mode=render_mode)
 
 
@@ -191,15 +189,22 @@ def test_registered_config_draws_a_power_law_shear() -> None:
 
 
 def test_the_id_builds_the_landing_env_with_its_registered_config() -> None:
-    """Without a config the id builds the landing env from a copy of its config."""
-    env = _env()
-    try:
-        assert type(env.unwrapped) is RocketLandingEnv
-        assert _rocket(env).config == _registered_config()
-        assert _rocket(env).config is not _registered_config()
-        assert _rocket(env).config.hash == _registered_config().hash
-    finally:
-        env.close()
+    """With no config, or ``config=None``, the id builds the landing env with its default."""
+    for env in (gym.make(ENV_ID), gym.make(ENV_ID, config=None)):
+        try:
+            assert type(env.unwrapped) is RocketLandingEnv
+            assert _rocket(env).config == _registered_config()
+            assert _rocket(env).config.hash == _registered_config().hash
+            assert _rocket(env).config.wind_randomizer is not None
+        finally:
+            env.close()
+
+
+def test_the_registration_is_plain_data() -> None:
+    """The registration holds no config, so the spec converts to JSON."""
+    spec = gym.spec(ENV_ID)
+    assert "config" not in spec.kwargs
+    assert EnvSpec.from_json(spec.to_json()) == spec
 
 
 def test_a_caller_config_replaces_the_registered_config() -> None:

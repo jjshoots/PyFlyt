@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import importlib
 import re
-from collections.abc import Callable
 from typing import TYPE_CHECKING, Annotated, Literal, TypeVar
 
 from pydantic import BeforeValidator, SerializeAsAny
@@ -140,26 +139,73 @@ def resolve_variant_class(
     return subcls
 
 
-def _make_variant_resolver(
-    base_cls: type[ClassConfig], registry_module: str | None = None
-) -> Callable[[object], object]:
-    """Creates a ``BeforeValidator`` resolving ``{"variant": ...}`` dicts.
+class _VariantResolver:
+    """The ``BeforeValidator`` that resolves ``{"variant": ...}`` dicts.
 
-    Args:
+    It is a module-level class, not a closure, so that the ``AnyVariant``
+    annotation that holds it can be pickled, and two resolvers of one family
+    compare equal. A parametrized generic config class, such as
+    ``Randomizer[AnyWindFieldConfig]``, is pickled by its origin and its type
+    arguments (``PyFlyt.base.config``), and this annotation is one of them;
+    the equality lets pydantic return its cached class for it on load.
+
+    Attributes:
         base_cls (type[ClassConfig]): the family root class.
         registry_module (None | str): dotted module path for lazy registration.
-
-    Returns:
-        Callable[[object], object]: validator suitable for ``BeforeValidator``.
     """
 
-    def _resolve(v: object) -> object:
+    def __init__(
+        self, base_cls: type[ClassConfig], registry_module: str | None
+    ) -> None:
+        """Stores the family root and its registry module.
+
+        Args:
+            base_cls (type[ClassConfig]): the family root class.
+            registry_module (None | str): dotted module path for lazy
+                registration.
+        """
+        self.base_cls = base_cls
+        self.registry_module = registry_module
+
+    def __call__(self, v: object) -> object:
+        """Loads a dict that has a ``variant`` key as its member class.
+
+        Args:
+            v (object): the raw field input.
+
+        Returns:
+            object: the loaded member config, or ``v`` unchanged.
+        """
         if is_dict(v) and "variant" in v:
-            subcls = resolve_variant_class(base_cls, str(v["variant"]), registry_module)
+            subcls = resolve_variant_class(
+                self.base_cls, str(v["variant"]), self.registry_module
+            )
             return subcls.model_validate(v)
         return v
 
-    return _resolve
+    def __eq__(self, other: object) -> bool:
+        """Compares the family root and the registry module.
+
+        Args:
+            other (object): the object to compare.
+
+        Returns:
+            bool: whether ``other`` resolves the same family in the same way.
+        """
+        if not isinstance(other, _VariantResolver):
+            return NotImplemented
+        return (self.base_cls, self.registry_module) == (
+            other.base_cls,
+            other.registry_module,
+        )
+
+    def __hash__(self) -> int:
+        """Hashes the family root and the registry module.
+
+        Returns:
+            int: the hash.
+        """
+        return hash((self.base_cls, self.registry_module))
 
 
 def AnyVariant(base_cls: type[_T], registry_module: str | None = None) -> type[_T]:
@@ -187,5 +233,5 @@ def AnyVariant(base_cls: type[_T], registry_module: str | None = None) -> type[_
     """
     return Annotated[  # pyright: ignore[reportReturnType]
         SerializeAsAny[base_cls],
-        BeforeValidator(_make_variant_resolver(base_cls, registry_module)),
+        BeforeValidator(_VariantResolver(base_cls, registry_module)),
     ]

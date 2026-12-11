@@ -801,7 +801,9 @@ def rocket_landing_wind() -> Iterator[Frame]:
     Yields:
         Frame: the frames of the clip.
     """
-    registered = gymnasium.spec("PyFlyt/Rocket-Landing-Wind-v0").kwargs["config"]
+    probe = gymnasium.make("PyFlyt/Rocket-Landing-Wind-v0")
+    registered = probe.unwrapped.config
+    probe.close()
     assert isinstance(registered, RocketLandingEnvConfig)
     env = registered.replace({"start_pos": (0.0, 0.0, 30.0)}).instantiate()
     env.reset(seed=0, options={"randomize_drop": False, "accelerate_drop": False})

@@ -226,6 +226,48 @@ def _rocket_landing_wind_config() -> RocketLandingEnvConfig:
     )
 
 
+class _RocketLandingWindEntryPoint:
+    """The Gymnasium entry point of `PyFlyt/Rocket-Landing-Wind-v0`.
+
+    It builds the plain :class:`RocketLandingEnv`. A ``config`` of ``None``,
+    or no ``config``, gives the default config of this id,
+    :func:`_rocket_landing_wind_config`; any other config replaces it. The
+    registration holds no config, so the spec stays plain data
+    (``spec.to_json()`` works). It is an object and not a function so that it
+    can carry the env's ``metadata``: ``gymnasium.make`` reads the render
+    modes there and wraps the env for ``"rgb_array_list"``, as it does for the
+    env class.
+
+    Attributes:
+        metadata (dict[str, object]): the render metadata of the env class.
+    """
+
+    metadata = RocketLandingEnv.metadata
+
+    def __call__(
+        self,
+        config: None | RocketLandingEnvConfig = None,
+        render_mode: None | RenderMode = None,
+    ) -> RocketLandingEnv:
+        """Builds the env.
+
+        Args:
+            config (None | RocketLandingEnvConfig): the env config; ``None`` is
+                the default config of this id.
+            render_mode (None | RenderMode): how to render, or ``None`` to not
+                render.
+
+        Returns:
+            RocketLandingEnv: the env.
+        """
+        if config is None:
+            config = _rocket_landing_wind_config()
+        return RocketLandingEnv(config=config, render_mode=render_mode)
+
+
+_rocket_landing_wind_env = _RocketLandingWindEntryPoint()
+
+
 # QuadX Envs
 register(
     id="PyFlyt/QuadX-Hover-v5",
@@ -292,11 +334,11 @@ register(
     entry_point="PyFlyt.gym_envs.rocket_envs.rocket_landing_env:RocketLandingEnv",
 )
 # the rocket landing env with a default config that draws a new wind each
-# episode; a `config=` given to `gymnasium.make` replaces it
+# episode; `config=None` or no config gives that default, and any other
+# `config=` given to `gymnasium.make` replaces it
 register(
     id="PyFlyt/Rocket-Landing-Wind-v0",
-    entry_point="PyFlyt.gym_envs.rocket_envs.rocket_landing_env:RocketLandingEnv",
-    kwargs={"config": _rocket_landing_wind_config()},
+    entry_point="PyFlyt.gym_envs:_rocket_landing_wind_env",
 )
 
 # Airship Envs

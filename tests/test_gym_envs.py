@@ -21,13 +21,13 @@ from __future__ import annotations
 import itertools
 import math
 import warnings
-from typing import TypeVar
 
 import gymnasium as gym
 import numpy as np
 import pydantic
 import pytest
 from gymnasium import spaces
+from gymnasium.envs.registration import EnvSpec
 from gymnasium.error import Error
 from gymnasium.utils.env_checker import check_env, data_equivalence
 from tiers import slow_except
@@ -92,6 +92,7 @@ from PyFlyt.gym_envs import (
     RocketLandingEnvConfig,
     RocketResetOptions,
     WaypointHandlerConfig,
+    _rocket_landing_wind_config,
 )
 from PyFlyt.gym_envs.base_env import PyFlytBaseEnv
 from PyFlyt.gym_envs.env_payloads import parse_reset_options
@@ -101,23 +102,6 @@ from PyFlyt.gym_envs.quadx_envs.quadx_base_env import (
 )
 
 SEED = 42
-
-ConfigT = TypeVar("ConfigT")
-
-
-def _registered_config(env_id: str, config_type: type[ConfigT]) -> ConfigT:
-    """The default config that an id is registered with.
-
-    Args:
-        env_id (str): the registered id.
-        config_type (type[ConfigT]): the expected config class.
-
-    Returns:
-        ConfigT: the `config` of the registration kwargs.
-    """
-    config = gym.spec(env_id).kwargs["config"]
-    assert isinstance(config, config_type) and type(config) is config_type
-    return config
 
 
 # the default config, the env class and the info keys of every registered env
@@ -187,7 +171,7 @@ _ENVS: dict[str, tuple[EnvConfig[DroneConfig], type[PyFlytBaseEnv], set[str]]] =
         _BASE_INFO_KEYS | {"num_targets_reached", "transitioned", "wing_borne"},
     ),
     "PyFlyt/Rocket-Landing-Wind-v0": (
-        _registered_config("PyFlyt/Rocket-Landing-Wind-v0", RocketLandingEnvConfig),
+        _rocket_landing_wind_config(),
         RocketLandingEnv,
         {"out_of_bounds", "env_complete", "fatal_collision"},
     ),
@@ -291,15 +275,12 @@ def _make_env(
     Args:
         env_id (str): the registered id.
         config (None | EnvConfig[DroneConfig]): the env config; ``None`` is
-            the default config of the id: none is passed, so a config in the
-            registration kwargs is kept.
+            the default config of the id.
         render_mode (None | RenderMode): the render mode.
 
     Returns:
         gym.Env: the wrapped env.
     """
-    if config is None:
-        return gym.make(env_id, render_mode=render_mode)
     return gym.make(env_id, config=config, render_mode=render_mode)
 
 
@@ -585,16 +566,25 @@ def test_gates_env_passing_the_last_gate_completes_the_episode() -> None:
 
 @pytest.mark.parametrize("env_id", _ENV_ID_PARAMS)
 def test_default_config_construction(env_id: str) -> None:
-    """Without a config an env builds itself from its default config."""
+    """With no config, or ``config=None``, an id builds its env from its default config."""
     default, env_type, _ = _ENVS[env_id]
-    env = _make_env(env_id)
-    try:
-        assert type(env.unwrapped) is env_type
-        assert _unwrapped(env).config == default
-        assert _unwrapped(env).config is not default
-        assert env.unwrapped.render_mode is None
-    finally:
-        env.close()
+    for env in (gym.make(env_id), gym.make(env_id, config=None)):
+        try:
+            assert type(env.unwrapped) is env_type
+            assert _unwrapped(env).config == default
+            assert _unwrapped(env).config.hash == default.hash
+            assert _unwrapped(env).config is not default
+            assert env.unwrapped.render_mode is None
+        finally:
+            env.close()
+
+
+@pytest.mark.parametrize("env_id", list(_ENVS))
+def test_registration_is_plain_data(env_id: str) -> None:
+    """A registration holds no config, so its spec converts to JSON and back."""
+    spec = gym.spec(env_id)
+    assert "config" not in spec.kwargs
+    assert EnvSpec.from_json(spec.to_json()) == spec
 
 
 @pytest.mark.parametrize("env_id", _ENV_ID_PARAMS)

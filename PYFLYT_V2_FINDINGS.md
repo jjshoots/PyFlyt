@@ -244,10 +244,13 @@ CI result. `continue-on-error` was then removed from the macOS job.
 - Guards: `tests/test_env_isolation.py` (flags both old sites when run against the
   previous commit); `test_config_hooks_write_no_task_state` for 16 Gymnasium and 6
   PettingZoo envs.
-- Known limits found on the way (not fixed): `gymnasium.make(id, config=None)` on
-  `PyFlyt/Rocket-Landing-Wind-v0` replaces the registered wind config with the still-air
-  default; a config that holds a parametrized `Randomizer[...]` cannot be pickled with
-  plain `pickle`, so `spec.to_json()` fails for that id (async vector envs work).
+- Known limits found on the way, fixed 2026-12-11 in the commit after `ce071e0`:
+  `gymnasium.make(id, config=None)` on `PyFlyt/Rocket-Landing-Wind-v0` replaced the
+  registered wind config with the still-air default (fixed 2026-12-11 in the commit after
+  `ce071e0`: an entry point builds the id's default when `config` is `None`); a config that
+  holds a parametrized `Randomizer[...]` could not be pickled with plain `pickle`, and
+  `spec.to_json()` failed for that id (fixed 2026-12-11 in the commit after `ce071e0`:
+  `FrozenModel.__reduce__`, and the registration holds no config).
 
 ### 1.13 Alpha release 2.0.0a2 and the docs deploy
 
