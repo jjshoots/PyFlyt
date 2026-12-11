@@ -12,7 +12,7 @@ A scripted policy in `PyFlyt/QuadX-Pole-Balance-v5`.
 | --- | --- |
 | API | Gymnasium, 1 agent |
 | Environment class | `PyFlyt.gymnasium_envs.QuadXPoleBalanceEnv` |
-| Config class | `PyFlyt.gymnasium_envs.QuadXPoleBalanceEnvConfig` |
+| Config class | [`PyFlyt.gymnasium_envs.QuadXPoleBalanceEnvConfig`](#quadxpolebalanceenvconfig) |
 | Default vehicle | `QUADX_CF2X`, a quadrotor. Each multirotor preset works: set `vehicle_pool`, for example `vehicle_pool=(HEX_X,)`. |
 
 ## Quick start
@@ -30,6 +30,8 @@ env.close()
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
+
+Each field of `QuadXPoleBalanceEnvConfig` has a default.
 
 ```{pyflyt-config} PyFlyt.gymnasium_envs.QuadXPoleBalanceEnvConfig
 ```

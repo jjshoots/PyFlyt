@@ -18,6 +18,7 @@ import importlib
 import inspect
 import json
 import re
+from fractions import Fraction
 from pathlib import Path
 from typing import Any, Literal, get_args, get_origin
 
@@ -200,7 +201,10 @@ def short_repr(value: Any, limit: int = 48) -> str:
     """A repr that names presets and keeps nested models short."""
     if isinstance(value, Randomizer):
         rules = len(value.rules)
-        return f"Randomizer({short_repr(value.base, limit)}, {rules} rules)"
+        # the base is a preset name or only its class: the whole repr of a
+        # nested Config is one long word that widens the column
+        base = preset_name(value.base) or f"{type(value.base).__name__}(...)"
+        return f"Randomizer({base}, {rules} rules)"
     if isinstance(value, tuple) and value and all(isinstance(v, BaseModel) for v in value):
         # a sequence of models, such as a vehicle pool: name each entry
         items = [short_repr(v, limit) for v in value]
@@ -224,13 +228,36 @@ def short_repr(value: Any, limit: int = 48) -> str:
                 changed.append(f"{field_name}={short_repr(current, 24)}")
         text = f"{cls.__name__}({', '.join(changed)})"
         return text if len(text) <= limit + 24 else f"{cls.__name__}(...)"
-    if isinstance(value, float) and value in (float("inf"), float("-inf")):
-        return "inf" if value > 0 else "-inf"
-    if isinstance(value, float) and value in (np.pi, -np.pi, np.pi / 2, 2 * np.pi):
-        # a default that is exactly a multiple of pi reads as `pi`, not 3.14159...
-        return number(value)
-    text = repr(value)
+    if isinstance(value, float):
+        return float_text(value)
+    if isinstance(value, tuple) and any(isinstance(v, float) for v in value):
+        items = [short_repr(v, limit) for v in value]
+        text = f"({', '.join(items)}{',' if len(items) == 1 else ''})"
+    else:
+        text = repr(value)
     return text if len(text) <= limit else text[: limit - 3] + "..."
+
+
+def float_text(value: float) -> str:
+    """A readable text for one float value, such as a default.
+
+    A short ``repr`` stays as it is: ``0.1``, ``1e-06``. A float that is
+    exactly a small fraction reads as the fraction: ``1.0 / 7.0`` gives
+    ``1/7``, not ``0.14285714285714285``. A multiple of pi reads as ``pi``.
+    Any other long value is rounded to 6 significant digits, the precision of
+    the space bounds: ``39777.8642087865`` gives ``39777.9``.
+    """
+    if value in (float("inf"), float("-inf")):
+        return "inf" if value > 0 else "-inf"
+    if value in (np.pi, -np.pi, np.pi / 2, 2 * np.pi):
+        return number(value)
+    text = repr(float(value))
+    if len(text.lstrip("-")) <= 10:
+        return text
+    fraction = Fraction(value).limit_denominator(100)
+    if fraction.denominator > 1 and float(fraction) == value:
+        return f"{fraction.numerator}/{fraction.denominator}"
+    return f"{value:.6g}"
 
 
 def type_text(annotation: Any) -> str:
@@ -335,26 +362,137 @@ def constraint_text(field: FieldInfo, declared_type: str) -> str:
     return ", ".join(parts)
 
 
+def summary_line(cls: type) -> str:
+    """The first paragraph of the own docstring of a class, as one line.
+
+    A Sphinx role such as ``:class:`X``` becomes the code span ```X```.
+    """
+    doc = vars(cls).get("__doc__")
+    if not doc:
+        return ""
+    paragraph = inspect.cleandoc(doc).split("\n\n")[0]
+    text = " ".join(line.strip() for line in paragraph.splitlines())
+    return re.sub(r":\w+:`~?([^`]+)`", r"`\1`", text)
+
+
+def variant_line(model: type[BaseModel]) -> None | nodes.Node:
+    """One short line that gives the variant of a member of a variant family.
+
+    The field tables do not list the ``variant`` field: it is the same field in
+    each member, and the class sets it. A member gets ``Variant: `name```; the
+    root of a family gets one line that says so. The word links to the concept
+    page that explains variant families. A model without a ``variant`` field
+    gets no line.
+    """
+    field = model.model_fields.get("variant")
+    if field is None:
+        return None
+    line = nodes.paragraph(classes=["pyflyt-variant"])
+    link = addnodes.pending_xref(
+        "",
+        refdomain="std",
+        reftype="doc",
+        reftarget="/concepts/variant_families",
+        refexplicit=True,
+        refwarn=True,
+    )
+    if get_origin(field.annotation) is Literal:
+        link += nodes.Text("Variant")
+        line += link
+        line += nodes.Text(": ")
+        line += code(str(field.default))
+    else:
+        line += nodes.Text("The root of a ")
+        link += nodes.Text("variant family")
+        line += link
+        line += nodes.Text(". Each member sets its own ")
+        line += code("variant")
+        line += nodes.Text(".")
+    return line
+
+
+def section_id(document: nodes.document, name: str) -> str:
+    """A free element id for the section of a class, the plain name first."""
+    base = nodes.make_id(name)
+    candidate, index = base, 1
+    while candidate in document.ids:
+        index += 1
+        candidate = f"{base}-{index}"
+    return candidate
+
+
 class ConfigDirective(Directive):
-    """Renders the field table of a pydantic model as one list.
+    """Renders the field table of a pydantic model under a heading.
+
+    The output is a section: its title is the class name, then the first line
+    of the docstring, then the variant line of a variant family member, then
+    the table. The section gets the id of the class name in lower case, for
+    example ``#constantwindconfig``, so that a page can link to it. If the
+    heading of the page section already is the class name (``## `AviaryConfig```),
+    the directive makes no second heading: the table goes under that one.
 
     The table lists each field that a reader can set, the inherited fields
     included, in one table: the fields of the model first, then the fields of
-    each base class. ``:no-inherited:`` keeps only the fields of the model.
-    ``:flat:`` is accepted for old pages; each table is flat.
+    each base class. The ``variant`` field is not a row: the variant line
+    gives it. ``:no-inherited:`` keeps only the fields of the model.
+    ``:no-heading:`` gives only the variant line and the table; the autodoc
+    entry of a class uses it, because its signature line is the heading.
+    ``:flat:`` is accepted for old pages and changes nothing.
     """
 
     required_arguments = 1
     option_spec = {
         "no-inherited": directives.flag,
+        "no-heading": directives.flag,
         "flat": directives.flag,
     }
 
     def run(self) -> list[nodes.Node]:
-        """Builds one table of each field."""
+        """Builds the heading, the lines below it and the field table."""
         model = import_object(self.arguments[0])
         if not (isinstance(model, type) and issubclass(model, BaseModel)):
             raise self.error(f"{self.arguments[0]} is not a pydantic model")
+        table = self.field_table(model)
+        variant = variant_line(model)
+        if "no-heading" in self.options:
+            return [variant, table] if variant is not None else [table]
+
+        name = model.__name__
+        if self.section_title() == name:
+            # the page heading already names the class, for example
+            # "## `AviaryConfig`": the table goes under it, after the page text
+            return [variant, table] if variant is not None else [table]
+        document = self.state.document
+        section = nodes.section(classes=["pyflyt-config-section"])
+        section["ids"].append(section_id(document, name))
+        section += nodes.title("", "", nodes.literal(name, name))
+        document.note_implicit_target(section, section)
+        summary = summary_line(model)
+        if summary:
+            section += nodes.paragraph("", "", *inline(summary))
+        if variant is not None:
+            section += variant
+        section += table
+        return [section]
+
+    def section_title(self) -> str:
+        """The title text of the section that holds the directive."""
+        # a MyST page gives a mock state whose renderer holds the current node;
+        # a reStructuredText parse gives the node as `state.parent`
+        renderer = getattr(self.state, "_renderer", None)
+        node = (
+            renderer.current_node
+            if renderer is not None
+            else getattr(self.state, "parent", None)
+        )
+        while node is not None and not isinstance(node, nodes.section):
+            node = node.parent
+        if node is None or not node.children or not isinstance(node[0], nodes.title):
+            return ""
+        return node[0].astext()
+
+    def field_table(self, model: type[BaseModel]) -> nodes.Node:
+        """The field table of a model, or one line if it has no field."""
         lineage = model_lineage(model)
         docs: dict[str, tuple[str, str]] = {}
         for klass in reversed(lineage):
@@ -366,6 +504,9 @@ class ConfigDirective(Directive):
             origin = origins[name]
             if "no-inherited" in self.options and origin is not origin_class(model):
                 continue
+            if name == "variant":
+                # the variant line below the heading gives it
+                continue
             declared, description = docs.get(name, ("", ""))
             declared = declared or type_text(field.annotation)
             shown_type = readable_type(declared, field.annotation)
@@ -374,10 +515,6 @@ class ConfigDirective(Directive):
             else:
                 value = field.get_default(call_default_factory=True)
                 default = code(short_repr(value))
-            if name == "variant":
-                description = description or (
-                    "The name of this class in its variant family. Set automatically."
-                )
             constraint = constraint_text(field, declared)
             if description:
                 description = description[0].upper() + description[1:]
@@ -407,9 +544,12 @@ class ConfigDirective(Directive):
 
         headers = ["Field and type", "Default", "Description"]
         if not groups:
-            return [nodes.paragraph("", "This model has no fields.")]
+            return nodes.paragraph("", "This model has no fields that a reader sets.")
         rows = [row for klass in lineage for row in groups.get(klass, [])]
-        return [make_table(headers, rows, ["pyflyt-config-table"])]
+        # the class names the model of the table for `docs_structure_check.py`
+        return make_table(
+            headers, rows, ["pyflyt-config-table", f"pyflyt-config-{model.__name__}"]
+        )
 
 
 # --------------------------------------------------------------------------- #
@@ -629,7 +769,7 @@ class InfoDirective(Directive):
                 [
                     code(key),
                     code(type(value).__name__),
-                    code(repr(value)),
+                    code(float_text(value) if isinstance(value, float) else repr(value)),
                     inline(description),
                 ]
             )
@@ -926,7 +1066,39 @@ def strip_model_attributes(
         del lines[start:end]
     if obj.model_fields and "[" not in obj.__name__:
         path = f"{obj.__module__}.{obj.__qualname__}"
-        lines += ["", f".. pyflyt-config:: {path}", "   :flat:", ""]
+        # the signature line of the autodoc entry is the heading of the table
+        lines += ["", f".. pyflyt-config:: {path}", "   :no-heading:", ""]
+
+
+def shorten_config_values(app: Sphinx, doctree: nodes.document) -> None:
+    """Shortens the value of a module constant that holds a Config.
+
+    Autodoc writes the whole ``repr`` of a constant after ``=``. For a preset,
+    that is thousands of characters of nested Configs, with every float in
+    full. The signature keeps the class: ``QUADX_CF2X: MultirotorConfig =
+    MultirotorConfig(...)``; the presets page and the class entry give the
+    values.
+    """
+    for desc in doctree.findall(addnodes.desc):
+        if desc.get("domain") != "py" or desc.get("objtype") != "data":
+            continue
+        for signature in desc.findall(addnodes.desc_signature):
+            try:
+                module = importlib.import_module(signature.get("module", ""))
+                value = getattr(module, signature.get("fullname", ""))
+            except (ImportError, AttributeError, ValueError):
+                continue
+            if isinstance(value, BaseModel):
+                text = f"{type(value).__name__}(...)"
+            elif isinstance(value, tuple) and any(
+                isinstance(v, BaseModel) for v in value
+            ):
+                text = short_repr(value)
+            else:
+                continue
+            for annotation in signature.findall(addnodes.desc_annotation):
+                if annotation.astext().strip().startswith("=") and annotation.children:
+                    annotation.replace(annotation.children[-1], nodes.Text(text))
 
 
 def setup(app: Sphinx) -> dict[str, Any]:
@@ -941,4 +1113,5 @@ def setup(app: Sphinx) -> dict[str, Any]:
     app.add_directive("pyflyt-glossary", GlossaryDirective)
     # before napoleon (priority 500), which would turn the section into fields
     app.connect("autodoc-process-docstring", strip_model_attributes, priority=400)
+    app.connect("doctree-read", shorten_config_values)
     return {"version": "1.0", "parallel_read_safe": True, "parallel_write_safe": True}

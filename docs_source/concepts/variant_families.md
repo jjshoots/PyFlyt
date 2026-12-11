@@ -23,6 +23,9 @@ PyFlyt derives the variant from the class name.
 It removes the `Config` suffix and converts the remainder to snake case.
 Thus `MultirotorConfig` gives `multirotor`, and `QuadXCascadeConfig` gives `quad_x_cascade`.
 
+The field tables of the documentation do not show the `variant` field, because the class sets it.
+The line `Variant:` below the name of a class gives its variant.
+
 Python registers a class when it defines the class.
 Thus your own Config class is in its variant family after Python imports its module.
 
@@ -35,7 +38,7 @@ Thus your own Config class is in its variant family after Python imports its mod
 | `MixerConfig` | `PyFlyt.core.vehicles` | `sign_mixer`, `geometry_mixer` |
 | `FlightControllerConfig` | `PyFlyt.core.vehicles.controllers` | `quad_x_cascade` |
 | `ModeControllerConfig` | `PyFlyt.core.vehicles.controllers` | None. You add them. See [Add a mode controller](../how_to/custom_mode_controller). |
-| `WindFieldConfig` | `PyFlyt.core.wind` | `constant_wind`, `power_law_wind`, `gust_wind` |
+| `WindFieldConfig` | `PyFlyt.core.wind` | `constant_wind`, `power_law_wind`, `gust_wind`, `thermal_wind` |
 | `DistributionConfig` | `PyFlyt.base` | `uniform`, `normal`, `scaled`, `shifted`, `choice` |
 
 ## The `resolve` method

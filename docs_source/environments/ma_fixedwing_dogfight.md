@@ -12,7 +12,7 @@ A scripted policy in `MAFixedwingDogfightEnv` with 2 planes in each team.
 | --- | --- |
 | API | PettingZoo parallel, `2 * team_size` agents (default 4) |
 | Environment class | `PyFlyt.pettingzoo_envs.MAFixedwingDogfightEnv` |
-| Config class | `PyFlyt.pettingzoo_envs.MAFixedwingDogfightEnvConfig` |
+| Config class | [`PyFlyt.pettingzoo_envs.MAFixedwingDogfightEnvConfig`](#mafixedwingdogfightenvconfig) |
 | Default vehicle | `ACROWING` |
 
 ## Quick start
@@ -28,6 +28,8 @@ env.close()
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
+
+Each field of `MAFixedwingDogfightEnvConfig` has a default.
 
 ```{pyflyt-config} PyFlyt.pettingzoo_envs.MAFixedwingDogfightEnvConfig
 ```

@@ -16,7 +16,7 @@ A scripted policy in `MAQuadXSlungLoadEnv` with 2 agents.
 | API | PettingZoo parallel, 1 agent for each entry of `start_pos` (default 2) |
 | PettingZoo name | `ma_quadx_slung_load_v0` |
 | Environment class | `PyFlyt.pettingzoo_envs.MAQuadXSlungLoadEnv` |
-| Config class | `PyFlyt.pettingzoo_envs.MAQuadXSlungLoadEnvConfig` |
+| Config class | [`PyFlyt.pettingzoo_envs.MAQuadXSlungLoadEnvConfig`](#maquadxslungloadenvconfig) |
 | Default vehicle | `QUADX_CF2X`, a quadrotor. Each multirotor preset works: set `vehicle_pool`, for example `vehicle_pool=(HEX_X,)`. |
 | Status | Unverified |
 
@@ -33,6 +33,8 @@ env.close()
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
+
+Each field of `MAQuadXSlungLoadEnvConfig` has a default.
 
 ```{pyflyt-config} PyFlyt.pettingzoo_envs.MAQuadXSlungLoadEnvConfig
 ```

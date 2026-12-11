@@ -15,9 +15,12 @@ PyFlyt then serializes the wind with the simulation, and the hash includes it.
 
 | Config | Wind |
 | --- | --- |
-| `ConstantWindConfig` | The same wind at each position and at each time |
-| `PowerLawWindConfig` | A wind that increases with height: `reference_velocity * (z / reference_height) ** exponent` |
-| `GustWindConfig` | A mean wind and a gust. The gust is an Ornstein-Uhlenbeck process on each axis. It is the same at each position. |
+| [`ConstantWindConfig`](#constantwindconfig) | The same wind at each position and at each time |
+| [`PowerLawWindConfig`](#powerlawwindconfig) | A wind that increases with height: `reference_velocity * (z / reference_height) ** exponent` |
+| [`GustWindConfig`](#gustwindconfig) | A mean wind and a gust. The gust is an Ornstein-Uhlenbeck process on each axis. It is the same at each position. |
+
+Each velocity is in the ground frame, in m/s.
+Each section below gives the fields of one Config.
 
 ```{pyflyt-config} PyFlyt.core.wind.ConstantWindConfig
 ```
@@ -28,7 +31,7 @@ PyFlyt then serializes the wind with the simulation, and the hash includes it.
 ```{pyflyt-config} PyFlyt.core.wind.GustWindConfig
 ```
 
-Each velocity is in the ground frame, in m/s.
+### Example: a gust in a simulation
 
 ```python
 import numpy as np

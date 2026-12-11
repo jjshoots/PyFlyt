@@ -16,7 +16,7 @@ A scripted policy in `PyFlyt/Rocket-Landing-Wind-v0`.
 | API | Gymnasium, 1 agent |
 | Gymnasium id | `PyFlyt/Rocket-Landing-Wind-v0` |
 | Environment class | `PyFlyt.gymnasium_envs.RocketLandingEnv` |
-| Config class | `PyFlyt.gymnasium_envs.RocketLandingEnvConfig` |
+| Config class | [`PyFlyt.gymnasium_envs.RocketLandingEnvConfig`](#rocketlandingenvconfig) |
 | Default vehicle | `ROCKET_DEFAULT` |
 | Status | Unverified |
 
@@ -37,6 +37,8 @@ The id has a default Config that sets `wind_randomizer`.
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
+
+Each field of `RocketLandingEnvConfig` has a default.
 
 ```{pyflyt-config} PyFlyt.gymnasium_envs.RocketLandingEnvConfig
 ```

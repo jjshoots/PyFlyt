@@ -16,7 +16,7 @@ A scripted policy in `MARelayScoutEnv` with 3 agents.
 | API | PettingZoo parallel, `1 + num_scouts` agents (default 3) |
 | PettingZoo name | `ma_relay_scout_v0` |
 | Environment class | `PyFlyt.pettingzoo_envs.MARelayScoutEnv` |
-| Config class | `PyFlyt.pettingzoo_envs.MARelayScoutEnvConfig` |
+| Config class | [`PyFlyt.pettingzoo_envs.MARelayScoutEnvConfig`](#marelayscoutenvconfig) |
 | Default vehicles | `AIRSHIP_DEFAULT` (relay), `QUADX_CF2X` (scouts) |
 | Status | Unverified |
 
@@ -33,6 +33,8 @@ env.close()
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
+
+Each field of `MARelayScoutEnvConfig` has a default.
 
 ```{pyflyt-config} PyFlyt.pettingzoo_envs.MARelayScoutEnvConfig
 ```

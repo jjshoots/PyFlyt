@@ -60,6 +60,9 @@ jobs:
           uv run --locked --with-requirements docs_source/requirements.txt
           sphinx-build -W --keep-going -b html docs_source "$RUNNER_TEMP/docs-html"
 
+      - name: Check that each table has a heading
+        run: python3 tools/docs_structure_check.py "$RUNNER_TEMP/docs-html"
+
   deploy:
     name: publish to gh-pages
     needs: build

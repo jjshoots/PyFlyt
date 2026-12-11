@@ -17,5 +17,7 @@ version="${PYFLYT_DOCS_VERSION:-dev}"
 rm -rf ./build/html
 PYFLYT_DOCS_VERSION="$version" uv run --locked --with-requirements requirements.txt \
     sphinx-build -W --keep-going -b html . ./build/html
+# each field table has a heading that names its class; no table without a label
+python3 ../tools/docs_structure_check.py ./build/html
 uv run --locked python ../tools/docs_site.py publish \
     --site ./build/site/PyFlyt --html ./build/html --version "$version"

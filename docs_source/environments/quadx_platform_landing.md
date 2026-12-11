@@ -16,7 +16,7 @@ A scripted policy in `PyFlyt/QuadX-Platform-Landing-v0`.
 | API | Gymnasium, 1 agent |
 | Gymnasium id | `PyFlyt/QuadX-Platform-Landing-v0` |
 | Environment class | `PyFlyt.gymnasium_envs.QuadXPlatformLandingEnv` |
-| Config class | `PyFlyt.gymnasium_envs.QuadXPlatformLandingEnvConfig` |
+| Config class | [`PyFlyt.gymnasium_envs.QuadXPlatformLandingEnvConfig`](#quadxplatformlandingenvconfig) |
 | Default vehicle | `QUADX_CF2X`, a quadrotor. Each multirotor preset works: set `vehicle_pool`, for example `vehicle_pool=(HEX_X,)`. |
 | Status | Unverified |
 
@@ -33,6 +33,8 @@ env.close()
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
+
+Each field of `QuadXPlatformLandingEnvConfig` has a default.
 
 ```{pyflyt-config} PyFlyt.gymnasium_envs.QuadXPlatformLandingEnvConfig
 ```

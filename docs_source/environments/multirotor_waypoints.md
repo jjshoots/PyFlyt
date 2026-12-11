@@ -19,7 +19,7 @@ A scripted policy in `PyFlyt/Multirotor-Waypoints-v0`.
 | API | Gymnasium, 1 agent |
 | Gymnasium id | `PyFlyt/Multirotor-Waypoints-v0` |
 | Environment class | `PyFlyt.gymnasium_envs.MultirotorWaypointsEnv` |
-| Config class | `PyFlyt.gymnasium_envs.MultirotorWaypointsEnvConfig` |
+| Config class | [`PyFlyt.gymnasium_envs.MultirotorWaypointsEnvConfig`](#multirotorwaypointsenvconfig) |
 | Default vehicle | `QUADX_CF2X`, `HEX_X`, `OCT_X`, `COAX_X8`, `Y6` |
 | Status | Unverified |
 
@@ -36,6 +36,8 @@ env.close()
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
+
+Each field of `MultirotorWaypointsEnvConfig` has a default.
 
 ```{pyflyt-config} PyFlyt.gymnasium_envs.MultirotorWaypointsEnvConfig
 ```

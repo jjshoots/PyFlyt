@@ -16,7 +16,7 @@ A scripted policy in `MAQuadXPursuitEvasionEnv` with 2 pursuers.
 | API | PettingZoo parallel, `num_pursuers + 1` agents (default 3) |
 | PettingZoo name | `ma_quadx_pursuit_evasion_v0` |
 | Environment class | `PyFlyt.pettingzoo_envs.MAQuadXPursuitEvasionEnv` |
-| Config class | `PyFlyt.pettingzoo_envs.MAQuadXPursuitEvasionEnvConfig` |
+| Config class | [`PyFlyt.pettingzoo_envs.MAQuadXPursuitEvasionEnvConfig`](#maquadxpursuitevasionenvconfig) |
 | Default vehicle | `QUADX_CF2X`, a quadrotor. Each multirotor preset works: set `vehicle_pool`, for example `vehicle_pool=(HEX_X,)`. |
 | Status | Unverified |
 
@@ -33,6 +33,8 @@ env.close()
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
+
+Each field of `MAQuadXPursuitEvasionEnvConfig` has a default.
 
 ```{pyflyt-config} PyFlyt.pettingzoo_envs.MAQuadXPursuitEvasionEnvConfig
 ```

@@ -70,7 +70,7 @@ A scripted policy in `PyFlyt/<Name>-v0`.
 | API | Gymnasium, 1 agent |
 | Gymnasium id | `PyFlyt/<Name>-v0` |
 | Environment class | `PyFlyt.gymnasium_envs.<Name>Env` |
-| Config class | `PyFlyt.gymnasium_envs.<Name>EnvConfig` |
+| Config class | [`PyFlyt.gymnasium_envs.<Name>EnvConfig`](#<name>envconfig) |
 | Default vehicle | `<PRESET>` |
 | Status | Unverified |
 
@@ -94,7 +94,11 @@ The [rules for each environment](../environments.md#rules-for-each-environment) 
 
 ## Config
 
-% One directive with the full dotted path of the Config class. Add no other table.
+% One sentence, then one directive with the full dotted path of the Config
+% class. The directive writes a heading with the class name above the table.
+% Add no other table.
+Each field of `<Name>EnvConfig` has a default.
+
 ```{pyflyt-config} PyFlyt.gymnasium_envs.<Name>EnvConfig
 ```
 
