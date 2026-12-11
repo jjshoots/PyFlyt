@@ -11,13 +11,16 @@ import sys
 from pathlib import Path
 
 from packaging.version import Version
-from pydantic import BaseModel
-from sphinx.application import Sphinx
 
 import PyFlyt
 
-# the local extension with the `pyflyt-*` directives
-sys.path.insert(0, str(Path(__file__).resolve().parent / "_ext"))
+# the local extension with the `pyflyt-*` directives and the autodoc hooks;
+# tools/ holds the site script, the one source of the site layout names
+DOCS_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(DOCS_DIR / "_ext"))
+sys.path.insert(0, str(DOCS_DIR.parent / "tools"))
+
+from docs_site import DEV, SITE_PREFIX, STABLE
 
 # -- Project information -----------------------------------------------------
 
@@ -38,26 +41,23 @@ version = release
 # `stable/`; a final release shows none.
 
 # the public address of the project site; jjshoots.github.io/PyFlyt/ redirects here
-SITE_URL = "https://taijunjet.com/PyFlyt/"
-# the site path; the switcher and the banner link use it, so that a local
-# preview served under the same path works like the public site
-SITE_PATH = "/PyFlyt/"
+SITE_URL = f"https://taijunjet.com{SITE_PREFIX}"
 
-docs_version = os.environ.get("PYFLYT_DOCS_VERSION", "dev").strip() or "dev"
-# until PyFlyt 2.0.0 final, `stable/` holds the PyFlyt 1.0 pages: a different
-# API. The banner says so, so that a reader of 2.0 does not leave these pages.
-STABLE_LINK = f'<a href="{SITE_PATH}stable/">stable pages</a>'
-if Version(release) < Version("2.0.0"):
+docs_version = os.environ.get("PYFLYT_DOCS_VERSION", DEV).strip() or DEV
+STABLE_LINK = f'<a href="{SITE_PREFIX}{STABLE}/">stable pages</a>'
+# The banner is one line. A dev build is rebuilt on each push, so it can say
+# what `stable/` holds now: until PyFlyt 2.0.0 final, the 1.0 pages, a
+# different API. A pre-release folder is frozen when it is published, so its
+# text must stay true after a later release replaces `stable/`.
+if docs_version == DEV:
     stable_text = (
-        f"The {STABLE_LINK} describe PyFlyt 1.0, which has a different API. "
-        "If you use PyFlyt 2.0, stay on these pages."
+        f"The {STABLE_LINK} describe PyFlyt 1.0, which has a different API."
+        if Version(release) < Version("2.0.0")
+        else f"The {STABLE_LINK} describe the newest final release."
     )
-else:
-    stable_text = f"The {STABLE_LINK} describe the newest stable release."
-if docs_version == "dev":
     docs_banner = (
-        "These pages describe the development version of PyFlyt "
-        f"{Version(release).major}.{Version(release).minor}. {stable_text}"
+        f"Development version of PyFlyt {Version(release).major}."
+        f"{Version(release).minor}. {stable_text}"
     )
 else:
     if str(Version(docs_version)) != docs_version:
@@ -65,7 +65,8 @@ else:
             f"PYFLYT_DOCS_VERSION={docs_version!r} is not a canonical PEP 440 version"
         )
     docs_banner = (
-        f"These pages describe PyFlyt {docs_version}, a pre-release. {stable_text}"
+        f"PyFlyt {docs_version} is a pre-release. The {STABLE_LINK} describe the "
+        "newest final release, which can have a different API."
         if Version(docs_version).is_prerelease
         else ""
     )
@@ -116,8 +117,8 @@ intersphinx_timeout = 10
 # -- Autodoc -----------------------------------------------------------------
 # The reference pages are generated from the docstrings. A config is a pydantic
 # model: the `pyflyt_docs` extension replaces the `Attributes:` section of its
-# docstring by a field table that it reads from the live model, and the hook
-# below hides the constructor signature, which repeats every field.
+# docstring by a field table that it reads from the live model, and it hides
+# the constructor signature, which repeats every field.
 
 autodoc_default_options = {
     "members": True,
@@ -152,80 +153,6 @@ ogp_enable_meta_description = True
 sitemap_url_scheme = "{link}"
 
 
-def _drop_model_signature(
-    app: Sphinx,
-    what: str,
-    name: str,
-    obj: object,
-    options: object,
-    signature: None | str,
-    return_annotation: None | str,
-) -> None | tuple[str, None]:
-    """Hides the constructor signature of pydantic models.
-
-    The signature of a model is every field with its default. For an env config
-    that default is a whole vehicle preset, printed in full; the field table
-    already says the same in a readable form.
-
-    Args:
-        app (Sphinx): the Sphinx application.
-        what (str): the kind of object being documented.
-        name (str): the dotted name of the object.
-        obj (object): the object itself.
-        options (object): the autodoc options of the directive.
-        signature (None | str): the signature autodoc found.
-        return_annotation (None | str): the return annotation autodoc found.
-
-    Returns:
-        None | tuple[str, None]: an empty signature for a pydantic model,
-            ``None`` to keep the signature of anything else.
-    """
-    if what == "class" and isinstance(obj, type) and issubclass(obj, BaseModel):
-        return "", None
-    return None
-
-
-def _skip_parametrized_generic(
-    app: Sphinx,
-    what: str,
-    name: str,
-    obj: object,
-    skip: bool,
-    options: object,
-) -> None | bool:
-    """Skips the parametrized copies of generic models.
-
-    Pydantic stores every parametrization of a generic model, for example
-    ``EnvConfig[MultirotorConfig]``, in the module of the generic itself.
-    Autodoc would document each of them as one more ``EnvConfig``.
-
-    Args:
-        app (Sphinx): the Sphinx application.
-        what (str): the kind of object that owns the member.
-        name (str): the name of the member.
-        obj (object): the member itself.
-        skip (bool): whether autodoc would skip the member.
-        options (object): the autodoc options of the directive.
-
-    Returns:
-        None | bool: ``True`` to skip a parametrized generic, ``None`` to
-            leave the decision to autodoc.
-    """
-    if "[" in name:
-        return True
-    return None
-
-
-def setup(app: Sphinx) -> None:
-    """Registers the autodoc hooks of this project.
-
-    Args:
-        app (Sphinx): the Sphinx application.
-    """
-    app.connect("autodoc-process-signature", _drop_model_signature)
-    app.connect("autodoc-skip-member", _skip_parametrized_generic)
-
-
 # -- Options for HTML output -------------------------------------------------
 
 html_theme = "pydata_sphinx_theme"
@@ -255,7 +182,7 @@ html_theme_options = {
     # the site root holds switcher.json, written by tools/docs_site.py; the
     # build does not read it, so that it needs no network and no site
     "switcher": {
-        "json_url": f"{SITE_PATH}switcher.json",
+        "json_url": f"{SITE_PREFIX}switcher.json",
         "version_match": docs_version,
     },
     "check_switcher": False,

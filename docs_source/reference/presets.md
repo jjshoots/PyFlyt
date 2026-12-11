@@ -19,13 +19,8 @@ GLIDER: The plane of `FIXEDWING_DEFAULT` with no motor. It starts at 15 m/s.
 ROCKET_DEFAULT: A rocket at 1:10 scale. It has 1 main engine (the booster) on a gimbal that tilts it, and 4 small fins near the top (the finlets).
 ```
 
-The multirotor names give the rotor layout:
-
-- CF2X: the Crazyflie 2.x, a small commercial quadrotor, in the X layout.
-- Quad-X, hex-X and oct-X: 4, 6 or 8 rotors in one plane. The X layout has no arm on the x axis of the body frame: the front of the vehicle is between 2 arms.
-- Coaxial X8: the arms of a quad-X, with 2 rotors on each arm, 8 in total.
-- Y6: 3 arms, as the letter Y, with 2 rotors on each arm, 6 in total.
-- Coaxial: 2 rotors on one arm, one above the other. They turn in opposite directions.
+In a multirotor name, `X` is the X layout. In the X layout, the front of the vehicle is between 2 arms.
+`CF2X` is the Crazyflie 2.x, a small commercial quadrotor, in the X layout.
 
 `QUADX_CF2X`, `FIXEDWING_DEFAULT`, `ACROWING` and `ROCKET_DEFAULT` have the parameters of the same vehicles in PyFlyt 1.0.
 The other multirotor presets use the rotors and the flight controller gains of `QUADX_CF2X`.

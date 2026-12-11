@@ -16,8 +16,8 @@ fades linearly to zero over ``fade_depth`` below a common ``ceiling`` (the
 cloud base), which caps the height a glider can reach. The field does not
 change with time and draws no random numbers.
 
-Heights are world ``z`` in metres above the ground plane; velocities are in
-metres per second, world ``z`` up.
+Heights are ground-frame ``z`` in metres above the ground plane; velocities are in
+metres per second, ground-frame ``z`` up.
 """
 
 from __future__ import annotations

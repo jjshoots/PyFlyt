@@ -7,17 +7,15 @@ The prose of these pages says "vehicle". The API uses the name `drone` for a veh
 The info model `AircraftEnvInfo` also names a vehicle.
 
 ```{pyflyt-diagram} vehicle_composition
-:alt: The parts of a Multirotor. A setpoint goes through an optional mode controller, then the flight controller, then the mixer, then the Motors component, which applies forces to the PyBullet body. The state goes from PyBullet to the controllers again. Flight mode -1 sends the setpoint to the Motors component directly.
+:alt: The parts of a Multirotor. A setpoint goes through an optional mode controller, the flight controller, the mixer and the Motors component. The Motors component applies forces to the PyBullet body. The state goes from PyBullet to the controllers again. Flight mode -1 sends the setpoint to the Motors component directly.
 
 The composition of a `Multirotor` and the path of one control step. Each box names the field of `MultirotorConfig` that describes it. The other vehicle classes have the same structure with different components.
 ```
+The snippets of this page run in order as one script.
 
 ## `DroneConfig`
 
-Each vehicle Config has the fields of `DroneConfig`.
-
-```{pyflyt-config} PyFlyt.core.vehicles.DroneConfig
-```
+Each vehicle Config has the fields of {py:class}`~PyFlyt.core.vehicles.base.DroneConfig`, for example `control_hz` and the spawn pose.
 
 The spawn pose is a part of the Config.
 Thus the hash of a simulation includes the spawn pose of each vehicle.
@@ -40,11 +38,7 @@ The [vehicles reference](../reference/vehicles) lists each field of each class.
 ## A multirotor is data
 
 One class describes a multirotor with each number of rotors.
-For example, a hexacopter is a `MultirotorConfig` with 6 `RotorSpec` entries.
-
-```{pyflyt-config} PyFlyt.core.vehicles.MultirotorConfig
-:no-inherited:
-```
+For example, a hexacopter is a {py:class}`~PyFlyt.core.vehicles.multirotor.MultirotorConfig` with 6 `RotorSpec` entries.
 
 The mixer maps the `[roll, pitch, yaw, thrust]` command to a command for each rotor.
 The `mixer` field accepts 2 Config classes:
@@ -131,17 +125,11 @@ The vehicle joins the state of each component, in the order of its component lis
 
 The [flight modes](../reference/flight_modes) page gives the layout of both arrays for each preset.
 
-## The 5 methods that the Aviary calls
+## The methods that the Aviary calls
 
-The Aviary operates each vehicle through the same 5 methods.
-
-| Method | When | Operation |
-| --- | --- | --- |
-| `reset()` | On `aviary.reset()` | Restores the spawn pose. Resets the components and the controllers. |
-| `update_control(physics_step)` | Each physics step | Runs the flight controller at `control_hz` |
-| `update_physics()` | Each physics step | Applies the forces of each component |
-| `update_state()` | Each physics step | Reads `state` from the simulation and joins `aux_state` |
-| `update_last(physics_step)` | Each physics step | Takes the camera image at the `fps` of the camera |
+The Aviary operates each vehicle through the same methods: `reset()` on `aviary.reset()`, and 4 `update_*` methods in each physics step.
+[One physics step](aviary.md#one-physics-step) gives their order.
+[Build a custom vehicle](../how_to/custom_vehicle.md#2-write-the-instance-class) gives the methods that a new vehicle class writes.
 
 ## Related pages
 

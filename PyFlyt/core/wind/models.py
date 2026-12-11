@@ -5,8 +5,8 @@ Each model is a ``<Name>WindConfig`` (pure data, a member of the
 :class:`~PyFlyt.core.wind.base.WindField` it instantiates. Pass a config as
 ``AviaryConfig(..., wind=...)``; it is then part of the simulation's hash.
 
-All velocities are world-frame, in metres per second; heights are world ``z``
-in metres above the ground plane.
+All velocities are in the ground frame, in metres per second; heights are
+ground-frame ``z`` in metres above the ground plane.
 """
 
 from __future__ import annotations
@@ -146,7 +146,7 @@ class GustWindConfig(WindFieldConfig):
     so a seeded simulation reproduces the same gusts.
 
     Attributes:
-        intensity (NonNegativeVec3): per-axis standard deviation of the gust.
+        intensity (NonNegativeVec3): per-axis standard deviation of the gust, m/s.
         mean_velocity (Vec3): the steady wind velocity the gust fluctuates
             about.
         time_constant (PositiveFloat): correlation time of the gust in seconds.

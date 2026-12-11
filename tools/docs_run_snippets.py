@@ -9,8 +9,10 @@ A snippet opts out with a comment that gives the reason::
 
     # doc: no-run: PyFlyt 1.0 API, shown for comparison
 
+The snippets run headless: the script starts with a prelude that makes each
+PyBullet connection in a GUI mode raise, the same guard as ``tests/conftest.py``.
 A snippet that opens the PyBullet window (``render=True`` or
-``render_mode="human"``) fails the check before anything runs.
+``render_mode="human"``) thus fails.
 
 Usage::
 
@@ -34,13 +36,38 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from docs_style_check import docs_markdown_files
+
 ROOT = Path(__file__).resolve().parent.parent
-DOCS = ROOT / "docs_source"
 
 OPT_OUT_RE = re.compile(r"^\s*# doc: no-run\b[:\s]*(.*)$", re.MULTILINE)
-WINDOW_RE = re.compile(r"render\s*=\s*True|render_mode\s*=\s*[\"']human[\"']")
 FUTURE_RE = re.compile(r"^from __future__ import .*$", re.MULTILINE)
 TIMEOUT_SECONDS = 900
+
+# the first code of each script: a PyBullet connection in a GUI mode raises,
+# so that no snippet opens a window
+HEADLESS_PRELUDE = """\
+import pybullet as _docs_pybullet
+
+_docs_gui_modes = {
+    getattr(_docs_pybullet, _name)
+    for _name in ("GUI", "GUI_SERVER", "GUI_MAIN_THREAD")
+    if hasattr(_docs_pybullet, _name)
+}
+_docs_connect = _docs_pybullet.connect
+
+
+def _docs_headless_connect(*args, **kwargs):
+    if (args[0] if args else kwargs.get("method")) in _docs_gui_modes:
+        raise RuntimeError(
+            "a snippet opens the PyBullet window; make it headless or add "
+            "`# doc: no-run: <reason>`"
+        )
+    return _docs_connect(*args, **kwargs)
+
+
+_docs_pybullet.connect = _docs_headless_connect
+"""
 
 
 @dataclass
@@ -134,8 +161,9 @@ def script_of(page: Page) -> str:
         page (Page): the page.
 
     Returns:
-        str: the script. ``from __future__`` imports move to the top, and a
-            comment marks the source line of each snippet.
+        str: the script. ``from __future__`` imports move to the top, then
+            the headless prelude, and a comment marks the source line of each
+            snippet.
     """
     futures: list[str] = []
     parts: list[str] = []
@@ -143,7 +171,7 @@ def script_of(page: Page) -> str:
         futures += FUTURE_RE.findall(snippet.code)
         code = FUTURE_RE.sub("", snippet.code)
         parts.append(f"# --- {page.name}:{snippet.line}\n{code}\n")
-    return "\n".join([*dict.fromkeys(futures), "", *parts])
+    return "\n".join([*dict.fromkeys(futures), "", HEADLESS_PRELUDE, *parts])
 
 
 def run(page: Page) -> Page:
@@ -157,13 +185,6 @@ def run(page: Page) -> Page:
     """
     if page.error or not page.runnable:
         return page
-    for snippet in page.runnable:
-        if WINDOW_RE.search(snippet.code):
-            page.error = (
-                f"line {snippet.line}: the snippet opens the PyBullet window; "
-                f"make it headless or add `# doc: no-run: <reason>`"
-            )
-            return page
     with tempfile.TemporaryDirectory(prefix="pyflyt_snippets_") as directory:
         script = Path(directory) / "snippets.py"
         script.write_text(script_of(page), encoding="utf-8")
@@ -189,17 +210,11 @@ def default_files() -> list[Path]:
     """Lists the files that the runner covers by default.
 
     Returns:
-        list[Path]: each markdown file of ``docs_source``, then ``readme.md``
-            and ``MIGRATION.md``.
+        list[Path]: each markdown file of the documentation, without a page
+            template such as ``environments/_template.md``, which has
+            placeholders.
     """
-    files = sorted(
-        path
-        for path in DOCS.rglob("*.md")
-        if "build" not in path.relative_to(DOCS).parts
-        # a page template, such as environments/_template.md, has placeholders
-        and not path.name.startswith("_")
-    )
-    return [*files, ROOT / "readme.md", ROOT / "MIGRATION.md"]
+    return [path for path in docs_markdown_files() if not path.name.startswith("_")]
 
 
 def main() -> int:

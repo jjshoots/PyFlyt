@@ -92,26 +92,17 @@ env.close()
 
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
-## Config
-
-% One sentence, then one directive with the full dotted path of the Config
-% class. The directive writes a heading with the class name above the table.
-% Add no other table.
-Each field of `<Name>EnvConfig` has a default.
-
-```{pyflyt-config} PyFlyt.gymnasium_envs.<Name>EnvConfig
-```
-
 ## Observation space
 
 % One `pyflyt-space` directive for the default Config. Add one more for each field
 % that changes the space, with `:config:` and a JSON object of the field values.
-% Exception: for `angle_representation`, write one sentence, not a second table.
-% Do not copy the full table of flight modes: give the default row, link to the
-% flight modes page.
-% PettingZoo: if the agents have different spaces, add `:agent: uav_0`, then
-% `:agent: uav_1`, and so on: one directive for each different space. Without
-% `:agent:`, the directive shows the first agent.
+% Exception: `angle_representation` needs no second table.
+% For the vehicle state, write one "Attitude" row that links to the state table
+% of the flight modes page, as in `quadx_hover.md`.
+% PettingZoo: if the agents have the same space, use one directive with no
+% `:agent:`. If they have different spaces, the build fails without `:agent:`:
+% add one directive for each different space, with `:agent: uav_0`, `:agent: uav_1`
+% and so on.
 ```{pyflyt-space} PyFlyt.gymnasium_envs.<Name>Env
 :kind: observation
 ```
@@ -129,8 +120,13 @@ The observation is one vector with these parts, in this order:
 :kind: action
 ```
 
+% QuadX vehicle: add the `pyflyt-flight-modes` directive below the two lines.
+% `:modes:` gives the default flight mode and each flight mode that the page
+% names, for example `:modes: 0 -1 7`. Do not write a flight mode table by hand.
+% Other vehicles: give the meaning, the unit and the range of each value.
+% Say whether the environment clips an action, and what an action out of bounds does.
 The action is the setpoint of the flight mode that `flight_mode` selects.
-The [flight modes](../reference/flight_modes) page gives the meaning of each flight mode.
+The [flight modes page](../reference/flight_modes) gives the meaning of each flight mode.
 
 ## Reward
 
@@ -142,23 +138,36 @@ The reward of an agent step is the sum of the terms below.
 
 ## Termination and truncation
 
-% One row for each event. Keep the three columns.
+% One row for each event. Keep the three columns. A success that ends the
+% episode with a truncation says "Truncation, not termination.".
 | Event | Effect | Key of `info` that becomes `True` |
 | --- | --- | --- |
 | A body touches the floor. | Termination and failure. The reward of the agent step is `-100`. | `collision` |
-| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation. | none |
+| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation. | No key of `info` changes. |
 
 ## Info keys
 
 % PettingZoo: if the agents have different info keys, add `:agent: <name>`.
+% If the environment never sets `env_complete`, add `:unset: env_complete`.
 ```{pyflyt-info} PyFlyt.gymnasium_envs.<Name>Env
+```
+
+## Config
+
+% One sentence, then one directive with the full dotted path of the Config
+% class. The directive writes a heading with the class name above the table,
+% and a caption with the rates of the default Config. Do not write the count of
+% control steps by hand. Add no other table.
+Each field of `<Name>EnvConfig` has a default.
+
+```{pyflyt-config} PyFlyt.gymnasium_envs.<Name>EnvConfig
 ```
 
 ## Notes
 
 % Short facts, one for each list item. Give only the facts of this environment: the
 % termination table already gives the failure penalty, and the Environments page gives
-% the rules of each environment.
+% the rules of each environment. If there is no fact, delete the section.
 - <A fact of this environment.>
 
 ## Verification

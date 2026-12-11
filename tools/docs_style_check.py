@@ -10,7 +10,8 @@ This script enforces the parts of the style that a program can decide:
 
 It warns, without failing, on a likely passive voice. Code blocks, inline code,
 link targets, directive option lines and the bodies of non-prose directives
-are not prose and are skipped. An inline code span counts as one word.
+are not prose and are skipped. The text of an ``:alt:`` or ``:img-alt:`` option
+is prose: a screen reader reads it. An inline code span counts as one word.
 
 Usage::
 
@@ -54,9 +55,11 @@ NON_PROSE_DIRECTIVES = {
     "pyflyt-config",
     "pyflyt-space",
     "pyflyt-info",
-    "pyflyt-presets",
+    "pyflyt-flight-modes",
     "pyflyt-glossary",
 }
+# directive options whose text a reader sees: an image description
+PROSE_OPTIONS = ("alt", "img-alt")
 
 # a sentence that starts with one of these words is an instruction
 IMPERATIVE_STARTS = {
@@ -101,6 +104,38 @@ class Vocabulary:
     unapproved: list[tuple[re.Pattern[str], str, str]] = field(default_factory=list)
 
 
+def style_table(style_path: Path, header: str) -> list[list[str]]:
+    """Reads the rows of each table of the style guide whose header starts so.
+
+    This is the one reader of the tables of ``STYLE.md``: the style check
+    reads the vocabulary from it, and the glossary directive of the docs
+    build (``docs_source/_ext/pyflyt_docs.py``) reads the meanings.
+
+    Args:
+        style_path (Path): the path of ``STYLE.md``.
+        header (str): the start of the header line, for example
+            ``"| Approved term"``.
+
+    Returns:
+        list[list[str]]: the cells of each body row, stripped.
+    """
+    rows: list[list[str]] = []
+    in_table = False
+    for line in style_path.read_text(encoding="utf-8").splitlines():
+        if line.startswith(header):
+            in_table = True
+            continue
+        if not line.startswith("|"):
+            in_table = False
+            continue
+        if not in_table:
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if cells[0] and not set(cells[0]) <= set("-: "):
+            rows.append(cells)
+    return rows
+
+
 def load_vocabulary(style_path: Path) -> Vocabulary:
     """Parses each vocabulary table of the style guide.
 
@@ -116,19 +151,7 @@ def load_vocabulary(style_path: Path) -> Vocabulary:
         Vocabulary: the approved terms and the patterns of the unapproved words.
     """
     vocabulary = Vocabulary()
-    in_table = False
-    for line in style_path.read_text(encoding="utf-8").splitlines():
-        if line.startswith("| Approved"):
-            in_table = True
-            continue
-        if not line.startswith("|"):
-            in_table = False
-            continue
-        if not in_table:
-            continue
-        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-        if not cells[0] or set(cells[0]) <= set("-: "):
-            continue
+    for cells in style_table(style_path, "| Approved"):
         term = cells[0].strip("`")
         vocabulary.approved.append(term)
         for word in cells[-1].split(","):
@@ -170,7 +193,7 @@ CODE = "XCODEX"
 FENCE_RE = re.compile(r"^\s*(`{3,}|:{3,})\s*(\{[\w-]+\}|[\w-]+)?")
 
 
-def prose_blocks(text: str) -> list[Block]:  # noqa: C901
+def prose_blocks(text: str) -> list[Block]:
     """Splits a MyST markdown file into its blocks of prose.
 
     Args:
@@ -227,8 +250,14 @@ def prose_blocks(text: str) -> list[Block]:  # noqa: C901
         if not stripped:
             flush()
             continue
-        # directive option lines, html, comments, link definitions
-        if re.match(r"^:[\w-]+:", stripped) or stripped.startswith(("<!--", "%")):
+        # directive option lines, html, comments, link definitions; the text of
+        # an image description option is prose
+        option = re.match(r"^:([\w-]+):\s*(.*)$", stripped)
+        if option and option.group(1) in PROSE_OPTIONS and option.group(2):
+            flush()
+            blocks.append(Block(number, option.group(2)))
+            continue
+        if option or stripped.startswith(("<!--", "%")):
             flush()
             continue
         if stripped.startswith("<") and not stripped.startswith("<http"):
@@ -346,6 +375,53 @@ class Report:
     sentences: int = 0
 
 
+def vocabulary_errors(sentence: str, vocabulary: Vocabulary) -> list[str]:
+    """Finds the unapproved words and the contractions of a sentence.
+
+    Args:
+        sentence (str): one sentence without markup.
+        vocabulary (Vocabulary): the controlled vocabulary.
+
+    Returns:
+        list[str]: one message for each finding.
+    """
+    # mask the approved terms, then find the unapproved words
+    masked = sentence
+    for term in vocabulary.approved:
+        masked = re.sub(
+            rf"(?<![\w-]){re.escape(term)}(?:e?s)?(?![\w-])", "TERM", masked
+        )
+    errors = [
+        f'unapproved word "{word}", write "{term}"'
+        for pattern, word, term in vocabulary.unapproved
+        # a phrase can contain an approved term, so search the original
+        if pattern.search(sentence if " " in word else masked)
+    ]
+    errors += [
+        f'contraction "{match.group(0)}"' for match in CONTRACTION_RE.finditer(sentence)
+    ]
+    return errors
+
+
+def length_error(sentence: str, step: bool) -> None | str:
+    """Checks the length of a sentence against its limit.
+
+    Args:
+        sentence (str): one sentence without markup.
+        step (bool): whether the sentence is in a numbered list.
+
+    Returns:
+        None | str: the message if the sentence is too long, else ``None``.
+    """
+    words = count_words(sentence)
+    instruction = is_instruction(sentence, step)
+    limit = PROCEDURAL_LIMIT if instruction else DESCRIPTIVE_LIMIT
+    if words <= limit:
+        return None
+    kind = "an instruction" if instruction else "a description"
+    return f"{words} words, the limit for {kind} is {limit}"
+
+
 def check_file(path: Path, vocabulary: Vocabulary, report: Report) -> None:
     """Checks one file and adds what it finds to the report.
 
@@ -359,61 +435,50 @@ def check_file(path: Path, vocabulary: Vocabulary, report: Report) -> None:
     except ValueError:
         name = str(path)
     for block in prose_blocks(path.read_text(encoding="utf-8")):
-        text = plain(block.text)
-        for sentence in sentences(text):
-            where = f"{name}:{block.line}"
-            # vocabulary: mask the approved terms, then find the unapproved words
-            masked = sentence
-            for term in vocabulary.approved:
-                masked = re.sub(
-                    rf"(?<![\w-]){re.escape(term)}(?:e?s)?(?![\w-])", "TERM", masked
-                )
-            for pattern, word, term in vocabulary.unapproved:
-                # a phrase can contain an approved term, so search the original
-                if pattern.search(sentence if " " in word else masked):
-                    report.errors.append(
-                        f'{where}: unapproved word "{word}", write "{term}": {sentence}'
-                    )
-            for match in CONTRACTION_RE.finditer(sentence):
-                report.errors.append(
-                    f'{where}: contraction "{match.group(0)}": {sentence}'
-                )
-            if block.heading:
-                continue
-            report.sentences += 1
-            words = count_words(sentence)
-            instruction = is_instruction(sentence, block.step)
-            limit = PROCEDURAL_LIMIT if instruction else DESCRIPTIVE_LIMIT
-            if words > limit:
-                kind = "instruction" if instruction else "description"
-                report.errors.append(
-                    f"{where}: {words} words, the limit for an {kind} is {limit}: "
-                    f"{sentence}"
-                    if instruction
-                    else f"{where}: {words} words, the limit for a {kind} is {limit}: "
-                    f"{sentence}"
-                )
-            for match in PASSIVE_RE.finditer(sentence):
-                if match.group(1).lower() not in NOT_PASSIVE:
-                    report.warnings.append(
-                        f'{where}: possible passive voice "{match.group(0)}": {sentence}'
-                    )
+        where = f"{name}:{block.line}"
+        for sentence in sentences(plain(block.text)):
+            errors = vocabulary_errors(sentence, vocabulary)
+            if not block.heading:
+                report.sentences += 1
+                errors.append(length_error(sentence, block.step) or "")
+                report.warnings += [
+                    f'{where}: possible passive voice "{match.group(0)}": {sentence}'
+                    for match in PASSIVE_RE.finditer(sentence)
+                    if match.group(1).lower() not in NOT_PASSIVE
+                ]
+            report.errors += [
+                f"{where}: {error}: {sentence}" for error in errors if error
+            ]
+
+
+def docs_markdown_files() -> list[Path]:
+    """Lists each markdown file of the documentation.
+
+    This is the one list of the docs checks: the style check and the snippet
+    runner (``tools/docs_run_snippets.py``) take it and drop the files that
+    they skip.
+
+    Returns:
+        list[Path]: each markdown file of ``docs_source`` (not its build
+            directory), then ``readme.md`` and ``MIGRATION.md``, which the docs
+            include.
+    """
+    files = sorted(
+        path
+        for path in DOCS.rglob("*.md")
+        if "build" not in path.relative_to(DOCS).parts
+    )
+    return [*files, ROOT / "readme.md", ROOT / "MIGRATION.md"]
 
 
 def default_files() -> list[Path]:
     """Lists the files that the check covers by default.
 
     Returns:
-        list[Path]: each markdown file of ``docs_source``, then ``readme.md``
-            and ``MIGRATION.md``, which the docs include.
+        list[Path]: each markdown file of the documentation, without
+            ``STYLE.md``, which quotes the unapproved words.
     """
-    files = sorted(
-        path
-        for path in DOCS.rglob("*.md")
-        if path.name not in SKIPPED_FILES
-        and "build" not in path.relative_to(DOCS).parts
-    )
-    return [*files, ROOT / "readme.md", ROOT / "MIGRATION.md"]
+    return [path for path in docs_markdown_files() if path.name not in SKIPPED_FILES]
 
 
 def main() -> int:

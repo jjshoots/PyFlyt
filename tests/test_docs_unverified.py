@@ -5,8 +5,11 @@ Covers:
     2. The script reads the same tuples that PyFlyt exports.
     3. A listed id without a page fails; a page that names it and carries the
        directive directly below its title passes (Gymnasium and PettingZoo).
-    4. A directive away from the title, a stale directive and a duplicate id fail.
+    4. A directive away from the title, a stale directive and a duplicate id fail;
+       the id in backticks on another marked page does not count.
     5. The page template carries the directive directly below its title.
+    6. The counts of the code equal the registry; a wrong count in the prose
+       fails; a card footer that disagrees with its page fails.
 """
 
 from __future__ import annotations
@@ -134,3 +137,75 @@ def test_template_is_marked_and_not_a_page() -> None:
     module = _check()
     assert module.has_mark(TEMPLATE.read_text(encoding="utf-8"))
     assert not any(name.endswith("_template.md") for name in module.environment_pages())
+
+
+def test_id_on_another_page_does_not_count() -> None:
+    """A marked page that only mentions the id in backticks is not its page."""
+    module = _check()
+    page = _page("MAOtherEnv", body=f"See also `{FAKE_PZ}`.\n")
+    errors = module.check((FAKE_PZ,), {"a.md": page})
+    assert any(e.startswith(FAKE_PZ) for e in errors), errors
+
+
+def test_code_counts_match_the_registry() -> None:
+    """The AST read of the ids and the env classes equals the live registry."""
+    import gymnasium
+    import pettingzoo
+
+    import PyFlyt.pettingzoo_envs as pz
+
+    importlib.import_module("PyFlyt.gymnasium_envs")  # registers the ids
+    module = _check()
+    registry = {i for i in gymnasium.registry if i.startswith("PyFlyt/")}
+    assert set(module.registered_gym_ids()) == registry
+    classes = {
+        name
+        for name in pz.__all__
+        if isinstance(getattr(pz, name), type)
+        and issubclass(getattr(pz, name), pettingzoo.ParallelEnv)
+    }
+    assert set(module.exported_envs()) == classes
+
+
+@pytest.mark.parametrize(
+    ("text", "wrong"),
+    [
+        ("PyFlyt supplies 3 Gymnasium environments and 2 PettingZoo environments.", False),
+        ("PyFlyt supplies 4 Gymnasium environments and 2 PettingZoo environments.", True),
+        ("2 of them are unverified environments: 1 Gymnasium environments and 1 PettingZoo environments.", False),
+        ("3 of them are unverified environments: 1 Gymnasium environments and 1 PettingZoo environments.", True),
+        ("The unverified ones are 2 Gymnasium environments and 1 PettingZoo environments.", True),
+    ],
+    ids=["total", "wrong-total", "unverified", "wrong-unverified-total", "wrong-split"],
+)  # fmt: skip
+def test_counts_in_prose(text: str, wrong: bool) -> None:
+    """A count of environments in the prose must equal the count of the code.
+
+    Args:
+        text (str): the prose.
+        wrong (bool): whether the prose has a wrong count.
+    """
+    module = _check()
+    counts = module.Counts(gym=3, pz=2, gym_unverified=1, pz_unverified=1)
+    errors = module.count_errors({"a.md": text}, counts)
+    assert bool(errors) == wrong, errors
+
+
+def test_card_footer_agrees_with_page() -> None:
+    """A card footer must agree with the mark of its page; each env has a card."""
+    module = _check()
+    pages = {
+        "environments/a.md": _page(FAKE_GYM),
+        "environments/b.md": _page("PyFlyt/Other-v0", marked=False),
+    }
+    card = ":::{{grid-item-card}} [{0}](environments/{1})\n:class-card: c\n{2}\nText.\n:::\n"
+    good = card.format(FAKE_GYM, "a", ":footer: Unverified\n") + card.format(
+        "PyFlyt/Other-v0", "b", ""
+    )
+    ids = (FAKE_GYM, "PyFlyt/Other-v0")
+    assert module.card_errors(good, pages, ids, ()) == []
+    bad = card.format(FAKE_GYM, "a", "") + card.format(
+        "PyFlyt/Other-v0", "b", ":footer: Unverified\n"
+    )
+    errors = module.card_errors(bad, pages, (*ids, "PyFlyt/Missing-v0"), ())
+    assert len(errors) == 3, errors

@@ -36,29 +36,17 @@ env.close()
 
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
-## Config
-
-Each field of `AirshipStationKeepingEnvConfig` has a default.
-
-```{pyflyt-config} PyFlyt.gymnasium_envs.AirshipStationKeepingEnvConfig
-```
-
 ## Observation space
 
 ```{pyflyt-space} PyFlyt.gymnasium_envs.AirshipStationKeepingEnv
 :kind: observation
 ```
 
-With `angle_representation="euler"`, the orientation has 3 Euler angles in place of the 4 values of the quaternion: 1 value less.
-
 The observation is one vector with these parts, in this order:
 
 | Part | Size | Content |
 | --- | --- | --- |
-| Angular velocity | 3 | Body frame, in rad/s |
-| Orientation | 4 or 3 | Quaternion. Euler angles if `angle_representation="euler"`. |
-| Linear velocity | 3 | Body frame, in m/s |
-| Position | 3 | Ground frame, in m |
+| Attitude | 13, or 12 if `angle_representation="euler"` | The [vehicle state](../reference/flight_modes.md#state): angular velocity, orientation, linear velocity, position. The orientation is a quaternion, or 3 Euler angles if `angle_representation="euler"`. |
 | Previous action | 3 or 4 | The action of the previous agent step: 3 values in flight mode `0`, 4 values in flight mode `-1` |
 | Auxiliary state | 6 | The throttle of each of the 2 thrusters, then the 2 axis states of each of the 2 gimbals |
 | Station delta | 3 | `station_pos` minus the position, body frame, in m |
@@ -83,11 +71,10 @@ The [flight modes](../reference/flight_modes) page gives the meaning of each fli
 
 A negative `forward` value gives reverse thrust.
 A `climb` value of `1` or `-1` tilts the thrusters by 60 degrees.
+The environment does not clip the action. In flight mode `0`, the airship clips each thruster command to `[-1, 1]`.
 
 ## Reward
 
-One agent step contains `control_hz / agent_hz` control steps.
-With the default Config, that is 4 control steps.
 The reward of an agent step starts at `-0.1`.
 After each control step, the environment adds the terms below.
 
@@ -101,19 +88,25 @@ After each control step, the environment adds the terms below.
 | --- | --- | --- |
 | A body touches the airship. The floor is a body. | Termination and failure. The reward of the agent step is `-100`. | `collision` |
 | The airship is more than `max_station_distance` from `station_pos`. | Termination and failure. The reward of the agent step is `-100`. | `out_of_bounds` |
-| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation. | none |
+| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation. | No key of `info` changes. |
 
 ## Info keys
 
 ```{pyflyt-info} PyFlyt.gymnasium_envs.AirshipStationKeepingEnv
+:unset: env_complete
 ```
 
-This environment does not set `env_complete`.
 The value of `time_on_station` at the end of an episode is the main measure of the task.
+
+## Config
+
+Each field of `AirshipStationKeepingEnvConfig` has a default.
+
+```{pyflyt-config} PyFlyt.gymnasium_envs.AirshipStationKeepingEnvConfig
+```
 
 ## Notes
 
-- The environment applies the failure penalty last. It replaces the dense terms and each bonus of that agent step.
 - The airship cannot move sideways. To stay on station in a wind, it must turn its nose into the wind.
 - If you set `station_yaw`, a crosswind can make the task impossible.
 - The spawn position is `start_pos` plus a random offset in the box `spawn_offset`. The spawn yaw is random in `spawn_yaw_range`.

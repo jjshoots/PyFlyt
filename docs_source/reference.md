@@ -7,6 +7,7 @@ The build generates the API pages from the docstrings and from the live pydantic
 :hidden:
 reference/presets
 reference/flight_modes
+reference/glossary
 reference/performance
 reference/base
 reference/simulation
@@ -17,10 +18,9 @@ reference/wind
 reference/env_base
 reference/gymnasium_envs
 reference/pettingzoo_envs
-reference/glossary
 ```
 
-## Tables
+## Presets, flight modes, terms and speed
 
 ::::{grid} 1 2 2 3
 :gutter: 3
@@ -69,5 +69,5 @@ The constructor of a Config class accepts those fields as keyword arguments.
 | [Controllers](reference/controllers) | `PyFlyt.core.vehicles.controllers` | Flight controllers, mode controllers, PID |
 | [Wind](reference/wind) | `PyFlyt.core.wind` | `WindFieldConfig` and the wind fields |
 | [Shared environment parts](reference/env_base) | `PyFlyt.env_base` | Root environment Configs, info models, reset options, action bounds, task handlers |
-| [Gymnasium environments](reference/gymnasium_envs) | `PyFlyt.gymnasium_envs` | Base classes, registration, each environment |
-| [PettingZoo environments](reference/pettingzoo_envs) | `PyFlyt.pettingzoo_envs` | The multi-agent base classes and environments |
+| [Gymnasium environment API](reference/gymnasium_envs) | `PyFlyt.gymnasium_envs` | Base classes, registration, each environment |
+| [PettingZoo environment API](reference/pettingzoo_envs) | `PyFlyt.pettingzoo_envs` | The multi-agent base classes and environments |

@@ -77,6 +77,9 @@ If a value is bad, the Config raises an error that names the field.
 3. Make sure that the message contains `agent_hz` and `control_hz`.
 
 The message says that `agent_hz` (50) must divide the `control_hz` of the vehicle (120).
+`control_hz` is the {term}`control step` rate, a field of the vehicle Config. The preset `QUADX_CF2X`, a Crazyflie 2.X quadrotor, sets 120.
+To change it, give a changed vehicle: `vehicle_pool=(QUADX_CF2X.replace({"control_hz": 240}),)`.
+The {term}`physics step` rate is `physics_hz` of the {term}`Aviary`, 240 Hz.
 
 ## Get frames
 
@@ -108,5 +111,5 @@ The [Environments](../environments) section describes each environment.
 
 ## Next
 
-- If you only use the environments, read the [Environments](../environments) section and the [how-to guides](../how_to). For example, [Write a custom environment](../how_to/custom_environment) adds a task.
-- If you also build vehicles, do [Build your first vehicle](first_vehicle). It uses the Aviary of [Fly your first simulation](first_simulation).
+- **Use the environments:** read the [Environments](../environments) section and the [how-to guides](../how_to). For example, [Write a custom environment](../how_to/custom_environment) adds a task.
+- **Build simulations and vehicles:** do [Fly your first simulation](first_simulation), then [Build your first vehicle](first_vehicle).

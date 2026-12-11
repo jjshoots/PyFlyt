@@ -8,6 +8,7 @@ The base classes supply `reset`, `step`, the render functions and the simulation
 You supply the observation and the reward.
 [Environment Configs](../concepts/env_configs) explains the design.
 Import the base classes from `PyFlyt.gymnasium_envs`. Import the shared parts, for example `AircraftEnvInfo` and `RenderMode`, from `PyFlyt.env_base`.
+The snippets of this page run in order as one script.
 
 ## Hooks of the base classes
 
@@ -65,16 +66,9 @@ from PyFlyt.gymnasium_envs.quadx_envs.quadx_base_env import QuadXBaseEnv, QuadXE
 
 
 class AltitudeEnvInfo(AircraftEnvInfo):
-    """Info of the altitude task.
+    """Info of the altitude task."""
 
-    Attributes:
-        out_of_bounds (StrictBool): the vehicle left the flight dome.
-        env_complete (StrictBool): the vehicle held the target height.
-        collision (StrictBool): the vehicle hit the floor.
-        height_error (float): distance to the target height, in metres.
-    """
-
-    height_error: float = 0.0
+    height_error: float = 0.0  # distance to the target height, in m
 ```
 
 ## 2. Write the environment Config
@@ -86,32 +80,15 @@ class AltitudeEnvInfo(AircraftEnvInfo):
 
 ```python
 class QuadXAltitudeEnvConfig(QuadXEnvConfig):
-    """Config of the altitude task.
+    """Config of the altitude task."""
 
-    Attributes:
-        target_height_range (tuple[PositiveFloat, PositiveFloat]): lowest and
-            highest target height, in metres.
-        reach_distance (PositiveFloat): height error below which the target
-            counts as held.
-        sparse_reward (StrictBool): whether to drop the shaping reward.
-        flight_dome_size (PositiveFloat): radius of the allowable flying area.
-    """
-
-    target_height_range: tuple[PositiveFloat, PositiveFloat] = (1.5, 3.0)
-    reach_distance: PositiveFloat = 0.1
+    target_height_range: tuple[PositiveFloat, PositiveFloat] = (1.5, 3.0)  # m
+    reach_distance: PositiveFloat = 0.1  # the height error that counts as held, m
     sparse_reward: StrictBool = False
-    flight_dome_size: PositiveFloat = 5.0
+    flight_dome_size: PositiveFloat = 5.0  # a new default for an inherited field
 
     def instantiate(self, render_mode: None | RenderMode = None) -> QuadXAltitudeEnv:
-        """Instantiates the environment.
-
-        Args:
-            render_mode (None | RenderMode): how to render, or ``None`` to
-                not render.
-
-        Returns:
-            QuadXAltitudeEnv: the environment.
-        """
+        """Instantiates the environment."""
         return QuadXAltitudeEnv(self, render_mode)
 ```
 
@@ -131,14 +108,7 @@ class QuadXAltitudeEnv(QuadXBaseEnv[FloatArray, QuadXAltitudeEnvConfig, Altitude
         config: None | QuadXAltitudeEnvConfig = None,
         render_mode: None | RenderMode = None,
     ) -> None:
-        """Builds the environment from its Config.
-
-        Args:
-            config (None | QuadXAltitudeEnvConfig): the Config of this
-                environment; ``None`` is the default Config.
-            render_mode (None | RenderMode): how to render, or ``None`` to
-                not render.
-        """
+        """Builds the environment from its Config."""
         super().__init__(
             config=config if config is not None else QuadXAltitudeEnvConfig(),
             render_mode=render_mode,
@@ -213,8 +183,7 @@ A success is an event of the task, thus the example sets `self.termination`.
 After a termination, an algorithm that bootstraps uses no value of the next state.
 A truncation tells it that the episode can continue, thus it adds the value of the next state.
 The built-in environments do not all use the same flag.
-On a success, these environments set `self.truncation`: `PyFlyt/QuadX-Waypoints-v5`, `PyFlyt/QuadX-Pole-Waypoints-v5`, `PyFlyt/QuadX-Ball-In-Cup-v5`, `PyFlyt/Fixedwing-Waypoints-v5` and `PyFlyt/Rocket-Landing-v5`.
-On a success, these environments set `self.termination`: `PyFlyt/QuadX-Gates-v4`, `PyFlyt/QuadX-Obstacle-Avoidance-v0`, `PyFlyt/QuadX-Platform-Landing-v0`, `PyFlyt/Multirotor-Waypoints-v0` and `PyFlyt/Quadplane-Transition-v0`.
+The section "Termination and truncation" of each environment page gives its flag.
 
 ## 4. Run the environment
 

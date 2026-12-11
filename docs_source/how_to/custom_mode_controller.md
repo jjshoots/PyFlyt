@@ -8,6 +8,7 @@ The mode controller receives the state and the setpoint of the new flight mode.
 It returns a setpoint for one built-in flight mode of the vehicle.
 Here, that built-in flight mode is 6. Its setpoint is `(vx, vy, yaw rate, vz)`.
 [Controllers](../concepts/controllers) explains the design.
+The snippets of this page run in order as one script.
 
 ## 1. Write the Config class
 

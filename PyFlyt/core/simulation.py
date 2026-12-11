@@ -102,8 +102,8 @@ class ObstacleSpec(FrozenModel):
         shape (ObstacleShape): the geometry.
         position (Vec3): the centre of the body in the ground frame, m.
         orientation (Vec3): Euler angles of the body, rad.
-        half_extents (_HalfExtents): half the size of the body along its own
-            x, y and z axes, m. A box uses all three. A cylinder (axis along
+        half_extents (tuple[PositiveFloat, PositiveFloat, PositiveFloat]): half
+            the size of the body along its own x, y and z axes, m. A box uses all three. A cylinder (axis along
             z) has radius ``half_extents[0]``, which must equal
             ``half_extents[1]``, and height ``2 * half_extents[2]``. A sphere
             has radius ``half_extents[0]``, and all three must be equal.

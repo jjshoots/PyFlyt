@@ -12,14 +12,20 @@ at 390 px and at 1440 px wide, and reports:
 * ``clipped-overflow``: an element whose ``scrollWidth`` is larger than its
   ``clientWidth`` and whose ``overflow-x`` is not ``auto`` or ``scroll``;
 * ``past-viewport``: an element whose right edge is past the viewport and that
-  is not inside a scroll container.
+  is not inside a scroll container;
+* ``table-scrolls`` (above 720 px only): a generated table (``pyflyt-table``)
+  that is wider than its column, so that its wrapper scrolls sideways. The
+  field tables have fixed column shares and must never do this.
 
 Elements that are not shown (``display: none``, closed dialogs, hidden) are
-not checked. A clean site returns ``offenders: 0``.
+not checked. Each finding is an object with its ``kind``. A clean site
+returns ``offenders: 0``.
 
 Usage::
 
     uv run python tools/docs_overflow_check.py SITE_DIR
+    python3 -m http.server --directory SITE_DIR 8000
+    # open http://localhost:8000/index.html, then evaluate the function above
 """
 
 from __future__ import annotations
@@ -31,6 +37,8 @@ from pathlib import Path
 JS_BODY = r"""(async () => {
   const pages = __PAGES__;
   const widths = [390, 1440];
+  // above this width a generated table is a table, not stacked cards
+  const stackedBelow = 720;
   const out = [];
   const frame = document.createElement("iframe");
   frame.style.cssText =
@@ -46,7 +54,13 @@ JS_BODY = r"""(async () => {
       await new Promise((r) => setTimeout(r, 400));
       const doc = frame.contentDocument, win = frame.contentWindow;
       const vw = doc.documentElement.clientWidth;
-      const hits = [];
+      // one finding for each kind and culprit: the same long word in many
+      // cells of one table is one finding
+      const hits = new Map();
+      const add = (hit) => {
+        const key = [hit.kind, hit.element, hit.culprit || "", hit.text || ""].join("|");
+        if (!hits.has(key)) hits.set(key, hit);
+      };
       const desc = (el) => {
         let s = el.tagName.toLowerCase();
         if (el.id) s += "#" + el.id;
@@ -86,21 +100,36 @@ JS_BODY = r"""(async () => {
             const dr = d.getBoundingClientRect();
             if (dr.width > 1 && dr.right > r.right + 1) culprit = d;
           }
-          const text = culprit ? (culprit.textContent || "").trim().slice(0, 40) : "";
-          hits.push(["clipped-overflow", desc(el), el.scrollWidth, el.clientWidth,
-                     culprit ? desc(culprit) : "", text]);
+          add({ kind: "clipped-overflow", element: desc(el),
+                scrollWidth: el.scrollWidth, clientWidth: el.clientWidth,
+                culprit: culprit ? desc(culprit) : "",
+                text: culprit ? (culprit.textContent || "").trim().slice(0, 40) : "" });
         }
         if (r.right > vw + 1 && !inScroller(el) && !hidden(el)) {
-          hits.push(["past-viewport", desc(el), Math.round(r.right), vw]);
+          add({ kind: "past-viewport", element: desc(el),
+                right: Math.round(r.right), viewport: vw });
         }
       }
-      const seen = new Set();
-      for (let i = hits.length - 1; i >= 0; i--) {
-        const key = hits[i][0] + hits[i][4] + hits[i][5];
-        if (hits[i][0] === "clipped-overflow" && hits[i][4] && seen.has(key)) hits.splice(i, 1);
-        else seen.add(key);
+      // a generated table that is wider than its column on a wide screen:
+      // its wrapper scrolls, so the rules above do not see it, but the
+      // reader must scroll to see the last column
+      if (w > stackedBelow) {
+        for (const table of doc.querySelectorAll(".bd-article table.pyflyt-table")) {
+          const box = table.parentElement;
+          if (hidden(table) || !box) continue;
+          if (table.getBoundingClientRect().width > box.clientWidth + 1) {
+            const cls = [...table.classList].find((c) => c.endsWith("-table") &&
+              c !== "pyflyt-table") || "";
+            add({ kind: "table-scrolls", element: desc(table), table: cls,
+                  tableWidth: Math.round(table.getBoundingClientRect().width),
+                  columnWidth: box.clientWidth });
+          }
+        }
       }
-      if (hits.length) out.push({ page: p, width: w, n: hits.length, hits: hits.slice(0, 6) });
+      if (hits.size) {
+        const list = [...hits.values()];
+        out.push({ page: p, width: w, n: list.length, hits: list.slice(0, 6) });
+      }
     }
   }
   frame.remove();

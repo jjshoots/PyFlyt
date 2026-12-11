@@ -39,6 +39,7 @@ print(type(motors).__name__)  # Motors
 print(motors.get_states())  # one throttle for each rotor, shape (4,)
 aviary.disconnect()
 ```
+The snippets of this page run in order as one script.
 
 ## The components of PyFlyt
 
@@ -113,13 +114,7 @@ aviary.disconnect()
 
 The numbers in this snippet are examples. They do not come from a measurement.
 
-The sections below give each field of [`RotorsConfig`](#rotorsconfig) and of [`BatterySpec`](#batteryspec).
-
-```{pyflyt-config} PyFlyt.core.components.RotorsConfig
-```
-
-```{pyflyt-config} PyFlyt.core.components.motors.BatterySpec
-```
+The reference pages give each field of {py:class}`~PyFlyt.core.components.motors.RotorsConfig` and of {py:class}`~PyFlyt.core.components.motors.BatterySpec`.
 
 ## What PyFlyt does not model
 

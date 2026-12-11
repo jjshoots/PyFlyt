@@ -27,13 +27,6 @@ env.close()
 
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
-## Config
-
-Each field of `MAFixedwingDogfightEnvConfig` has a default.
-
-```{pyflyt-config} PyFlyt.pettingzoo_envs.MAFixedwingDogfightEnvConfig
-```
-
 ## Observation space
 
 ```{pyflyt-space} PyFlyt.pettingzoo_envs.MAFixedwingDogfightEnv
@@ -94,18 +87,14 @@ A row has these parts, in this order:
 :config: {"assisted_flight": false}
 ```
 
-With the default Config, the action is `roll, pitch, yaw, thrust`.
-The environment gives these values to the vehicle as the setpoint of flight mode `0`.
-If `assisted_flight=False`, the action is 1 command for each of the 6 actuators.
-The surfaces come first and the motor comes last.
-The environment gives these values to the vehicle as the setpoint of flight mode `-1`.
-In the 2 cases, the environment maps the last value from `[-1, 1]` to `[0, 1]`.
-The [flight modes](../reference/flight_modes) page gives the meaning of each flight mode.
+With the default Config, the action is `roll, pitch, yaw, thrust`, the setpoint of [fixed-wing flight mode `0`](../reference/flight_modes.md#fixed-wing).
+`roll`, `pitch` and `yaw` are surface commands, not angles or rates: `1` and `-1` give the full deflection of the surfaces of that axis.
+If `assisted_flight=False`, the action is 1 command for each of the 6 actuators, the setpoint of flight mode `-1`. The surfaces come first and the motor comes last.
+In the 2 cases, the environment maps the last value from `[-1, 1]` to the pwm of the motor, `[0, 1]`.
+The environment does not clip the action. Keep each value in the action space: a surface or motor command outside `[-1, 1]` raises an `AssertionError`.
 
 ## Reward
 
-One agent step contains `control_hz / agent_hz` control steps.
-With the default Config, that is 4 control steps.
 After each control step, the environment adds the terms below to the reward of each agent.
 An opponent is a plane of the other team.
 A plane is in range of the agent if its distance is less than `lethal_distance`.
@@ -145,7 +134,7 @@ It replaces each other term of that agent step, also the `+300` of a win.
 | The plane touches a body. | Termination and failure of that agent. Its reward for the agent step is `-1000`. Its health becomes `0`. | `collision` |
 | The plane is more than `flight_dome_size` from the origin. | Termination and failure of that agent. Its reward for the agent step is `-1000`. Its health becomes `0`. | `out_of_bounds` |
 | The agent gets the winner mark. | Termination of that agent. Its reward becomes `300`, if the agent step has no failure of that agent. | `team_win` |
-| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation of each agent. | none |
+| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation of each agent. | No key of `info` changes. |
 
 Each agent of a team gets the winner mark when all the opponents have no health.
 At least one plane of the team of the agent must have health.
@@ -153,9 +142,15 @@ At least one plane of the team of the agent must have health.
 ## Info keys
 
 ```{pyflyt-info} PyFlyt.pettingzoo_envs.MAFixedwingDogfightEnv
+:unset: env_complete
 ```
 
-This environment does not set `env_complete`.
+## Config
+
+Each field of `MAFixedwingDogfightEnvConfig` has a default.
+
+```{pyflyt-config} PyFlyt.pettingzoo_envs.MAFixedwingDogfightEnvConfig
+```
 
 ## Notes
 

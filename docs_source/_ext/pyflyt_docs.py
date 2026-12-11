@@ -4,11 +4,15 @@
 - ``pyflyt-space``: the observation space or the action space of an env.
 - ``pyflyt-info``: the info keys of an env.
 - ``pyflyt-presets``: the table of the vehicle presets.
+- ``pyflyt-flight-modes``: the action and the bounds of each QuadX flight mode
+  of an env, from ``PyFlyt.env_base.action_bounds``.
 - ``pyflyt-diagram``: an inline SVG from ``_diagrams/`` with a caption.
 - ``pyflyt-clip``: a looping video from ``_static/clips/`` with a poster.
 - ``pyflyt-unverified``: the standard mark of an unverified env page.
+- ``pyflyt-glossary``: the controlled vocabulary of ``STYLE.md``.
 
 The env directives build the env without a display (PyBullet ``DIRECT``).
+The extension also holds the autodoc hooks of the reference pages.
 """
 
 from __future__ import annotations
@@ -18,9 +22,11 @@ import importlib
 import inspect
 import json
 import re
+import sys
 from fractions import Fraction
 from pathlib import Path
-from typing import Any, Literal, get_args, get_origin
+from types import UnionType
+from typing import Annotated, Any, Literal, NamedTuple, Union, get_args, get_origin
 
 import numpy as np
 from docutils import nodes
@@ -34,6 +40,13 @@ from sphinx.application import Sphinx
 from PyFlyt.base import Randomizer
 
 DOCS_DIR = Path(__file__).resolve().parent.parent
+TOOLS_DIR = DOCS_DIR.parent / "tools"
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+
+# a table cell: a list of inline nodes; a row: one cell for each column
+Cell = list[nodes.Node]
+Row = list[Cell]
 
 # --------------------------------------------------------------------------- #
 # helpers
@@ -64,10 +77,52 @@ def code(text: str) -> list[nodes.Node]:
     return [nodes.literal(text, text)]
 
 
-def make_table(
-    headers: list[str], rows: list[list[list[nodes.Node]]], classes: list[str]
-) -> nodes.Node:
-    """Builds a table node. A cell is a list of inline nodes."""
+# a break point in a long word of code: after "_", "(", "[", "=", "," or "/"
+# (not before a closing bracket or a space), at a "." between two names, and
+# between the words of a CamelCase name
+BREAK_RE = re.compile(
+    r"(?<=[_(\[=,/])(?=[^\s)\],])|(?<=[A-Za-z_]\.)(?=[A-Za-z_])|(?<=[a-z])(?=[A-Z])"
+)
+# a word of code up to this length gets no break point
+BREAK_MIN = 12
+
+
+def break_points(text: str) -> list[nodes.Node]:
+    """Text with a ``<wbr>`` break point in each long word of code.
+
+    A browser breaks a line at a ``<wbr>`` before it breaks inside a word, and
+    a copy of the text does not contain it. Short words stay as they are.
+    """
+    out: list[nodes.Node] = []
+    for word in re.split(r"(\s+)", text):
+        parts = BREAK_RE.split(word) if len(word) > BREAK_MIN else [word]
+        for index, part in enumerate(parts):
+            if index:
+                out.append(nodes.raw("", "<wbr>", format="html"))
+            if part:
+                out.append(nodes.Text(part))
+    return out
+
+
+def add_break_points(node: nodes.Element) -> None:
+    """Puts break points in the code and the field types under a node."""
+    targets = list(node.findall(nodes.literal)) + [
+        inline
+        for inline in node.findall(nodes.inline)
+        if "pyflyt-field-type" in inline["classes"]
+    ]
+    for target in targets:
+        text = target.astext()
+        target.children = []
+        target.extend(break_points(text))
+
+
+def make_table(headers: list[str], rows: list[Row], classes: list[str]) -> nodes.Node:
+    """Builds a table node. A cell is a list of inline nodes.
+
+    Each long word of code in a cell gets break points (`break_points`), so
+    that a column can be narrower than the word.
+    """
     table = nodes.table(classes=["pyflyt-table", *classes])
     group = nodes.tgroup(cols=len(headers))
     table += group
@@ -94,6 +149,7 @@ def make_table(
                 paragraph += nodes.inline("", header, classes=["pyflyt-cell-label"])
                 paragraph += nodes.Text(" ")
             paragraph += cell
+            add_break_points(paragraph)
             entry += paragraph
             row_node += entry
     # a wrapper so that a wide table scrolls inside itself on a narrow screen
@@ -176,9 +232,14 @@ def model_lineage(model: type[BaseModel]) -> list[type]:
 
 
 def field_origins(model: type[BaseModel]) -> dict[str, type]:
-    """Maps each field to the first class that declares it."""
+    """Maps each field to the most derived class that declares it.
+
+    A task Config that declares a field of its base again, to give it a new
+    default, owns that field: the field is listed with the fields of the task,
+    and ``:no-inherited:`` keeps it.
+    """
     origins: dict[str, type] = {}
-    for klass in reversed(model_lineage(model)):
+    for klass in model_lineage(model):
         for name in vars(klass).get("__annotations__", {}):
             if name in model.model_fields and name not in origins:
                 origins[name] = klass
@@ -187,54 +248,100 @@ def field_origins(model: type[BaseModel]) -> dict[str, type]:
     return origins
 
 
+def preset_constants() -> dict[str, BaseModel]:
+    """Each vehicle preset constant of ``PyFlyt.core.vehicles.presets``.
+
+    A preset is a public ``UPPER_SNAKE`` module constant that holds a Config.
+    The presets table and the names in the Default column use this one rule.
+    """
+    presets = importlib.import_module("PyFlyt.core.vehicles.presets")
+    return {
+        name: value
+        for name, value in vars(presets).items()
+        if name.isupper() and not name.startswith("_") and isinstance(value, BaseModel)
+    }
+
+
 def preset_name(value: BaseModel) -> None | str:
     """The name of the preset constant that equals a Config, if there is one."""
-    presets = importlib.import_module("PyFlyt.core.vehicles.presets")
-    for name, preset in vars(presets).items():
-        if name.isupper() and not name.startswith("_") and type(preset) is type(value):
-            if preset == value:
-                return name
+    for name, preset in preset_constants().items():
+        if type(preset) is type(value) and preset == value:
+            return name
     return None
 
 
-def short_repr(value: Any, limit: int = 48) -> str:
-    """A repr that names presets and keeps nested models short."""
+# the length of the text of a default; a nested Config gets its own fields at
+# NESTED_LIMIT each, and NESTED_LIMIT more for its class name
+DEFAULT_LIMIT = 48
+NESTED_LIMIT = 24
+# a tuple of this many values or fewer, such as a position, is always whole
+SHORT_TUPLE = 4
+
+
+def tuple_text(items: list[str]) -> str:
+    """The text of a tuple from the texts of its items: ``(a, b)``, ``(a,)``."""
+    return f"({', '.join(items)}{',' if len(items) == 1 else ''})"
+
+
+def model_text(value: BaseModel) -> str:
+    """A preset name, or the class with the fields that differ from the default."""
+    name = preset_name(value)
+    if name is not None:
+        return name
+    cls = type(value)
+    changed = []
+    for field_name, field in cls.model_fields.items():
+        if field_name == "variant":
+            continue
+        current = getattr(value, field_name)
+        if field.is_required() or current != field.get_default(
+            call_default_factory=True
+        ):
+            changed.append(f"{field_name}={short_repr(current, NESTED_LIMIT)}")
+    text = f"{cls.__name__}({', '.join(changed)})"
+    return text if len(text) <= DEFAULT_LIMIT + NESTED_LIMIT else f"{cls.__name__}(...)"
+
+
+def is_short_numbers(value: object) -> bool:
+    """Whether a value is a number, or a short tuple of short tuples of numbers.
+
+    A position ``(0.0, 0.0, 1.0)`` and the 4 spawn positions of a fleet are
+    short; a default of this kind is always shown whole.
+    """
+    if isinstance(value, int | float):
+        return True
+    return (
+        isinstance(value, tuple)
+        and len(value) <= SHORT_TUPLE
+        and all(is_short_numbers(v) for v in value)
+    )
+
+
+def sequence_text(value: tuple[object, ...], limit: int) -> str:
+    """A tuple whole, or its first item and its length; never cut in an item."""
+    items = [short_repr(v, limit) for v in value]
+    text = tuple_text(items)
+    # a sequence of models, such as a vehicle pool, has room for 2 names
+    budget = 2 * limit if any(isinstance(v, BaseModel) for v in value) else limit
+    if len(text) <= budget or is_short_numbers(value):
+        return text
+    return f"({items[0]}, ... {len(items)} entries)"
+
+
+def short_repr(value: object, limit: int = DEFAULT_LIMIT) -> str:
+    """A readable text for a default: presets by name, nested models short."""
     if isinstance(value, Randomizer):
-        rules = len(value.rules)
         # the base is a preset name or only its class: the whole repr of a
-        # nested Config is one long word that widens the column
+        # nested Config is one long word
         base = preset_name(value.base) or f"{type(value.base).__name__}(...)"
-        return f"Randomizer({base}, {rules} rules)"
-    if isinstance(value, tuple) and value and all(isinstance(v, BaseModel) for v in value):
-        # a sequence of models, such as a vehicle pool: name each entry
-        items = [short_repr(v, limit) for v in value]
-        text = f"({', '.join(items)}{',' if len(items) == 1 else ''})"
-        if len(text) <= 2 * limit:
-            return text
-        return f"({items[0]}, ... {len(items)} entries)"
+        return f"Randomizer({base}, {len(value.rules)} rules)"
     if isinstance(value, BaseModel):
-        name = preset_name(value)
-        if name is not None:
-            return name
-        cls = type(value)
-        changed = []
-        for field_name, field in cls.model_fields.items():
-            if field_name == "variant":
-                continue
-            current = getattr(value, field_name)
-            if field.is_required() or current != field.get_default(
-                call_default_factory=True
-            ):
-                changed.append(f"{field_name}={short_repr(current, 24)}")
-        text = f"{cls.__name__}({', '.join(changed)})"
-        return text if len(text) <= limit + 24 else f"{cls.__name__}(...)"
+        return model_text(value)
     if isinstance(value, float):
         return float_text(value)
-    if isinstance(value, tuple) and any(isinstance(v, float) for v in value):
-        items = [short_repr(v, limit) for v in value]
-        text = f"({', '.join(items)}{',' if len(items) == 1 else ''})"
-    else:
-        text = repr(value)
+    if isinstance(value, tuple) and value:
+        return sequence_text(value, limit)
+    text = repr(value)
     return text if len(text) <= limit else text[: limit - 3] + "..."
 
 
@@ -269,24 +376,42 @@ def type_text(annotation: Any) -> str:
     return text.replace("NoneType", "None").replace("Union", "").replace("typing.", "")
 
 
-# the type aliases of `PyFlyt.base.types` and the `Any*Config` aliases, as the
-# plain Python type that a reader writes; `constraint_text` reads the alias
-# names first, so the constraint of an alias is not lost
-READABLE_TYPES = {
-    "StrictBool": "bool",
-    "StrictInt": "int",
-    "StrictStr": "str",
-    "PositiveFloat": "float",
-    "NonNegativeFloat": "float",
-    "UnitInterval": "float",
-    "PositiveInt": "int",
-    "NonNegativeInt": "int",
-    "Vec2": "tuple[float, float]",
-    "Vec3": "tuple[float, float, float]",
-    "NonNegativeVec3": "tuple[float, float, float]",
-    "UnitVec3": "tuple[float, float, float]",
-    "Vec4": "tuple[float, float, float, float]",
-}
+def plain_type(annotation: object) -> str:
+    """A type annotation in the names of plain Python, without its constraints.
+
+    ``Annotated[float, Gt(0)]`` gives ``float``; ``tuple[PositiveFloat, ...]``
+    gives ``tuple[float, ...]``.
+    """
+    if get_origin(annotation) is Annotated:
+        return plain_type(get_args(annotation)[0])
+    if annotation is Ellipsis:
+        return "..."
+    if isinstance(annotation, type) and not get_args(annotation):
+        return annotation.__name__
+    origin = get_origin(annotation)
+    if origin is tuple:
+        return f"tuple[{', '.join(plain_type(a) for a in get_args(annotation))}]"
+    return type_text(annotation)
+
+
+def readable_types() -> dict[str, str]:
+    """The constrained aliases of ``PyFlyt.base.types``, as plain Python types.
+
+    For example ``PositiveFloat`` gives ``float`` and ``Vec3`` gives
+    ``tuple[float, float, float]``. The table is read from the module, so a new
+    alias needs no change here. The constraint of an alias is not lost: the
+    table reads it from the live field (`constraint_text`).
+    """
+    module = importlib.import_module("PyFlyt.base.types")
+    out: dict[str, str] = {}
+    for name in module.__all__:
+        alias = getattr(module, name)
+        if get_origin(alias) is Annotated or get_origin(alias) is tuple:
+            out[name] = plain_type(alias)
+    return out
+
+
+READABLE_TYPES = readable_types()
 
 
 def _close_bracket(text: str, start: int) -> int:
@@ -324,42 +449,67 @@ def readable_type(declared: str, annotation: Any) -> str:
     )
 
 
-# a strict type accepts only its own Python type; the plain words say what a
-# lax pydantic field would convert and this field rejects
-STRICT_TEXT = {
-    bool: "`True` or `False` only, not `0` or `1`",
-    int: "an `int` only, not `1.0` or `'1'`",
-    str: "a `str` only, not a number",
-}
-STRICT_NAMES = {"StrictBool": bool, "StrictInt": int, "StrictStr": str}
+# a private name in a declared type, such as `_HalfExtents`: the reader cannot
+# import it, and its constraints do not show
+PRIVATE_NAME_RE = re.compile(r"(?<![\w.])_[A-Za-z]\w*")
+BOUND_SYMBOLS = {"gt": ">", "ge": "≥", "lt": "<", "le": "≤"}
 
 
-def constraint_text(field: FieldInfo, declared_type: str) -> str:
-    """The constraints of a field, from its metadata and its declared type."""
-    parts: list[str] = []
-    symbols = {"gt": ">", "ge": "≥", "lt": "<", "le": "≤"}
-    for item in field.metadata:
-        for attribute, symbol in symbols.items():
+def bound_parts(metadata: list[object] | tuple[object, ...]) -> list[str]:
+    """The numeric bounds and length limits of a list of pydantic metadata.
+
+    A lower bound and an upper bound together read as a range, ``0 to 1``.
+    The strictness of a type (``StrictBool``) is not a constraint here: the
+    type column names the type, and the concept page explains strict types.
+    """
+    bounds: dict[str, float] = {}
+    lengths: list[str] = []
+    for item in metadata:
+        for attribute in BOUND_SYMBOLS:
             bound = getattr(item, attribute, None)
             if bound is not None:
-                parts.append(f"{symbol} {bound:g}")
-        if getattr(item, "strict", None) and field.annotation in STRICT_TEXT:
-            parts.append(STRICT_TEXT[field.annotation])
+                bounds[attribute] = bound
         for attribute in ("min_length", "max_length"):
-            bound = getattr(item, attribute, None)
-            if bound is not None:
-                parts.append(f"{attribute.replace('_', ' ')} {bound}")
-    by_name = {
-        "Positive": "> 0",
-        "NonNegative": "≥ 0",
-        **{name: STRICT_TEXT[kind] for name, kind in STRICT_NAMES.items()},
-        "UnitVec3": "normalized to length 1",
-        "UnitInterval": "0 to 1",
-    }
-    for key, text in by_name.items():
-        if key in declared_type and text not in parts:
-            parts.append(text)
-    return ", ".join(parts)
+            length = getattr(item, attribute, None)
+            if length is not None:
+                lengths.append(f"{attribute.replace('_', ' ')} {length}")
+    if "ge" in bounds and "le" in bounds:
+        parts = [f"{bounds.pop('ge'):g} to {bounds.pop('le'):g}"]
+    else:
+        parts = []
+    parts += [f"{BOUND_SYMBOLS[key]} {value:g}" for key, value in bounds.items()]
+    return parts + lengths
+
+
+def nested_constraints(annotation: object, element: bool = False) -> list[str]:
+    """The bounds inside a type, such as each value of ``NonNegativeVec3``.
+
+    Args:
+        annotation (object): the type, or a part of it.
+        element (bool): whether the type is an element of a tuple.
+    """
+    origin = get_origin(annotation)
+    args = get_args(annotation)
+    if origin is Annotated:
+        parts = bound_parts(args[1:])
+        if element:
+            parts = [f"each value {part}" for part in parts]
+        return parts + nested_constraints(args[0], element)
+    if origin is tuple:
+        return [p for a in args if a is not Ellipsis for p in nested_constraints(a, True)]
+    if origin in (Union, UnionType):
+        return [p for a in args for p in nested_constraints(a, element)]
+    return []
+
+
+def constraint_text(field: FieldInfo) -> str:
+    """The constraints of a field, read from the live field, each one time."""
+    unit_vector = get_args(importlib.import_module("PyFlyt.base.types").UnitVec3)[1:]
+    parts = bound_parts(field.metadata)
+    parts += nested_constraints(field.annotation)
+    if any(item in unit_vector for item in field.metadata):
+        parts.append("normalized to length 1")
+    return ", ".join(dict.fromkeys(parts))
 
 
 def summary_line(cls: type) -> str:
@@ -411,6 +561,34 @@ def variant_line(model: type[BaseModel]) -> None | nodes.Node:
     return line
 
 
+def rates_caption(model: type[BaseModel]) -> None | nodes.Node:
+    """The rates of the default Config of an environment, as one caption.
+
+    An environment Config gives ``agent_hz``; its vehicle gives ``control_hz``;
+    ``env_step_ratio`` is the count of control steps in one agent step. A
+    model that is not an environment Config, or that has no default (a base
+    class with a required field), gets no caption.
+    """
+    env_config = importlib.import_module("PyFlyt.env_base.env_config")
+    if not issubclass(model, env_config.BaseEnvConfig):
+        return None
+    try:
+        config = model()
+    except (TypeError, ValueError):
+        return None
+    caption = nodes.paragraph(classes=["pyflyt-table-caption"])
+    caption += nodes.Text("With the default Config, the agent acts at ")
+    caption += code(f"agent_hz={config.agent_hz}")
+    caption += nodes.Text(" and the vehicle at ")
+    caption += code(f"control_hz={config.vehicle.control_hz}")
+    caption += nodes.Text(
+        f". Thus one agent step contains {config.env_step_ratio} control steps ("
+    )
+    caption += code("env_step_ratio")
+    caption += nodes.Text(").")
+    return caption
+
+
 def section_id(document: nodes.document, name: str) -> str:
     """A free element id for the section of a class, the plain name first."""
     base = nodes.make_id(name)
@@ -437,14 +615,15 @@ class ConfigDirective(Directive):
     gives it. ``:no-inherited:`` keeps only the fields of the model.
     ``:no-heading:`` gives only the variant line and the table; the autodoc
     entry of a class uses it, because its signature line is the heading.
-    ``:flat:`` is accepted for old pages and changes nothing.
+
+    The table of an environment Config has a caption with the rates of its
+    default Config: ``agent_hz``, ``control_hz`` and ``env_step_ratio``.
     """
 
     required_arguments = 1
     option_spec = {
         "no-inherited": directives.flag,
         "no-heading": directives.flag,
-        "flat": directives.flag,
     }
 
     def run(self) -> list[nodes.Node]:
@@ -454,14 +633,19 @@ class ConfigDirective(Directive):
             raise self.error(f"{self.arguments[0]} is not a pydantic model")
         table = self.field_table(model)
         variant = variant_line(model)
+        blocks = [
+            block
+            for block in (variant, rates_caption(model), table)
+            if block is not None
+        ]
         if "no-heading" in self.options:
-            return [variant, table] if variant is not None else [table]
+            return blocks
 
         name = model.__name__
         if self.section_title() == name:
             # the page heading already names the class, for example
             # "## `AviaryConfig`": the table goes under it, after the page text
-            return [variant, table] if variant is not None else [table]
+            return blocks
         document = self.state.document
         section = nodes.section(classes=["pyflyt-config-section"])
         section["ids"].append(section_id(document, name))
@@ -470,9 +654,7 @@ class ConfigDirective(Directive):
         summary = summary_line(model)
         if summary:
             section += nodes.paragraph("", "", *inline(summary))
-        if variant is not None:
-            section += variant
-        section += table
+        section += blocks
         return [section]
 
     def section_title(self) -> str:
@@ -499,7 +681,7 @@ class ConfigDirective(Directive):
             docs.update(parse_attributes(klass.__doc__))
         origins = field_origins(model)
 
-        groups: dict[type, list[list[list[nodes.Node]]]] = {}
+        groups: dict[type, list[Row]] = {}
         for name, field in model.model_fields.items():
             origin = origins[name]
             if "no-inherited" in self.options and origin is not origin_class(model):
@@ -508,14 +690,20 @@ class ConfigDirective(Directive):
                 # the variant line below the heading gives it
                 continue
             declared, description = docs.get(name, ("", ""))
+            private = PRIVATE_NAME_RE.search(declared)
+            if private:
+                raise self.error(
+                    f"{model.__name__}.{name}: the docstring type {declared!r} "
+                    f"names the private {private[0]!r}; write the public type"
+                )
             declared = declared or type_text(field.annotation)
             shown_type = readable_type(declared, field.annotation)
             if field.is_required():
-                default: list[nodes.Node] = [nodes.emphasis("", "required")]
+                default: Cell = [nodes.emphasis("", "required")]
             else:
                 value = field.get_default(call_default_factory=True)
                 default = code(short_repr(value))
-            constraint = constraint_text(field, declared)
+            constraint = constraint_text(field)
             if description:
                 description = description[0].upper() + description[1:]
             # three columns so that the table fits the content column: the type
@@ -523,12 +711,12 @@ class ConfigDirective(Directive):
             # the text between the name and the type keeps them apart in the
             # page text (a search engine, a screen reader, a copy of the page);
             # the CSS puts the type on its own line
-            field_cell: list[nodes.Node] = [
+            field_cell: Cell = [
                 *code(name),
                 nodes.inline("", ": ", classes=["pyflyt-field-sep"]),
                 nodes.inline("", shown_type, classes=["pyflyt-field-type"]),
             ]
-            description_cell: list[nodes.Node] = inline(description)
+            description_cell: Cell = inline(description)
             if constraint:
                 description_cell.append(
                     nodes.inline(
@@ -556,79 +744,118 @@ class ConfigDirective(Directive):
 # pyflyt-space, pyflyt-info
 # --------------------------------------------------------------------------- #
 
-_ENV_CACHE: dict[tuple[str, str], dict[str, Any]] = {}
+class EnvProbe(NamedTuple):
+    """The spaces and the info of an env after one ``reset``.
 
+    Each entry is keyed by agent name: one entry for each of
+    ``possible_agents`` of a PettingZoo env, and one entry with the key ``""``
+    for a Gymnasium env.
 
-def probe_env(path: str, config_json: str) -> dict[str, Any]:
-    """Builds an env without a display and records its spaces and info.
-
-    For a PettingZoo env, ``observation``, ``action`` and ``info`` are dicts
-    keyed by agent name, one entry for each of ``possible_agents``.
+    Attributes:
+        agents (tuple[str, ...]): the agent names; empty for a Gymnasium env.
+        observation (dict[str, object]): the observation space of each agent.
+        action (dict[str, object]): the action space of each agent.
+        info (dict[str, dict[str, object]]): the info of each agent.
+        info_type (type[BaseModel]): the info model of the env.
     """
+
+    agents: tuple[str, ...]
+    observation: dict[str, object]
+    action: dict[str, object]
+    info: dict[str, dict[str, object]]
+    info_type: type[BaseModel]
+
+
+_ENV_CACHE: dict[tuple[str, str], EnvProbe] = {}
+
+
+def env_config_class(env_class: type) -> type[BaseModel]:
+    """The Config class of an env class, from the annotation of ``config``."""
+    annotation = inspect.signature(env_class.__init__).parameters["config"].annotation
+    module = importlib.import_module(env_class.__module__)
+    return getattr(module, re.findall(r"\w+Config", str(annotation))[-1])
+
+
+def probe_env(path: str, config_json: str) -> EnvProbe:
+    """Builds an env without a display and records its spaces and info."""
     key = (path, config_json)
     if key in _ENV_CACHE:
         return _ENV_CACHE[key]
     env_class = import_object(path)
     overrides = json.loads(config_json) if config_json else {}
-    signature = inspect.signature(env_class.__init__)
-    config = None
-    if overrides:
-        annotation = signature.parameters["config"].annotation
-        module = importlib.import_module(env_class.__module__)
-        config_name = re.findall(r"\w+Config", str(annotation))[-1]
-        config = getattr(module, config_name)(**overrides)
+    config = env_config_class(env_class)(**overrides) if overrides else None
     env = env_class(config, None)
     try:
         if hasattr(env, "possible_agents"):
-            agents = list(env.possible_agents)
+            agents = tuple(env.possible_agents)
             _, infos = env.reset(seed=0)
-            record = {
-                "observation": {a: env.observation_space(a) for a in agents},
-                "action": {a: env.action_space(a) for a in agents},
-                "info": {a: infos[a] for a in agents},
-                "agents": agents,
-            }
+            probe = EnvProbe(
+                agents=agents,
+                observation={a: env.observation_space(a) for a in agents},
+                action={a: env.action_space(a) for a in agents},
+                info={a: infos[a] for a in agents},
+                info_type=env.info_type,
+            )
         else:
             _, info = env.reset(seed=0)
-            record = {
-                "observation": env.observation_space,
-                "action": env.action_space,
-                "info": info,
-                "agents": None,
-            }
-        record["info_type"] = env.info_type
+            probe = EnvProbe(
+                agents=(),
+                observation={"": env.observation_space},
+                action={"": env.action_space},
+                info={"": info},
+                info_type=env.info_type,
+            )
     finally:
         env.close()
-    _ENV_CACHE[key] = record
-    return record
+    _ENV_CACHE[key] = probe
+    return probe
+
+
+def entry_shape(entry: object) -> object:
+    """What must be the same for each agent: a space, or the keys and types of an info."""
+    if isinstance(entry, dict):
+        return {key: type(value) for key, value in entry.items()}
+    return entry
+
+
+def same_for_each_agent(entries: list[object]) -> bool:
+    """Whether the entries of all agents have the same shape (`entry_shape`)."""
+    return all(entry_shape(entry) == entry_shape(entries[0]) for entry in entries)
 
 
 def agent_entry(
-    directive: Directive, record: dict[str, Any], key: str
-) -> tuple[Any, None | str]:
+    directive: Directive, probe: EnvProbe, kind: Literal["observation", "action", "info"]
+) -> tuple[object, None | str]:
     """Selects one entry of a probed env, for the agent of the ``:agent:`` option.
 
     A Gymnasium env has one entry. A PettingZoo env has one entry for each
-    agent; without ``:agent:`` the first of ``possible_agents`` is used.
+    agent. Without ``:agent:``, each agent must have the same entry, and the
+    first one is used; if the agents differ, the build fails and asks for
+    ``:agent:``.
 
     Returns ``(entry, agent name or None)``.
     """
     agent = directive.options.get("agent")
-    agents = record["agents"]
-    if agents is None:
+    entries: dict[str, object] = getattr(probe, kind)
+    if not probe.agents:
         if agent is not None:
             raise directive.error(
                 f"{directive.arguments[0]} is not a PettingZoo env: remove :agent:"
             )
-        return record[key], None
+        return entries[""], None
     if agent is None:
-        return record[key][agents[0]], None
-    if agent not in agents:
+        if not same_for_each_agent([entries[a] for a in probe.agents]):
+            raise directive.error(
+                f"{directive.arguments[0]}: the agents have different {kind} "
+                f"entries; add `:agent:` with one of {', '.join(probe.agents)}"
+            )
+        return entries[probe.agents[0]], None
+    if agent not in probe.agents:
         raise directive.error(
             f"{directive.arguments[0]} has no agent {agent!r}; "
-            f"the agents are {', '.join(agents)}"
+            f"the agents are {', '.join(probe.agents)}"
         )
-    return record[key][agent], agent
+    return entries[agent], agent
 
 
 def number(value: float) -> str:
@@ -661,13 +888,13 @@ def bound_text(array: np.ndarray) -> str:
     return f"{number(flat.min())} to {number(flat.max())} (differs by element)"
 
 
-def space_rows(key: str, space: Any) -> list[list[list[nodes.Node]]]:
+def space_rows(key: str, space: object) -> list[Row]:
     """The table rows that describe a Gymnasium space."""
     from gymnasium import spaces
 
     name = code(key) if key else [nodes.Text("(whole space)")]
     if isinstance(space, spaces.Dict):
-        rows = []
+        rows: list[Row] = []
         for child_key, child in space.spaces.items():
             rows += space_rows(f"{key}.{child_key}" if key else child_key, child)
         return rows
@@ -708,26 +935,29 @@ class SpaceDirective(Directive):
 
     def run(self) -> list[nodes.Node]:
         """Builds the env and describes one of its spaces."""
+        from gymnasium import spaces
+
         kind = self.options.get("kind", "observation")
         config_json = self.options.get("config", "")
         try:
-            record = probe_env(self.arguments[0], config_json)
+            probe = probe_env(self.arguments[0], config_json)
         except Exception as error:  # noqa: BLE001
             raise self.error(f"cannot build {self.arguments[0]}: {error!r}") from error
-        space, agent = agent_entry(self, record, kind)
+        space, agent = agent_entry(self, probe, kind)
         rows = space_rows("", space)
         headers = ["Key", "Space", "Shape", "Dtype", "Low", "High"]
-        if len(rows) == 1 and not isinstance(rows[0][0][0], nodes.literal):
+        if not isinstance(space, spaces.Dict):
+            # one space, not a dict of spaces: the table has no key column
             headers = headers[1:]
-            rows = [rows[0][1:]]
+            rows = [row[1:] for row in rows]
         caption = nodes.paragraph(classes=["pyflyt-table-caption"])
         label = f"{kind.capitalize()} space"
         if agent is not None:
             caption += nodes.Text(f"{label} of agent ")
             caption += nodes.literal(agent, agent)
-            label = f" ({len(record['agents'])} agents)"
-        elif record["agents"]:
-            label += f" of one agent ({len(record['agents'])} agents)"
+            label = f" ({len(probe.agents)} agents)"
+        elif probe.agents:
+            label += f" of each agent ({len(probe.agents)} agents)"
         if config_json:
             label += " with "
             caption += nodes.Text(label)
@@ -741,30 +971,43 @@ class SpaceDirective(Directive):
 
 
 class InfoDirective(Directive):
-    """Renders the info keys of an env from its info model and a real reset."""
+    """Renders the info keys of an env from its info model and a real reset.
+
+    ``:unset:`` names the keys that the env never sets, for example
+    ``env_complete``; the row of each says so. A name that is not a key of the
+    info fails the build.
+    """
 
     required_arguments = 1
     option_spec = {
         "config": directives.unchanged,
         "agent": directives.unchanged_required,
+        "unset": directives.unchanged_required,
     }
 
     def run(self) -> list[nodes.Node]:
         """Builds the env, resets it and lists the keys of its info."""
         try:
-            record = probe_env(self.arguments[0], self.options.get("config", ""))
+            probe = probe_env(self.arguments[0], self.options.get("config", ""))
         except Exception as error:  # noqa: BLE001
             raise self.error(f"cannot build {self.arguments[0]}: {error!r}") from error
-        info, agent = agent_entry(self, record, "info")
-        info_type = record["info_type"]
+        info, agent = agent_entry(self, probe, "info")
+        if not isinstance(info, dict):
+            raise self.error(f"{self.arguments[0]}: the info is not a dict")
+        info_type = probe.info_type
         docs: dict[str, tuple[str, str]] = {}
         for klass in reversed(model_lineage(info_type)):
             docs.update(parse_attributes(klass.__doc__))
-        rows = []
+        unset = set(self.options.get("unset", "").replace(",", " ").split())
+        if unset - set(info):
+            raise self.error(f"{self.arguments[0]}: no info key {sorted(unset - set(info))}")
+        rows: list[Row] = []
         for key, value in info.items():
             description = docs.get(key, ("", ""))[1]
             if description:
                 description = description[0].upper() + description[1:]
+            if key in unset:
+                description = f"{description} This environment never sets it.".strip()
             rows.append(
                 [
                     code(key),
@@ -779,8 +1022,8 @@ class InfoDirective(Directive):
         if agent is not None:
             caption += nodes.Text(" of agent ")
             caption += nodes.literal(agent, agent)
-        elif record["agents"]:
-            caption += nodes.Text(" of one agent")
+        elif probe.agents:
+            caption += nodes.Text(" of each agent")
         caption += nodes.Text(", from the info model ")
         caption += class_xref(info_type)
         caption += nodes.Text(".")
@@ -827,17 +1070,10 @@ class PresetsDirective(Directive):
         """Lists each preset constant with its builder and its class."""
         presets = importlib.import_module("PyFlyt.core.vehicles.presets")
         vehicles = importlib.import_module("PyFlyt.core.vehicles")
-        names = [
-            name
-            for name, value in vars(presets).items()
-            if name.isupper()
-            and isinstance(value, BaseModel)
-            and not name.startswith("_")
-        ]
-        summaries = self.descriptions(names)
-        rows = []
-        for name in names:
-            value = getattr(presets, name)
+        constants = preset_constants()
+        summaries = self.descriptions(list(constants))
+        rows: list[Row] = []
+        for name, value in constants.items():
             builder = getattr(presets, name.lower(), None)
             summary = summaries[name]
             module = (
@@ -864,6 +1100,154 @@ class PresetsDirective(Directive):
             "Import from",
         ]
         return [make_table(headers, rows, ["pyflyt-presets-table"])]
+
+
+# --------------------------------------------------------------------------- #
+# pyflyt-flight-modes
+# --------------------------------------------------------------------------- #
+
+# the words for each kind of action value of `QUADX_SETPOINT_KINDS`: one
+# value, more than one value
+KIND_WORDS = {
+    "rate": ("an angular rate in rad/s", "angular rates in rad/s"),
+    "angle": ("an angle in rad", "angles in rad"),
+    "thrust": ("a thrust command", "thrust commands"),
+    "velocity": ("a velocity in m/s", "velocities in m/s"),
+    "height": ("a height in m", "heights in m"),
+    "position": ("a position in m", "positions in m"),
+}
+# a line of the flight mode list in the docstring of the QuadX controller:
+# "- 0: vp, vq, vr, T          (angular velocities, thrust)"
+SETPOINT_LINE_RE = re.compile(r"^- (\d+): ([\w, ]+?)\s{2,}\(")
+
+
+def setpoint_names() -> dict[int, str]:
+    """The names of the setpoint values of each QuadX flight mode.
+
+    The names (``vp, vq, vr, T``) are read from the flight mode list in the
+    docstring of ``PyFlyt.core.vehicles.controllers.quadx_cascade``.
+    """
+    module = importlib.import_module("PyFlyt.core.vehicles.controllers.quadx_cascade")
+    names: dict[int, str] = {}
+    for line in (module.__doc__ or "").splitlines():
+        match = SETPOINT_LINE_RE.match(line.strip())
+        if match:
+            names[int(match[1])] = match[2].strip()
+    return names
+
+
+def kinds_text(kinds: tuple[str, ...]) -> str:
+    """The kinds of the values of a setpoint in words, runs of a kind joined.
+
+    ``("rate", "rate", "rate", "thrust")`` gives ``3 angular rates in rad/s,
+    then a thrust command``.
+    """
+    runs: list[list[str]] = []
+    for kind in kinds:
+        if runs and runs[-1][0] == kind:
+            runs[-1].append(kind)
+        else:
+            runs.append([kind])
+    parts = [
+        KIND_WORDS[run[0]][0] if len(run) == 1 else f"{len(run)} {KIND_WORDS[run[0]][1]}"
+        for run in runs
+    ]
+    return ", then ".join(parts)
+
+
+def bounds_text(values: list[float], per_rotor: bool) -> str:
+    """The text of the lower or the upper bounds of one flight mode."""
+    if per_rotor and len(set(values)) == 1:
+        return f"{number(values[0])} for each rotor"
+    return ", ".join(number(value) for value in values)
+
+
+def parse_modes(argument: str) -> list[int]:
+    """Parses the ``:modes:`` option: flight modes, separated by spaces or commas."""
+    try:
+        return [int(part) for part in re.split(r"[\s,]+", argument.strip()) if part]
+    except ValueError as error:
+        raise ValueError(f"write the flight modes as integers: {argument!r}") from error
+
+
+class FlightModesDirective(Directive):
+    """Renders the action and the bounds of each QuadX flight mode of an env.
+
+    The argument is an env class or its Config class, for example
+    ``PyFlyt.gymnasium_envs.QuadXHoverEnv``. The table reads the default
+    Config of the env: its ``flight_mode`` (marked "default"), its
+    ``flight_dome_size`` and ``max_setpoint_velocity``, and the rotor count of
+    its vehicle. The kinds and the bounds come from
+    ``PyFlyt.env_base.action_bounds`` (``QUADX_SETPOINT_KINDS`` and
+    ``quadx_action_bounds``), the code that the env uses. ``:modes:`` selects
+    the flight modes and their order, for example ``0 -1 7``; without it the
+    table has each built-in flight mode, -1 to 7.
+    """
+
+    required_arguments = 1
+    option_spec = {"modes": directives.unchanged_required}
+
+    def run(self) -> list[nodes.Node]:
+        """Builds the caption and the table."""
+        action_bounds = importlib.import_module("PyFlyt.env_base.action_bounds")
+        kinds_of = action_bounds.QUADX_SETPOINT_KINDS
+        target = import_object(self.arguments[0])
+        config_class = target if issubclass(target, BaseModel) else env_config_class(target)
+        config = config_class()
+        for name in ("flight_mode", "flight_dome_size", "max_setpoint_velocity"):
+            if not hasattr(config, name):
+                raise self.error(
+                    f"{config_class.__name__} has no {name}: it is not a QuadX env"
+                )
+        try:
+            modes = parse_modes(self.options.get("modes", "")) or sorted(kinds_of)
+        except ValueError as error:
+            raise self.error(str(error)) from error
+        names = setpoint_names()
+        rotors = len(config.vehicle.rotors.rotors)
+        rows: list[Row] = []
+        for mode in modes:
+            if mode not in kinds_of:
+                raise self.error(f"{mode} is not a built-in QuadX flight mode")
+            if mode != -1 and len(names.get(mode, "").split(",")) != len(kinds_of[mode]):
+                raise self.error(
+                    f"flight mode {mode}: the docstring of quadx_cascade lists no "
+                    f"setpoint names that match QUADX_SETPOINT_KINDS"
+                )
+            label = code(str(mode))
+            if mode == config.flight_mode:
+                label = [*label, nodes.Text(" (default)")]
+            if mode == -1:
+                action: Cell = [nodes.Text("The pwm of each rotor, a fraction of "), *code("max_rpm")]
+            else:
+                action = [*code(names[mode]), nodes.Text(f": {kinds_text(kinds_of[mode])}")]
+            try:
+                bounds = action_bounds.quadx_action_bounds(
+                    mode,
+                    config.flight_dome_size,
+                    config.max_setpoint_velocity,
+                    config.vehicle.mode_controllers,
+                    rotors,
+                )
+            except ValueError:
+                low = high = [
+                    nodes.Text("needs a finite "),
+                    *code("flight_dome_size"),
+                ]
+            else:
+                low = code(bounds_text(list(bounds.low), mode == -1))
+                high = code(bounds_text(list(bounds.high), mode == -1))
+            rows.append([label, action, low, high])
+        caption = nodes.paragraph(classes=["pyflyt-table-caption"])
+        caption += nodes.Text("Action of each flight mode, with the default Config: ")
+        caption += code(f"flight_dome_size={float_text(config.flight_dome_size)}")
+        caption += nodes.Text(", ")
+        caption += code(
+            f"max_setpoint_velocity={float_text(config.max_setpoint_velocity)}"
+        )
+        caption += nodes.Text(f", {rotors} rotors. The environment does not clip an action.")
+        headers = ["flight_mode", "Action", "Low", "High"]
+        return [caption, make_table(headers, rows, ["pyflyt-flight-modes-table"])]
 
 
 # --------------------------------------------------------------------------- #
@@ -910,7 +1294,8 @@ class DiagramDirective(Directive):
 class ClipDirective(Directive):
     """Embeds a looping, muted clip from ``_static/clips/`` with a poster.
 
-    When the video file does not exist, only the poster image is shown.
+    When the video file does not exist, only the poster image is shown. The
+    build fails when the poster does not exist.
     """
 
     required_arguments = 1
@@ -924,6 +1309,11 @@ class ClipDirective(Directive):
         depth = env.docname.count("/")
         prefix = "../" * depth + "_static/clips/"
         clips = DOCS_DIR / "_static" / "clips"
+        if not (clips / f"{name}.jpg").is_file():
+            raise self.error(
+                f"pyflyt-clip: no poster _static/clips/{name}.jpg; render the clip "
+                f"with tools/docs_render_clips.py or correct the name"
+            )
         alt = html.escape(self.options["alt"])
         poster = f"{prefix}{name}.jpg"
         sources = "".join(
@@ -989,27 +1379,6 @@ class UnverifiedDirective(Directive):
 # --------------------------------------------------------------------------- #
 
 
-def vocabulary(style_path: Path) -> list[tuple[str, str, str]]:
-    """Reads the controlled vocabulary table of ``STYLE.md``.
-
-    Returns ``(approved term, meaning, unapproved synonyms)`` rows.
-    """
-    rows: list[tuple[str, str, str]] = []
-    in_table = False
-    for line in style_path.read_text(encoding="utf-8").splitlines():
-        if line.startswith("| Approved term"):
-            in_table = True
-            continue
-        if in_table:
-            if not line.startswith("|"):
-                break
-            cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-            if set(cells[0]) <= {"-", " ", ":"}:
-                continue
-            rows.append((cells[0], cells[1], cells[2] if len(cells) > 2 else ""))
-    return rows
-
-
 class GlossaryDirective(Directive):
     """Renders the controlled vocabulary of ``STYLE.md`` as a glossary."""
 
@@ -1020,6 +1389,7 @@ class GlossaryDirective(Directive):
         parse of reStructuredText source does not work here: on a MyST page,
         the nested parse reads Markdown, and the directive text shows as prose.
         """
+        from docs_style_check import style_table  # the one reader of STYLE.md
         from docutils.statemachine import StringList
         from sphinx.domains.std import Glossary
 
@@ -1028,9 +1398,9 @@ class GlossaryDirective(Directive):
         # the page is for readers: it shows each definition, not the words that
         # STYLE.md tells writers to avoid
         lines: list[str] = []
-        for term, meaning, _avoid in vocabulary(style_path):
-            lines.append(term.strip("`"))
-            lines.append(f"   {meaning}")
+        for row in style_table(style_path, "| Approved term"):
+            lines.append(row[0].strip("`"))
+            lines.append(f"   {row[1]}")
             lines.append("")
         glossary = Glossary(
             "glossary",
@@ -1101,12 +1471,57 @@ def shorten_config_values(app: Sphinx, doctree: nodes.document) -> None:
                     annotation.replace(annotation.children[-1], nodes.Text(text))
 
 
+def drop_model_signature(
+    app: Sphinx,
+    what: str,
+    name: str,
+    obj: object,
+    options: object,
+    signature: None | str,
+    return_annotation: None | str,
+) -> None | tuple[str, None]:
+    """Hides the constructor signature of pydantic models.
+
+    The signature of a model is every field with its default. For an env config
+    that default is a whole vehicle preset, printed in full; the field table
+    already says the same in a readable form.
+
+    Returns:
+        None | tuple[str, None]: an empty signature for a pydantic model,
+            ``None`` to keep the signature of anything else.
+    """
+    if what == "class" and isinstance(obj, type) and issubclass(obj, BaseModel):
+        return "", None
+    return None
+
+
+def skip_parametrized_generic(
+    app: Sphinx, what: str, name: str, obj: object, skip: bool, options: object
+) -> None | bool:
+    """Skips the parametrized copies of generic models.
+
+    Pydantic stores every parametrization of a generic model, for example
+    ``EnvConfig[MultirotorConfig]``, in the module of the generic itself.
+    Autodoc would document each of them as one more ``EnvConfig``.
+
+    Returns:
+        None | bool: ``True`` to skip a parametrized generic, ``None`` to
+            leave the decision to autodoc.
+    """
+    if "[" in name:
+        return True
+    return None
+
+
 def setup(app: Sphinx) -> dict[str, Any]:
-    """Registers the directives."""
+    """Registers the directives and the autodoc hooks."""
+    # the autodoc hooks below need the autodoc events
+    app.setup_extension("sphinx.ext.autodoc")
     app.add_directive("pyflyt-config", ConfigDirective)
     app.add_directive("pyflyt-space", SpaceDirective)
     app.add_directive("pyflyt-info", InfoDirective)
     app.add_directive("pyflyt-presets", PresetsDirective)
+    app.add_directive("pyflyt-flight-modes", FlightModesDirective)
     app.add_directive("pyflyt-diagram", DiagramDirective)
     app.add_directive("pyflyt-clip", ClipDirective)
     app.add_directive("pyflyt-unverified", UnverifiedDirective)
@@ -1114,4 +1529,6 @@ def setup(app: Sphinx) -> dict[str, Any]:
     # before napoleon (priority 500), which would turn the section into fields
     app.connect("autodoc-process-docstring", strip_model_attributes, priority=400)
     app.connect("doctree-read", shorten_config_values)
+    app.connect("autodoc-process-signature", drop_model_signature)
+    app.connect("autodoc-skip-member", skip_parametrized_generic)
     return {"version": "1.0", "parallel_read_safe": True, "parallel_write_safe": True}

@@ -25,10 +25,12 @@ If you want to use PyFlyt or to help with its development, open an issue.
 ## Installation
 
 PyFlyt needs Python 3.10 or newer.
-PyFlyt 2.0 is an alpha (a pre-release).
-The API can change between alphas.
-The version `>=2.0.0a1` in the commands below selects the newest PyFlyt 2.0 pre-release. `2.0.0a1` is the lowest version that it accepts, not the version that it installs.
-With no version, the installer gets PyFlyt 1.0: PyPI has the PyFlyt 1.0 releases under the version numbers 0.x, for example `0.29.0`.
+PyFlyt 2.0 is an alpha: the API can change between alphas.
+
+| You want | Requirement | PyPI versions |
+| --- | --- | --- |
+| PyFlyt 2.0 | `"pyflyt>=2.0.0a1"` | The newest `2.0` pre-release |
+| PyFlyt 1.0 | `pyflyt`, with no version | `0.x`, for example `0.29.0` |
 
 Use [uv](https://docs.astral.sh/uv/) (recommended):
 
@@ -59,9 +61,6 @@ uv add "pyflyt @ git+https://github.com/jjshoots/PyFlyt@v2"
 > On Linux, `pybullet` 3.2.7 has no wheel for recent toolchains, so pip builds it from source.
 > With GCC 14, the build fails with an `incompatible-pointer-types` error.
 > If it fails, put `CFLAGS="-Wno-error=incompatible-pointer-types"` before the install command.
-
-`pip3 install pyflyt` without a version installs the stable PyFlyt 1.0 release.
-This readme does not describe PyFlyt 1.0.
 
 For development:
 

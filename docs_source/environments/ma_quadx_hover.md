@@ -27,29 +27,17 @@ env.close()
 
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
-## Config
-
-Each field of `MAQuadXHoverEnvConfig` has a default.
-
-```{pyflyt-config} PyFlyt.pettingzoo_envs.MAQuadXHoverEnvConfig
-```
-
 ## Observation space
 
 ```{pyflyt-space} PyFlyt.pettingzoo_envs.MAQuadXHoverEnv
 :kind: observation
 ```
 
-With `angle_representation="euler"`, the orientation has 3 Euler angles in place of the 4 values of the quaternion: 1 value less.
-
 The observation of an agent is one vector with these parts, in this order:
 
 | Part | Size | Content |
 | --- | --- | --- |
-| Angular velocity | 3 | Body frame, in rad/s |
-| Orientation | 4 or 3 | Quaternion. Euler angles if `angle_representation="euler"`. |
-| Linear velocity | 3 | Body frame, in m/s |
-| Position | 3 | Ground frame, in m |
+| Attitude | 13, or 12 if `angle_representation="euler"` | The [vehicle state](../reference/flight_modes.md#state): angular velocity, orientation, linear velocity, position. The orientation is a quaternion, or 3 Euler angles if `angle_representation="euler"`. |
 | Auxiliary state | 1 for each rotor, 4 for a quadrotor | The throttle of each rotor |
 | Previous action | 4, or 1 for each rotor in flight mode `-1` | The action of the agent in the previous agent step |
 | Hover point | 3 | The start position of the agent, in the ground frame, in m |
@@ -61,17 +49,14 @@ The observation of an agent is one vector with these parts, in this order:
 ```
 
 The action is the setpoint of the flight mode that `flight_mode` selects.
-With the default `flight_mode=0`, the action is `vp, vq, vr, T`: angular velocities in rad/s, then thrust.
-The [flight modes](../reference/flight_modes) page gives the meaning of each flight mode.
-Each flight mode has its own finite bounds, the same as in the Gymnasium QuadX environments.
-The [QuadX-Hover](quadx_hover) page gives the bounds of each flight mode.
-A bound of a position or a height is `flight_dome_size`, in m.
-A bound of a linear velocity is `max_setpoint_velocity`, in m/s.
+The [flight modes page](../reference/flight_modes) gives the meaning of each flight mode.
+
+```{pyflyt-flight-modes} PyFlyt.pettingzoo_envs.MAQuadXHoverEnv
+:modes: 0 -1 7
+```
 
 ## Reward
 
-One agent step contains `control_hz / agent_hz` control steps.
-With the default Config, that is 3 control steps.
 The reward of each agent starts at `0` in each agent step.
 After each control step, the environment adds the terms below for each agent.
 
@@ -87,21 +72,25 @@ If `sparse_reward=False`, the environment adds:
 | --- | --- | --- |
 | The quadrotor of the agent touches a body. | Termination and failure of that agent. Its reward for the agent step is `-100`. | `collision` |
 | The quadrotor of the agent is more than `flight_dome_size` from the origin. | Termination and failure of that agent. Its reward for the agent step is `-100`. | `out_of_bounds` |
-| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation of each agent. | none |
+| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation of each agent. | No key of `info` changes. |
 
 ## Info keys
 
 ```{pyflyt-info} PyFlyt.pettingzoo_envs.MAQuadXHoverEnv
+:unset: env_complete
 ```
 
-This environment does not set `env_complete`.
+## Config
+
+Each field of `MAQuadXHoverEnvConfig` has a default.
+
+```{pyflyt-config} PyFlyt.pettingzoo_envs.MAQuadXHoverEnvConfig
+```
 
 ## Notes
 
 - The agent names are `uav_0`, `uav_1`, and so on.
 - The number of agents is the number of entries of `start_pos`. Give one entry of `start_orn` for each entry of `start_pos`.
-- If an agent step ends in a failure of an agent, the reward of that agent is exactly the failure penalty, `-100`.
-- The environment applies the failure penalty last. It replaces the dense terms of that agent step, from each control step.
 - The auxiliary state comes before the previous action. The Gymnasium environments use the opposite order.
 - An agent leaves `env.agents` after its termination or its truncation. The episode ends when the list is empty.
 - If the Config has a Randomizer, each agent gets a different sample of the vehicle.

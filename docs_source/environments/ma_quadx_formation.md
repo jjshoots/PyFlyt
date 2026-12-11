@@ -32,40 +32,17 @@ env.close()
 
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
-## Config
-
-Each field of `MAQuadXFormationEnvConfig` has a default.
-
-```{pyflyt-config} PyFlyt.pettingzoo_envs.MAQuadXFormationEnvConfig
-```
-
-- The shape of the formation is the spawn layout. No other field sets it.
-- The slot of an agent is its spawn position minus the mean spawn position.
-- The formation centre is the mean, over the live agents, of the position minus the slot.
-
-The Config rejects these values:
-
-- `start_pos` with less than 2 entries.
-- `waypoints.use_yaw_targets=True`. The formation centre has no heading.
-- `waypoint_dome_size + waypoints.min_height` plus the formation radius that is equal to `flight_dome_size` or more.
-- `waypoints.min_height` plus the lowest slot offset in z that is less than 0.5 m.
-
 ## Observation space
 
 ```{pyflyt-space} PyFlyt.pettingzoo_envs.MAQuadXFormationEnv
 :kind: observation
 ```
 
-With `angle_representation="euler"`, the orientation has 3 Euler angles in place of the 4 values of the quaternion: 1 value less.
-
 The observation of an agent is one vector with these parts, in this order:
 
 | Part | Size | Content |
 | --- | --- | --- |
-| Angular velocity | 3 | Body frame, in rad/s |
-| Orientation | 4 or 3 | Quaternion. Euler angles if `angle_representation="euler"`. |
-| Linear velocity | 3 | Body frame, in m/s |
-| Position | 3 | Ground frame, in m |
+| Attitude | 13, or 12 if `angle_representation="euler"` | The [vehicle state](../reference/flight_modes.md#state): angular velocity, orientation, linear velocity, position. The orientation is a quaternion, or 3 Euler angles if `angle_representation="euler"`. |
 | Auxiliary state | 1 for each rotor, 4 for a quadrotor | The throttle of each rotor |
 | Previous action | 4, or 1 for each rotor in flight mode `-1` | The action of the agent in the previous agent step |
 | Slot delta | 3 | From the agent to its slot, in the body frame, in m |
@@ -81,12 +58,11 @@ With the default Config, the size is 45. With Euler angles, the size is 44.
 ```
 
 The action is the setpoint of the flight mode that `flight_mode` selects.
-With the default `flight_mode=0`, the action is `vp, vq, vr, T`: angular velocities in rad/s, then thrust.
-The [flight modes](../reference/flight_modes) page gives the meaning of each flight mode.
-Each flight mode has its own finite bounds, the same as in the Gymnasium QuadX environments.
-The [QuadX-Hover](quadx_hover) page gives the bounds of each flight mode.
-A bound of a position or a height is `flight_dome_size`, in m.
-A bound of a linear velocity is `max_setpoint_velocity`, in m/s.
+The [flight modes page](../reference/flight_modes) gives the meaning of each flight mode.
+
+```{pyflyt-flight-modes} PyFlyt.pettingzoo_envs.MAQuadXFormationEnv
+:modes: 0 -1 7
+```
 
 ## Reward
 
@@ -110,7 +86,7 @@ If an agent step ends in a failure of an agent, the reward of that agent is exac
 | The quadrotor of the agent touches a body. | Termination and failure of that agent. Its reward for the agent step is `-100`. | `collision` |
 | The quadrotor of the agent is more than `flight_dome_size` from the origin. | Termination and failure of that agent. Its reward for the agent step is `-100`. | `out_of_bounds` |
 | The formation centre reaches the last waypoint. | Termination of each live agent. | `env_complete` |
-| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation of each agent. | none |
+| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation of each agent. | No key of `info` changes. |
 
 ## Info keys
 
@@ -118,6 +94,24 @@ If an agent step ends in a failure of an agent, the reward of that agent is exac
 ```
 
 At `reset`, `slot_error` and `centre_distance` are `0.0`.
+
+## Config
+
+Each field of `MAQuadXFormationEnvConfig` has a default.
+
+```{pyflyt-config} PyFlyt.pettingzoo_envs.MAQuadXFormationEnvConfig
+```
+
+- The shape of the formation is the spawn layout. No other field sets it.
+- The slot of an agent is its spawn position minus the mean spawn position.
+- The formation centre is the mean, over the live agents, of the position minus the slot.
+
+The Config rejects these values:
+
+- `start_pos` with less than 2 entries.
+- `waypoints.use_yaw_targets=True`. The formation centre has no heading.
+- `waypoint_dome_size + waypoints.min_height` plus the formation radius that is equal to `flight_dome_size` or more.
+- `waypoints.min_height` plus the lowest slot offset in z that is less than 0.5 m.
 
 ## Notes
 

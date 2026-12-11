@@ -29,29 +29,17 @@ env.close()
 
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
-## Config
-
-Each field of `RocketLandingEnvConfig` has a default.
-
-```{pyflyt-config} PyFlyt.gymnasium_envs.RocketLandingEnvConfig
-```
-
 ## Observation space
 
 ```{pyflyt-space} PyFlyt.gymnasium_envs.RocketLandingEnv
 :kind: observation
 ```
 
-With `angle_representation="euler"`, the orientation has 3 Euler angles in place of the 4 values of the quaternion: 1 value less.
-
 The observation is one vector with these parts, in this order:
 
 | Part | Size | Content |
 | --- | --- | --- |
-| Angular velocity | 3 | Body frame, in rad/s |
-| Orientation | 4 or 3 | Quaternion. Euler angles if `angle_representation="euler"`. |
-| Linear velocity | 3 | Body frame, in m/s |
-| Position | 3 | Ground frame, in m |
+| Attitude | 13, or 12 if `angle_representation="euler"` | The [vehicle state](../reference/flight_modes.md#state): angular velocity, orientation, linear velocity, position. The orientation is a quaternion, or 3 Euler angles if `angle_representation="euler"`. |
 | Previous action | 7 | The action of the previous agent step |
 | Auxiliary state | 9 | Actuation of the 4 finlets, booster ignition, fuel ratio, booster throttle, 2 gimbal angles |
 | Pad contact | 1 | `1.0` if the rocket touches the pad, `0.0` if not |
@@ -77,10 +65,11 @@ The [flight modes](../reference/flight_modes) page gives the meaning of each fli
 | 5 | Booster gimbal, axis 1 | `-1` | `1` |
 | 6 | Booster gimbal, axis 2 | `-1` | `1` |
 
+The environment does not clip the action.
+The rocket clips the finlet commands to `[-1, 1]`. A booster or gimbal command outside its bounds raises an `AssertionError`.
+
 ## Reward
 
-One agent step contains `control_hz / agent_hz` control steps.
-With the default Config, that is 3 control steps.
 The reward of an agent step starts at `0`.
 After each control step, the environment adds the terms below.
 
@@ -114,8 +103,8 @@ The table below gives the conditions of a complete landing.
 | The rocket touches the pad at more than 0.35 rad/s or more than 1 m/s. | Termination and failure. The reward of the agent step is `-100`. | `fatal_collision` |
 | The rocket is more than `max_displacement` from the vertical axis of the origin. | Termination and failure. The reward of the agent step is `-100`. | `out_of_bounds` |
 | The rocket is above `ceiling`. | Termination and failure. The reward of the agent step is `-100`. | `out_of_bounds` |
-| The rocket touches the pad at less than 0.02 rad/s and 0.02 m/s. Its tilt is less than 0.1 rad. | Truncation. The environment adds `3` to the reward. | `env_complete` |
-| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation. | none |
+| The rocket touches the pad at less than 0.02 rad/s and 0.02 m/s. Its tilt is less than 0.1 rad. | Truncation, not termination. The environment adds `3` to the reward. | `env_complete` |
+| The count of agent steps is equal to `max_duration_seconds * agent_hz`. | Truncation. | No key of `info` changes. |
 
 The velocities at the pad are the norms of the angular velocity and the linear velocity.
 The environment reads them from the control step before the contact.
@@ -125,9 +114,15 @@ The environment reads them from the control step before the contact.
 ```{pyflyt-info} PyFlyt.gymnasium_envs.RocketLandingEnv
 ```
 
+## Config
+
+Each field of `RocketLandingEnvConfig` has a default.
+
+```{pyflyt-config} PyFlyt.gymnasium_envs.RocketLandingEnvConfig
+```
+
 ## Notes
 
-- The environment applies the failure penalty last. It replaces the dense terms and each bonus of that agent step.
 - The rocket starts each episode with the fuel ratio `starting_fuel_ratio`. This field replaces the value of the vehicle.
 - The Config rejects a `start_pos` that is above `ceiling`.
 - The pad is a fixed body at the origin.

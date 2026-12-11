@@ -5,6 +5,7 @@ An environment follows the same pattern as the simulation: an environment Config
 The data that goes through the environment API also has types.
 This data is the info and the options of `reset`.
 The [glossary](../reference/glossary.md) explains the words episode, agent step, termination and truncation.
+The snippets of this page run in order as one script.
 
 ## One Config for each environment
 
@@ -46,24 +47,24 @@ This is the same division as Config and context in the simulation.
 ## The class tree of the environment Configs
 
 ```{pyflyt-diagram} environment_layers
-:alt: Two columns of three layers each. The Gymnasium column has the task environment, the family base and PyFlytBaseEnv. The PettingZoo column has the task environment, the family base and MAPyFlytBaseEnv. Each layer has a Config class. The two columns share BaseEnvConfig, and each reset builds a new Aviary below it.
+:alt: Two columns of three layers each. The Gymnasium column has the environment of the task, the family base and PyFlytBaseEnv. The PettingZoo column has the environment of the task, the family base and MAPyFlytBaseEnv. Each layer has a Config class. The two columns share BaseEnvConfig, and each reset builds a new Aviary below it.
 
 The layers of the environments. The Gymnasium bases and the PettingZoo bases have the same three layers, and each layer has its own Config class. The two APIs share `BaseEnvConfig` and the Aviary. `BaseEnvConfig` is in `PyFlyt.env_base`.
 ```
 
-| Class | API | Fields that the class adds |
-| --- | --- | --- |
-| `BaseEnvConfig` | Both | The fields that each environment has |
-| `EnvConfig` | Gymnasium, one vehicle | `start_pos`, `start_orn`, `render_resolution` |
-| `QuadXEnvConfig` | Gymnasium | `flight_mode`, `flight_dome_size` |
-| `FixedwingEnvConfig` | Gymnasium | `flight_mode`, `flight_dome_size` |
-| `RocketEnvConfig` | Gymnasium | `ceiling`, `max_displacement` |
-| `QuadplaneEnvConfig` | Gymnasium | `flight_dome_size` |
-| `AirshipEnvConfig` | Gymnasium | `flight_mode` |
-| `MAEnvConfig` | PettingZoo, many vehicles | `flight_dome_size` |
-| `MAQuadXFleetEnvConfig` | PettingZoo | `flight_mode`, `max_setpoint_velocity` |
-| `MAQuadXEnvConfig` | PettingZoo, fixed spawn poses | `start_pos`, `start_orn` |
-| `MAFixedwingEnvConfig` | PettingZoo | `assisted_flight` |
+| Class | Derives from | API | Fields that the class adds |
+| --- | --- | --- | --- |
+| `BaseEnvConfig` | - | Both | The fields that each environment has |
+| `EnvConfig` | `BaseEnvConfig` | Gymnasium, one vehicle | `start_pos`, `start_orn`, `render_resolution` |
+| `QuadXEnvConfig` | `EnvConfig` | Gymnasium | `flight_mode`, `flight_dome_size` |
+| `FixedwingEnvConfig` | `EnvConfig` | Gymnasium | `flight_mode`, `flight_dome_size` |
+| `RocketEnvConfig` | `EnvConfig` | Gymnasium | `ceiling`, `max_displacement` |
+| `QuadplaneEnvConfig` | `EnvConfig` | Gymnasium | `flight_dome_size` |
+| `AirshipEnvConfig` | `EnvConfig` | Gymnasium | `flight_mode` |
+| `MAEnvConfig` | `BaseEnvConfig` | PettingZoo, many vehicles | `flight_dome_size` |
+| `MAQuadXFleetEnvConfig` | `MAEnvConfig` | PettingZoo | `flight_mode`, `max_setpoint_velocity` |
+| `MAQuadXEnvConfig` | `MAQuadXFleetEnvConfig` | PettingZoo, fixed spawn poses | `start_pos`, `start_orn` |
+| `MAFixedwingEnvConfig` | `MAEnvConfig` | PettingZoo | `assisted_flight` |
 
 Each task Config derives from one of these classes.
 For example, `QuadXHoverEnvConfig` derives from `QuadXEnvConfig`.
@@ -73,11 +74,7 @@ Each environment Config has the fields of `BaseEnvConfig`.
 ```{pyflyt-config} PyFlyt.env_base.env_config.BaseEnvConfig
 ```
 
-A Gymnasium environment Config also has the fields of `EnvConfig`.
-
-```{pyflyt-config} PyFlyt.env_base.EnvConfig
-:no-inherited:
-```
+A Gymnasium environment Config also has the fields of {py:class}`~PyFlyt.env_base.env_config.EnvConfig`.
 
 A task Config changes a default where the task needs a different value.
 For example, the hover task sets `agent_hz` to 40.
@@ -89,12 +86,18 @@ Each [environment page](../environments) lists the full set of fields.
 The vehicles are the `vehicle_pool` field: a tuple with one or more entries.
 Each entry is a vehicle Config, or a Randomizer of a vehicle Config.
 Thus a task runs with each vehicle of the correct class.
-On each `reset`, the environment uses one entry. If the pool has more than one entry, the environment selects one entry at random.
-If the entry is a Randomizer, the environment samples a new vehicle from it.
-The spawn pose of the vehicle comes from the `start_pos` and `start_orn` fields of the environment Config.
-An environment Config does not accept a vehicle with a pose that is not the default pose.
-An environment Config also does not accept a `flight_mode` that a vehicle of the pool does not have.
-The entries of a pool must give the same spaces. A QuadX pool can mix rotor counts: the auxiliary state has zeros for the missing rotors.
+
+On each reset:
+
+- The environment uses one entry. If the pool has more than one entry, the environment selects one entry at random.
+- If the entry is a Randomizer, the environment samples a new vehicle from it.
+- The spawn pose comes from the `start_pos` and `start_orn` fields of the environment Config.
+
+The Config rejects a pool when:
+
+- A vehicle has a pose that is not the default pose.
+- A vehicle does not have the `flight_mode` of the Config.
+- The entries give different spaces. A QuadX pool can mix rotor counts: the auxiliary state has zeros for the missing rotors.
 
 ```python
 from PyFlyt.core.vehicles import QUADX_CF2X
@@ -186,11 +189,12 @@ env.close()
 ## Reset options
 
 The environment also converts the `options` of `reset` into a model.
-An unknown key raises an error.
-The rocket environments take options. Some other environments also take options. Each environment page lists its options.
+A Gymnasium environment raises an error on an unknown key.
+A PettingZoo environment ignores an unknown key, because the PettingZoo API test requires it.
 
-```{pyflyt-config} PyFlyt.gymnasium_envs.RocketResetOptions
-```
+These environments take options:
+[Rocket-Landing](../environments/rocket_landing), [Rocket-Landing-Wind](../environments/rocket_landing_wind), [Multirotor-Waypoints](../environments/multirotor_waypoints) and [`MAQuadXSlungLoadEnv`](../environments/ma_quadx_slung_load).
+Each of these pages lists its options.
 
 ```python
 import pydantic

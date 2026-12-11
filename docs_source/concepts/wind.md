@@ -6,32 +6,40 @@ Rotors use the wind for rotor drag.
 Drag bodies and wings use it also.
 Each of these components subtracts the wind velocity from its own velocity.
 The result is the airflow that the component feels.
+The snippets of this page run in order as one script.
 
 ## Wind as a Config
 
 The wind fields of PyFlyt are members of the `WindFieldConfig` variant family, in `PyFlyt.core.wind`.
-Set one as the `wind` field of the `AviaryConfig`.
-PyFlyt then serializes the wind with the simulation, and the hash includes it.
+Set one as the `wind` field of an `AviaryConfig` or of an environment Config.
+PyFlyt then serializes the wind with the Config, and the hash includes it.
 
 | Config | Wind |
 | --- | --- |
-| [`ConstantWindConfig`](#constantwindconfig) | The same wind at each position and at each time |
-| [`PowerLawWindConfig`](#powerlawwindconfig) | A wind that increases with height: `reference_velocity * (z / reference_height) ** exponent` |
-| [`GustWindConfig`](#gustwindconfig) | A mean wind and a gust. The gust is an Ornstein-Uhlenbeck process on each axis. It is the same at each position. |
+| {py:class}`~PyFlyt.core.wind.models.ConstantWindConfig` | The same wind at each position and at each time |
+| {py:class}`~PyFlyt.core.wind.models.PowerLawWindConfig` | A wind that increases with height: `reference_velocity * (z / reference_height) ** exponent` |
+| {py:class}`~PyFlyt.core.wind.models.GustWindConfig` | A mean wind and a gust. The gust is an Ornstein-Uhlenbeck process on each axis. It is the same at each position. |
+| {py:class}`~PyFlyt.core.wind.thermal.ThermalWindConfig` | Columns of rising air (thermals) below a ceiling, with no change in time |
 
 Each velocity is in the ground frame, in m/s.
-Each section below gives the fields of one Config.
+Each link goes to the fields of that Config.
+## Example: wind in an environment
 
-```{pyflyt-config} PyFlyt.core.wind.ConstantWindConfig
+```python
+from PyFlyt.core.wind import PowerLawWindConfig
+from PyFlyt.gymnasium_envs import FixedwingWaypointsEnvConfig
+
+env_config = FixedwingWaypointsEnvConfig(
+    wind=PowerLawWindConfig(reference_velocity=(3.0, 0.0, 0.0)),
+)
+env = env_config.instantiate()
+env.reset(seed=0)
+env.close()
 ```
 
-```{pyflyt-config} PyFlyt.core.wind.PowerLawWindConfig
-```
+To get a new wind on each reset, set `wind_randomizer` in place of `wind`.
 
-```{pyflyt-config} PyFlyt.core.wind.GustWindConfig
-```
-
-### Example: a gust in a simulation
+## Example: a gust in a simulation
 
 ```python
 import numpy as np

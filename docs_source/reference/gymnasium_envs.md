@@ -1,6 +1,7 @@
-# Gymnasium environments
+# Gymnasium environment API
 
-The API of `PyFlyt.gymnasium_envs`. The build generates this page from the code.
+The [environments page](../environments.md#gymnasium-environments) describes each task: its spaces, its reward and its Config.
+This page gives the classes of `PyFlyt.gymnasium_envs`. The build generates it from the code.
 
 ## PyFlyt.gymnasium_envs.base_env
 

@@ -1,12 +1,16 @@
 /* PyFlyt documentation: one visual system on top of pydata-sphinx-theme.
  *
- * 1. Tokens      accent colour, surfaces, type scale, spacing rhythm
- * 2. Layout      prose measure, header, no horizontal overflow
- * 3. Type        headings, links, inline code
- * 4. Blocks      code blocks, tables, admonitions, cards
- * 5. PyFlyt      generated tables, diagrams, clips, landing page, gallery
- * 6. Reference   autodoc signatures
- * 7. Motion      diagram animation, off for reduced motion
+ * 1. Tokens          accent colour, surfaces, type scale, spacing rhythm
+ * 2. Layout          prose measure, article width, header
+ * 3. Type            headings, links, inline code
+ * 4. Blocks          code blocks, tables, admonitions, cards
+ * 5. PyFlyt          code in table cells, field tables, stacked tables,
+ *                    diagrams, clips, unverified mark, landing page, gallery,
+ *                    glossary
+ * 6. Reference       autodoc signatures
+ * 7. Motion          diagram animation, off for reduced motion
+ * 8. Landing, tabs   wide landing column, tab sets, scroll shadows, wrappers
+ * 9. No overflow     inline code, sidebars, page links, the indexes
  *
  * Every colour is a variable with a light and a dark value.
  */
@@ -374,25 +378,57 @@ body {
   padding: 0;
 }
 
-/* code in a table cell never breaks inside a word: "ConstantWindConfig" stays
-   on one line. A column is at least as wide as its longest word; a table that
-   is wider than the content column scrolls inside its wrapper. Code still
-   wraps at a space, for example in `tuple[float, float, float]`. */
+/* code in a table cell: every rule for it is in this block.
+ *
+ * Code wraps at a space, for example in `tuple[float, float, float]`. A word
+ * of code does not break in the middle: "ConstantWindConfig" stays on one
+ * line, a column is at least as wide as its longest word, and a table that
+ * is wider than the content column scrolls inside its wrapper.
+ *
+ * The generated tables (_ext/pyflyt_docs.py) also put a break point (<wbr>)
+ * in each long word of code: after "_", "(", "[", "=" and ",", at a "." between
+ * names, and between the words of a CamelCase name. A line breaks there
+ * first. */
 .bd-article table td code.literal,
+.bd-article table td code.literal span.pre,
 .bd-article table th code.literal,
 .bd-article table .pyflyt-field-type {
+  white-space: normal;
   overflow-wrap: normal;
   word-break: normal;
 }
 
-/* the columns of a field table have preferred shares; a long word widens its
-   column (automatic layout, not fixed) */
+/* a field table has fixed column shares, so that it always fits the content
+ * column and the Description column is the widest. A part of a word that is
+ * wider than its column, after the break points, breaks anywhere. */
+.bd-article table.pyflyt-config-table {
+  table-layout: fixed;
+}
+
 .pyflyt-config-table th:nth-child(1) {
-  width: 34%;
+  width: 30%;
 }
 
 .pyflyt-config-table th:nth-child(2) {
-  width: 22%;
+  width: 24%;
+}
+
+.bd-article table.pyflyt-config-table td code.literal,
+.bd-article table.pyflyt-config-table td code.literal span.pre,
+.bd-article table.pyflyt-config-table .pyflyt-field-type {
+  overflow-wrap: anywhere;
+}
+
+/* below 720 px a row of a stacked table is as wide as the page: a word breaks
+ * only if it is wider than the whole row */
+@media (max-width: 720px) {
+  .bd-article table.pyflyt-table td code.literal,
+  .bd-article table.pyflyt-table td code.literal span.pre,
+  .bd-article table.pyflyt-table .pyflyt-field-type,
+  .bd-article table.pyflyt-stack td code.literal,
+  .bd-article table.pyflyt-stack td code.literal span.pre {
+    overflow-wrap: break-word;
+  }
 }
 
 /* the heading of a field table is the class name; the code style of the
@@ -429,7 +465,6 @@ body {
 
 .pyflyt-field-type {
   font-family: var(--pst-font-family-monospace);
-  overflow-wrap: anywhere;
 }
 
 /* the text between a field name and its type: the page text needs it, the eye
@@ -443,41 +478,57 @@ body {
   white-space: nowrap;
 }
 
+/* stacked tables: below 720 px each row of a table is a card. The first cell
+ * is the title, and each other cell starts with the name of its column.
+ * Two kinds of table share the card rules; only the label differs:
+ * - a generated table (.pyflyt-table) holds the label in its cells as a
+ *   span, .pyflyt-cell-label, written by _ext/pyflyt_docs.py;
+ * - a hand-written table (.pyflyt-stack) gets the label as a data-label
+ *   attribute from _static/pyflyt.js, and the CSS shows it. */
+
 /* the label of a cell shows only when the row is stacked */
 .pyflyt-cell-label {
   display: none;
 }
 
-/* below 720 px each row of a generated table is a stacked card: the first
-   cell is the title, every other cell starts with the name of its column */
 @media (max-width: 720px) {
   .bd-article table.pyflyt-table,
+  .bd-article table.pyflyt-stack,
   .pyflyt-table tbody,
+  .pyflyt-stack tbody,
   .pyflyt-table tr,
-  .pyflyt-table td {
+  .pyflyt-stack tr,
+  .pyflyt-table td,
+  .pyflyt-stack td {
     display: block;
     width: auto;
   }
 
-  .pyflyt-table thead {
+  .pyflyt-table thead,
+  .pyflyt-stack thead {
     display: none;
   }
 
-  .bd-article .pyflyt-table tr {
+  .bd-article .pyflyt-table tr,
+  .bd-article .pyflyt-stack tr {
     padding: var(--pf-space-2) 0.75rem;
     border-bottom: 1px solid var(--pf-line);
   }
 
-  .bd-article .pyflyt-table tr:last-child {
+  .bd-article .pyflyt-table tr:last-child,
+  .bd-article .pyflyt-stack tr:last-child {
     border-bottom: 0;
   }
 
-  .bd-article table.pyflyt-table td {
+  .bd-article table.pyflyt-table td,
+  .bd-article table.pyflyt-stack td {
     border: 0;
     padding: 0.1rem 0;
   }
 
-  .pyflyt-table td:not(:first-child) .pyflyt-cell-label {
+  /* the label: a span in a generated table, a data-label in a hand-written one */
+  .pyflyt-table td:not(:first-child) .pyflyt-cell-label,
+  .pyflyt-stack td:not(:first-child)[data-label]::before {
     display: inline;
     font-size: 0.75rem;
     font-weight: 700;
@@ -487,24 +538,33 @@ body {
     margin-right: var(--pf-space-2);
   }
 
+  .pyflyt-stack td:not(:first-child)[data-label]::before {
+    content: attr(data-label);
+  }
+
   .pyflyt-table td:first-child .pyflyt-cell-label,
   .pyflyt-config-table td:nth-child(3) .pyflyt-cell-label,
   .pyflyt-table td:has(> p:empty) {
     display: none;
   }
 
+  /* a table of 2 columns needs no label: the title and its value */
+  .pyflyt-stack-2 td:not(:first-child)[data-label]::before {
+    content: none;
+  }
+
+  .bd-article table.pyflyt-stack td:first-child {
+    font-weight: 600;
+  }
+
+  .pyflyt-stack td > p {
+    display: inline;
+  }
+
   .pyflyt-config-table td:nth-child(1) > p > code.literal,
   .pyflyt-field-type {
     display: inline;
     margin-right: var(--pf-space-2);
-  }
-
-  /* a stacked row is as wide as the page: a word breaks only if it is wider
-     than the whole row */
-  .bd-article .pyflyt-table td code.literal,
-  .bd-article .pyflyt-table-wrap table.pyflyt-table td code.literal span.pre,
-  .bd-article .pyflyt-table .pyflyt-field-type {
-    overflow-wrap: break-word;
   }
 
   /* the longest class name, FixedwingThermalSoaringEnvConfig, fits a 360 px
@@ -987,13 +1047,6 @@ body {
   margin-bottom: var(--pf-space-1);
 }
 
-/* code in a table cell wraps, so that a table fits its column */
-.bd-article table.table td code.literal,
-.bd-article table.table td code.literal span.pre {
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
 /* a container that scrolls sideways shows it: a shadow at each edge that has
    more content, and a scroll bar that stays visible */
 .bd-article .pst-scrollable-table-container,
@@ -1080,19 +1133,13 @@ html[data-theme="dark"] .bd-article .pyflyt-diagram-svg {
   max-width: none;
 }
 
-/* ------------------------------------------------- 9. No sideways overflow */
+/* --------------------------------------------------------- 9. No overflow */
 
 /* Sphinx keeps the text of inline code on one line ("span.pre"); a long name
    such as a module path then sticks out of a narrow column. Let it wrap. */
 .bd-article code.literal span.pre {
   white-space: pre-wrap;
   overflow-wrap: break-word;
-}
-
-/* in a table cell, a word of code does not break: the column widens and the
-   table scrolls inside its wrapper (section 5) */
-.bd-article table.table td code.literal span.pre {
-  overflow-wrap: normal;
 }
 
 .bd-article dt.sig span.pre {
@@ -1149,55 +1196,11 @@ html[data-theme="dark"] .bd-article .pyflyt-diagram-svg {
   margin-right: 0;
 }
 
-/* stacked tables: below 720 px a hand-written table (labelled by
-   _static/pyflyt.js) shows each row as a card, the first cell as its title */
-@media (max-width: 720px) {
-  .bd-article table.pyflyt-stack,
-  .pyflyt-stack tbody,
-  .pyflyt-stack tr,
-  .pyflyt-stack td {
-    display: block;
-    width: auto;
-  }
-
-  .pyflyt-stack thead {
+/* narrow header: on a phone the logo shows its picture only, so that the
+   header buttons stay inside a 390 px screen (measured: with the title text
+   the right sidebar button was 13 px past the edge) */
+@media (max-width: 480px) {
+  .bd-header .navbar-brand .logo__title {
     display: none;
-  }
-
-  .bd-article .pyflyt-stack tr {
-    padding: var(--pf-space-2) 0.75rem;
-    border-bottom: 1px solid var(--pf-line);
-  }
-
-  .bd-article .pyflyt-stack tr:last-child {
-    border-bottom: 0;
-  }
-
-  .bd-article table.pyflyt-stack td {
-    border: 0;
-    padding: 0.1rem 0;
-  }
-
-  .bd-article table.pyflyt-stack td:first-child {
-    font-weight: 600;
-  }
-
-  .pyflyt-stack td:not(:first-child)[data-label]::before {
-    content: attr(data-label);
-    display: inline;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--pf-ink-muted);
-    margin-right: var(--pf-space-2);
-  }
-
-  .pyflyt-stack-2 td:not(:first-child)[data-label]::before {
-    content: none;
-  }
-
-  .pyflyt-stack td > p {
-    display: inline;
   }
 }

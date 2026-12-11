@@ -36,45 +36,17 @@ env.close()
 A full episode is 3600 agent steps.
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
-## Config
-
-Each field of `FixedwingThermalSoaringEnvConfig` has a default.
-
-```{pyflyt-config} PyFlyt.gymnasium_envs.FixedwingThermalSoaringEnvConfig
-```
-
-The thermals are the wind field of the episode. Their Config is a `ThermalWindConfig`:
-
-```{pyflyt-config} PyFlyt.core.wind.ThermalWindConfig
-```
-
-Each thermal is a `ThermalSpec`:
-
-```{pyflyt-config} PyFlyt.core.wind.ThermalSpec
-```
-
-The default `wind_randomizer` is a Randomizer of 3 thermals.
-At each `reset`, it samples a new centre, radius and core updraft for each thermal.
-The centres are in a square of 400 m by 400 m about the origin, not in a disk.
-The radius is from 60 m to 100 m. The core updraft is from 4 m/s to 6 m/s.
-To use the same thermals in each episode, set `wind` to a `ThermalWindConfig` and set `wind_randomizer` to `None`.
-
 ## Observation space
 
 ```{pyflyt-space} PyFlyt.gymnasium_envs.FixedwingThermalSoaringEnv
 :kind: observation
 ```
 
-With `angle_representation="euler"`, the orientation has 3 Euler angles in place of the 4 values of the quaternion: 1 value less.
-
 The observation is one vector with these parts, in this order:
 
 | Part | Size | Content |
 | --- | --- | --- |
-| Angular velocity | 3 | Body frame, in rad/s |
-| Orientation | 4 or 3 | Quaternion. Euler angles if `angle_representation="euler"`. |
-| Linear velocity | 3 | Body frame, in m/s |
-| Position | 3 | Ground frame, in m |
+| Attitude | 13, or 12 if `angle_representation="euler"` | The [vehicle state](../reference/flight_modes.md#state): angular velocity, orientation, linear velocity, position. The orientation is a quaternion, or 3 Euler angles if `angle_representation="euler"`. |
 | Previous action | 3 | The action of the previous agent step |
 | Auxiliary state | 5 | The actuation of the 5 surfaces |
 | Updraft | 3 | At the glider, at the left probe, at the right probe, in m/s. Up is positive. |
@@ -89,14 +61,12 @@ The probes are horizontal. They turn with the heading of the glider, but not wit
 :kind: action
 ```
 
-The action is `roll, pitch, yaw`.
-The environment sets the thrust to `0`. Then it gives the 4 values to the vehicle as the setpoint of flight mode `0`.
-The [flight modes](../reference/flight_modes) page gives the meaning of each flight mode.
+The action is `roll, pitch, yaw`, the setpoint of [fixed-wing flight mode `0`](../reference/flight_modes.md#fixed-wing) with no thrust.
+Each value is a surface command, not an angle or a rate: `1` and `-1` give the full deflection of the surfaces of that axis.
+The environment does not clip the action. Keep each value in the action space: a surface command outside `[-1, 1]` raises an `AssertionError`.
 
 ## Reward
 
-One agent step contains `control_hz / agent_hz` control steps.
-With the default Config, that is 4 control steps.
 The reward of an agent step starts at `0`.
 After each control step, the environment adds the change of the energy height `E`, in m:
 
@@ -123,9 +93,31 @@ The key `ground_strike` becomes `True` when the altitude is less than `floor_hei
 The key `altitude_gain` is a float. It is the altitude now minus the altitude at the start of the episode, in m.
 The key `env_complete` becomes `True` only at truncation, and only if `altitude_gain` is `0` or more.
 
+## Config
+
+Each field of `FixedwingThermalSoaringEnvConfig` has a default.
+
+```{pyflyt-config} PyFlyt.gymnasium_envs.FixedwingThermalSoaringEnvConfig
+```
+
+The thermals are the wind field of the episode. Their Config is a `ThermalWindConfig`:
+
+```{pyflyt-config} PyFlyt.core.wind.ThermalWindConfig
+```
+
+Each thermal is a `ThermalSpec`:
+
+```{pyflyt-config} PyFlyt.core.wind.ThermalSpec
+```
+
+The default `wind_randomizer` is a Randomizer of 3 thermals.
+At each `reset`, it samples a new centre, radius and core updraft for each thermal.
+The centres are in a square of 400 m by 400 m about the origin, not in a disk.
+The radius is from 60 m to 100 m. The core updraft is from 4 m/s to 6 m/s.
+To use the same thermals in each episode, set `wind` to a `ThermalWindConfig` and set `wind_randomizer` to `None`.
+
 ## Notes
 
-- The environment applies the failure penalty last. It replaces the energy terms of that agent step.
 - A thermal with the centre `c`, the radius `R` and the core updraft `W` gives the updraft `W * (1 - x) * exp(-x)`, with `x = r^2 / R^2`. The `r` is the horizontal distance from `c`.
 - The updraft is `W` at the centre and `0` at the distance `R`. Outside `R`, the air goes down. The largest downdraft is `0.135 * W`, at the distance `1.41 * R`.
 - The updraft of a thermal, added over the full floor, is `0`. Thus the thermals add no net lift.

@@ -30,7 +30,8 @@ from PyFlyt.core.vehicles import (
 )
 
 RenderMode = Literal["human", "rgb_array"]
-"""How an env renders: a GUI window, or frames returned by ``render()``."""
+"""The render mode of an env. ``"human"`` opens the PyBullet window, and
+``"rgb_array"`` makes ``render()`` return frames."""
 
 AngleRepresentation = Literal["euler", "quaternion"]
 """How the vehicle's orientation appears in the observation."""

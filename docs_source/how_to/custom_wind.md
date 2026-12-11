@@ -7,6 +7,7 @@ The updraft is strongest on the axis of the column.
 A wind field in the config tree is 2 classes.
 A `WindFieldConfig` subclass holds the parameters. A `WindField` subclass computes the wind.
 [Wind](../concepts/wind) explains the design.
+The snippets of this page run in order as one script.
 
 ## 1. Write the Config class
 
@@ -129,6 +130,8 @@ aviary.disconnect()
 
 The last line prints the updraft at 2 positions.
 The updraft is strong on the axis and near zero at 10 m from the axis.
+
+To use the wind field in an environment, set it as the `wind` field of the environment Config, for example `QuadXHoverEnvConfig(wind=ColumnWindConfig(peak_updraft=3.0))`.
 
 ## 4. Check the result
 

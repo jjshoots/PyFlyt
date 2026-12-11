@@ -12,6 +12,9 @@ Covers:
        the field table rule applies.
     5. The command line fails on a directory with no page and on a page with
        an error, and passes on a clean page.
+    6. An environment page with its sections in the order of `ENV_SECTIONS`
+       passes; a page with an unknown section, a missing section or another
+       order fails.
 """
 
 from __future__ import annotations
@@ -24,6 +27,9 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[1]
 SCRIPT = REPO / "tools" / "docs_structure_check.py"
+# the site path of a page in a swept folder, and of a page outside them
+SWEPT = "reference/page.html"
+NOT_SWEPT = "page.html"
 
 
 def _check() -> ModuleType:
@@ -121,7 +127,7 @@ def test_field_table_with_heading_passes(body: str) -> None:
     Args:
         body (str): the HTML of the article.
     """
-    assert _check().check_page(_page(body), swept=True) == []
+    assert _check().check_page(_page(body), SWEPT) == []
 
 
 @pytest.mark.parametrize(
@@ -144,7 +150,7 @@ def test_field_table_without_its_heading_fails(body: str, message: str) -> None:
         body (str): the HTML of the article.
         message (str): a part of the expected error.
     """
-    errors = _check().check_page(_page(body), swept=False)
+    errors = _check().check_page(_page(body), NOT_SWEPT)
     assert any("WindConfig" in e and message in e for e in errors), errors
 
 
@@ -184,12 +190,12 @@ def test_swept_page_rules(body: str, message: None | str) -> None:
         message (None | str): a part of the expected error, `None` if it passes.
     """
     module = _check()
-    errors = module.check_page(_page(body), swept=True)
+    errors = module.check_page(_page(body), SWEPT)
     if message is None:
         assert errors == []
     else:
         assert any(message in e for e in errors), errors
-        assert module.check_page(_page(body), swept=False) == []
+        assert module.check_page(_page(body), NOT_SWEPT) == []
 
 
 def test_table_with_nothing_before_it_fails() -> None:
@@ -198,7 +204,7 @@ def test_table_with_nothing_before_it_fails() -> None:
         '<html><body><article class="bd-article"><table class="table"><tr>'
         "<td>a</td></tr></table></article></body></html>"
     )
-    errors = _check().check_page(page, swept=True)
+    errors = _check().check_page(page, SWEPT)
     assert any("nothing before it" in e for e in errors), errors
 
 
@@ -221,3 +227,50 @@ def test_cli(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     page.write_text(_page(f"<p>Text.</p>{_table()}"))
     assert module.main([str(tmp_path)]) == 1
     assert "reference/wind.html: WindConfig" in capsys.readouterr().out
+
+
+def _env_page(titles: list[str]) -> str:
+    """The HTML of an environment page with one h2 section for each title.
+
+    Args:
+        titles (list[str]): the section titles, in page order.
+
+    Returns:
+        str: the page.
+    """
+    return _page(
+        "".join(f"<section><h2>{t}</h2><p>Text.</p></section>" for t in titles)
+    )
+
+
+@pytest.mark.parametrize(
+    ("titles", "message"),
+    [
+        (["Quick start", "Observation space", "Action space", "Reward",
+          "Termination and truncation", "Info keys", "Config"], None),
+        (["Quick start", "Observation space", "Action space", "Reward",
+          "Termination and truncation", "Info keys", "Config", "Notes",
+          "Verification"], None),
+        (["Quick start", "Config", "Observation space", "Action space", "Reward",
+          "Termination and truncation", "Info keys"], "in the order"),
+        (["Quick start", "Observation space", "Action space", "Reward", "Wind",
+          "Termination and truncation", "Info keys", "Config"], "'Wind' is not"),
+        (["Quick start", "Observation space", "Action space", "Reward",
+          "Info keys", "Config"], "no section 'Termination and truncation'"),
+    ],
+    ids=["required", "all", "config-first", "unknown", "missing"],
+)  # fmt: skip
+def test_environment_section_order(titles: list[str], message: None | str) -> None:
+    """The sections of an environment page follow `ENV_SECTIONS`.
+
+    Args:
+        titles (list[str]): the section titles of the page.
+        message (None | str): a part of the expected error, `None` if it passes.
+    """
+    module = _check()
+    errors = module.check_page(_env_page(titles), "environments/task.html")
+    if message is None:
+        assert errors == []
+    else:
+        assert any(message in e for e in errors), errors
+        assert module.check_page(_env_page(titles), SWEPT) == []

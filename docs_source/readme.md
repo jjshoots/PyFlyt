@@ -33,9 +33,14 @@ Do not write these by hand. The local extension `_ext/pyflyt_docs.py` generates 
 | `pyflyt-space` | The observation space or the action space of an environment |
 | `pyflyt-info` | The keys of `info` of an environment, from a real `reset` |
 | `pyflyt-presets` | The table of the vehicle presets. The content of the directive gives one `NAME: description` line for each preset; the build fails if a preset has no line. |
+| `pyflyt-flight-modes` | The action and the bounds of each QuadX flight mode of an environment, from its default Config. `:modes:` selects the flight modes, for example `0 -1 7`. |
 | `pyflyt-glossary` | The glossary, from the vocabulary table of `STYLE.md` |
 | `pyflyt-diagram` | An inline SVG from `_diagrams/`, with a caption and alt text |
-| `pyflyt-clip` | A clip from `_static/clips/`, with a poster image |
+| `pyflyt-clip` | A clip from `_static/clips/`, with a poster image. The build fails if the poster does not exist. |
+| `pyflyt-unverified` | The mark of an unverified environment, directly below the title of its page |
+
+The field table of an environment Config has a caption with the rates of the default Config: `agent_hz`, `control_hz` and `env_step_ratio`.
+`tools/docs_unverified_check.py` checks each count of environments on a page against the code, and each Unverified card footer against its page.
 
 ## Clips
 
@@ -56,7 +61,7 @@ The root `index.html` goes to `stable/`. Each old page path of the 1.0 site at t
 `tools/docs_site.py` writes these files. The CI workflow `.github/workflows/docs.yml` runs it after each push to `v2` and after each release.
 
 The environment variable `PYFLYT_DOCS_VERSION` gives the version of a build: `dev` (the default) or the version of a release tag without the `v`.
-A `dev` build and a pre-release build show a banner with a link to `stable/`.
+A `dev` build and a pre-release build show a banner of one line with a link to `stable/`.
 
 To see a local preview of the site, run `./build_docs.sh`.
 The script does not change the public site.

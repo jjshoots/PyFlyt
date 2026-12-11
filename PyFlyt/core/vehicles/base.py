@@ -1,15 +1,13 @@
-"""Domain bases for vehicles: drone configs, instances, and the driver protocol.
+"""Vehicle bases: the drone config, the drone instance and the driver protocol.
 
 A *vehicle* (drone) is described entirely by a :class:`DroneConfig` — URDF
 path, components, controller, sensors, spawn pose — and comes alive as a
 :class:`DroneInstance`.
 
-The instance keeps PyFlyt 1.0's five-method driver protocol (``reset``,
-``update_control``, ``update_physics``, ``update_state``, ``update_last``)
-because that protocol *is* the Aviary <-> drone contract; what 2.0 changes is
-construction (config-driven, no YAML/path conventions) and how much machinery
-lives in the base: state estimation, component bookkeeping, mode-controller
-dispatch, and camera capture are implemented exactly once here.
+The Aviary drives each instance through five methods: ``reset``,
+``update_control``, ``update_physics``, ``update_state`` and ``update_last``.
+The base implements state estimation, component bookkeeping, mode-controller
+dispatch and camera capture once, for every vehicle.
 """
 
 from __future__ import annotations

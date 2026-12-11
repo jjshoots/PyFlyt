@@ -6,6 +6,7 @@ PyFlyt makes images in 2 ways.
 The PyBullet window needs a display.
 A camera does not: a headless simulation renders the camera images in software.
 Each snippet on this page runs headless.
+The snippets of this page run in order as one script.
 
 ## Add a camera to a vehicle
 

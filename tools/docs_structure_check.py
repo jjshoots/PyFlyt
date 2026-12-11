@@ -12,12 +12,15 @@ The check reads the built HTML pages and fails when:
   no text;
 - two tables follow each other with nothing between them;
 - a heading has nothing under it: the next heading, or the end of the page,
-  follows it directly.
+  follows it directly;
+- an environment page has a section that is not in ``ENV_SECTIONS``, lacks
+  a required one, or has its sections in another order.
 
-The first rule applies to each page. The other rules apply to the pages in
-``reference/`` and ``environments/``, the pages that the generators fill with
-tables. A field table carries the class ``pyflyt-config-<ClassName>``, so the
-check knows which class it describes.
+The first rule applies to each page. The table and heading rules apply to the
+pages in ``reference/`` and ``environments/``, the pages that the generators
+fill with tables. The section rule applies to the pages in ``environments/``.
+A field table carries the class ``pyflyt-config-<ClassName>``, so the check
+knows which class it describes.
 
 The script uses only the standard library.
 
@@ -34,6 +37,21 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 SWEPT_DIRS = ("reference", "environments")
+ENV_DIR = "environments"
+# the sections of an environment page, in this order; each page has the
+# required ones, and the others only if it needs them
+ENV_SECTIONS = (
+    "Quick start",
+    "Observation space",
+    "Action space",
+    "Reward",
+    "Termination and truncation",
+    "Info keys",
+    "Config",
+    "Notes",
+    "Verification",
+)
+OPTIONAL_ENV_SECTIONS = {"Notes", "Verification"}
 HEADINGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
 VOID = {
     "area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta",
@@ -249,18 +267,50 @@ def check_headings(article: Element) -> list[str]:
     return errors
 
 
-def check_page(text: str, swept: bool) -> list[str]:
-    """The errors of one page."""
-    article = parse(text)
-    errors = [
-        error
-        for table in article.iter()
-        if table.tag == "table" and CONFIG_TABLE in table.classes
-        for error in [check_field_table(table)]
-        if error is not None
+def check_sections(article: Element) -> list[str]:
+    """The errors of the sections of an environment page against ``ENV_SECTIONS``."""
+    titles = [
+        heading_text(element) for element in article.iter() if element.tag == "h2"
     ]
-    if swept:
+    errors = [
+        f"section '{title}' is not a section of an environment page"
+        for title in titles
+        if title not in ENV_SECTIONS
+    ]
+    errors += [
+        f"no section '{title}'"
+        for title in ENV_SECTIONS
+        if title not in OPTIONAL_ENV_SECTIONS and title not in titles
+    ]
+    known = [title for title in titles if title in ENV_SECTIONS]
+    if known != sorted(known, key=ENV_SECTIONS.index):
+        errors.append(
+            f"the sections are in the order {known}; write them in the order "
+            f"{[title for title in ENV_SECTIONS if title in known]}"
+        )
+    return errors
+
+
+def check_page(text: str, relative: str) -> list[str]:
+    """The errors of one page.
+
+    Args:
+        text (str): the HTML of the page.
+        relative (str): the path of the page in the site, which selects the
+            rules: each page, ``SWEPT_DIRS``, ``ENV_DIR``.
+    """
+    article = parse(text)
+    errors: list[str] = []
+    for table in article.iter():
+        if table.tag == "table" and CONFIG_TABLE in table.classes:
+            error = check_field_table(table)
+            if error is not None:
+                errors.append(error)
+    folder = relative.split("/")[0] if "/" in relative else ""
+    if folder in SWEPT_DIRS:
         errors += check_tables(article) + check_headings(article)
+    if folder == ENV_DIR:
+        errors += check_sections(article)
     return errors
 
 
@@ -283,7 +333,7 @@ def main(argv: None | list[str] = None) -> int:
         relative = path.relative_to(args.site).as_posix()
         text = path.read_text(encoding="utf-8")
         tables += text.count(CONFIG_TABLE)
-        for error in check_page(text, relative.split("/")[0] in SWEPT_DIRS):
+        for error in check_page(text, relative):
             print(f"{relative}: {error}")
             failures += 1
     print(f"{len(pages)} pages, {tables} field tables, {failures} errors")

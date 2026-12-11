@@ -9,16 +9,26 @@ and ``PyFlyt.pettingzoo_envs.UNVERIFIED_ENVS`` lists the PettingZoo names
   it and carries the ``pyflyt-unverified`` directive;
 - a page uses the directive anywhere but directly below its title;
 - a page carries the directive but names no listed id or name (a stale mark);
-- a tuple lists the same id twice.
+- a tuple lists the same id twice;
+- a card of ``docs_source/environments.md`` has the footer ``Unverified`` and
+  its page has no mark, or the other way round; a registered Gymnasium id or
+  a PettingZoo env class has no card;
+- a page states a count of environments (``16 Gymnasium environments and 6
+  PettingZoo environments``, ``12 of them are unverified``) that is not the
+  count of the code.
 
-A page names an id when its title is the id (``# PyFlyt/X-v0``) or when the
-page has the id as inline code (`` `ma_x_v0` ``). The mark is directly below
-the title when the first line after the title that is not blank and not a
-MyST comment (``%``) opens the ``{pyflyt-unverified}`` fence. Files whose name
-starts with ``_`` (the page template) are not environment pages.
+A page names an id when its title is the id (``# PyFlyt/X-v0``) or when its
+fact table has the row ``| PettingZoo name | `ma_x_v0` |``. The mark is
+directly below the title when the first line after the title that is not
+blank and not a MyST comment (``%``) opens the ``{pyflyt-unverified}`` fence.
+Files whose name starts with ``_`` (the page template) are not environment
+pages.
 
-The tuples are read from the source with ``ast``, so the script uses only the
-standard library and does not import PyFlyt.
+The Gymnasium ids are the ``register(id=...)`` calls of
+``PyFlyt/gymnasium_envs/__init__.py``; the PettingZoo envs are the names in
+``__all__`` of ``PyFlyt/pettingzoo_envs/__init__.py`` that end in ``Env``.
+The tuples, the calls and ``__all__`` are read from the source with ``ast``,
+so the script uses only the standard library and does not import PyFlyt.
 
 Usage::
 
@@ -28,11 +38,15 @@ Usage::
 from __future__ import annotations
 
 import ast
+import re
 import sys
 from pathlib import Path
+from typing import NamedTuple
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ROOT / "docs_source" / "environments"
+DOCS = ROOT / "docs_source"
+PAGES = DOCS / "environments"
+CATALOGUE = DOCS / "environments.md"
 GYM_INIT = ROOT / "PyFlyt" / "gymnasium_envs" / "__init__.py"
 PZ_INIT = ROOT / "PyFlyt" / "pettingzoo_envs" / "__init__.py"
 GYM_NAME = "UNVERIFIED_ENV_IDS"
@@ -40,6 +54,32 @@ PZ_NAME = "UNVERIFIED_ENVS"
 
 DIRECTIVE = "pyflyt-unverified"
 OPENING = f"```{{{DIRECTIVE}}}"
+
+# a card of the environment catalogue: its link text, its page, its footer
+CARD_RE = re.compile(
+    r"^:::\{grid-item-card\} \[([^\]]+)\]\(environments/([\w-]+)\)\n((?::[\w-]+:.*\n)*)",
+    re.MULTILINE,
+)
+UNVERIFIED_FOOTER = ":footer: Unverified"
+# a count of environments in the prose of a page
+PAIR_RE = re.compile(r"(\d+) Gymnasium environments and (\d+) PettingZoo environments")
+UNVERIFIED_TOTAL_RE = re.compile(r"(\d+) of them are unverified")
+
+
+class Counts(NamedTuple):
+    """The counts of environments in the code.
+
+    Attributes:
+        gym (int): the registered Gymnasium ids.
+        pz (int): the PettingZoo env classes.
+        gym_unverified (int): the unverified Gymnasium ids.
+        pz_unverified (int): the unverified PettingZoo names.
+    """
+
+    gym: int
+    pz: int
+    gym_unverified: int
+    pz_unverified: int
 
 
 def registered(init_path: Path, name: str) -> tuple[str, ...]:
@@ -71,6 +111,46 @@ def registered(init_path: Path, name: str) -> tuple[str, ...]:
             raise ValueError(f"{init_path}: {name} must be a literal tuple of str")
         return value
     raise ValueError(f"{init_path}: no module-level assignment of {name}")
+
+
+def registered_gym_ids(init_path: Path = GYM_INIT) -> tuple[str, ...]:
+    """Reads the id of each ``register(id=...)`` call of a Python file.
+
+    Args:
+        init_path (Path): the Python file.
+
+    Returns:
+        tuple[str, ...]: the ids, in the order of the calls.
+    """
+    ids: list[str] = []
+    for node in ast.walk(ast.parse(init_path.read_text(encoding="utf-8"))):
+        if not (
+            isinstance(node, ast.Call) and getattr(node.func, "id", "") == "register"
+        ):
+            continue
+        for keyword in node.keywords:
+            if keyword.arg == "id" and isinstance(keyword.value, ast.Constant):
+                ids.append(str(keyword.value.value))
+    return tuple(ids)
+
+
+def exported_envs(init_path: Path = PZ_INIT) -> tuple[str, ...]:
+    """Reads the names in ``__all__`` of a Python file that end in ``Env``.
+
+    Args:
+        init_path (Path): the Python file.
+
+    Returns:
+        tuple[str, ...]: the env class names.
+    """
+    for node in ast.parse(init_path.read_text(encoding="utf-8")).body:
+        if isinstance(node, ast.Assign) and any(
+            isinstance(target, ast.Name) and target.id == "__all__"
+            for target in node.targets
+        ):
+            names = ast.literal_eval(node.value)
+            return tuple(name for name in names if name.endswith("Env"))
+    raise ValueError(f"{init_path}: no module-level assignment of __all__")
 
 
 def title_of(text: str) -> tuple[int, str]:
@@ -110,16 +190,21 @@ def has_mark(text: str) -> bool:
 
 
 def names(text: str, env_id: str) -> bool:
-    """Decides whether a page names an environment id.
+    """Decides whether a page is the page of an environment id.
+
+    The id in backticks elsewhere on the page, for example in a link to
+    another environment, does not count.
 
     Args:
         text (str): the content of the page.
         env_id (str): a Gymnasium id or a PettingZoo name.
 
     Returns:
-        bool: ``True`` if the title is the id or the page has it as inline code.
+        bool: ``True`` if the title is the id, or if the fact table of the
+            page has the row ``| PettingZoo name | `<id>` |``.
     """
-    return title_of(text)[1] == env_id or f"`{env_id}`" in text
+    row = rf"^\|\s*PettingZoo name\s*\|\s*`{re.escape(env_id)}`\s*\|"
+    return title_of(text)[1] == env_id or re.search(row, text, re.MULTILINE) is not None
 
 
 def check(ids: tuple[str, ...], pages: dict[str, str]) -> list[str]:
@@ -158,6 +243,97 @@ def check(ids: tuple[str, ...], pages: dict[str, str]) -> list[str]:
     return errors
 
 
+def card_errors(
+    catalogue: str,
+    pages: dict[str, str],
+    gym_ids: tuple[str, ...],
+    pz_envs: tuple[str, ...],
+) -> list[str]:
+    """Checks the cards of the environment catalogue against the pages.
+
+    Args:
+        catalogue (str): the content of ``environments.md``.
+        pages (dict[str, str]): the content of each environment page, by its
+            path; a path ends in ``<page>.md``.
+        gym_ids (tuple[str, ...]): each registered Gymnasium id.
+        pz_envs (tuple[str, ...]): each PettingZoo env class name.
+
+    Returns:
+        list[str]: one message for each failure.
+    """
+    by_stem = {Path(path).stem: text for path, text in pages.items()}
+    errors: list[str] = []
+    cards = CARD_RE.findall(catalogue)
+    for label, stem, options in cards:
+        text = by_stem.get(stem)
+        if text is None:
+            errors.append(f"card {label}: no page environments/{stem}.md")
+            continue
+        footer = UNVERIFIED_FOOTER in options
+        if footer and not has_mark(text):
+            errors.append(
+                f"card {label}: the footer Unverified, but the page has no mark"
+            )
+        if has_mark(text) and not footer:
+            errors.append(
+                f"card {label}: the page has the mark, but the card has no footer Unverified"
+            )
+    labels = {label for label, _, _ in cards}
+    for name in (*gym_ids, *pz_envs):
+        if name not in labels:
+            errors.append(f"{name}: no card in docs_source/environments.md")
+    return errors
+
+
+def count_errors(texts: dict[str, str], counts: Counts) -> list[str]:
+    """Checks each count of environments that a page states in its prose.
+
+    In a sentence with the word "unverified", ``N Gymnasium environments and
+    M PettingZoo environments`` are the unverified counts; in another sentence
+    they are the counts of all environments.
+
+    Args:
+        texts (dict[str, str]): the content of each page, by its path.
+        counts (Counts): the counts of the code.
+
+    Returns:
+        list[str]: one message for each wrong count.
+    """
+    unverified = counts.gym_unverified + counts.pz_unverified
+    errors: list[str] = []
+    for page, text in sorted(texts.items()):
+        for sentence in re.split(r"(?<=\.)\s+", text):
+            expected = (
+                (counts.gym_unverified, counts.pz_unverified)
+                if "unverified" in sentence
+                else (counts.gym, counts.pz)
+            )
+            for match in PAIR_RE.finditer(sentence):
+                found = (int(match[1]), int(match[2]))
+                if found != expected:
+                    errors.append(
+                        f"{page}: '{match[0]}', the code has {expected[0]} and "
+                        f"{expected[1]}"
+                    )
+            for match in UNVERIFIED_TOTAL_RE.finditer(sentence):
+                if int(match[1]) != unverified:
+                    errors.append(f"{page}: '{match[0]}', the code has {unverified}")
+    return errors
+
+
+def docs_pages() -> dict[str, str]:
+    """Reads each markdown page of ``docs_source``, by its path from the root.
+
+    Returns:
+        dict[str, str]: the content of each page.
+    """
+    return {
+        str(path.relative_to(ROOT)): path.read_text(encoding="utf-8")
+        for path in sorted(DOCS.rglob("*.md"))
+        if "build" not in path.relative_to(DOCS).parts
+    }
+
+
 def environment_pages(directory: Path = PAGES) -> dict[str, str]:
     """Reads each environment page; a file whose name starts with ``_`` is not one.
 
@@ -185,14 +361,23 @@ def main() -> int:
     Returns:
         int: 0 if the check passes, else 1.
     """
-    ids = registered(GYM_INIT, GYM_NAME) + registered(PZ_INIT, PZ_NAME)
+    gym_unverified = registered(GYM_INIT, GYM_NAME)
+    pz_unverified = registered(PZ_INIT, PZ_NAME)
+    ids = gym_unverified + pz_unverified
+    gym_ids = registered_gym_ids()
+    pz_envs = exported_envs()
+    counts = Counts(len(gym_ids), len(pz_envs), len(gym_unverified), len(pz_unverified))
     pages = environment_pages()
     errors = check(ids, pages)
+    errors += card_errors(
+        CATALOGUE.read_text(encoding="utf-8"), pages, gym_ids, pz_envs
+    )
+    errors += count_errors(docs_pages(), counts)
     for error in errors:
         print(f"error: {error}")
     print(
-        f"{len(ids)} unverified environments, {len(pages)} environment pages: "
-        f"{len(errors)} errors."
+        f"{counts.gym} Gymnasium and {counts.pz} PettingZoo environments, "
+        f"{len(ids)} unverified, {len(pages)} environment pages: {len(errors)} errors."
     )
     return 1 if errors else 0
 

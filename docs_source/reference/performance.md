@@ -14,6 +14,7 @@ The numbers depend on the computer. Use them as an order of magnitude.
 The physics step is 1/240 s, the default `physics_hz` of an `AviaryConfig`.
 Each row uses the default Config and one process.
 The computer was an Apple M-series computer with macOS on arm64 and Python 3.12. Other programs ran at the same time.
+This page has no figure for Linux on x86 and no comparison with PyFlyt 1.0.
 
 ## Measure on your computer
 
