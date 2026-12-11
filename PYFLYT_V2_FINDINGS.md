@@ -233,6 +233,22 @@ CI result. `continue-on-error` was then removed from the macOS job.
   source to the `gh-pages` branch (root) in the repository settings. The deploy job has
   not run on GitHub before this push.
 
+### 1.12 Drift rulings R20-R22 (2026-12-11)
+
+- R20 (isolation), R21 (pure config hooks), R22 (default shapes) applied in the commit
+  before the `2.0.0a2` version bump. Equivalence, 3 seeds x 100 steps for every registered
+  env, before and after: only obstacle avoidance differs (its goal draw moved; scripted
+  oracle 5 of 5 before and after). Every default config hash is unchanged; the registered
+  rocket-wind config has the hash of the deleted class's default. Suite: `make test` 1818
+  passed, 1 xfailed; `make test-fast` 1474 passed in 13.3 s.
+- Guards: `tests/test_env_isolation.py` (flags both old sites when run against the
+  previous commit); `test_config_hooks_write_no_task_state` for 16 Gymnasium and 6
+  PettingZoo envs.
+- Known limits found on the way (not fixed): `gymnasium.make(id, config=None)` on
+  `PyFlyt/Rocket-Landing-Wind-v0` replaces the registered wind config with the still-air
+  default; a config that holds a parametrized `Randomizer[...]` cannot be pickled with
+  plain `pickle`, so `spec.to_json()` fails for that id (async vector envs work).
+
 ## 2. Hypotheses
 
 | Hypothesis | Verdict | Evidence |
@@ -297,3 +313,7 @@ Rulings the main session made that the owner has **not** confirmed are in the pl
 21. **Versioned docs on `gh-pages`** (owner, 2026-12-11): one folder per release, `dev/`
     for `v2`, the 1.0 site stays `stable/` until 2.0.0 final, alpha docs carry a
     pre-release banner. The owner switches the Pages source himself.
+22. **R20, R21, R22** (owner, 2026-12-11): environments are isolated from other
+    environments; config hooks write no task state; one shape for non-trivial defaults.
+    "Record this design": they are in `patterns.md`.
+23. **Cut `2.0.0a2` once those fixes are done** (owner, 2026-12-11).

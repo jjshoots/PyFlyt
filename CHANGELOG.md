@@ -15,6 +15,7 @@ It breaks the 1.0 API throughout and ships no compatibility layer.
 The first alpha, `2.0.0a1`, was published on 2026-12-11 and contains everything in this section.
 Install it with `pip install "pyflyt>=2.0.0a1"`.
 Later alphas add to this section.
+The second alpha, `2.0.0a2`, was published on 2026-12-11. An entry that names `2.0.0a1` describes a change since that alpha.
 
 ### Added
 
