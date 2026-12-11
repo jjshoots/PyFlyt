@@ -15,18 +15,19 @@ A scripted policy in `PyFlyt/Rocket-Landing-Wind-v0`.
 | --- | --- |
 | API | Gymnasium, 1 agent |
 | Gymnasium id | `PyFlyt/Rocket-Landing-Wind-v0` |
-| Environment class | `PyFlyt.gym_envs.RocketLandingWindEnv` |
-| Config class | `PyFlyt.gym_envs.RocketLandingWindEnvConfig` |
+| Environment class | `PyFlyt.gym_envs.RocketLandingEnv` |
+| Config class | `PyFlyt.gym_envs.RocketLandingEnvConfig` |
 | Default vehicle | `ROCKET_DEFAULT` |
 | Status | Unverified |
 
 ## Quick start
 
 ```python
-from PyFlyt.gym_envs import RocketLandingWindEnv, RocketLandingWindEnvConfig
+import gymnasium
 
-config = RocketLandingWindEnvConfig()
-env = RocketLandingWindEnv(config)
+import PyFlyt.gym_envs
+
+env = gymnasium.make("PyFlyt/Rocket-Landing-Wind-v0")
 observation, info = env.reset(seed=0)
 
 termination, truncation = False, False
@@ -36,17 +37,32 @@ while not (termination or truncation):
 env.close()
 ```
 
-The `config` argument is optional.
-If you do not give it, the environment uses the default Config.
+This id makes the environment of [PyFlyt/Rocket-Landing-v5](rocket_landing).
+The registration of the id gives a default Config that sets `wind_randomizer`.
+`PyFlyt.gym_envs` registers the id. No other environment class or Config class is necessary.
 Give `render_mode="rgb_array"` to get frames from `env.render()`.
 
 ## Config
 
-```{pyflyt-config} PyFlyt.gym_envs.RocketLandingWindEnvConfig
+```{pyflyt-config} PyFlyt.gym_envs.RocketLandingEnvConfig
 ```
 
-The task and the fields are the same as in [PyFlyt/Rocket-Landing-v5](rocket_landing).
-Only the default of `wind_randomizer` is different.
+The table gives the defaults of the class.
+The default Config of this id is different only in `wind_randomizer`.
+`gymnasium.spec("PyFlyt/Rocket-Landing-Wind-v0").kwargs["config"]` is the default Config of this id.
+
+If you give `config=` to `gymnasium.make`, your Config replaces the default Config of the id.
+To keep the wind, call `replace` on the default Config of the id:
+
+```python
+from PyFlyt.gym_envs import RocketLandingEnvConfig
+
+default = gymnasium.spec("PyFlyt/Rocket-Landing-Wind-v0").kwargs["config"]
+assert isinstance(default, RocketLandingEnvConfig)
+sparse = default.replace({"sparse_reward": True})
+env = gymnasium.make("PyFlyt/Rocket-Landing-Wind-v0", config=sparse)
+env.close()
+```
 
 ## Wind
 
@@ -59,10 +75,10 @@ At 450 m, the speed is 1.72 times the speed at 10 m: 7.3 m/s maximum.
 
 The environment samples the wind field at each `reset`, from the generator of the environment.
 The same seed gives the same wind field.
-`env.aviary.config.wind` is the wind field of the current episode.
+`env.unwrapped.aviary.config.wind` is the wind field of the current episode.
 
 ```python
-env = RocketLandingWindEnv(RocketLandingWindEnvConfig())
+env = default.instantiate()
 env.reset(seed=0)
 print(env.aviary.config.wind)
 env.close()
@@ -79,13 +95,15 @@ gusts = Randomizer[AnyWindFieldConfig](
     base=GustWindConfig(intensity=(1.0, 1.0, 0.5)),
     rules={"mean_velocity.0": UniformConfig(low=-3.0, high=3.0)},
 )
-config = RocketLandingWindEnvConfig(wind_randomizer=gusts)
+config = default.replace({"wind_randomizer": gusts})
 ```
 
-To fly in still air, set `wind_randomizer=None`:
+To fly in still air, set `wind_randomizer=None`.
+That Config is the same as the default Config of `PyFlyt/Rocket-Landing-v5`.
 
 ```python
-config = RocketLandingWindEnvConfig(wind_randomizer=None)
+config = default.replace({"wind_randomizer": None})
+print(config == RocketLandingEnvConfig())  # True
 ```
 
 To fly in one wind field for each episode, set `wind` and `wind_randomizer=None`.
@@ -93,11 +111,11 @@ The Config rejects a `wind` together with a `wind_randomizer`.
 
 ## Observation space
 
-```{pyflyt-space} PyFlyt.gym_envs.RocketLandingWindEnv
+```{pyflyt-space} PyFlyt.gym_envs.RocketLandingEnv
 :kind: observation
 ```
 
-```{pyflyt-space} PyFlyt.gym_envs.RocketLandingWindEnv
+```{pyflyt-space} PyFlyt.gym_envs.RocketLandingEnv
 :kind: observation
 :config: {"angle_representation": "euler"}
 ```
@@ -119,7 +137,7 @@ The observation does not contain the wind.
 
 ## Action space
 
-```{pyflyt-space} PyFlyt.gym_envs.RocketLandingWindEnv
+```{pyflyt-space} PyFlyt.gym_envs.RocketLandingEnv
 :kind: action
 ```
 
@@ -181,7 +199,7 @@ The environment reads them from the control step before the contact.
 
 ## Info keys
 
-```{pyflyt-info} PyFlyt.gym_envs.RocketLandingWindEnv
+```{pyflyt-info} PyFlyt.gym_envs.RocketLandingEnv
 ```
 
 ## Notes
@@ -192,7 +210,7 @@ The environment reads them from the control step before the contact.
 - The Config rejects a `start_pos` that is above `ceiling`.
 - The pad is a fixed body at the origin.
 - A `reset` makes a new simulation and runs 10 control steps before the first observation.
-- The observation space and the action space are the same as in `PyFlyt/Rocket-Landing-v5`. A policy for that environment runs in this environment with no change.
+- The environment class, the observation space and the action space are the same as in `PyFlyt/Rocket-Landing-v5`. A policy for that environment runs in this environment with no change.
 - `reset(options=...)` accepts the keys of `RocketResetOptions`. An unknown key raises an error.
 
 | Key | Type | Effect if `True` |

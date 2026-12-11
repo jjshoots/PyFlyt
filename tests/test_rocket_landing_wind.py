@@ -1,12 +1,15 @@
 """Tests the rocket landing env in a wind drawn again for each episode.
 
-Covers :class:`~PyFlyt.gym_envs.rocket_envs.rocket_landing_wind_env.RocketLandingWindEnv`
-and its config, built directly from the config (not through ``gymnasium.make``).
+Covers the registered id `PyFlyt/Rocket-Landing-Wind-v0`: the plain
+:class:`~PyFlyt.gym_envs.RocketLandingEnv` with a registered default config that
+sets the wind randomizer (owner ruling R20, 2026-12-11). The envs are built
+through ``gymnasium.make``.
 
 Covers:
 
-- the default wind distribution, the config round-trip through JSON (power-law
-  and gust bases) and the rejected configs;
+- the registered default config: the default wind distribution, a caller's
+  `config=` replaces it, the env spec remakes the same env, the config
+  round-trip through JSON (power-law and gust bases) and the rejected configs;
 - the Gymnasium API (``check_env``), the spaces and the info keys;
 - seeded determinism, and a new wind for each episode;
 - the wind acts on the rocket;
@@ -17,6 +20,7 @@ Covers:
 
 from __future__ import annotations
 
+import copy
 import warnings
 
 import gymnasium as gym
@@ -35,14 +39,16 @@ from PyFlyt.core.wind.models import (
     GustWindConfig,
     PowerLawWindConfig,
 )
-from PyFlyt.gym_envs.env_config import FAILURE_PENALTY
-from PyFlyt.gym_envs.rocket_envs.rocket_landing_env import RocketLandingEnvConfig
-from PyFlyt.gym_envs.rocket_envs.rocket_landing_wind_env import (
-    RocketLandingWindEnv,
-    RocketLandingWindEnvConfig,
+from PyFlyt.gym_envs import QuadXHoverEnvConfig
+from PyFlyt.gym_envs.env_config import FAILURE_PENALTY, RenderMode
+from PyFlyt.gym_envs.rocket_envs.rocket_landing_env import (
+    RocketLandingEnv,
+    RocketLandingEnvConfig,
 )
 
 SEED = 42
+
+ENV_ID = "PyFlyt/Rocket-Landing-Wind-v0"
 
 INFO_KEYS = {"out_of_bounds", "env_complete", "fatal_collision"}
 
@@ -61,6 +67,17 @@ CHECK_ENV_IGNORE_WARNINGS = [
         "RGB-array rendering should return a numpy array in which the last axis has three dimensions, got 4",
     ]
 ]
+
+
+def _registered_config() -> RocketLandingEnvConfig:
+    """The default config that `ENV_ID` is registered with.
+
+    Returns:
+        RocketLandingEnvConfig: the `config` of the registration kwargs.
+    """
+    config = gym.spec(ENV_ID).kwargs["config"]
+    assert isinstance(config, RocketLandingEnvConfig)
+    return config
 
 
 def _strong_wind(velocity: Vec3) -> Randomizer[AnyWindFieldConfig]:
@@ -89,29 +106,49 @@ def _gust_randomizer() -> Randomizer[AnyWindFieldConfig]:
     )
 
 
-def _env(config: None | RocketLandingWindEnvConfig = None) -> RocketLandingWindEnv:
-    """Builds the env from its config, with no render.
+def _env(
+    config: None | RocketLandingEnvConfig = None,
+    render_mode: None | RenderMode = None,
+) -> gym.Env:
+    """Makes the registered env.
 
     Args:
-        config (None | RocketLandingWindEnvConfig): the config; ``None`` is
-            the default.
+        config (None | RocketLandingEnvConfig): the config; ``None`` passes
+            none, so the registered default config is used.
+        render_mode (None | RenderMode): the render mode.
 
     Returns:
-        RocketLandingWindEnv: the env.
+        gym.Env: the wrapped env.
     """
-    return (config or RocketLandingWindEnvConfig()).instantiate()
+    if config is None:
+        return gym.make(ENV_ID, render_mode=render_mode)
+    return gym.make(ENV_ID, config=config, render_mode=render_mode)
 
 
-def _wind(env: RocketLandingWindEnv) -> PowerLawWindConfig:
+def _rocket(env: gym.Env) -> RocketLandingEnv:
+    """The rocket landing env under Gymnasium's wrappers.
+
+    Args:
+        env (gym.Env): a made env.
+
+    Returns:
+        RocketLandingEnv: the unwrapped env.
+    """
+    unwrapped = env.unwrapped
+    assert isinstance(unwrapped, RocketLandingEnv)
+    return unwrapped
+
+
+def _wind(env: gym.Env) -> PowerLawWindConfig:
     """The power-law wind of the env's current episode.
 
     Args:
-        env (RocketLandingWindEnv): an env after ``reset``.
+        env (gym.Env): an env after ``reset``.
 
     Returns:
         PowerLawWindConfig: the episode's wind.
     """
-    wind = env.aviary.config.wind
+    wind = _rocket(env).aviary.config.wind
     assert isinstance(wind, PowerLawWindConfig)
     return wind
 
@@ -119,8 +156,8 @@ def _wind(env: RocketLandingWindEnv) -> PowerLawWindConfig:
 def _check_env(env: gym.Env) -> None:
     """Runs Gymnasium's ``check_env`` and fails on any unexpected warning.
 
-    The env is built from its config and has no spec, so ``check_env`` cannot test the
-    other render modes; the sweep in ``tests/test_gym_envs.py`` does that.
+    The render modes are not checked here; the sweep in
+    ``tests/test_gym_envs.py`` does that.
 
     Args:
         env (gym.Env): the env to check.
@@ -135,13 +172,14 @@ def _check_env(env: gym.Env) -> None:
 
 
 # ===================================================================== #
-# 1. the config
+# 1. the registered default config
 # ===================================================================== #
 
 
-def test_default_config_draws_a_power_law_shear() -> None:
-    """The default config has no fixed wind and a power-law shear randomizer."""
-    config = RocketLandingWindEnvConfig()
+def test_registered_config_draws_a_power_law_shear() -> None:
+    """The registered config is the landing default with a power-law shear randomizer."""
+    config = _registered_config()
+    assert type(config) is RocketLandingEnvConfig
     assert config.wind is None
     assert config.wind_randomizer is not None
     assert type(config.wind_randomizer.base) is PowerLawWindConfig
@@ -149,11 +187,53 @@ def test_default_config_draws_a_power_law_shear() -> None:
         "reference_velocity.0",
         "reference_velocity.1",
     }
+    assert config.replace({"wind_randomizer": None}) == RocketLandingEnvConfig()
+
+
+def test_the_id_builds_the_landing_env_with_its_registered_config() -> None:
+    """Without a config the id builds the landing env from a copy of its config."""
+    env = _env()
+    try:
+        assert type(env.unwrapped) is RocketLandingEnv
+        assert _rocket(env).config == _registered_config()
+        assert _rocket(env).config is not _registered_config()
+        assert _rocket(env).config.hash == _registered_config().hash
+    finally:
+        env.close()
+
+
+def test_a_caller_config_replaces_the_registered_config() -> None:
+    """A `config=` given to ``gymnasium.make`` replaces the registered one."""
+    still_air = RocketLandingEnvConfig(sparse_reward=True)
+    windy = _registered_config().replace({"sparse_reward": True})
+    for config in (still_air, windy):
+        env = _env(config)
+        try:
+            assert _rocket(env).config == config
+        finally:
+            env.close()
+    assert windy.wind_randomizer == _registered_config().wind_randomizer
+
+
+def test_the_spec_remakes_the_same_env() -> None:
+    """The env spec, also a deep copy of it, builds an env with the same config."""
+    env = _env()
+    try:
+        assert env.spec is not None
+        for spec in (env.spec, copy.deepcopy(env.spec)):
+            remade = gym.make(spec)
+            try:
+                assert _rocket(remade).config == _registered_config()
+                assert _rocket(remade).config.hash == _registered_config().hash
+            finally:
+                remade.close()
+    finally:
+        env.close()
 
 
 @pytest.mark.parametrize(
     "wind_randomizer",
-    [RocketLandingWindEnvConfig().wind_randomizer, _gust_randomizer()],
+    [_registered_config().wind_randomizer, _gust_randomizer()],
     ids=["power_law", "gust"],
 )
 def test_config_round_trip(
@@ -161,9 +241,9 @@ def test_config_round_trip(
 ) -> None:
     """The config round-trips through JSON with its value, hash and classes."""
     assert wind_randomizer is not None
-    config = RocketLandingWindEnvConfig(wind_randomizer=wind_randomizer)
-    restored = RocketLandingWindEnvConfig.model_validate_json(config.model_dump_json())
-    assert type(restored) is RocketLandingWindEnvConfig
+    config = RocketLandingEnvConfig(wind_randomizer=wind_randomizer)
+    restored = RocketLandingEnvConfig.model_validate_json(config.model_dump_json())
+    assert type(restored) is RocketLandingEnvConfig
     assert restored == config
     assert restored.hash == config.hash
     assert restored.wind_randomizer is not None
@@ -171,21 +251,23 @@ def test_config_round_trip(
 
 
 def test_config_rejects_wind_beside_wind_randomizer() -> None:
-    """A fixed wind beside the default wind randomizer is rejected."""
+    """A fixed wind beside the registered wind randomizer is rejected."""
     with pytest.raises(ValidationError, match="wind_randomizer"):
-        RocketLandingWindEnvConfig(wind=ConstantWindConfig(velocity=(1.0, 0.0, 0.0)))
+        _registered_config().replace(
+            {"wind": ConstantWindConfig(velocity=(1.0, 0.0, 0.0))}
+        )
 
 
 def test_config_rejects_a_start_above_the_ceiling() -> None:
-    """The validator inherited from the landing config still applies."""
+    """The validator of the landing config applies."""
     with pytest.raises(ValidationError, match="ceiling"):
-        RocketLandingWindEnvConfig(start_pos=(0.0, 0.0, 600.0))
+        _registered_config().replace({"start_pos": (0.0, 0.0, 600.0)})
 
 
 def test_env_rejects_a_config_of_the_wrong_type() -> None:
-    """The env takes only its own config class."""
-    with pytest.raises(TypeError, match="RocketLandingWindEnvConfig"):
-        RocketLandingWindEnv(config=RocketLandingEnvConfig())  # pyright: ignore[reportArgumentType]
+    """The id takes only a rocket landing config."""
+    with pytest.raises(TypeError, match="RocketLandingEnvConfig"):
+        gym.make(ENV_ID, config=QuadXHoverEnvConfig())
 
 
 # ===================================================================== #
@@ -209,7 +291,7 @@ def test_observation_is_inside_its_space(
     angle_representation: str, obs_size: int
 ) -> None:
     """Every observation is in the observation space; the action space is bounded."""
-    config = RocketLandingWindEnvConfig().replace(
+    config = _registered_config().replace(
         {"angle_representation": angle_representation}
     )
     env = _env(config)
@@ -254,8 +336,8 @@ def test_reset_rejects_an_unknown_option() -> None:
 
 def test_rgb_array_render_is_rgb() -> None:
     """An ``rgb_array`` frame is uint8 with 3 channels at the set resolution."""
-    config = RocketLandingWindEnvConfig(render_resolution=(32, 48))
-    env = config.instantiate(render_mode="rgb_array")
+    config = _registered_config().replace({"render_resolution": (32, 48)})
+    env = _env(config, render_mode="rgb_array")
     try:
         env.reset(seed=SEED)
         frame = env.render()
@@ -279,7 +361,7 @@ def test_seeded_episodes_are_identical() -> None:
         obs_2, info_2 = env_2.reset(seed=SEED)
         assert data_equivalence(obs_1, obs_2)
         assert data_equivalence(info_1, info_2)
-        assert env_1.aviary.config.wind == env_2.aviary.config.wind
+        assert _wind(env_1) == _wind(env_2)
 
         env_1.action_space.seed(SEED)
         env_2.action_space.seed(SEED)
@@ -324,12 +406,12 @@ def test_wind_pushes_the_rocket(
     wind_randomizer: None | Randomizer[AnyWindFieldConfig], pushed: bool
 ) -> None:
     """A strong wind moves a falling rocket downwind; still air does not."""
-    env = _env(RocketLandingWindEnvConfig(wind_randomizer=wind_randomizer))
+    env = _env(_registered_config().replace({"wind_randomizer": wind_randomizer}))
     try:
         env.reset(seed=SEED, options={})
         for _ in range(120):
             env.step(ZERO_ACTION)
-        x = env.aviary.state(0)[3, 0]
+        x = _rocket(env).aviary.state(0)[3, 0]
         if pushed:
             assert x > 0.5
         else:
@@ -348,8 +430,9 @@ def test_failure_step_reward_is_the_failure_penalty() -> None:
     env = _env()
     try:
         env.reset(seed=SEED, options={})
-        env.aviary.client.resetBasePositionAndOrientation(
-            env.aviary.drones[0].Id, [0.0, 0.0, -0.1], [0.0, 0.0, 0.0, 1.0]
+        aviary = _rocket(env).aviary
+        aviary.client.resetBasePositionAndOrientation(
+            aviary.drones[0].Id, [0.0, 0.0, -0.1], [0.0, 0.0, 0.0, 1.0]
         )
         _, reward, term, _, info = env.step(ZERO_ACTION)
         assert term
@@ -361,8 +444,11 @@ def test_failure_step_reward_is_the_failure_penalty() -> None:
 
 def test_landed_rocket_completes_in_wind() -> None:
     """A rocket at rest on the pad completes the task in a strong wind."""
-    config = RocketLandingWindEnvConfig(
-        start_pos=(0.0, 0.0, 2.585), wind_randomizer=_strong_wind((6.0, 0.0, 0.0))
+    config = _registered_config().replace(
+        {
+            "start_pos": (0.0, 0.0, 2.585),
+            "wind_randomizer": _strong_wind((6.0, 0.0, 0.0)),
+        }
     )
     env = _env(config)
     try:

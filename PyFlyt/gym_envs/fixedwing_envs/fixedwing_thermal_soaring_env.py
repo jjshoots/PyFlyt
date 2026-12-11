@@ -37,7 +37,7 @@ _GRAVITY = 9.81
 """Gravitational acceleration in m/s^2, as the simulation sets it."""
 
 
-def _default_thermals() -> Randomizer[AnyWindFieldConfig]:
+def _default_wind_randomizer() -> Randomizer[AnyWindFieldConfig]:
     """Three thermals, re-placed and re-sized every episode.
 
     Centres uniform in a 400 m x 400 m square about the origin, radius
@@ -107,7 +107,7 @@ class FixedwingThermalSoaringEnvConfig(FixedwingEnvConfig):
     start_pos: Vec3 = (0.0, 0.0, 100.0)
     flight_dome_size: PositiveFloat = 600.0
     max_duration_seconds: PositiveFloat = 120.0
-    wind_randomizer: None | Randomizer[AnyWindFieldConfig] = _default_thermals()
+    wind_randomizer: None | Randomizer[AnyWindFieldConfig] = _default_wind_randomizer()
     floor_height: PositiveFloat = 1.0
     updraft_probe_offset: PositiveFloat = 5.0
 

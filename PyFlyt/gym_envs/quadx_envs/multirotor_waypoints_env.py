@@ -13,7 +13,7 @@ from collections.abc import Mapping
 
 from pydantic import Field
 
-from PyFlyt.base import Randomizer, ScaledConfig
+from PyFlyt.base import Randomizer
 from PyFlyt.base.types import (
     FrozenSequence,
     NonNegativeInt,
@@ -22,43 +22,17 @@ from PyFlyt.base.types import (
     StrictInt,
 )
 from PyFlyt.core.vehicles import MultirotorConfig
-from PyFlyt.core.vehicles.presets import COAX_X8, HEX_X, OCT_X, QUADX_CF2X, Y6
+from PyFlyt.core.vehicles.presets import MORPHOLOGY_FRAMES
 from PyFlyt.gym_envs.env_config import RenderMode, checked_env_config
 from PyFlyt.gym_envs.env_payloads import ResetOptions, parse_reset_options
 from PyFlyt.gym_envs.quadx_envs.quadx_base_env import QuadXEnvConfig
-from PyFlyt.gym_envs.quadx_envs.quadx_waypoints_env import QuadXWaypointsTaskEnv
+from PyFlyt.gym_envs.quadx_envs.quadx_waypoints_base_env import (
+    QuadXWaypointsTaskEnv,
+)
 from PyFlyt.gym_envs.utils.waypoint_handler import (
     WaypointEnvInfo,
     WaypointHandlerConfig,
 )
-
-
-def morphology_frames() -> tuple[Randomizer[MultirotorConfig], ...]:
-    """Builds the default pool of vehicles: five multirotor presets, one rule set.
-
-    Each preset is randomized by the same rules: the thrust coefficient of
-    each rotor (x0.9 to x1.1), the motor time constant of each rotor (x0.8 to
-    x1.2) and the rotational drag (x0.5 to x1.5).
-
-    Returns:
-        tuple[Randomizer[MultirotorConfig], ...]: in this order, which fixes
-            `frame_index`: `QUADX_CF2X`, `HEX_X`, `OCT_X`, `COAX_X8`, `Y6`.
-    """
-    return tuple(
-        Randomizer[MultirotorConfig](
-            base=frame,
-            rules={
-                "rotors.rotors.*.thrust_coef": ScaledConfig(low=0.9, high=1.1),
-                "rotors.rotors.*.tau": ScaledConfig(low=0.8, high=1.2),
-                "rotational_drag_coef": ScaledConfig(low=0.5, high=1.5),
-            },
-        )
-        for frame in (QUADX_CF2X, HEX_X, OCT_X, COAX_X8, Y6)
-    )
-
-
-MORPHOLOGY_FRAMES: tuple[Randomizer[MultirotorConfig], ...] = morphology_frames()
-"""The default `vehicle_pool` of :class:`MultirotorWaypointsEnvConfig`."""
 
 
 class MultirotorWaypointsEnvInfo(WaypointEnvInfo):

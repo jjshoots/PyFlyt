@@ -14,6 +14,7 @@ Covers:
 - the shared hooks and sizes of the base: env wind, any rotor count, per-agent
   action spaces, auxiliary sizes and flight modes, powered fixed-wings only
   (section 6)
+- the hooks that return config write no task state, R21 (section 7)
 """
 
 from __future__ import annotations
@@ -58,7 +59,7 @@ from PyFlyt.pz_envs import (
     MARelayScoutEnv,
     MARelayScoutEnvConfig,
 )
-from PyFlyt.pz_envs.ma_base_env import MAPyFlytBaseEnv, MARenderMode
+from PyFlyt.pz_envs.ma_base_env import MAPyFlytBaseEnv, MARenderMode, as_vec3
 
 SEED = 42
 
@@ -1068,3 +1069,39 @@ def test_dogfight_rejects_a_glider() -> None:
     """The dogfight flies powered aircraft only."""
     with pytest.raises(pydantic.ValidationError, match="rotors"):
         MAFixedwingDogfightEnvConfig(vehicle_pool=(GLIDER,))
+
+
+# ===================================================================== #
+# 7. the config hooks are pure (owner ruling R21, 2026-12-11)
+# ===================================================================== #
+
+
+@pytest.mark.parametrize(
+    "config", slow_except([config for config, _, _ in _ENVS], [0, 1])
+)
+def test_config_hooks_write_no_task_state(config: MAEnvConfig[DroneConfig]) -> None:
+    """A hook that returns config writes no env attribute and no info field.
+
+    Task state is set in `reset_task`; the hooks only return their value.
+    """
+    env = _make_env(config)
+    try:
+        env.reset(seed=SEED)
+        attributes = dict(vars(env))
+        infos = [info.model_dump() for info in env.infos]
+
+        start_pos, start_orn = env.spawn_poses()
+        for agent_id in range(env.num_possible_agents):
+            vehicle = env.sample_drone_config(agent_id).with_pose(
+                start_pos=as_vec3(start_pos[agent_id]),
+                start_orn_euler=as_vec3(start_orn[agent_id]),
+            )
+            env.configure_drone(agent_id, vehicle)
+        env.sample_wind_config()
+
+        assert vars(env).keys() == attributes.keys()
+        for name, value in attributes.items():
+            assert vars(env)[name] is value, name
+        assert [info.model_dump() for info in env.infos] == infos
+    finally:
+        env.close()

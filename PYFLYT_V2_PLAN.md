@@ -120,18 +120,26 @@ Drift review, findings that still need a ruling (each is in the code now):
    The root env config has one vehicle slot, `vehicle_pool`, in place of `drone_config`
    and `randomizer`. `MultirotorWaypointsEnvConfig` uses it (its `frames` is gone), which
    settles the last R18 site and Open 11 of `patterns.md`.
-2. **A task config on a task config** (`RocketLandingWindEnvConfig`). Undrift: delete the
+2. *Settled 2026-12-11 (owner: "Environments should be isolated from other environments"; ruling R20).*
+   `RocketLandingWindEnvConfig` / `RocketLandingWindEnv` are deleted; the id registers
+   `RocketLandingEnv` with a default config. `QuadXWaypointsTaskEnv` moved to
+   `quadx_waypoints_base_env.py`; `tests/test_env_isolation.py` guards it.
+   Was: **A task config on a task config** (`RocketLandingWindEnvConfig`). Undrift: delete the
    subclass and register the id with a `RocketLandingEnvConfig` that sets the wind
    default; no registration passes a config today, so that is a small new registration
    shape. Recommendation: do it, or accept defaults-only variants as a stated exception.
-3. **Hooks that also write task state** (`sample_drone_config` / `scene_obstacles` set
+3. *Settled 2026-12-11 (ruling R21).* The rotor-fault schedule and the obstacle goal
+   moved to `reset_task`; the audit also moved the dogfight start velocity into
+   `configure_drone`. Was: **Hooks that also write task state** (`sample_drone_config` / `scene_obstacles` set
    `fault_onsets` and the goal; `info.frame_index` moved to `reset_task` with R19). Undrift: move the writes to
    `reset_task`; the obstacle-avoidance goal draw then changes seeded episodes.
    Recommendation: do it.
-4. **Three ways to declare an env-config `Randomizer` default.** Undrift: move the
+4. *Settled 2026-12-11 (ruling R22).* `MORPHOLOGY_FRAMES` is a preset; other
+   non-trivial defaults are private `_default_<field>()` builders. Hashes unchanged.
+   Was: **Three ways to declare an env-config `Randomizer` default.** Undrift: move the
    vehicle pool (`MORPHOLOGY_FRAMES`) to `presets.py`; a private builder for the other
    two; hashes stay the same. Recommendation: do it.
-5. **`ObstacleSpec` on `AviaryConfig.obstacles`** and **`UnitInterval` in
+5. *Settled 2026-12-11: rows 4.7 and 1.7 of `patterns.md`.* Was: **`ObstacleSpec` on `AviaryConfig.obstacles`** and **`UnitInterval` in
    `base/types.py`**: not drift; the pattern library needs a row each (4.7, 1.7).
 
 Settled on 2026-12-11 (owner: "the three Your-call items"): the PettingZoo config split

@@ -64,13 +64,19 @@ class PlatformOscillationSpec(FrozenModel):
     phase: float = 0.0
 
 
-_DEFAULT_OSCILLATIONS: tuple[PlatformOscillationSpec, ...] = (
-    PlatformOscillationSpec(axis="x", amplitude=0.4, period=8.0),  # surge
-    PlatformOscillationSpec(axis="y", amplitude=0.2, period=10.0),  # sway
-    PlatformOscillationSpec(axis="z", amplitude=0.1, period=4.0),  # heave
-    PlatformOscillationSpec(axis="roll", amplitude=0.05, period=6.0),
-    PlatformOscillationSpec(axis="pitch", amplitude=0.1, period=5.0),
-)
+def _default_oscillations() -> tuple[PlatformOscillationSpec, ...]:
+    """Builds the default motion: surge, sway, heave, roll and pitch.
+
+    Returns:
+        tuple[PlatformOscillationSpec, ...]: five sinusoids, one per axis.
+    """
+    return (
+        PlatformOscillationSpec(axis="x", amplitude=0.4, period=8.0),  # surge
+        PlatformOscillationSpec(axis="y", amplitude=0.2, period=10.0),  # sway
+        PlatformOscillationSpec(axis="z", amplitude=0.1, period=4.0),  # heave
+        PlatformOscillationSpec(axis="roll", amplitude=0.05, period=6.0),
+        PlatformOscillationSpec(axis="pitch", amplitude=0.1, period=5.0),
+    )
 
 
 class MovingPlatformHandlerConfig(ClassConfig):
@@ -93,7 +99,7 @@ class MovingPlatformHandlerConfig(ClassConfig):
     thickness: PositiveFloat = 0.05
     rest_position: Vec3 = (0.0, 0.0, 0.5)
     oscillations: FrozenSequence[PlatformOscillationSpec] = Field(
-        default=_DEFAULT_OSCILLATIONS, validate_default=True
+        default=_default_oscillations(), validate_default=True
     )
     randomize_phase: StrictBool = True
     lateral_friction: PositiveFloat = 1.0

@@ -51,6 +51,12 @@ class PyFlytBaseEnv(
     :meth:`reset_task`, then :meth:`compute_state`. On every simulation step
     of a ``step``: :meth:`compute_state` and
     :meth:`compute_term_trunc_reward`; :meth:`post_step` closes it.
+
+    The hooks that return config (:meth:`spawn_pose` to
+    :meth:`scene_obstacles`) only return their value: they write no task
+    attribute and no info field. A task sets its episode state in
+    :meth:`reset_task`, where it can read the built simulation and
+    `pool_index`.
     """
 
     metadata = {"render_modes": ["human", "rgb_array"], "render_fps": 30}

@@ -27,10 +27,9 @@ from tiers import slow_except
 from PyFlyt.base import Randomizer, ScaledConfig
 from PyFlyt.base.types import FloatArray
 from PyFlyt.core.vehicles import MultirotorConfig
-from PyFlyt.core.vehicles.presets import HEX_X, QUADX_CF2X
+from PyFlyt.core.vehicles.presets import HEX_X, MORPHOLOGY_FRAMES, QUADX_CF2X
 from PyFlyt.gym_envs.env_config import FAILURE_PENALTY
 from PyFlyt.gym_envs.quadx_envs.multirotor_waypoints_env import (
-    MORPHOLOGY_FRAMES,
     MultirotorWaypointsEnv,
     MultirotorWaypointsEnvConfig,
 )

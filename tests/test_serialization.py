@@ -150,11 +150,11 @@ def _members(root: type[ClassConfig]) -> list[type[ClassConfig]]:
     ]
 
 
-def _preset_builders() -> dict[str, Callable[[], DroneConfig]]:
-    """Finds every public preset builder in ``presets.py``.
+def _public_builders() -> dict[str, Callable[[], object]]:
+    """Finds every public zero-argument builder in ``presets.py``.
 
     Returns:
-        dict[str, Callable[[], DroneConfig]]: the builders by function name.
+        dict[str, Callable[[], object]]: the builders by function name.
     """
     return {
         name: function
@@ -163,6 +163,71 @@ def _preset_builders() -> dict[str, Callable[[], DroneConfig]]:
         and function.__module__ == presets.__name__
         and not name.startswith("_")
         and not inspect.signature(function).parameters
+    }
+
+
+def _returns_a_vehicle(function: Callable[[], object]) -> bool:
+    """Whether a builder is annotated to return one vehicle config.
+
+    Args:
+        function (Callable[[], object]): a builder.
+
+    Returns:
+        bool: whether the return annotation is a `DroneConfig` class.
+    """
+    returned = inspect.signature(function, eval_str=True).return_annotation
+    return isinstance(returned, type) and issubclass(returned, DroneConfig)
+
+
+def _preset_builders() -> dict[str, Callable[[], DroneConfig]]:
+    """Finds every public vehicle preset builder in ``presets.py``.
+
+    Returns:
+        dict[str, Callable[[], DroneConfig]]: the builders by function name.
+    """
+    return {
+        name: _vehicle_builder(function)
+        for name, function in _public_builders().items()
+        if _returns_a_vehicle(function)
+    }
+
+
+def _vehicle_builder(function: Callable[[], object]) -> Callable[[], DroneConfig]:
+    """Wraps a preset builder so that its result is typed as a vehicle config.
+
+    Args:
+        function (Callable[[], object]): a builder that returns a vehicle.
+
+    Returns:
+        Callable[[], DroneConfig]: a builder that checks and returns it.
+    """
+
+    def build() -> DroneConfig:
+        """Builds the preset.
+
+        Returns:
+            DroneConfig: the preset.
+        """
+        config = function()
+        assert isinstance(config, DroneConfig)
+        return config
+
+    return build
+
+
+def _pool_builders() -> dict[str, Callable[[], object]]:
+    """Finds every public vehicle pool builder in ``presets.py``.
+
+    A pool is a tuple of vehicle configs or randomizers. Its round trip is
+    covered by the env config that takes it as its default `vehicle_pool`.
+
+    Returns:
+        dict[str, Callable[[], object]]: the builders by function name.
+    """
+    return {
+        name: function
+        for name, function in _public_builders().items()
+        if not _returns_a_vehicle(function)
     }
 
 
@@ -522,6 +587,16 @@ def test_every_preset_constant_comes_from_a_builder():
     assert len(constants) >= _MIN_PRESET_BUILDERS
     for name, constant in constants.items():
         assert constant in built, f"presets.{name} has no public builder"
+
+    pools = {
+        name: value
+        for name, value in vars(presets).items()
+        if name.isupper() and not name.startswith("_") and isinstance(value, tuple)
+    }
+    assert pools, "presets.py holds no vehicle pool"
+    built_pools = [build() for build in _pool_builders().values()]
+    for name, pool in pools.items():
+        assert pool in built_pools, f"presets.{name} has no public builder"
 
 
 @pytest.mark.parametrize("root", [WindFieldConfig, DistributionConfig])

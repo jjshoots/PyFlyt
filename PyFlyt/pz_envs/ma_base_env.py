@@ -143,6 +143,11 @@ class MAPyFlytBaseEnv(
     :meth:`compute_observation_by_id` for every live agent, then
     :meth:`post_step`.
 
+    The hooks that return config (:meth:`spawn_poses` to
+    :meth:`sample_wind_config`) only return their value: they write no task
+    attribute and no info field. A task sets its episode state in
+    :meth:`reset_task`.
+
     Per-agent results are held as arrays indexed by agent id and as one info
     model per agent; they become dicts keyed by agent name only in the return
     of ``reset`` and ``step``.

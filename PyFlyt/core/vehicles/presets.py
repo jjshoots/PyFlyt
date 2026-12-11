@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import math
 
+from PyFlyt.base.randomize import Randomizer, ScaledConfig
 from PyFlyt.base.types import UnitVec3
 from PyFlyt.core.components.boosters import BoostersConfig, BoosterSpec
 from PyFlyt.core.components.boring_bodies import BoringBodiesConfig, BoringBodySpec
@@ -258,6 +259,36 @@ COAX_X8: MultirotorConfig = coax_x8()
 
 Y6: MultirotorConfig = y6()
 """Y6 tricopter — 3 arms (one forward), each a counter-rotating coaxial pair."""
+
+
+def morphology_frames() -> tuple[Randomizer[MultirotorConfig], ...]:
+    """Builds a vehicle pool: five multirotor presets, one rule set.
+
+    Each preset is randomized by the same rules: the thrust coefficient of
+    each rotor (x0.9 to x1.1), the motor time constant of each rotor (x0.8 to
+    x1.2) and the rotational drag (x0.5 to x1.5).
+
+    Returns:
+        tuple[Randomizer[MultirotorConfig], ...]: in this order, which fixes
+            the pool index of each vehicle: `QUADX_CF2X`, `HEX_X`, `OCT_X`,
+            `COAX_X8`, `Y6`.
+    """
+    return tuple(
+        Randomizer[MultirotorConfig](
+            base=frame,
+            rules={
+                "rotors.rotors.*.thrust_coef": ScaledConfig(low=0.9, high=1.1),
+                "rotors.rotors.*.tau": ScaledConfig(low=0.8, high=1.2),
+                "rotational_drag_coef": ScaledConfig(low=0.5, high=1.5),
+            },
+        )
+        for frame in (QUADX_CF2X, HEX_X, OCT_X, COAX_X8, Y6)
+    )
+
+
+MORPHOLOGY_FRAMES: tuple[Randomizer[MultirotorConfig], ...] = morphology_frames()
+"""A vehicle pool of five randomized multirotors with 4 to 8 rotors; the default
+`vehicle_pool` of the multirotor waypoints env."""
 
 
 # ===========================================================================

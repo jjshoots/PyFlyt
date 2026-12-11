@@ -201,7 +201,7 @@ class MultirotorRotorFaultEnv(
         else:
             self.observation_space = self.combined_space
 
-        # per-episode fault schedule, set in `sample_drone_config`
+        # per-episode fault schedule, set in `reset_task`
         self.fault_onsets: FloatArray = np.full(num_rotors, np.inf)
 
     def sample_drone_config(self) -> MultirotorConfig:
@@ -220,14 +220,26 @@ class MultirotorRotorFaultEnv(
                 f"The rotor fault task needs a `MultirotorConfig`, got "
                 f"{type(vehicle).__name__}."
             )
-        vehicle = self.config.faults.sample(vehicle, self.np_random)
+        return self.config.faults.sample(vehicle, self.np_random)
+
+    def reset_task(self) -> None:
+        """Reads the fault schedule of this episode from the spawned vehicle.
+
+        Raises:
+            TypeError: if the spawned vehicle is not a multirotor.
+        """
+        vehicle = self.aviary.config.drones[0]
+        if not isinstance(vehicle, MultirotorConfig):
+            raise TypeError(
+                f"The rotor fault task needs a `MultirotorConfig`, got "
+                f"{type(vehicle).__name__}."
+            )
         self.fault_onsets = np.array(
             [
                 np.inf if rotor.fault is None else rotor.fault.onset
                 for rotor in vehicle.rotors.rotors
             ]
         )
-        return vehicle
 
     def compute_state(self) -> None:
         """Computes the state of the current timestep.

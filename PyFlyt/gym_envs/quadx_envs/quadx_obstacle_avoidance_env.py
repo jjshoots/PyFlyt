@@ -344,22 +344,18 @@ class QuadXObstacleAvoidanceEnv(
         return True
 
     def scene_obstacles(self) -> tuple[ObstacleSpec, ...]:
-        """Samples the goal and the pillars of the new episode.
+        """Samples the pillars of the new episode.
 
-        The draws, in a fixed order: the goal's lateral offset, the cells of
-        the pillars (without replacement), then the jitter of each pillar.
+        The draws, in a fixed order: the cells of the pillars (without
+        replacement), then the jitter of each pillar. The goal is drawn later,
+        in :meth:`reset_task`.
 
         Returns:
             tuple[ObstacleSpec, ...]: one cylinder per pillar, floor to
                 ceiling.
         """
         cfg = self.config
-        sx, sy, sz = cfg.start_pos
-        y_offset = float(
-            self.np_random.uniform(-cfg.goal_lateral_range, cfg.goal_lateral_range)
-        )
-        self.goal = np.array([sx + cfg.goal_distance, sy + y_offset, sz])
-
+        sx, sy, _ = cfg.start_pos
         if cfg.num_obstacles == 0:
             return ()
 
@@ -389,6 +385,15 @@ class QuadXObstacleAvoidanceEnv(
             )
             for k, (dx, dy) in zip(cells.tolist(), jitter)
         )
+
+    def reset_task(self) -> None:
+        """Samples the goal of the new episode: a lateral offset ahead of the start."""
+        cfg = self.config
+        sx, sy, sz = cfg.start_pos
+        y_offset = float(
+            self.np_random.uniform(-cfg.goal_lateral_range, cfg.goal_lateral_range)
+        )
+        self.goal = np.array([sx + cfg.goal_distance, sy + y_offset, sz])
 
     def end_reset(self) -> None:
         """Settles and observes the simulation, then seeds the progress term."""

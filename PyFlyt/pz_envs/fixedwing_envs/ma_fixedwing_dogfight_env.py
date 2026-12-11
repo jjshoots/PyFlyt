@@ -260,7 +260,6 @@ class MAFixedwingDogfightEnv(
         self.nohit_color: FloatArray = np.array([0.0, 0.0, 0.0, 0.025])
 
         # per-episode state, created in `reset_task`
-        self.start_velocity: FloatArray = np.zeros((num_agents, 3))
         self.drone_ids: IntArray = np.zeros((num_agents,), dtype=np.int64)
         self.observations: list[dict[str, FloatArray]] = []
         self.reset_combat_state()
@@ -281,7 +280,7 @@ class MAFixedwingDogfightEnv(
         """Samples where every aircraft spawns this episode.
 
         The aircraft start equally spaced on a circle, pointing outwards and
-        flying forwards at 20 m/s.
+        flying forwards at 20 m/s (set by :meth:`configure_drone`).
 
         Returns:
             tuple[FloatArray, FloatArray]: the (num_agents, 3) positions and
@@ -314,10 +313,6 @@ class MAFixedwingDogfightEnv(
         start_orn = np.zeros((num_agents, 3))
         start_orn[:, 2] = start_radian + self.np_random.random(num_agents) * np.pi / 8.0
 
-        # define custom forward velocity
-        _, forward_vecs = self.compute_rotation_forward(start_orn)
-        self.start_velocity = forward_vecs * 20.0
-
         return start_pos, start_orn
 
     def configure_drone(self, agent_id: int, vehicle: DroneConfig) -> DroneConfig:
@@ -330,9 +325,10 @@ class MAFixedwingDogfightEnv(
         Returns:
             DroneConfig: the vehicle config with its starting velocity set.
         """
-        return vehicle.replace(
-            {"starting_velocity": as_vec3(self.start_velocity[agent_id])}
+        _, forward_vecs = self.compute_rotation_forward(
+            np.array([vehicle.start_orn_euler])
         )
+        return vehicle.replace({"starting_velocity": as_vec3(forward_vecs[0] * 20.0)})
 
     def reset_combat_state(self) -> None:
         """Clears the per-episode state of the engagement."""

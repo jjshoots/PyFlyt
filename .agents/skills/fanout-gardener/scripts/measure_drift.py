@@ -85,6 +85,7 @@ NORTH_STAR_GLOBS = (
     "PyFlyt/gym_envs/env_config.py",
     "PyFlyt/gym_envs/env_payloads.py",
     "PyFlyt/gym_envs/base_env.py",
+    "PyFlyt/gym_envs/quadx_envs/quadx_waypoints_base_env.py",
     "PyFlyt/gym_envs/quadx_envs/quadx_waypoints_env.py",
     "PyFlyt/pz_envs/ma_base_env.py",
     "PyFlyt/pz_envs/quadx_envs/ma_quadx_hover_env.py",

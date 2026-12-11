@@ -32,6 +32,7 @@ import sys
 from collections.abc import Callable, Iterator
 from pathlib import Path
 
+import gymnasium
 import numpy as np
 import pybullet
 
@@ -60,7 +61,6 @@ from PyFlyt.gym_envs import (
     QuadXPoleWaypointsEnvConfig,
     QuadXWaypointsEnvConfig,
     RocketLandingEnvConfig,
-    RocketLandingWindEnvConfig,
     RotorFaultSampler,
 )
 from PyFlyt.pz_envs import (
@@ -801,7 +801,9 @@ def rocket_landing_wind() -> Iterator[Frame]:
     Yields:
         Frame: the frames of the clip.
     """
-    env = RocketLandingWindEnvConfig(start_pos=(0.0, 0.0, 30.0)).instantiate()
+    registered = gymnasium.spec("PyFlyt/Rocket-Landing-Wind-v0").kwargs["config"]
+    assert isinstance(registered, RocketLandingEnvConfig)
+    env = registered.replace({"start_pos": (0.0, 0.0, 30.0)}).instantiate()
     env.reset(seed=0, options={"randomize_drop": False, "accelerate_drop": False})
     per_frame = steps_per_frame(env.config.agent_hz)
     ended = False

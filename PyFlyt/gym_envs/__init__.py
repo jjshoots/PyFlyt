@@ -14,6 +14,10 @@ render_mode="rgb_array")`` without the Gymnasium wrappers.
 
 from gymnasium.envs.registration import register
 
+from PyFlyt.base.randomize import Randomizer, UniformConfig
+from PyFlyt.core.simulation import AnyWindFieldConfig
+from PyFlyt.core.vehicles.presets import MORPHOLOGY_FRAMES
+from PyFlyt.core.wind.models import PowerLawWindConfig
 from PyFlyt.gym_envs.airship_envs.airship_base_env import AirshipEnvConfig
 from PyFlyt.gym_envs.airship_envs.airship_station_keeping_env import (
     AirshipStationKeepingEnv,
@@ -50,7 +54,6 @@ from PyFlyt.gym_envs.quadx_envs.multirotor_rotor_fault_env import (
     RotorFaultEnvInfo,
 )
 from PyFlyt.gym_envs.quadx_envs.multirotor_waypoints_env import (
-    MORPHOLOGY_FRAMES,
     MultirotorWaypointsEnv,
     MultirotorWaypointsEnvConfig,
     MultirotorWaypointsEnvInfo,
@@ -100,10 +103,6 @@ from PyFlyt.gym_envs.rocket_envs.rocket_base_env import (
 from PyFlyt.gym_envs.rocket_envs.rocket_landing_env import (
     RocketLandingEnv,
     RocketLandingEnvConfig,
-)
-from PyFlyt.gym_envs.rocket_envs.rocket_landing_wind_env import (
-    RocketLandingWindEnv,
-    RocketLandingWindEnvConfig,
 )
 from PyFlyt.gym_envs.utils.flatten_waypoint_env import FlattenWaypointEnv
 from PyFlyt.gym_envs.utils.moving_platform_handler import (
@@ -174,8 +173,6 @@ __all__ = [
     "RocketEnvInfo",
     "RocketLandingEnv",
     "RocketLandingEnvConfig",
-    "RocketLandingWindEnv",
-    "RocketLandingWindEnvConfig",
     "RocketResetOptions",
     "RotorFaultEnvInfo",
     "RotorFaultSampler",
@@ -199,6 +196,35 @@ UNVERIFIED_ENV_IDS: tuple[str, ...] = (
     "PyFlyt/Rocket-Landing-Wind-v0",
     "PyFlyt/Airship-Station-Keeping-v0",
 )
+
+
+def _rocket_landing_wind_config() -> RocketLandingEnvConfig:
+    """Builds the default config of `PyFlyt/Rocket-Landing-Wind-v0`.
+
+    It is the default `RocketLandingEnvConfig` with a new wind for each
+    episode: a power-law shear (reference height 10 m, exponent 1/7) whose x
+    and y velocity at 10 m are each uniform in [-3, 3] m/s. That is at most
+    4.24 m/s at 10 m and at most 7.3 m/s at 450 m. The config lives here, with
+    the registration, so that no task env depends on another.
+
+    Returns:
+        RocketLandingEnvConfig: the rocket landing config with the wind
+            randomizer set.
+    """
+    return RocketLandingEnvConfig(
+        wind_randomizer=Randomizer[AnyWindFieldConfig](
+            base=PowerLawWindConfig(
+                reference_velocity=(0.0, 0.0, 0.0),
+                reference_height=10.0,
+                exponent=1.0 / 7.0,
+            ),
+            rules={
+                "reference_velocity.0": UniformConfig(low=-3.0, high=3.0),
+                "reference_velocity.1": UniformConfig(low=-3.0, high=3.0),
+            },
+        )
+    )
+
 
 # QuadX Envs
 register(
@@ -265,9 +291,12 @@ register(
     id="PyFlyt/Rocket-Landing-v5",
     entry_point="PyFlyt.gym_envs.rocket_envs.rocket_landing_env:RocketLandingEnv",
 )
+# the rocket landing env with a default config that draws a new wind each
+# episode; a `config=` given to `gymnasium.make` replaces it
 register(
     id="PyFlyt/Rocket-Landing-Wind-v0",
-    entry_point="PyFlyt.gym_envs.rocket_envs.rocket_landing_wind_env:RocketLandingWindEnv",
+    entry_point="PyFlyt.gym_envs.rocket_envs.rocket_landing_env:RocketLandingEnv",
+    kwargs={"config": _rocket_landing_wind_config()},
 )
 
 # Airship Envs

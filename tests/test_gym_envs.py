@@ -13,6 +13,7 @@ Covers:
 - the shared hooks and sizes of the env bases: env wind, scene obstacles, the
   QuadX bases for any rotor count, the fixed-wing bases for any actuator
   count (section 6)
+- the hooks that return config write no task state, R21 (section 7)
 """
 
 from __future__ import annotations
@@ -20,6 +21,7 @@ from __future__ import annotations
 import itertools
 import math
 import warnings
+from typing import TypeVar
 
 import gymnasium as gym
 import numpy as np
@@ -88,8 +90,6 @@ from PyFlyt.gym_envs import (
     RenderMode,
     RocketLandingEnv,
     RocketLandingEnvConfig,
-    RocketLandingWindEnv,
-    RocketLandingWindEnvConfig,
     RocketResetOptions,
     WaypointHandlerConfig,
 )
@@ -101,6 +101,24 @@ from PyFlyt.gym_envs.quadx_envs.quadx_base_env import (
 )
 
 SEED = 42
+
+ConfigT = TypeVar("ConfigT")
+
+
+def _registered_config(env_id: str, config_type: type[ConfigT]) -> ConfigT:
+    """The default config that an id is registered with.
+
+    Args:
+        env_id (str): the registered id.
+        config_type (type[ConfigT]): the expected config class.
+
+    Returns:
+        ConfigT: the `config` of the registration kwargs.
+    """
+    config = gym.spec(env_id).kwargs["config"]
+    assert isinstance(config, config_type) and type(config) is config_type
+    return config
+
 
 # the default config, the env class and the info keys of every registered env
 _BASE_INFO_KEYS = {"out_of_bounds", "env_complete", "collision"}
@@ -169,8 +187,8 @@ _ENVS: dict[str, tuple[EnvConfig[DroneConfig], type[PyFlytBaseEnv], set[str]]] =
         _BASE_INFO_KEYS | {"num_targets_reached", "transitioned", "wing_borne"},
     ),
     "PyFlyt/Rocket-Landing-Wind-v0": (
-        RocketLandingWindEnvConfig(),
-        RocketLandingWindEnv,
+        _registered_config("PyFlyt/Rocket-Landing-Wind-v0", RocketLandingEnvConfig),
+        RocketLandingEnv,
         {"out_of_bounds", "env_complete", "fatal_collision"},
     ),
     "PyFlyt/Airship-Station-Keeping-v0": (
@@ -273,12 +291,15 @@ def _make_env(
     Args:
         env_id (str): the registered id.
         config (None | EnvConfig[DroneConfig]): the env config; ``None`` is
-            the default.
+            the default config of the id: none is passed, so a config in the
+            registration kwargs is kept.
         render_mode (None | RenderMode): the render mode.
 
     Returns:
         gym.Env: the wrapped env.
     """
+    if config is None:
+        return gym.make(env_id, render_mode=render_mode)
     return gym.make(env_id, config=config, render_mode=render_mode)
 
 
@@ -1442,5 +1463,49 @@ def test_fixedwing_env_mode_minus_one_has_one_action_per_actuator(
         surfaces = num_actuators - num_rotors
         np.testing.assert_array_equal(setpoint[:surfaces], -1.0)
         np.testing.assert_array_equal(setpoint[surfaces:], 0.0)
+    finally:
+        env.close()
+
+
+# ===================================================================== #
+# 7. the config hooks are pure (owner ruling R21, 2026-12-11)
+# ===================================================================== #
+
+# fast tier: the two former sites and the env that overrides `draw_pool_index`
+_PURE_HOOK_PARAMS = slow_except(
+    list(_ENVS),
+    [
+        list(_ENVS).index(env_id)
+        for env_id in (
+            "PyFlyt/QuadX-Obstacle-Avoidance-v0",
+            "PyFlyt/Multirotor-Rotor-Fault-v0",
+            "PyFlyt/Multirotor-Waypoints-v0",
+        )
+    ],
+)
+
+
+@pytest.mark.parametrize("env_id", _PURE_HOOK_PARAMS)
+def test_config_hooks_write_no_task_state(env_id: str) -> None:
+    """A hook that returns config writes no env attribute and no info field.
+
+    Task state is set in `reset_task`; the hooks only return their value.
+    """
+    env = _make_env(env_id)
+    try:
+        env.reset(seed=SEED)
+        unwrapped = _unwrapped(env)
+        attributes = dict(vars(unwrapped))
+        info = unwrapped.info.model_dump()
+
+        unwrapped.draw_pool_index()
+        unwrapped.sample_drone_config()
+        unwrapped.sample_wind_config()
+        unwrapped.scene_obstacles()
+
+        assert vars(unwrapped).keys() == attributes.keys()
+        for name, value in attributes.items():
+            assert vars(unwrapped)[name] is value, name
+        assert unwrapped.info.model_dump() == info
     finally:
         env.close()

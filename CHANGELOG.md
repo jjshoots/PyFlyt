@@ -108,6 +108,11 @@ Later alphas add to this section.
 - Every config and spec a user edits is exported from its package (`PyFlyt.core.components`, `PyFlyt.core.vehicles`, `PyFlyt.core.wind`, `PyFlyt.gym_envs`, `PyFlyt.pz_envs`), each with `__all__`.
 - A variant family root can no longer be constructed (`ComponentConfig(variant=...)` validated twice); build the member class, or load a dict with `Root.resolve(data)`, which is typed as the root.
 - Packaging: SPDX `license = "MIT"` with `license-files`; the setuptools build requirement is bounded; `wheel` is no longer a build requirement.
+- `PyFlyt/Rocket-Landing-Wind-v0` makes the plain `RocketLandingEnv`. Its registration gives a default `RocketLandingEnvConfig` that sets the `wind_randomizer` (`gymnasium.spec(id).kwargs["config"]`); a `config=` given to `gymnasium.make` replaces it. The wind, the spaces, the config hash and seeded episodes are unchanged.
+- `PyFlyt/QuadX-Obstacle-Avoidance-v0` draws the goal in `reset_task`, after the pillars. The goal has the same distribution, but a seeded episode places a different goal than in `2.0.0a1`.
+- `MORPHOLOGY_FRAMES` and its builder `morphology_frames()` moved to `PyFlyt.core.vehicles.presets`, and `PyFlyt.core.vehicles` exports the constant; `PyFlyt.gym_envs` still exports it.
+- `QuadXWaypointsTaskEnv`, the shared base of the QuadX and multirotor waypoints envs, moved to `PyFlyt.gym_envs.quadx_envs.quadx_waypoints_base_env`.
+- The env hooks that return config (`spawn_pose`, `draw_pool_index`, `sample_drone_config`, `sample_wind_config`, `scene_obstacles`; PettingZoo `spawn_poses`, `sample_drone_config`, `configure_drone`, `sample_wind_config`) write no task state; a task sets its episode state in `reset_task`.
 
 ### Removed
 
@@ -121,6 +126,7 @@ Later alphas add to this section.
 - `AviaryInitException`.
 - `PyFlyt.core.CameraRecorder` and `PyFlyt.core.abstractions.Obstacle`.
 - The upper bound `numpy < 2.0`.
+- `RocketLandingWindEnv` and `RocketLandingWindEnvConfig` (added in `2.0.0a1`): make `PyFlyt/Rocket-Landing-Wind-v0`, or give a `RocketLandingEnvConfig` a `wind_randomizer`.
 
 ### Fixed
 
