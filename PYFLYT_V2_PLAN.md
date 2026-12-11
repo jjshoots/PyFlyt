@@ -19,34 +19,44 @@
 **Why this work exists.** PyFlyt 2.0 turns a UAV experiment into one serializable,
 hashable config tree: vehicles, components, controllers, wind, randomization and
 environments are all typed, frozen pydantic configs that build their runtime objects with
-`instantiate`. The work decides whether that design can carry the whole library (it now
-does) and whether it makes new vehicles and tasks cheap to add (the next phase tests
-this with twelve new environments). Success is a released 2.0 with green gates on Linux
-and macOS, a published 2.0 docs site, and new envs that are built from config with no
-new core machinery beyond one small primitive each. Failure is a new env that needs to
-break the pattern library to exist.
+`instantiate`. The work decides two things: whether that design can carry the whole
+library (it does: every 1.0 feature is migrated and CI is green on Linux and macOS), and
+whether it makes new vehicles and tasks cheap to add (twelve new environments were built
+on it with one small primitive each). Success is a final 2.0 release that people can
+trust: green gates, versioned docs, and environments that a trained policy has solved.
+What is still missing for that is the last part: the twelve new environments are
+unverified, and no outside user has tried the alpha. Failure would be a design that needs
+exceptions to hold real tasks; the drift review found none that survived (rulings R18 to
+R22 removed them).
 
-**Status, 2026-12-10 (evening).** Phase: migration complete; the twelve new environments
-(owner ruling 12) are built, integrated, reviewed for drift and pushed. All twelve are
-marked unverified.
-- Done: `v2` is pushed and level with `origin/v2`. Commits after `origin/v2@6518f58`:
-  `97c373c` (2.0 migration), `ec5eef6` (finite QuadX bounds, failure rule), `0c7d3e3`
-  (CI: pybullet build flag), `8616ae0` (twelve envs and shared primitives), then the
-  drift-review fixes and the golden-comparison change (see `git log`).
-- Gates on the last commit, run locally: `make format` 16 hooks pass; `make test` 1780
-  passed, 1 xfailed; `make test-fast` 1453 passed in 10.5 s.
-- Released: alphas `2.0.0a1` (`97e40d3`) and `2.0.0a2` (`806b0af`) on PyPI and as GitHub
-  pre-releases (findings 1.10, 1.13). To cut the next alpha: bump `version` in
-  `pyproject.toml`, run `uv lock`, add a line to the `CHANGELOG.md` intro, push, wait for
-  green CI, then `gh release create v2.0.0aN --target <sha> --prerelease --latest=false
-  --notes-file <notes>`. The release uploads to PyPI and publishes the docs folder. Never
-  publish a plain `2.0.0` by accident: it moves every user and replaces `stable/`.
-- In flight: nothing. The briefs, rulings and integration notes that drove the build are
-  in `/private/tmp/claude-501/s/325235656535/scratchpad/` (`briefs/`, `integration/`,
-  `gardener/`); a reboot deletes them and nothing in the repo depends on them.
-- CI at `abceb77`: every job passes, macOS included (findings 1.9).
-- Immediate next action: the owner rules on the drift findings that remain (Open
-  decisions below). No code waits on anything else.
+**Status, 2026-12-11.** Phase: alpha. The migration, the twelve unverified environments,
+the drift review and its rulings, CI, versioned docs and three alpha releases are done.
+- Branch `v2` is level with `origin/v2`; the tree is clean except this stash. Read
+  `git log --oneline -25` for the sequence; the release commits are `97e40d3` (2.0.0a1),
+  `806b0af` (2.0.0a2), `c623e81` (2.0.0a3).
+- Gates at `c623e81`, local: `make format` 16 hooks pass; `make test` 1901 passed, 1
+  xfailed; `make test-fast` 1518 passed in 9.6 s. CI at `c623e81`: every job passes (lint,
+  docs, build, fast tier, full suite on Linux Python 3.10-3.13 and macOS arm64).
+- Released: `2.0.0a1`, `2.0.0a2`, `2.0.0a3` on PyPI and as GitHub pre-releases (findings
+  1.10, 1.13, 1.14). Stable users are unaffected (`pip install pyflyt` gives 0.29.0).
+- Docs: live and versioned at https://taijunjet.com/PyFlyt/ from the `gh-pages` branch
+  (`stable/` = 1.0, one folder per release, `dev/` = tip of `v2`; findings 1.11, 1.13).
+- In flight when this was written:
+  1. The docs deploy of the `2.0.0a3/` folder (release-triggered `docs` workflow). Check:
+     `curl -s -o /dev/null -w "%{http_code}\n" https://taijunjet.com/PyFlyt/2.0.0a3/`
+     (200 = done) and `gh run list --event release --limit 2`.
+  2. A cold-reader review (`/jet-skills:fanout-minimal-context-review`, owner request)
+     of the 2.0.0a3 docs site plus the installed package: five Opus reviewers, one lens
+     each (first read, jargon, weight, task, doubt), report-only. It is staged and starts
+     when (1) is live. Each reviewer's brief and scratch directory with the released
+     wheel installed is `/private/tmp/claude-501/s/325235656535/scratchpad/r/w<1-5>/`
+     (`BRIEF.md`); the intent written before the fan-out is
+     `/private/tmp/claude-501/s/325235656535/scratchpad/mcr_lead/intent.md`. It changes
+     no repository file. If the session is lost, re-run the skill; the staging takes two
+     minutes (build the wheel with `uv build --wheel`, install it in a fresh venv per
+     reviewer). Its report is not written yet.
+- Immediate next action: when the review reports, tally it in the skill's output shape,
+  show the owner, and propose fixes as a separate step. Nothing else is waiting.
 
 ### Reproduction map
 
@@ -55,101 +65,91 @@ destructive unless marked.
 
 | Action | Command | Cost / notes |
 |---|---|---|
-| Build the environment | `CFLAGS="-Dfdopen=fdopen" uv sync` | About 3 min the first time on macOS (pybullet compiles; the flag is required on this SDK). Plain `uv sync` on Linux. Safe to repeat. |
-| Lint, format, type-check, layering, drift | `make format` | About 30 s. **Rewrites files** (ruff-format); safe, review with `git diff`. |
-| Inner-loop tests | `make test-fast` | About 8 s. Headless. |
-| Full tests | `make test` | About 40 s. Headless. Add `PYTEST_ARGS=--gui` only on a machine with a display or Xvfb. |
-| Bitwise goldens off Linux | `PYFLYT_GOLDEN_EXACT=1 make test-fast` | 35 failures are expected on macOS (float noise). |
-| Recapture goldens | `uv run python tests/golden/capture_golden.py` | **Destructive: overwrites `tests/golden/data/*.npz`.** Run only on Linux x86-64 and only for an intended physics change. Recovery: `git checkout tests/golden/data`. |
+| Build the environment | `CFLAGS="-Dfdopen=fdopen" uv sync` | About 3 min the first time on macOS (pybullet compiles; the flag is required on this SDK). On Linux with GCC 14: `CFLAGS="-Wno-error=incompatible-pointer-types" uv sync`. Safe to repeat. |
+| Lint, format, type-check, layering, drift | `make format` | About 30 s. **Rewrites files** (ruff-format); safe, review with `git diff`. Checks tracked files only: `git add -N` new files first. |
+| Inner-loop tests | `make test-fast` | About 10 s. Headless. |
+| Full tests | `make test` | About 55 s. Headless. Add `PYTEST_ARGS=--gui` only on a machine with a display or Xvfb. |
+| Bitwise goldens | `PYFLYT_GOLDEN_EXACT=1 make test-fast` | 35 failures are expected on macOS and 31 on the CI Linux runner (float noise, findings 1.2). The default comparison is `rtol=atol=1e-11` everywhere. |
+| Recapture goldens | `uv run python tests/golden/capture_golden.py` | **Destructive: overwrites `tests/golden/data/*.npz`.** Only for an intended physics change, on one machine, named in the commit. Recovery: `git checkout tests/golden/data`. |
 | Regenerate agent files | `make ruler` | Needs node (npx). Rewrites `AGENTS.md`, `CLAUDE.md`, `.agents/`, `.claude/skills/`, `.cursor/`, `.gemini/`, `.github/copilot-instructions.md`, `.github/skills/` from `.ruler/`. Edit only `.ruler/`. |
 | Drift census | `uv run python .ruler/skills/fanout-gardener/scripts/measure_drift.py --census PyFlyt` | Seconds. Read-only. |
 | Speed benchmark | `uv run python tools/benchmark.py --steps 1000 --repeats 5` | About 1 min. Read-only. |
-| Docs build (scratch output) | `cd docs_source && uv run --with-requirements requirements.txt sphinx-build -b html -W --keep-going . /tmp/pyflyt_docs` | About 1 min. Instantiates envs headless. |
-| Docs checks | `uv run python tools/docs_style_check.py` ; `uv run python tools/docs_run_snippets.py` | Seconds; about 1 min. |
+| Docs build (scratch output) | `uv run --locked --with-requirements docs_source/requirements.txt sphinx-build -W --keep-going -b html docs_source /tmp/pyflyt_docs` | About 1 min. Instantiates envs headless. `PYFLYT_DOCS_VERSION` sets the version label (default `dev`). |
+| Docs checks | `python3 tools/docs_style_check.py` ; `uv run --locked python tools/docs_run_snippets.py` ; `python3 tools/docs_unverified_check.py` | Seconds; about 1 min; seconds. |
 | Re-render docs clips | `uv run python tools/docs_render_clips.py --help` | Minutes. Overwrites `docs_source/_static/clips/` and `readme_assets/posters/`; regenerable. |
 | Preview the versioned site | `docs_source/build_docs.sh` | About 1 min. Writes `docs_source/build/site/PyFlyt/` only (ignored). Publishing is the `deploy` job of `docs.yml`, never by hand. |
 | Regenerate the JSON example | `uv run python tools/generate_example_experiment.py` | Needed when a preset or config field changes; `tests/test_config_driven.py` fails until it is rerun. |
+| Cut an alpha | bump `version` in `pyproject.toml`; `uv lock`; one line in the `CHANGELOG.md` intro; commit; push; wait for green CI; `gh release create v2.0.0aN --target <full sha> --prerelease --latest=false --title "PyFlyt 2.0.0aN (alpha)" --notes-file <notes.md>` | **Not reversible: a PyPI version can never be reused.** The release uploads to PyPI (`build-publish.yml`, `PYPI_API_TOKEN`) and publishes `<version>/` on the docs site. **Never publish a plain `2.0.0` by accident: it moves every user and replaces `stable/`.** |
+| Watch CI for a commit | `gh run list --branch v2 --limit 4` ; `gh run view <id> --json jobs` | Use `gh api --allow-escape-sequences repos/jjshoots/PyFlyt/actions/jobs/<job id>/logs` for a job log. |
 
 Paths safe to change freely: anything under the session scratchpad; `build/`,
-`.venv/`, `PyFlyt.egg-info/` (ignored, regenerable).
+`.venv/`, `PyFlyt.egg-info/`, `docs_source/build/` (ignored, regenerable). Do not edit
+the `gh-pages` branch by hand; the deploy job owns it.
 
 ### What rots while unattended
 
-- **Session scratchpad** (gone at reboot): the env baseline scripts, review probes and
-  screenshots lived there. Nothing in the repo depends on them.
-- **Branch drift.** `master` has commits that `v2` does not (24 at the start of this
-  session). Symptom: conflicts at the release merge. Check:
-  `git rev-list --left-right --count master...v2`.
+Shortest-lived first.
+
+- **Session scratchpad** (`/private/tmp/claude-501/s/325235656535/scratchpad/`, gone at
+  reboot): the cold-review staging, the equivalence scripts, briefs and review outputs.
+  Nothing in the repo depends on it; the measured results are in the findings record.
+- **Device protection on the owner's machine.** Aikido Device Protection sits between uv
+  and PyPI. Symptom seen: for hours after an upload, uv reports "no version of
+  pyflyt==2.0.0aN" although PyPI has it (findings 1.10). Cause not confirmed (probably a
+  cooling-off period for new versions). Do not work around it; check from another
+  machine, or again after a day.
+- **`PYPI_API_TOKEN`** (repository secret): the publish job fails if it expires. Recovery
+  is the owner's: a new token, or trusted publishing (Open decisions).
+- **Branch drift.** `master` has commits that `v2` does not (24 on 2026-12-10). Symptom:
+  conflicts at the release merge. Check: `git rev-list --left-right --count master...v2`.
 - **Upstream drift.** `uv.lock` pins the tested set; Dependabot is configured but has
-  never run. numpy stub changes can move pyright results.
-- **macOS SDK.** A new SDK can break or fix the pybullet build flag above.
+  never run. numpy stub changes can move pyright results. A new GCC or macOS SDK on the
+  CI runners can break or fix the pybullet source build flags.
 
 ### Resume checklist
 
 1. Read this section, then `PYFLYT_V2_FINDINGS.md` section 3 (owner rulings), then
-   `.ruler/skills/fanout-gardener/reference/patterns.md` (the design contract and its
-   Open list) and `AGENTS.md`.
+   `.ruler/skills/fanout-gardener/reference/patterns.md` (the design contract, rulings R1
+   to R22, and its Open list) and `AGENTS.md`.
 2. `git status -sb` — expect `## v2...origin/v2` and a clean tree.
-3. `make test-fast` — expect about 1380 passed in under 15 s and no window on screen. If
+3. `gh run list --branch v2 --limit 4` — expect four `success` rows for the head commit.
+4. `make test-fast` — expect about 1518 passed in under 15 s and no window on screen. If
    the environment is missing, build it first (reproduction map, row 1).
-4. `make format` — expect every hook to pass and no file to change.
-5. Go to the immediate next action in the status line above.
+5. `make format` — expect every hook to pass and no file to change.
+6. Check the two in-flight items in the status line (their check-commands are there).
+7. Go to the immediate next action in the status line above.
 
 ### Forward plan
 
-The twelve-environment protocol is complete (superseded 2026-12-10 by the results in
-`PYFLYT_V2_FINDINGS.md` section 1.8). What a next session can do, in order of value:
-
-1. Take the owner's rulings on the Open decisions below; apply each as a pattern-library
-   row (`.ruler/skills/fanout-gardener/reference/patterns.md`, then `make ruler`) and a
-   code change where the ruling asks for one.
+1. Finish the cold-reader review that is in flight: tally the five returns in the
+   skill's output shape (say-back table first), show the owner, and propose fixes as a
+   separate step. Fixes are docs and API-surface changes; each goes through the normal
+   gates, and a user-visible fix ships in the next alpha (reproduction map, "Cut an
+   alpha").
 2. Train a policy on each unverified environment. An environment leaves
    `UNVERIFIED_ENV_IDS` / `UNVERIFIED_ENVS` (and its page drops `pyflyt-unverified`) when
    a trained policy solves it. Start with the ones a scripted controller already solves
-   (findings 1.8); `Rocket-Landing-Wind-v0` has no scripted solution and is the most
-   likely to need a task change.
-3. Docs publish themselves: the `deploy` job of `docs.yml` adds `<version>/` for each release and replaces `stable/` for a final release (2026-12-11).
+   (findings 1.8); `PyFlyt/Rocket-Landing-Wind-v0` has no scripted solution and is the
+   most likely to need a task change.
+3. When the owner decides 2.0 is ready: betas and release candidates use the same release
+   steps (`2.0.0b1`, `2.0.0rc1`); the final `2.0.0` replaces `stable/` on the docs site
+   and becomes what `pip install pyflyt` gives. Merge or rebase against `master` first.
 
-Model rule for every agent: Opus by default, Sonnet for mechanical work, Fable only for
-extremely complex work; always set the model explicitly. `pre-commit run --all-files`
-(`make format`) checks tracked files only: `git add -N` new files before the gate.
+Rules for agent work: Opus by default, Sonnet for mechanical work, Fable only for
+extremely complex work; always set the model explicitly. Agents never launch a browser
+(a headless Chrome launch triggers a macOS keychain prompt) and never open a GUI.
+The owner gave standing permission to commit and push on `v2` (findings ruling 16);
+releases were each asked for.
 
 ### Open decisions — waiting on the owner
 
-Drift review, findings that still need a ruling (each is in the code now):
-
-1. *Resolved 2026-12-11 (owner: "Put vehicle pool slot on root config"; ruling R19).*
-   The root env config has one vehicle slot, `vehicle_pool`, in place of `drone_config`
-   and `randomizer`. `MultirotorWaypointsEnvConfig` uses it (its `frames` is gone), which
-   settles the last R18 site and Open 11 of `patterns.md`.
-2. *Settled 2026-12-11 (owner: "Environments should be isolated from other environments"; ruling R20).*
-   `RocketLandingWindEnvConfig` / `RocketLandingWindEnv` are deleted; the id registers
-   `RocketLandingEnv` with a default config. `QuadXWaypointsTaskEnv` moved to
-   `quadx_waypoints_base_env.py`; `tests/test_env_isolation.py` guards it.
-   Was: **A task config on a task config** (`RocketLandingWindEnvConfig`). Undrift: delete the
-   subclass and register the id with a `RocketLandingEnvConfig` that sets the wind
-   default; no registration passes a config today, so that is a small new registration
-   shape. Recommendation: do it, or accept defaults-only variants as a stated exception.
-3. *Settled 2026-12-11 (ruling R21).* The rotor-fault schedule and the obstacle goal
-   moved to `reset_task`; the audit also moved the dogfight start velocity into
-   `configure_drone`. Was: **Hooks that also write task state** (`sample_drone_config` / `scene_obstacles` set
-   `fault_onsets` and the goal; `info.frame_index` moved to `reset_task` with R19). Undrift: move the writes to
-   `reset_task`; the obstacle-avoidance goal draw then changes seeded episodes.
-   Recommendation: do it.
-4. *Settled 2026-12-11 (ruling R22).* `MORPHOLOGY_FRAMES` is a preset; other
-   non-trivial defaults are private `_default_<field>()` builders. Hashes unchanged.
-   Was: **Three ways to declare an env-config `Randomizer` default.** Undrift: move the
-   vehicle pool (`MORPHOLOGY_FRAMES`) to `presets.py`; a private builder for the other
-   two; hashes stay the same. Recommendation: do it.
-5. *Settled 2026-12-11: rows 4.7 and 1.7 of `patterns.md`.* Was: **`ObstacleSpec` on `AviaryConfig.obstacles`** and **`UnitInterval` in
-   `base/types.py`**: not drift; the pattern library needs a row each (4.7, 1.7).
-
-Settled on 2026-12-11 (owner: "the three Your-call items"): the PettingZoo config split
-(`MAQuadXFleetEnvConfig`), the waypoint-task base (`QuadXWaypointsTaskEnv`), and the
-truncation step (an episode now truncates on exactly the `max_steps`-th step).
-
-Other:
-
+- **The `0.30.0` release.** GitHub shows a release `0.30.0` (2026-12-10) as latest, and
+  `master` is at version 0.30.0, but PyPI's newest stable is 0.29.0: that upload did not
+  happen. Options: re-run or re-create that release so 0.30.0 reaches PyPI; or leave it.
+  Recommendation: publish it, so "stable" means one thing. It is outside `v2`.
+- **Installing an alpha from PyPI is not confirmed on the owner's machine** (device
+  protection, above). Recommendation: one `pip install "pyflyt>=2.0.0a3"` on another
+  machine.
 - **Golden comparison.** The architect changed it to `rtol=atol=1e-11` on every platform
   (findings 1.2). Alternative: recapture the fixtures on the CI runner and keep bitwise
   there. Recommendation: keep the tolerance.
@@ -158,24 +158,32 @@ Other:
 - **Trusted publishing on PyPI** needs owner-side settings. Steps: add a PyPI trusted
   publisher for this repository and `build-publish.yml`; set `id-token: write` on the
   publish job; drop the `password` input; delete the `PYPI_API_TOKEN` secret. Until
-  then the token publish stays as it was.
-- **Docs deploy from CI.** Settled 2026-12-11: the `gh-pages` branch with one folder
-  for each version (`stable/` = newest final release, today the 1.0 site; `<version>/`
-  for each release tag; `dev/` = tip of `v2`), a version switcher and a pre-release /
-  dev banner. `docs.yml` job `deploy` runs `tools/docs_site.py` on push to `v2` and on
-  `release: published`. `docs/` is removed from `v2`. Owner step: push the `gh-pages`
-  branch, then switch the Pages source to it.
+  then the token publish stays as it was. The publish log prints the exact link.
+- **`patterns.md` Open list** (ten items that predate this phase, for example success
+  signalled by truncation, `Randomizer.rules` as a `dict`, the rocket `base_mode`): each
+  waits for a ruling; none blocks work.
+
+Settled, with the ruling that settled it (details in findings section 3): the drift
+review (R18 to R22; superseded list: every `promote` finding of 2026-12-10 is closed),
+the vehicle slot (`vehicle_pool`, R19), truncation on the `max_steps`-th step, the reward
+changes, the camera resolution order, the docs deploy (`gh-pages`, live), push
+permission.
 
 ### Deliberately skipped
 
 - **`PyFlyt/core` at pyright strict.** Not done: 85 errors from numpy stub gaps. The
   consequence is a limitation; core stays at `standard`.
-- **Trusted publishing and docs deploy.** Not done: they change things outside the
-  repository. The consequence is the two open decisions above.
-- **Two cold-reader findings on the docs**: inherited config fields repeat on env pages,
-  and the install line is git-only until 2.0 is on PyPI. Follow-up at release.
-- **Linux verification.** Done by CI since 2026-12-11 (findings 1.9): the full suite
-  passes on Linux for Python 3.10-3.13 and on macOS arm64.
+- **Trained policies for the twelve new environments.** Not done: out of scope for a
+  build session. The consequence is the "unverified" mark on each, in the package and on
+  each docs page.
+- **A switcher on the 1.0 docs pages.** Not done: `stable/` is the old build, copied as
+  is. The consequence: from the 1.0 pages a reader reaches the alpha docs by URL only.
+  It ends when 2.0.0 final replaces `stable/`.
+- **Looking at the live docs in a browser.** Not done by the assistant (agents do not
+  launch browsers here). The site was checked by HTTP status and markup; the visual
+  check is the owner's.
+- **Two cold-reader findings on the docs from 2026-12-10**: inherited config fields
+  repeat on env pages. Left for the cold-reader review now in flight to confirm or drop.
 
 ---
 

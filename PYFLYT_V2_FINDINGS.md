@@ -266,6 +266,22 @@ CI result. `continue-on-error` was then removed from the macOS job.
   Checked by HTTP status and markup, not by eye.
 - Still not verified: installing an alpha from PyPI on the owner's machine (1.10).
 
+### 1.14 Alpha release 2.0.0a3
+
+- Released 2026-12-11 from `c623e81` (every CI job green, macOS included): GitHub
+  pre-release `v2.0.0a3`; the `build-publish` release run succeeded and
+  `pypi.org/pypi/PyFlyt/2.0.0a3/json` returns 200.
+- Content (commit `49ce4a6`): every config pickles (sweep: 47 configs x protocols 2-5,
+  same value, hash and concrete classes; tampered payloads raise; a spawn
+  `AsyncVectorEnv` runs); a variant id takes `config=None` as its own default;
+  `spec.to_json()` works for every id. Seeded rollouts of all 22 envs bit-identical; 56
+  default hashes unchanged. `make test` 1901 passed, 1 xfailed.
+- Docs folder `2.0.0a3/`: the release-triggered deploy was still running when this was
+  written. Check: `curl -s -o /dev/null -w "%{http_code}\n"
+  https://taijunjet.com/PyFlyt/2.0.0a3/`.
+- The device-protection symptom of 1.10 still held about three hours after `2.0.0a1`:
+  uv on the owner's machine listed nothing newer than 0.29.0.
+
 ## 2. Hypotheses
 
 | Hypothesis | Verdict | Evidence |
@@ -274,7 +290,7 @@ CI result. `continue-on-error` was then removed from the macOS job.
 | The golden failure on macOS is a regression | REFUTED | Float noise, max 2.3e-13 (1.2). |
 | The refactor changed simulation behaviour | REFUTED for macOS | 1.5. On Linux CI the fixtures differ by at most 9.99e-14 (1.2), which is toolchain noise of the same size as macOS, not a logic change. Not proved bitwise on the capture machine. |
 | `PyFlyt/core` can be pyright-strict cheaply | REFUTED | 85 errors; about 11 ignores plus about 45 rewrites (1.3). |
-| CI workflows work on GitHub | See 1.9 | First run failed at the pybullet build; fixed in `0c7d3e3`. |
+| CI workflows work on GitHub | CONFIRMED | First run failed at the pybullet build; fixed in `0c7d3e3`. Green on every job, macOS included, from `abceb77` on (1.9). |
 | The fixtures are bitwise on any Linux x86-64 | REFUTED | 31 tests differ on the CI runner (1.2). |
 
 ## 3. Owner rulings (2026-12-10)
@@ -339,3 +355,6 @@ Rulings the main session made that the owner has **not** confirmed are in the pl
     Released as `2.0.0a3`. Measured: pickle sweep over 47 configs x protocols 2-5; seeded
     rollouts of all 22 envs bit-identical; 56 default hashes unchanged; `make test` 1901
     passed, 1 xfailed.
+25. **Cold-reader review of the released alpha** (owner, 2026-12-11): run
+    `/jet-skills:fanout-minimal-context-review` over the repo; reviewers get a scratch
+    directory outside the repository and use the package; no GUI. Report-only.
