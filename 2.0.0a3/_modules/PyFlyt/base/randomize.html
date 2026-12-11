@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PyFlyt.base.randomize &#8212; PyFlyt</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=7b302b08" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=07cfa711"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/PyFlyt/base/randomize';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/PyFlyt/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.0.0a3';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/pyflyt.js?v=9167e7e8"></script>
+    <link rel="canonical" href="https://taijunjet.com/PyFlyt/2.0.0a3/_modules/PyFlyt/base/randomize.html" />
+    <link rel="icon" href="../../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0a3" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">This is the documentation of PyFlyt 2.0.0a3, a pre-release. For the documentation of the stable release, go to <a href="/PyFlyt/stable/">stable</a>.</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.svg" class="logo__image only-light" alt="PyFlyt documentation, home"/>
+    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="PyFlyt documentation, home"/>
+  
+  
+    <p class="title logo__title">PyFlyt</p>
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">PyFlyt.base.randomize</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for PyFlyt.base.randomize</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;Domain randomization over config trees.</span>
+
+<span class="sd">Because a config is the *only* input to construction, randomizing a config</span>
+<span class="sd">randomizes everything downstream — DR is complete by construction. A</span>
+<span class="sd">:class:`Randomizer` pairs a base config with a set of ``field_path -&gt;</span>
+<span class="sd">distribution`` rules and produces freshly sampled configs:</span>
+
+<span class="sd">&gt;&gt;&gt; import numpy as np</span>
+<span class="sd">&gt;&gt;&gt; from PyFlyt.base.randomize import Randomizer, ScaledConfig, UniformConfig</span>
+<span class="sd">&gt;&gt;&gt; from PyFlyt.core.vehicles.presets import quadx_cf2x</span>
+<span class="sd">&gt;&gt;&gt; rand = Randomizer(</span>
+<span class="sd">...     base=quadx_cf2x(),</span>
+<span class="sd">...     rules={</span>
+<span class="sd">...         &quot;rotors.rotors.*.thrust_coef&quot;: ScaledConfig(low=0.9, high=1.1),</span>
+<span class="sd">...         &quot;rotors.rotors.*.max_rpm&quot;: ScaledConfig(low=0.95, high=1.05),</span>
+<span class="sd">...         &quot;rotational_drag_coef&quot;: UniformConfig(low=0.0, high=2e-4),</span>
+<span class="sd">...     },</span>
+<span class="sd">... )</span>
+<span class="sd">&gt;&gt;&gt; sampled = rand.sample(np.random.default_rng(0))</span>
+<span class="sd">&gt;&gt;&gt; type(sampled).__name__</span>
+<span class="sd">&#39;MultirotorConfig&#39;</span>
+<span class="sd">&gt;&gt;&gt; sampled.rotors.rotors[0].thrust_coef != rand.base.rotors.rotors[0].thrust_coef</span>
+<span class="sd">True</span>
+
+<span class="sd">Field paths are dotted and follow the field names of the config tree, with</span>
+<span class="sd">``*`` matching every element of a sequence. In the example the vehicle&#39;s</span>
+<span class="sd">``rotors`` field holds a ``RotorsConfig``, whose own ``rotors`` field is the</span>
+<span class="sd">sequence of per-rotor specs, hence ``&quot;rotors.rotors.*.thrust_coef&quot;``. Sampling</span>
+<span class="sd">walks the base&#39;s ``model_dump()``, replaces every matched leaf, and</span>
+<span class="sd">re-validates through the config&#39;s own (polymorphic) machinery, so nested</span>
+<span class="sd">variant subconfigs round-trip correctly.</span>
+
+<span class="sd">Distributions form the :class:`DistributionConfig` variant family, so a</span>
+<span class="sd">randomizer is itself serializable and hashable — the randomization *is* part</span>
+<span class="sd">of the experiment&#39;s identity.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">abstractmethod</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Generic</span><span class="p">,</span> <span class="n">TypeVar</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Field</span><span class="p">,</span> <span class="n">field_validator</span><span class="p">,</span> <span class="n">model_validator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Self</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base._narrowing</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_dict</span><span class="p">,</span> <span class="n">is_list</span><span class="p">,</span> <span class="n">is_tuple</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClassConfig</span><span class="p">,</span> <span class="n">FrozenModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">FrozenSequence</span><span class="p">,</span> <span class="n">PositiveFloat</span>
+
+<span class="n">T</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">&quot;T&quot;</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="n">ClassConfig</span><span class="p">)</span>
+
+<span class="c1"># Reason for `Any`: `_matched_leaves` returns `(container, key)` slots into a</span>
+<span class="c1"># `model_dump()` tree. A container is a list (indexed by int) or a dict</span>
+<span class="c1"># (indexed by str), and which one is known only per slot, so no static type</span>
+<span class="c1"># makes `container[key]` checkable. The `Any` is confined to this alias.</span>
+<span class="n">_DumpContainer</span> <span class="o">=</span> <span class="n">Any</span>
+<span class="sd">&quot;&quot;&quot;A ``list`` or ``dict`` node of a ``model_dump()`` tree, indexable by its key.&quot;&quot;&quot;</span>
+
+
+<div class="viewcode-block" id="DistributionConfig">
+<a class="viewcode-back" href="../../../reference/base.html#PyFlyt.base.randomize.DistributionConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DistributionConfig</span><span class="p">(</span><span class="n">ClassConfig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Family root for scalar sampling distributions.</span>
+
+<span class="sd">    A distribution&#39;s live form is itself (it is pure data with a ``sample``</span>
+<span class="sd">    method), so ``instantiate`` returns ``self``; subclasses implement</span>
+<span class="sd">    ``sample``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">__variant_family__</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">__registry_module__</span> <span class="o">=</span> <span class="s2">&quot;PyFlyt.base.randomize&quot;</span>
+
+<div class="viewcode-block" id="DistributionConfig.instantiate">
+<a class="viewcode-back" href="../../../reference/base.html#PyFlyt.base.randomize.DistributionConfig.instantiate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">instantiate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DistributionConfig</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns self — a distribution config is its own live form.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            DistributionConfig: this config.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+
+<div class="viewcode-block" id="DistributionConfig.sample">
+<a class="viewcode-back" href="../../../reference/base.html#PyFlyt.base.randomize.DistributionConfig.sample">[docs]</a>
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sample</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">np_random</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">,</span> <span class="n">base</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Draws one sample for a field.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            np_random (np.random.Generator): the simulation&#39;s generator.</span>
+<span class="sd">            base (object): the field&#39;s current (base-config) value; used by</span>
+<span class="sd">                relative distributions, ignored by absolute ones.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            float: the sampled value.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span></div>
+</div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_as_scalar</span><span class="p">(</span><span class="n">base</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Coerces a base value to a float, or raises a clear error.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        base (object): the base-config value at a randomized path.</span>
+<span class="sd">        name (str): the distribution name, for the error message.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        float: the value as a float.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">)):</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">base</span><span class="p">)</span>
+    <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> randomizes scalar fields, but the field&#39;s base value is &quot;</span>
+        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">base</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">base</span><span class="si">!r}</span><span class="s2">). Target a scalar leaf, e.g. &quot;</span>
+        <span class="s2">&quot;`rotors.rotors.*.thrust_coef` rather than `rotors.rotors.*.thrust_unit`.&quot;</span>
+    <span class="p">)</span>
+
+
+<div class="viewcode-block" id="BoundedDistributionConfig">
+<a class="viewcode-back" href="../../../reference/base.html#PyFlyt.base.randomize.BoundedDistributionConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">BoundedDistributionConfig</span><span class="p">(</span><span class="n">DistributionConfig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Intermediate base for distributions drawing from ``U(low, high)``.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        low (float): lower bound.</span>
+<span class="sd">        high (float): upper bound; must not be below ``low``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">__variant_abstract__</span> <span class="o">=</span> <span class="kc">True</span>
+
+    <span class="n">low</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">high</span><span class="p">:</span> <span class="nb">float</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;after&quot;</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_bounds_ordered</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Rejects an inverted interval.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Self: the validated config.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">low</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">high</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;`low` must not exceed `high`, got low=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">low</span><span class="si">}</span><span class="s2">, high=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">high</span><span class="si">}</span><span class="s2">.&quot;</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+
+
+<div class="viewcode-block" id="UniformConfig">
+<a class="viewcode-back" href="../../../reference/base.html#PyFlyt.base.randomize.UniformConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">UniformConfig</span><span class="p">(</span><span class="n">BoundedDistributionConfig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Absolute uniform sample in ``[low, high]`` (ignores the base value).</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        low (float): lower bound.</span>
+<span class="sd">        high (float): upper bound.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="UniformConfig.sample">
+<a class="viewcode-back" href="../../../reference/base.html#PyFlyt.base.randomize.UniformConfig.sample">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sample</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">np_random</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">,</span> <span class="n">base</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Draws ``U(low, high)``.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            np_random (np.random.Generator): the generator.</span>
+<span class="sd">            base (object): unused.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            float: the sampled value.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np_random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">low</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">high</span><span class="p">))</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="NormalConfig">
+<a class="viewcode-back" href="../../../reference/base.html#PyFlyt.base.randomize.NormalConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">NormalConfig</span><span class="p">(</span><span class="n">DistributionConfig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Absolute normal sample ``N(mean, std)`` (ignores the base value).</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        mean (float): distribution mean.</span>
+<span class="sd">        std (PositiveFloat): standard deviation.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">mean</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">std</span><span class="p">:</span> <span class="n">PositiveFloat</span>
+
+<div class="viewcode-block" id="NormalConfig.sample">
+<a class="viewcode-back" href="../../../reference/base.html#PyFlyt.base.randomize.NormalConfig.sample">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sample</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">np_random</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">,</span> <span class="n">base</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Draws ``N(mean, std)``.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            np_random (np.random.Generator): the generator.</span>
+<span class="sd">            base (object): unused.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            float: the sampled value.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np_random</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mean</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">std</span><span class="p">))</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ScaledConfig">
+<a class="viewcode-back" href="../../../reference/base.html#PyFlyt.base.randomize.ScaledConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ScaledConfig</span><span class="p">(</span><span class="n">BoundedDistributionConfig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Multiplies the base value by a factor drawn from ``U(low, high)``.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        low (float): lower factor bound.</span>
+<span class="sd">        high (float): upper factor bound.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="ScaledConfig.sample">
+<a class="viewcode-back" href="../../../reference/base.html#PyFlyt.base.randomize.ScaledConfig.sample">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sample</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">np_random</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">,</span> <span class="n">base</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Draws ``base * U(low, high)``.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            np_random (np.random.Generator): the generator.</span>
+<span class="sd">            base (object): the base value to scale.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            float: the sampled value.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">_as_scalar</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;ScaledConfig&quot;</span><span class="p">)</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span>
+            <span class="n">np_random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">low</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">high</span><span class="p">)</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ShiftedConfig">
+<a class="viewcode-back" href="../../../reference/base.html#PyFlyt.base.randomize.ShiftedConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ShiftedConfig</span><span class="p">(</span><span class="n">BoundedDistributionConfig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Adds an offset drawn from ``U(low, high)`` to the base value.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        low (float): lower offset bound.</span>
+<span class="sd">        high (float): upper offset bound.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="ShiftedConfig.sample">
+<a class="viewcode-back" href="../../../reference/base.html#PyFlyt.base.randomize.ShiftedConfig.sample">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sample</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">np_random</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">,</span> <span class="n">base</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Draws ``base + U(low, high)``.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            np_random (np.random.Generator): the generator.</span>
+<span class="sd">            base (object): the base value to shift.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            float: the sampled value.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">_as_scalar</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;ShiftedConfig&quot;</span><span class="p">)</span> <span class="o">+</span> <span class="nb">float</span><span class="p">(</span>
+            <span class="n">np_random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">low</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">high</span><span class="p">)</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ChoiceConfig">
+<a class="viewcode-back" href="../../../reference/base.html#PyFlyt.base.randomize.ChoiceConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ChoiceConfig</span><span class="p">(</span><span class="n">DistributionConfig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Uniformly picks one of a fixed set of values (ignores the base value).</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        choices (FrozenSequence[float]): the candidate values; at least one.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">choices</span><span class="p">:</span> <span class="n">FrozenSequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">min_length</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+<div class="viewcode-block" id="ChoiceConfig.sample">
+<a class="viewcode-back" href="../../../reference/base.html#PyFlyt.base.randomize.ChoiceConfig.sample">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sample</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">np_random</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">,</span> <span class="n">base</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Uniformly picks a value from ``choices``.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            np_random (np.random.Generator): the generator.</span>
+<span class="sd">            base (object): unused.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            float: the chosen value.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">choices</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">np_random</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">choices</span><span class="p">)))])</span></div>
+</div>
+
+
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="n">AnyDistributionConfig</span> <span class="o">=</span> <span class="n">DistributionConfig</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base.auto_variant</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnyVariant</span>
+
+    <span class="n">AnyDistributionConfig</span> <span class="o">=</span> <span class="n">AnyVariant</span><span class="p">(</span><span class="n">DistributionConfig</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_matched_leaves</span><span class="p">(</span>
+    <span class="n">data</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">segments</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">_DumpContainer</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Finds every ``(container, key)`` a dotted path with ``*`` resolves to.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        data (object): the (sub)tree of a ``model_dump()`` payload.</span>
+<span class="sd">        segments (Sequence[str]): remaining path segments.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        list[tuple[_DumpContainer, int | str]]: (container, key) pairs whose</span>
+<span class="sd">            leaf the path selects. ``container[key]`` is assignable unless</span>
+<span class="sd">            the container is a tuple; see :func:`_thawed`.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">head</span><span class="p">,</span> <span class="n">rest</span> <span class="o">=</span> <span class="n">segments</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">segments</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+
+    <span class="c1"># descend one level, collecting the (container, key) slots to visit</span>
+    <span class="n">slots</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">_DumpContainer</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">is_list</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="ow">or</span> <span class="n">is_tuple</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">head</span> <span class="o">==</span> <span class="s2">&quot;*&quot;</span><span class="p">:</span>
+            <span class="n">slots</span><span class="o">.</span><span class="n">extend</span><span class="p">((</span><span class="n">data</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)))</span>
+        <span class="k">elif</span> <span class="n">head</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s2">&quot;-&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="ow">and</span> <span class="o">-</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="nb">int</span><span class="p">(</span><span class="n">head</span><span class="p">)</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+            <span class="n">slots</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">data</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">head</span><span class="p">)))</span>
+    <span class="k">elif</span> <span class="n">is_dict</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">head</span> <span class="o">!=</span> <span class="s2">&quot;*&quot;</span> <span class="ow">and</span> <span class="n">head</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
+            <span class="n">slots</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">data</span><span class="p">,</span> <span class="n">head</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">rest</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">slots</span>
+
+    <span class="n">matches</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">_DumpContainer</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">container</span><span class="p">,</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">slots</span><span class="p">:</span>
+        <span class="n">matches</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">_matched_leaves</span><span class="p">(</span><span class="n">container</span><span class="p">[</span><span class="n">key</span><span class="p">],</span> <span class="n">rest</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">matches</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_thawed</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Copies a ``model_dump()`` tree with every tuple turned into a list.</span>
+
+<span class="sd">    Sequence-valued config fields are tuples, so that a frozen config is</span>
+<span class="sd">    immutable all the way down; a dump therefore holds tuples, which cannot</span>
+<span class="sd">    take a sampled value. Validation coerces the lists back.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        data (object): the (sub)tree of a ``model_dump()`` payload.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        object: the same tree, with lists in place of tuples.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">is_dict</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">_thawed</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="k">if</span> <span class="n">is_list</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="ow">or</span> <span class="n">is_tuple</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">_thawed</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">data</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">data</span>
+
+
+<div class="viewcode-block" id="Randomizer">
+<a class="viewcode-back" href="../../../reference/base.html#PyFlyt.base.randomize.Randomizer">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Randomizer</span><span class="p">(</span><span class="n">FrozenModel</span><span class="p">,</span> <span class="n">Generic</span><span class="p">[</span><span class="n">T</span><span class="p">]):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Samples fresh configs from a base config and per-field distributions.</span>
+
+<span class="sd">    The randomizer is typed by its base config, so the sampled config is that</span>
+<span class="sd">    exact type — ``Randomizer[MultirotorConfig].sample(...)`` returns a</span>
+<span class="sd">    ``MultirotorConfig``. It is a plain serializable model; its inherited</span>
+<span class="sd">    ``hash`` (over the base and the rules) identifies the randomization.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        base (T): the config all samples derive from.</span>
+<span class="sd">        rules (dict[str, AnyDistributionConfig]): dotted field paths (``*``</span>
+<span class="sd">            matches every list element) mapped to their sampling distribution.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">base</span><span class="p">:</span> <span class="n">T</span>
+    <span class="n">rules</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">AnyDistributionConfig</span><span class="p">]</span>
+
+    <span class="nd">@field_validator</span><span class="p">(</span><span class="s2">&quot;base&quot;</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;before&quot;</span><span class="p">)</span>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_resolve_unbound_base</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Loads a dumped ``base`` polymorphically when ``T`` is unbound.</span>
+
+<span class="sd">        An unparametrized ``Randomizer`` types ``base`` as the bound,</span>
+<span class="sd">        :class:`ClassConfig`, which has no fields of its own; a dumped base</span>
+<span class="sd">        is therefore loaded through the family that registers its</span>
+<span class="sd">        ``variant``. A parametrized ``Randomizer[XConfig]`` validates</span>
+<span class="sd">        against ``XConfig`` as usual.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            value (object): the raw ``base`` input.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            object: the loaded config, or ``value`` unchanged.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">unbound</span> <span class="o">=</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">model_fields</span><span class="p">[</span><span class="s2">&quot;base&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">annotation</span><span class="p">,</span> <span class="nb">type</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">unbound</span> <span class="ow">and</span> <span class="n">is_dict</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">ClassConfig</span><span class="o">.</span><span class="n">resolve</span><span class="p">({</span><span class="nb">str</span><span class="p">(</span><span class="n">key</span><span class="p">):</span> <span class="n">item</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">value</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+        <span class="k">return</span> <span class="n">value</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;after&quot;</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_rule_paths_match</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Rejects a rule whose path matches no field of the base config.</span>
+
+<span class="sd">        A path that matches nothing is almost always a typo, and a silent</span>
+<span class="sd">        no-op is the worst DR failure mode.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Self: the validated randomizer.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="o">.</span><span class="n">model_dump</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rules</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">_matched_leaves</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">path</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">)):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;Randomizer rule path `</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">` in `rules` matches no &quot;</span>
+                    <span class="sa">f</span><span class="s2">&quot;field in </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.&quot;</span>
+                <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+<div class="viewcode-block" id="Randomizer.sample">
+<a class="viewcode-back" href="../../../reference/base.html#PyFlyt.base.randomize.Randomizer.sample">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sample</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">np_random</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">T</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Produces one randomized config.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            np_random (np.random.Generator): the simulation&#39;s generator; the</span>
+<span class="sd">                same seed yields the same sampled config.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            T: a freshly sampled config of the base&#39;s type.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">_thawed</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="o">.</span><span class="n">model_dump</span><span class="p">())</span>
+        <span class="k">for</span> <span class="n">path</span><span class="p">,</span> <span class="n">dist</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rules</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">for</span> <span class="n">container</span><span class="p">,</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">_matched_leaves</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">path</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">)):</span>
+                <span class="n">container</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">dist</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">np_random</span><span class="p">,</span> <span class="n">container</span><span class="p">[</span><span class="n">key</span><span class="p">])</span>
+        <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">)</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">data</span><span class="p">)</span></div>
+</div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2023, Jet.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

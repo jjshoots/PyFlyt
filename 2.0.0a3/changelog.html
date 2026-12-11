@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Changelog" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://taijunjet.com/PyFlyt/2.0.0a3/changelog.html" />
+<meta property="og:site_name" content="PyFlyt" />
+<meta property="og:description" content="All notable changes to PyFlyt are documented in this file. The format is based on Keep a Changelog, and this project aims to follow Semantic Versioning. Releases before 2.0.0 are documented in the ..." />
+<meta property="og:image" content="https://taijunjet.com/PyFlyt/2.0.0a3/_static/img/pyflyt_cover.jpg" />
+<meta property="og:image:alt" content="PyFlyt" />
+<meta name="description" content="All notable changes to PyFlyt are documented in this file. The format is based on Keep a Changelog, and this project aims to follow Semantic Versioning. Releases before 2.0.0 are documented in the ..." />
+
+    <title>Changelog &#8212; PyFlyt</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=7b302b08" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="_static/documentation_options.js?v=07cfa711"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'changelog';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/PyFlyt/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.0.0a3';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/pyflyt.js?v=9167e7e8"></script>
+    <link rel="canonical" href="https://taijunjet.com/PyFlyt/2.0.0a3/changelog.html" />
+    <link rel="icon" href="_static/favicon.svg"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Cite PyFlyt" href="cite.html" />
+    <link rel="prev" title="Migration from PyFlyt 1.0 to PyFlyt 2.0" href="migration.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0a3" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">This is the documentation of PyFlyt 2.0.0a3, a pre-release. For the documentation of the stable release, go to <a href="/PyFlyt/stable/">stable</a>.</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.svg" class="logo__image only-light" alt="PyFlyt documentation, home"/>
+    <img src="_static/logo.svg" class="logo__image only-dark pst-js-only" alt="PyFlyt documentation, home"/>
+  
+  
+    <p class="title logo__title">PyFlyt</p>
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="reference.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="reference.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Changelog</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="changelog">
+<h1>Changelog<a class="headerlink" href="#changelog" title="Link to this heading">#</a></h1>
+<p>All notable changes to PyFlyt are documented in this file.</p>
+<p>The format is based on <a class="reference external" href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>, and this project aims to follow <a class="reference external" href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
+<p>Releases before 2.0.0 are documented in the <a class="reference external" href="https://github.com/jjshoots/PyFlyt/releases">GitHub releases</a>.</p>
+<section id="unreleased">
+<span id="200---unreleased"></span><h2><a class="reference external" href="https://github.com/jjshoots/PyFlyt/compare/master...v2">2.0.0</a> - Unreleased<a class="headerlink" href="#unreleased" title="Link to this heading">#</a></h2>
+<p>PyFlyt 2.0 is a rewrite around one pattern: every configurable thing is a typed, immutable pydantic config that instantiates a live object.
+It breaks the 1.0 API throughout and ships no compatibility layer.
+<code class="docutils literal notranslate"><span class="pre">MIGRATION.md</span></code> maps every 1.0 name to its replacement.</p>
+<p>The first alpha, <code class="docutils literal notranslate"><span class="pre">2.0.0a1</span></code>, was published on 2026-12-11 and contains everything in this section.
+Install it with <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pyflyt&gt;=2.0.0a1&quot;</span></code>.
+Later alphas add to this section.
+The second alpha, <code class="docutils literal notranslate"><span class="pre">2.0.0a2</span></code>, and the third, <code class="docutils literal notranslate"><span class="pre">2.0.0a3</span></code>, were published on 2026-12-11. An entry that names <code class="docutils literal notranslate"><span class="pre">2.0.0a1</span></code> describes a change since that alpha.</p>
+<section id="added">
+<h3>Added<a class="headerlink" href="#added" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Config kernel</strong> (<code class="docutils literal notranslate"><span class="pre">PyFlyt.base</span></code>): <code class="docutils literal notranslate"><span class="pre">ClassConfig</span></code> with <code class="docutils literal notranslate"><span class="pre">instantiate()</span></code>, <code class="docutils literal notranslate"><span class="pre">ClassInstance</span></code>, and <code class="docutils literal notranslate"><span class="pre">FrozenModel</span></code>, the frozen and strict base of all config data.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FrozenModel.replace()</span></code> to derive a validated copy of a config, and <code class="docutils literal notranslate"><span class="pre">FrozenModel.hash</span></code>, a stable SHA-256 of the config’s content.</p></li>
+<li><p><strong>Variant families</strong>: polymorphic config families that register their members by class name, <code class="docutils literal notranslate"><span class="pre">Root.resolve()</span></code> to load any member from data, and <code class="docutils literal notranslate"><span class="pre">AnyVariant</span></code> for fields that accept any member.</p></li>
+<li><p>Shared field types in <code class="docutils literal notranslate"><span class="pre">PyFlyt.base.types</span></code>: strict scalars, range-constrained numbers, <code class="docutils literal notranslate"><span class="pre">Vec2</span></code>/<code class="docutils literal notranslate"><span class="pre">Vec3</span></code>/<code class="docutils literal notranslate"><span class="pre">Vec4</span></code>, the self-normalizing <code class="docutils literal notranslate"><span class="pre">UnitVec3</span></code>, and the array aliases <code class="docutils literal notranslate"><span class="pre">FloatArray</span></code>, <code class="docutils literal notranslate"><span class="pre">IntArray</span></code>, <code class="docutils literal notranslate"><span class="pre">BoolArray</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorLike</span></code>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">AviaryConfig</span></code></strong>, the root of the config tree: one serializable, hashable object that describes a whole simulation, including a JSON round trip of mixed fleets.</p></li>
+<li><p><strong>Domain randomization</strong>: <code class="docutils literal notranslate"><span class="pre">Randomizer</span></code>, which samples validated configs from a base config and <code class="docutils literal notranslate"><span class="pre">path</span> <span class="pre">-&gt;</span> <span class="pre">distribution</span></code> rules, and the distribution family <code class="docutils literal notranslate"><span class="pre">UniformConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">NormalConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">ScaledConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">ShiftedConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">ChoiceConfig</span></code>.</p></li>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">vehicle_pool</span></code> field on every environment config, the one vehicle slot: a non-empty tuple whose entries are vehicle configs of the env’s family or <code class="docutils literal notranslate"><span class="pre">Randomizer</span></code>s over one. Each episode (each agent, in the PettingZoo envs) flies one entry: a pool of one entry makes no random draw, a larger pool draws one index from the env’s generator, and a <code class="docutils literal notranslate"><span class="pre">Randomizer</span></code> entry is sampled. The Gymnasium bases keep the drawn index as <code class="docutils literal notranslate"><span class="pre">pool_index</span></code>. Every entry must share one <code class="docutils literal notranslate"><span class="pre">control_hz</span></code> and give the env the same spaces; the QuadX Gymnasium envs accept mixed rotor counts and zero-pad the auxiliary state to the largest.</p></li>
+<li><p><strong>Generic multirotor</strong>: <code class="docutils literal notranslate"><span class="pre">MultirotorConfig</span></code> / <code class="docutils literal notranslate"><span class="pre">Multirotor</span></code> for any rotor count and layout, with the mixer family <code class="docutils literal notranslate"><span class="pre">SignMixerConfig</span></code> and <code class="docutils literal notranslate"><span class="pre">GeometryMixerConfig</span></code>. The geometry mixer derives the allocation from the rotor positions in the URDF and rejects a layout that is not controllable.</p></li>
+<li><p>Multirotor presets <code class="docutils literal notranslate"><span class="pre">HEX_X</span></code>, <code class="docutils literal notranslate"><span class="pre">OCT_X</span></code>, <code class="docutils literal notranslate"><span class="pre">COAX_X8</span></code> and <code class="docutils literal notranslate"><span class="pre">Y6</span></code>.</p></li>
+<li><p><strong>Quadplane VTOL</strong>: <code class="docutils literal notranslate"><span class="pre">QuadplaneConfig</span></code> / <code class="docutils literal notranslate"><span class="pre">Quadplane</span></code> and the preset <code class="docutils literal notranslate"><span class="pre">QUADPLANE_DEFAULT</span></code>.</p></li>
+<li><p><strong>Airship</strong>: <code class="docutils literal notranslate"><span class="pre">AirshipConfig</span></code> / <code class="docutils literal notranslate"><span class="pre">Airship</span></code>, the preset <code class="docutils literal notranslate"><span class="pre">AIRSHIP_DEFAULT</span></code> (at the default spawn pose, like every preset: set one with <code class="docutils literal notranslate"><span class="pre">with_pose(...)</span></code>), and the new <code class="docutils literal notranslate"><span class="pre">Buoyancy</span></code> component (<code class="docutils literal notranslate"><span class="pre">BuoyancySpec</span></code>, <code class="docutils literal notranslate"><span class="pre">BuoyancyConfig</span></code>).</p></li>
+<li><p>Opt-in rotor fidelity on <code class="docutils literal notranslate"><span class="pre">RotorsConfig</span></code>, all off by default: ground effect (<code class="docutils literal notranslate"><span class="pre">ground_effect</span></code>), rotor drag (<code class="docutils literal notranslate"><span class="pre">rotor_drag_coef</span></code>) and battery voltage sag (<code class="docutils literal notranslate"><span class="pre">BatterySpec</span></code>).</p></li>
+<li><p>Rotor faults: <code class="docutils literal notranslate"><span class="pre">RotorSpec.fault</span></code> takes a <code class="docutils literal notranslate"><span class="pre">RotorFaultSpec</span></code> that, from its <code class="docutils literal notranslate"><span class="pre">onset</span></code> time on, scales the rotor’s thrust, torque and rotor drag by <code class="docutils literal notranslate"><span class="pre">effectiveness</span></code>, or holds its pwm at <code class="docutils literal notranslate"><span class="pre">stuck_pwm</span></code>. The mixer and the flight controller do not see the fault. <code class="docutils literal notranslate"><span class="pre">UnitInterval</span></code>, a float in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>, joins <code class="docutils literal notranslate"><span class="pre">PyFlyt.base.types</span></code>.</p></li>
+<li><p>Static obstacles: <code class="docutils literal notranslate"><span class="pre">ObstacleSpec</span></code> and <code class="docutils literal notranslate"><span class="pre">AviaryConfig.obstacles</span></code>, boxes, cylinders and spheres that drones collide with, part of the config and its hash. They spawn after the drones, so drone body ids do not change; <code class="docutils literal notranslate"><span class="pre">Aviary.obstacle_ids</span></code> holds their body ids.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GLIDER</span></code>, an unpowered fixed-wing preset: <code class="docutils literal notranslate"><span class="pre">FixedwingConfig.rotors</span></code> may be <code class="docutils literal notranslate"><span class="pre">None</span></code>, and <code class="docutils literal notranslate"><span class="pre">FixedwingConfig.num_actuators</span></code> gives the length of the mode -1 command and of the auxiliary state.</p></li>
+<li><p>Built-in wind models as configs: <code class="docutils literal notranslate"><span class="pre">ConstantWindConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">PowerLawWindConfig</span></code> and <code class="docutils literal notranslate"><span class="pre">GustWindConfig</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ThermalWindConfig</span></code> (<code class="docutils literal notranslate"><span class="pre">ThermalSpec</span></code>), a static field of thermal updrafts with sink rings, below a cloud-base ceiling.</p></li>
+<li><p><strong>Controllers as config</strong>: <code class="docutils literal notranslate"><span class="pre">QuadXCascadeConfig</span></code> (the cascaded PID controller of the quadrotor, with its gains as data), <code class="docutils literal notranslate"><span class="pre">PIDConfig</span></code>, and <code class="docutils literal notranslate"><span class="pre">ModeControllerConfig</span></code> / <code class="docutils literal notranslate"><span class="pre">ModeController</span></code> for custom flight modes listed in <code class="docutils literal notranslate"><span class="pre">DroneConfig.mode_controllers</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CameraConfig</span></code> as a field of every vehicle config.</p></li>
+<li><p>Preset builder functions in <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.vehicles.presets</span></code> (<code class="docutils literal notranslate"><span class="pre">quadx_cf2x()</span></code>, <code class="docutils literal notranslate"><span class="pre">fixedwing_default()</span></code>, …) beside the preset constants.</p></li>
+<li><p><strong>Typed environment configs</strong>: one config class per environment (<code class="docutils literal notranslate"><span class="pre">QuadXHoverEnvConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">RocketLandingEnvConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">MAFixedwingDogfightEnvConfig</span></code>, …), each with <code class="docutils literal notranslate"><span class="pre">instantiate(render_mode)</span></code>, and <code class="docutils literal notranslate"><span class="pre">WaypointHandlerConfig</span></code> for the waypoint tasks.</p></li>
+<li><p>Typed info models (<code class="docutils literal notranslate"><span class="pre">EnvInfo</span></code>, <code class="docutils literal notranslate"><span class="pre">AircraftEnvInfo</span></code>, <code class="docutils literal notranslate"><span class="pre">WaypointEnvInfo</span></code>, <code class="docutils literal notranslate"><span class="pre">BallInCupEnvInfo</span></code>, <code class="docutils literal notranslate"><span class="pre">RocketEnvInfo</span></code>, <code class="docutils literal notranslate"><span class="pre">DogfightEnvInfo</span></code>) and typed reset options (<code class="docutils literal notranslate"><span class="pre">ResetOptions</span></code>, <code class="docutils literal notranslate"><span class="pre">RocketResetOptions</span></code>).</p></li>
+<li><p>Common environment bases <code class="docutils literal notranslate"><span class="pre">PyFlytBaseEnv</span></code> (Gymnasium) and <code class="docutils literal notranslate"><span class="pre">MAPyFlytBaseEnv</span></code> (PettingZoo), which own the <code class="docutils literal notranslate"><span class="pre">reset</span></code> and <code class="docutils literal notranslate"><span class="pre">step</span></code> skeletons and expose hooks.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wind</span></code> and <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code> fields on every environment config, and the <code class="docutils literal notranslate"><span class="pre">sample_wind_config</span></code> hook of the env bases: a fixed wind, or a new wind sampled each episode.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">scene_obstacles</span></code> hook of <code class="docutils literal notranslate"><span class="pre">PyFlytBaseEnv</span></code>: a task returns the static obstacles of each episode.</p></li>
+<li><p>The QuadX environments take any multirotor: <code class="docutils literal notranslate"><span class="pre">num_rotors</span></code> and <code class="docutils literal notranslate"><span class="pre">auxiliary_dim</span></code> on the QuadX env configs size the auxiliary state and the flight mode -1 action from the vehicle (Gymnasium and PettingZoo).</p></li>
+<li><p>The Fixedwing environment bases size their spaces from the vehicle: an unpowered vehicle such as <code class="docutils literal notranslate"><span class="pre">GLIDER</span></code> flies with a 3-value action (roll, pitch, yaw), and the auxiliary state has one value per actuator. The PettingZoo fixed-wing envs reject an unpowered vehicle.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MAPyFlytBaseEnv</span></code> takes one action space, auxiliary size and flight mode per agent, so a fleet can mix vehicles: <code class="docutils literal notranslate"><span class="pre">action_spaces</span></code>, <code class="docutils literal notranslate"><span class="pre">auxiliary_dims</span></code> and <code class="docutils literal notranslate"><span class="pre">flight_modes</span></code>, <code class="docutils literal notranslate"><span class="pre">sample_drone_config(agent_id)</span></code> and <code class="docutils literal notranslate"><span class="pre">past_action_by_id(agent_id)</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_setpoint_velocity</span></code> on the QuadX environment configs (Gymnasium and PettingZoo): the bound of a linear-velocity action, in m/s; default <code class="docutils literal notranslate"><span class="pre">pi</span></code>, the bound PyFlyt 1.0 gave every non-thrust action value.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SetpointBounds</span></code> and <code class="docutils literal notranslate"><span class="pre">ModeControllerConfig.setpoint_bounds()</span></code>: a custom flight mode declares the finite bounds that a QuadX environment uses as its action space.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FAILURE_PENALTY</span></code> (<code class="docutils literal notranslate"><span class="pre">-100</span></code>), the <code class="docutils literal notranslate"><span class="pre">failure_penalty</span></code> of both environment bases, and their <code class="docutils literal notranslate"><span class="pre">mark_failure()</span></code> hook, which ends a step as a failure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Aviary.client</span></code>, the explicit handle to the PyBullet client.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.__version__</span></code>, and a <code class="docutils literal notranslate"><span class="pre">py.typed</span></code> marker: the package ships its type hints.</p></li>
+<li><p>Support for Python 3.10 and for numpy 2.</p></li>
+<li><p>Examples <code class="docutils literal notranslate"><span class="pre">11_vtol_transition.py</span></code> and <code class="docutils literal notranslate"><span class="pre">12_airship.py</span></code>.</p></li>
+<li><p>Generator scripts for the bundled airframes: <code class="docutils literal notranslate"><span class="pre">tools/generate_multirotor_frames.py</span></code> and <code class="docutils literal notranslate"><span class="pre">tools/generate_airship.py</span></code>.</p></li>
+<li><p>Golden regression fixtures (<code class="docutils literal notranslate"><span class="pre">tests/golden/</span></code>), a fast test tier (<code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">--fast</span></code>), and headless-by-default tests (<code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">--gui</span></code> opts in to the PyBullet window).</p></li>
+<li><p>Documentation for 2.0: getting started, concepts, how-to guides, a page per environment, API reference, and a migration guide.</p></li>
+<li><p>Versioned documentation site with a version switcher: <code class="docutils literal notranslate"><span class="pre">stable/</span></code> (the 1.0 docs until 2.0.0 final), one folder per release (<code class="docutils literal notranslate"><span class="pre">2.0.0a1/</span></code>), and <code class="docutils literal notranslate"><span class="pre">dev/</span></code> (the tip of <code class="docutils literal notranslate"><span class="pre">v2</span></code>). Pre-release and dev pages show a banner that links to <code class="docutils literal notranslate"><span class="pre">stable/</span></code>. CI publishes to the <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch; the built HTML is no longer committed in <code class="docutils literal notranslate"><span class="pre">docs/</span></code>.</p></li>
+<li><p>Unverified environments: <code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs.UNVERIFIED_ENV_IDS</span></code> and <code class="docutils literal notranslate"><span class="pre">PyFlyt.pz_envs.UNVERIFIED_ENVS</span></code> list the environments whose task no trained policy has yet confirmed as learnable; each one’s docs page carries an “Unverified environment” mark (the <code class="docutils literal notranslate"><span class="pre">pyflyt-unverified</span></code> directive), and the task of such an environment can still change. The <code class="docutils literal notranslate"><span class="pre">pyflyt-space</span></code> and <code class="docutils literal notranslate"><span class="pre">pyflyt-info</span></code> docs directives take an <code class="docutils literal notranslate"><span class="pre">:agent:</span></code> option for PettingZoo environments whose agents differ.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Obstacle-Avoidance-v0</span></code> (unverified): fly a quadrotor to a goal through a random field of pillars, observing a depth image from the onboard camera.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Platform-Landing-v0</span></code> (unverified): land a quadrotor on a platform that translates, heaves, pitches and rolls; <code class="docutils literal notranslate"><span class="pre">MovingPlatformHandlerConfig</span></code> scripts a kinematic body from config.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/Multirotor-Waypoints-v0</span></code> (unverified): waypoints with a different multirotor each episode, drawn from a pool of Randomizers over the quad-X, hex-X, oct-X, coaxial X8 and Y6 presets.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/Multirotor-Rotor-Fault-v0</span></code> (unverified): hold a hexarotor at a point after a rotor fault in mid-episode; <code class="docutils literal notranslate"><span class="pre">MultirotorRotorFaultEnvConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">RotorFaultSampler</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/Fixedwing-Thermal-Soaring-v0</span></code> (unverified): an unpowered glider must find thermals and climb to stay in the air.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/Quadplane-Transition-v0</span></code> (unverified): take off from a pad, fly 2 waypoints wing-borne, land on the pad (<code class="docutils literal notranslate"><span class="pre">QuadplaneTransitionEnv</span></code>, <code class="docutils literal notranslate"><span class="pre">QuadplaneTransitionEnvConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">QuadplaneTransitionEnvInfo</span></code>), and the family base <code class="docutils literal notranslate"><span class="pre">QuadplaneEnvConfig</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/Rocket-Landing-Wind-v0</span></code> (unverified): rocket landing in a power-law shear wind that is drawn again for each episode.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/Airship-Station-Keeping-v0</span></code> (unverified): hold a thrust-vectored airship at a point in a seeded gusty wind. New airship env family (<code class="docutils literal notranslate"><span class="pre">AirshipEnvConfig</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MAQuadXFormationEnv</span></code> (<code class="docutils literal notranslate"><span class="pre">ma_quadx_formation_v0</span></code>, PettingZoo, unverified): N quadrotors keep the shape of their spawn positions while the formation centre flies through seeded waypoints; shared progress and waypoint terms, a per-agent slot-error term.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MAQuadXPursuitEvasionEnv</span></code> (<code class="docutils literal notranslate"><span class="pre">ma_quadx_pursuit_evasion_v0</span></code>, PettingZoo, unverified): pursuer quadrotors try to come within a capture radius of one evader quadrotor inside the flight dome. Its config has no <code class="docutils literal notranslate"><span class="pre">start_pos</span></code> / <code class="docutils literal notranslate"><span class="pre">start_orn</span></code>: the env samples the spawn poses.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MAQuadXSlungLoadEnv</span></code> (<code class="docutils literal notranslate"><span class="pre">ma_quadx_slung_load_v0</span></code>, PettingZoo, unverified): a team of quadrotors carries one payload on rope tethers to a goal; <code class="docutils literal notranslate"><span class="pre">TetherHandlerConfig</span></code>, a rope tether between two bodies, in <code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MARelayScoutEnv</span></code> (<code class="docutils literal notranslate"><span class="pre">ma_relay_scout_v0</span></code>, PettingZoo, unverified): an airship relay and quadrotor scouts score targets only inside the relay’s link range.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MAQuadXFleetEnvConfig</span></code> and <code class="docutils literal notranslate"><span class="pre">MAQuadXFleetEnv</span></code>: the multi-agent QuadX base without spawn poses (vehicle, flight mode, action bounds). <code class="docutils literal notranslate"><span class="pre">MAQuadXEnvConfig</span></code> / <code class="docutils literal notranslate"><span class="pre">MAQuadXBaseEnv</span></code> derive from them and add the fixed <code class="docutils literal notranslate"><span class="pre">start_pos</span></code> / <code class="docutils literal notranslate"><span class="pre">start_orn</span></code>; the pursuit-evasion and relay-scout configs derive from <code class="docutils literal notranslate"><span class="pre">MAQuadXFleetEnvConfig</span></code>.</p></li>
+</ul>
+</section>
+<section id="changed">
+<h3>Changed<a class="headerlink" href="#changed" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Simulation construction</strong>: <code class="docutils literal notranslate"><span class="pre">Aviary(start_pos,</span> <span class="pre">start_orn,</span> <span class="pre">drone_type,</span> <span class="pre">...)</span></code> is replaced by <code class="docutils literal notranslate"><span class="pre">AviaryConfig(drones=[...]).instantiate()</span></code>. Spawn poses are fields of each vehicle config.</p></li>
+<li><p><strong>Environment construction</strong>: an environment takes a <code class="docutils literal notranslate"><span class="pre">config</span></code> and a <code class="docutils literal notranslate"><span class="pre">render_mode</span></code>, and nothing else. <code class="docutils literal notranslate"><span class="pre">gymnasium.make(id,</span> <span class="pre">config=...)</span></code> replaces flat keyword arguments.</p></li>
+<li><p><strong>Environment versions</strong>: the behaviour of every environment changed (see Fixed), so each version goes up by one, and the old ids are not registered:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Hover-v4</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Hover-v5</span></code>: RGB render; action bounds per flight mode.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Waypoints-v4</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Waypoints-v5</span></code>: RGB render; action bounds per flight mode.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Gates-v3</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Gates-v4</span></code>: RGB render; action bounds per flight mode; the <code class="docutils literal notranslate"><span class="pre">target_deltas</span></code> space is a stacked <code class="docutils literal notranslate"><span class="pre">Sequence</span></code> that contains the observation; the gates are coloured through the env’s own PyBullet client.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Pole-Balance-v4</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Pole-Balance-v5</span></code>: RGB render; action bounds per flight mode.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Pole-Waypoints-v4</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Pole-Waypoints-v5</span></code>: RGB render; action bounds per flight mode.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Ball-In-Cup-v4</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Ball-In-Cup-v5</span></code>: RGB render; action bounds per flight mode; the success limits are a distance and a speed, not their squares; no camera unless rendering; the typed info keys.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/Fixedwing-Waypoints-v4</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">PyFlyt/Fixedwing-Waypoints-v5</span></code>: RGB render.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/Rocket-Landing-v4</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">PyFlyt/Rocket-Landing-v5</span></code>: RGB render; <code class="docutils literal notranslate"><span class="pre">throttle_state</span></code> tracks the booster throttle; the spawn pose no longer leaks between resets; the bare env randomizes the drop on a <code class="docutils literal notranslate"><span class="pre">reset</span></code> without options.</p></li>
+<li><p>PettingZoo <code class="docutils literal notranslate"><span class="pre">metadata[&quot;name&quot;]</span></code>: <code class="docutils literal notranslate"><span class="pre">ma_quadx_hover</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">ma_quadx_hover_v3</span></code> (action bounds per flight mode) and <code class="docutils literal notranslate"><span class="pre">ma_fixedwing_team_dogfight</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">ma_fixedwing_team_dogfight_v3</span></code> (<code class="docutils literal notranslate"><span class="pre">team_win</span></code> per team, raw actuator commands without assisted flight, no reward from the <code class="docutils literal notranslate"><span class="pre">reset</span></code>). PyFlyt 1.0 exported these envs as <code class="docutils literal notranslate"><span class="pre">...EnvV2</span></code>.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">render()</span></code> in <code class="docutils literal notranslate"><span class="pre">rgb_array</span></code> mode returns an RGB <code class="docutils literal notranslate"><span class="pre">(height,</span> <span class="pre">width,</span> <span class="pre">3)</span></code> <code class="docutils literal notranslate"><span class="pre">uint8</span></code> frame, as Gymnasium expects; it returned RGBA <code class="docutils literal notranslate"><span class="pre">(height,</span> <span class="pre">width,</span> <span class="pre">4)</span></code>. The <code class="docutils literal notranslate"><span class="pre">rgba_cam</span></code> observation of the gates env keeps its 4 channels.</p></li>
+<li><p>The action bounds of the QuadX environments (Gymnasium and PettingZoo) follow the flight mode, from one table, <code class="docutils literal notranslate"><span class="pre">QUADX_SETPOINT_KINDS</span></code> with <code class="docutils literal notranslate"><span class="pre">quadx_action_bounds</span></code>, and every bound is finite: angles and angular rates in <code class="docutils literal notranslate"><span class="pre">[-pi,</span> <span class="pre">pi]</span></code>, thrust and pwm in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">0.8]</span></code>, linear velocities in <code class="docutils literal notranslate"><span class="pre">[-max_setpoint_velocity,</span> <span class="pre">max_setpoint_velocity]</span></code>, x and y in <code class="docutils literal notranslate"><span class="pre">[-flight_dome_size,</span> <span class="pre">flight_dome_size]</span></code> and a height in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">flight_dome_size]</span></code>. A flight mode with a position or a height needs a finite <code class="docutils literal notranslate"><span class="pre">flight_dome_size</span></code>, or the config raises; a custom flight mode takes the bounds of its mode controller’s <code class="docutils literal notranslate"><span class="pre">setpoint_bounds()</span></code>, or the config raises. Actions are not clipped. Before, modes 1 to 7 used the mode-0 box (which capped a mode-7 height at 0.8 m), and the PettingZoo envs used it for mode -1 too.</p></li>
+<li><p>A step that ends in a failure (a crash, out of bounds, or another failure termination of the task) returns exactly the failure penalty, applied last over the dense terms and every bonus of that step: <code class="docutils literal notranslate"><span class="pre">-100</span></code> in every environment except the dogfight, which keeps <code class="docutils literal notranslate"><span class="pre">-1000</span></code> for a collision or leaving the dome. Per environment: the QuadX and fixed-wing tasks set <code class="docutils literal notranslate"><span class="pre">-100</span></code> and then added the dense terms of that control step, and a waypoint reached in the same step replaced it with the bonus; the gates env added <code class="docutils literal notranslate"><span class="pre">-100</span></code> for losing the next gate (<code class="docutils literal notranslate"><span class="pre">-200</span></code> with a crash); the ball-in-cup env gave <code class="docutils literal notranslate"><span class="pre">-500</span></code> when the ball hit the vehicle from below (now the failure penalty, <code class="docutils literal notranslate"><span class="pre">-100</span></code>); the rocket landing env had no penalty (now <code class="docutils literal notranslate"><span class="pre">-100</span></code> for a fatal collision, a hard landing or out of bounds); the PettingZoo QuadX hover added <code class="docutils literal notranslate"><span class="pre">-100</span></code> in every control step of the crash, and the dogfight set <code class="docutils literal notranslate"><span class="pre">-1000</span></code> but later control steps and a team win could change it. A waypoint or gate reached in a failing step still counts in the info, not in the reward.</p></li>
+<li><p>The ball-in-cup environment mounts its onboard camera only when it renders.</p></li>
+<li><p>The simulation of an environment is <code class="docutils literal notranslate"><span class="pre">env.aviary</span></code>; it was <code class="docutils literal notranslate"><span class="pre">env.env</span></code>.</p></li>
+<li><p>The PettingZoo environments are named <code class="docutils literal notranslate"><span class="pre">MAQuadXHoverEnv</span></code> and <code class="docutils literal notranslate"><span class="pre">MAFixedwingDogfightEnv</span></code>, without the <code class="docutils literal notranslate"><span class="pre">V2</span></code> suffix.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Aviary</span></code> owns a PyBullet client instead of being one. Raw PyBullet calls go through <code class="docutils literal notranslate"><span class="pre">aviary.client</span></code>.</p></li>
+<li><p>The simulator is reorganized: <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.abstractions</span></code> and <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.drones</span></code> become <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.components</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.vehicles</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.vehicles.controllers</span></code> and <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.wind</span></code>; <code class="docutils literal notranslate"><span class="pre">Aviary</span></code> is defined in <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.simulation</span></code>.</p></li>
+<li><p>Components are built from a list of per-element specs (<code class="docutils literal notranslate"><span class="pre">RotorSpec</span></code>, <code class="docutils literal notranslate"><span class="pre">LiftingSurfaceSpec</span></code>, <code class="docutils literal notranslate"><span class="pre">BoringBodySpec</span></code>, <code class="docutils literal notranslate"><span class="pre">BoosterSpec</span></code>, <code class="docutils literal notranslate"><span class="pre">GimbalSpec</span></code>) instead of parallel arrays.</p></li>
+<li><p>A custom vehicle is a <code class="docutils literal notranslate"><span class="pre">DroneConfig</span></code> subclass and a <code class="docutils literal notranslate"><span class="pre">DroneInstance</span></code> subclass. It needs no registration.</p></li>
+<li><p>A custom wind model is a <code class="docutils literal notranslate"><span class="pre">WindFieldConfig</span></code> subclass and a <code class="docutils literal notranslate"><span class="pre">WindField</span></code> subclass, passed as <code class="docutils literal notranslate"><span class="pre">AviaryConfig.wind</span></code>.</p></li>
+<li><p>Invalid parameters raise <code class="docutils literal notranslate"><span class="pre">pydantic.ValidationError</span></code> when a config is built, instead of failing or warning at run time. Unknown fields are rejected.</p></li>
+<li><p>Direction vectors are normalized when a config is built, without a warning. A pair of axes that must be orthogonal and is not now raises.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">info</span></code> of an environment has a fixed set of keys, all present from the first <code class="docutils literal notranslate"><span class="pre">reset</span></code>.</p></li>
+<li><p>An unknown key in <code class="docutils literal notranslate"><span class="pre">reset(options=...)</span></code> raises instead of being ignored.</p></li>
+<li><p>The bare <code class="docutils literal notranslate"><span class="pre">RocketLandingEnv</span></code> randomizes and accelerates the drop on a <code class="docutils literal notranslate"><span class="pre">reset</span></code> without options, as it already did through <code class="docutils literal notranslate"><span class="pre">gymnasium.make</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BoringBodies.get_states()</span></code> returns an empty array instead of raising <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">PyFlyt</span></code> is light: the package root exposes <code class="docutils literal notranslate"><span class="pre">__version__</span></code> only.</p></li>
+<li><p>Packaging and tooling: uv manages the environment and the lock file; ruff replaces black, isort, flake8, pyupgrade and pydocstyle; pyright and codespell stay.</p></li>
+<li><p>Every config and spec a user edits is exported from its package (<code class="docutils literal notranslate"><span class="pre">PyFlyt.core.components</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.vehicles</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.wind</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt.pz_envs</span></code>), each with <code class="docutils literal notranslate"><span class="pre">__all__</span></code>.</p></li>
+<li><p>A variant family root can no longer be constructed (<code class="docutils literal notranslate"><span class="pre">ComponentConfig(variant=...)</span></code> validated twice); build the member class, or load a dict with <code class="docutils literal notranslate"><span class="pre">Root.resolve(data)</span></code>, which is typed as the root.</p></li>
+<li><p>Packaging: SPDX <code class="docutils literal notranslate"><span class="pre">license</span> <span class="pre">=</span> <span class="pre">&quot;MIT&quot;</span></code> with <code class="docutils literal notranslate"><span class="pre">license-files</span></code>; the setuptools build requirement is bounded; <code class="docutils literal notranslate"><span class="pre">wheel</span></code> is no longer a build requirement.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/Rocket-Landing-Wind-v0</span></code> makes the plain <code class="docutils literal notranslate"><span class="pre">RocketLandingEnv</span></code>. Its entry point gives a default <code class="docutils literal notranslate"><span class="pre">RocketLandingEnvConfig</span></code> that sets the <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code> (read it as <code class="docutils literal notranslate"><span class="pre">gymnasium.make(id).unwrapped.config</span></code>); a <code class="docutils literal notranslate"><span class="pre">config=</span></code> given to <code class="docutils literal notranslate"><span class="pre">gymnasium.make</span></code> replaces it. The wind, the spaces, the config hash and seeded episodes are unchanged.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Obstacle-Avoidance-v0</span></code> draws the goal in <code class="docutils literal notranslate"><span class="pre">reset_task</span></code>, after the pillars. The goal has the same distribution, but a seeded episode places a different goal than in <code class="docutils literal notranslate"><span class="pre">2.0.0a1</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MORPHOLOGY_FRAMES</span></code> and its builder <code class="docutils literal notranslate"><span class="pre">morphology_frames()</span></code> moved to <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.vehicles.presets</span></code>, and <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.vehicles</span></code> exports the constant; <code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs</span></code> still exports it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">QuadXWaypointsTaskEnv</span></code>, the shared base of the QuadX and multirotor waypoints envs, moved to <code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs.quadx_envs.quadx_waypoints_base_env</span></code>.</p></li>
+<li><p>The env hooks that return config (<code class="docutils literal notranslate"><span class="pre">spawn_pose</span></code>, <code class="docutils literal notranslate"><span class="pre">draw_pool_index</span></code>, <code class="docutils literal notranslate"><span class="pre">sample_drone_config</span></code>, <code class="docutils literal notranslate"><span class="pre">sample_wind_config</span></code>, <code class="docutils literal notranslate"><span class="pre">scene_obstacles</span></code>; PettingZoo <code class="docutils literal notranslate"><span class="pre">spawn_poses</span></code>, <code class="docutils literal notranslate"><span class="pre">sample_drone_config</span></code>, <code class="docutils literal notranslate"><span class="pre">configure_drone</span></code>, <code class="docutils literal notranslate"><span class="pre">sample_wind_config</span></code>) write no task state; a task sets its episode state in <code class="docutils literal notranslate"><span class="pre">reset_task</span></code>.</p></li>
+</ul>
+</section>
+<section id="removed">
+<h3>Removed<a class="headerlink" href="#removed" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>The 1.0 simulator API: <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.abstractions</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.drones</span></code>, the <code class="docutils literal notranslate"><span class="pre">QuadX</span></code> class, <code class="docutils literal notranslate"><span class="pre">DroneClass</span></code>, and the <code class="docutils literal notranslate"><span class="pre">Aviary</span></code> constructor arguments <code class="docutils literal notranslate"><span class="pre">start_pos</span></code>, <code class="docutils literal notranslate"><span class="pre">start_orn</span></code>, <code class="docutils literal notranslate"><span class="pre">drone_type</span></code>, <code class="docutils literal notranslate"><span class="pre">drone_type_mappings</span></code>, <code class="docutils literal notranslate"><span class="pre">drone_options</span></code>, <code class="docutils literal notranslate"><span class="pre">wind_type</span></code>, <code class="docutils literal notranslate"><span class="pre">wind_options</span></code> and <code class="docutils literal notranslate"><span class="pre">seed</span></code>.</p></li>
+<li><p>Vehicle YAML files as the source of vehicle parameters, and the <code class="docutils literal notranslate"><span class="pre">pyyaml</span></code> dependency. The six 1.0 YAML files no longer ship under <code class="docutils literal notranslate"><span class="pre">PyFlyt/models/vehicles/</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ControlClass</span></code> and <code class="docutils literal notranslate"><span class="pre">DroneClass.register_controller</span></code>; use <code class="docutils literal notranslate"><span class="pre">ModeControllerConfig</span></code>.</p></li>
+<li><p>Flat keyword arguments on every Gymnasium and PettingZoo environment.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">env.env</span></code> attribute of the Gymnasium environments.</p></li>
+<li><p>The names <code class="docutils literal notranslate"><span class="pre">MAQuadXHoverEnvV2</span></code> and <code class="docutils literal notranslate"><span class="pre">MAFixedwingDogfightEnvV2</span></code>.</p></li>
+<li><p>Forwarding of PyBullet functions as <code class="docutils literal notranslate"><span class="pre">Aviary</span></code> attributes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AviaryInitException</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.core.CameraRecorder</span></code> and <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.abstractions.Obstacle</span></code>.</p></li>
+<li><p>The upper bound <code class="docutils literal notranslate"><span class="pre">numpy</span> <span class="pre">&lt;</span> <span class="pre">2.0</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RocketLandingWindEnv</span></code> and <code class="docutils literal notranslate"><span class="pre">RocketLandingWindEnvConfig</span></code> (added in <code class="docutils literal notranslate"><span class="pre">2.0.0a1</span></code>): make <code class="docutils literal notranslate"><span class="pre">PyFlyt/Rocket-Landing-Wind-v0</span></code>, or give a <code class="docutils literal notranslate"><span class="pre">RocketLandingEnvConfig</span></code> a <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code>.</p></li>
+</ul>
+</section>
+<section id="fixed">
+<h3>Fixed<a class="headerlink" href="#fixed" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Motor and booster throttle noise was a single biased draw shared by all actuators; it is now zero-mean and independent per actuator.</p></li>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">Boosters</span></code> component with more than one booster failed to broadcast its ignition and thrust arrays; arrays of boosters now work elementwise.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Motors.physics_update(rotation=...)</span></code>, the gimballed-thrust path, could not be compiled by numba and never ran; the airship is the first vehicle that uses it.</p></li>
+<li><p>The height PID loops of the quadrotor kept their integrators across <code class="docutils literal notranslate"><span class="pre">set_mode</span></code>; they are now reset.</p></li>
+<li><p>The Gymnasium fixed-wing environments gave flight mode -1 the 4-value action of mode 0, which the vehicle rejected; mode -1 now takes one command per actuator (each surface, then each rotor, with each rotor command mapped from [-1, 1] to [0, 1]).</p></li>
+<li><p>The dogfight environment drew the spawn height from the spawn radius bounds, so <code class="docutils literal notranslate"><span class="pre">spawn_min_height</span></code> and <code class="docutils literal notranslate"><span class="pre">spawn_max_height</span></code> had no effect.</p></li>
+<li><p>Every Gymnasium and PettingZoo environment truncated an episode 2 agent steps late, on the <code class="docutils literal notranslate"><span class="pre">max_steps</span> <span class="pre">+</span> <span class="pre">2</span></code>-th call to <code class="docutils literal notranslate"><span class="pre">step</span></code>; an episode now lasts exactly <code class="docutils literal notranslate"><span class="pre">max_duration_seconds</span> <span class="pre">*</span> <span class="pre">agent_hz</span></code> agent steps, and the last of them returns the truncation.</p></li>
+<li><p>The PettingZoo environments did not zero their action buffers on <code class="docutils literal notranslate"><span class="pre">reset</span></code>, so the first observation of an episode could carry the last action of the previous one.</p></li>
+<li><p>In the rocket environments a <code class="docutils literal notranslate"><span class="pre">reset</span></code> with <code class="docutils literal notranslate"><span class="pre">randomize_drop</span></code> overwrote the stored spawn pose, which leaked into later resets without it.</p></li>
+<li><p>A config with an infinite or NaN float (the default <code class="docutils literal notranslate"><span class="pre">flight_dome_size</span></code> of the QuadX environments) was written to JSON as <code class="docutils literal notranslate"><span class="pre">null</span></code> and did not load back; such values are now written as <code class="docutils literal notranslate"><span class="pre">Infinity</span></code>, <code class="docutils literal notranslate"><span class="pre">-Infinity</span></code> and <code class="docutils literal notranslate"><span class="pre">NaN</span></code>, and the content hash is unchanged.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">check_numpy</span></code> returned before its check and never warned; it now warns when PyBullet was built without numpy support.</p></li>
+<li><p>The documented <code class="docutils literal notranslate"><span class="pre">Randomizer</span></code> example used the rule path <code class="docutils literal notranslate"><span class="pre">rotors.*.thrust_coef</span></code>, which raises; the docstring and the scalar-leaf error message now name the real path <code class="docutils literal notranslate"><span class="pre">rotors.rotors.*.thrust_coef</span></code>.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">CameraConfig.resolution</span></code> docstring said <code class="docutils literal notranslate"><span class="pre">[width,</span> <span class="pre">height]</span></code>; the code has always used <code class="docutils literal notranslate"><span class="pre">(height,</span> <span class="pre">width)</span></code>, and the docstring now says so.</p></li>
+<li><p>An unparametrized <code class="docutils literal notranslate"><span class="pre">Randomizer(base=...)</span></code> did not load back from <code class="docutils literal notranslate"><span class="pre">model_dump_json()</span></code>; its <code class="docutils literal notranslate"><span class="pre">base</span></code> now loads through the family that registers its <code class="docutils literal notranslate"><span class="pre">variant</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">replace</span></code> rebuilt a nested model from class defaults when given a partial dict (it now raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> naming <code class="docutils literal notranslate"><span class="pre">cfg.replace({&quot;x&quot;:</span> <span class="pre">cfg.x.replace({...})})</span></code>), and re-normalized untouched <code class="docutils literal notranslate"><span class="pre">UnitVec3</span></code> fields, changing their bits and the hash; untouched fields are now kept bit-identical.</p></li>
+<li><p>Re-running a config class definition (a notebook cell) raised <code class="docutils literal notranslate"><span class="pre">ConfigRegistrationError</span></code>; it now replaces its earlier registration. Two different classes with one variant still raise.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Aviary.set_armed</span></code>, <code class="docutils literal notranslate"><span class="pre">set_mode</span></code>, <code class="docutils literal notranslate"><span class="pre">set_setpoint</span></code> and <code class="docutils literal notranslate"><span class="pre">set_all_setpoints</span></code> accept any sequence, check the whole call before changing any drone, and raise errors naming the drone, the expected setpoint shape for its mode and what was received (a tuple no longer arms every drone).</p></li>
+<li><p>Every env raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> naming its config class when <code class="docutils literal notranslate"><span class="pre">config</span></code> is a dict or another env’s config, instead of failing later or running the wrong task.</p></li>
+<li><p>An env config rejects a spawn pose set on a vehicle of <code class="docutils literal notranslate"><span class="pre">vehicle_pool</span></code> (the env overrode it silently) and a <code class="docutils literal notranslate"><span class="pre">flight_mode</span></code> the vehicle does not implement (it failed only at <code class="docutils literal notranslate"><span class="pre">reset</span></code>).</p></li>
+<li><p>The Gymnasium envs report <code class="docutils literal notranslate"><span class="pre">metadata[&quot;render_fps&quot;]</span></code> as their <code class="docutils literal notranslate"><span class="pre">agent_hz</span></code> instead of a fixed 30.</p></li>
+<li><p>The PettingZoo envs pass PettingZoo’s <code class="docutils literal notranslate"><span class="pre">parallel_api_test</span></code> unpatched: an unknown reset-option key is ignored at the PettingZoo boundary (the Gymnasium envs stay strict). Their <code class="docutils literal notranslate"><span class="pre">render_mode</span></code> type now admits <code class="docutils literal notranslate"><span class="pre">&quot;human&quot;</span></code> only, as the runtime does.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FlattenWaypointEnv</span></code> validates <code class="docutils literal notranslate"><span class="pre">context_length</span></code> as a positive integer.</p></li>
+<li><p>QuadX-Gates raised <code class="docutils literal notranslate"><span class="pre">IndexError</span></code> when the last gate was passed.</p></li>
+<li><p>In the three waypoint envs, a waypoint reached in the step that crashed replaced the crash penalty with the waypoint bonus.</p></li>
+<li><p>The QuadX action spaces had infinite bounds for velocities, positions and heights, which breaks RL libraries that rescale actions.</p></li>
+<li><p>The dogfight <code class="docutils literal notranslate"><span class="pre">team_win</span></code> and <code class="docutils literal notranslate"><span class="pre">damage_per_hit</span></code> docstrings now describe what the code does.</p></li>
+<li><p>The dogfight gave <code class="docutils literal notranslate"><span class="pre">team_win</span></code> per agent index: with two planes per team, one downed opponent won the episode for one agent. Each agent of a team now wins when every opponent is down.</p></li>
+<li><p>The rocket environments read the fuel ratio as <code class="docutils literal notranslate"><span class="pre">throttle_state</span></code>; they now read the booster throttle.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">target_deltas</span></code> space of the gates environment was a <code class="docutils literal notranslate"><span class="pre">Sequence</span></code> without <code class="docutils literal notranslate"><span class="pre">stack=True</span></code>, so <code class="docutils literal notranslate"><span class="pre">observation_space.contains(obs)</span></code> was false.</p></li>
+<li><p>The QuadX action space ignored the flight mode for modes 1 to 7 (Gymnasium) and for every mode (PettingZoo).</p></li>
+<li><p>The dogfight with <code class="docutils literal notranslate"><span class="pre">assisted_flight=False</span></code> took 6 action values but kept the aircraft in mode 0, which read 4 of them; it now sets mode -1, one command per actuator.</p></li>
+<li><p>The ball-in-cup environment mounted a camera that nothing read.</p></li>
+<li><p>The ball-in-cup success check compared <code class="docutils literal notranslate"><span class="pre">goal_reach_distance</span></code> and <code class="docutils literal notranslate"><span class="pre">goal_reach_velocity</span></code> with squared norms; it now compares distances. The dense reward is unchanged.</p></li>
+<li><p>The first step of a dogfight episode reported the rewards of the reset’s settling steps.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">render()</span></code> in <code class="docutils literal notranslate"><span class="pre">rgb_array</span></code> mode returned an RGBA frame.</p></li>
+<li><p>The golden regression tests compared floats bitwise on every Linux x86_64 host, so a different compiler (GCC 14 on GitHub CI, max difference 9.99e-14) failed them; they now compare floats with <code class="docutils literal notranslate"><span class="pre">rtol</span> <span class="pre">=</span> <span class="pre">atol</span> <span class="pre">=</span> <span class="pre">1e-11</span></code> on every platform, and <code class="docutils literal notranslate"><span class="pre">PYFLYT_GOLDEN_EXACT=1</span></code> opts in to bitwise on the capture machine.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">2.0.0a2</span></code>, <code class="docutils literal notranslate"><span class="pre">gymnasium.make(&quot;PyFlyt/Rocket-Landing-Wind-v0&quot;,</span> <span class="pre">config=None)</span></code> gave the still-air default, because the explicit <code class="docutils literal notranslate"><span class="pre">None</span></code> replaced the config in the registration kwargs. The id now has an entry point that builds its own default when <code class="docutils literal notranslate"><span class="pre">config</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>, so <code class="docutils literal notranslate"><span class="pre">config=None</span></code> and no <code class="docutils literal notranslate"><span class="pre">config</span></code> give the same wind default for every id, and the registration holds no config: <code class="docutils literal notranslate"><span class="pre">gymnasium.spec(id).to_json()</span></code> works for every PyFlyt id.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">2.0.0a2</span></code>, a config that holds a parametrized generic class, such as <code class="docutils literal notranslate"><span class="pre">Randomizer[MultirotorConfig]</span></code> in <code class="docutils literal notranslate"><span class="pre">vehicle_pool</span></code> or <code class="docutils literal notranslate"><span class="pre">Randomizer[AnyWindFieldConfig]</span></code> in <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code>, could not be pickled with plain <code class="docutils literal notranslate"><span class="pre">pickle</span></code>. Every config now pickles with every protocol from 2: it stores the class (a parametrized class as its origin and type arguments) and the fields that were set, and loading validates them, so an unknown field raises. The loaded config is frozen and has the same hash and classes. An env built through <code class="docutils literal notranslate"><span class="pre">gymnasium.make</span></code> with such a config runs in a <code class="docutils literal notranslate"><span class="pre">gymnasium.vector.AsyncVectorEnv</span></code> with the <code class="docutils literal notranslate"><span class="pre">spawn</span></code> start method.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="migration.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Migration from PyFlyt 1.0 to PyFlyt 2.0</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="cite.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Cite PyFlyt</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unreleased">2.0.0 - Unreleased</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#added">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#changed">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#removed">Removed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fixed">Fixed</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/jjshoots/PyFlyt/edit/v2/docs_source/changelog.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2023, Jet.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

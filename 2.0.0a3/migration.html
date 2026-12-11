@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Migration from PyFlyt 1.0 to PyFlyt 2.0" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://taijunjet.com/PyFlyt/2.0.0a3/migration.html" />
+<meta property="og:site_name" content="PyFlyt" />
+<meta property="og:description" content="PyFlyt 2.0 is not compatible with the PyFlyt 1.0 API. PyFlyt 2.0 has no aliases and no deprecated wrappers for the 1.0 names. This guide gives the 2.0 replacement for each 1.0 name and each 1.0 pat..." />
+<meta property="og:image" content="https://taijunjet.com/PyFlyt/2.0.0a3/_static/img/pyflyt_cover.jpg" />
+<meta property="og:image:alt" content="PyFlyt" />
+<meta name="description" content="PyFlyt 2.0 is not compatible with the PyFlyt 1.0 API. PyFlyt 2.0 has no aliases and no deprecated wrappers for the 1.0 names. This guide gives the 2.0 replacement for each 1.0 name and each 1.0 pat..." />
+
+    <title>Migration from PyFlyt 1.0 to PyFlyt 2.0 &#8212; PyFlyt</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=7b302b08" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="_static/documentation_options.js?v=07cfa711"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'migration';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/PyFlyt/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.0.0a3';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/pyflyt.js?v=9167e7e8"></script>
+    <link rel="canonical" href="https://taijunjet.com/PyFlyt/2.0.0a3/migration.html" />
+    <link rel="icon" href="_static/favicon.svg"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Changelog" href="changelog.html" />
+    <link rel="prev" title="Glossary" href="reference/glossary.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0a3" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">This is the documentation of PyFlyt 2.0.0a3, a pre-release. For the documentation of the stable release, go to <a href="/PyFlyt/stable/">stable</a>.</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.svg" class="logo__image only-light" alt="PyFlyt documentation, home"/>
+    <img src="_static/logo.svg" class="logo__image only-dark pst-js-only" alt="PyFlyt documentation, home"/>
+  
+  
+    <p class="title logo__title">PyFlyt</p>
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="reference.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="reference.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Migration from PyFlyt 1.0 to PyFlyt 2.0</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="migration-from-pyflyt-1-0-to-pyflyt-2-0">
+<span id="migration-from-pyflyt-10-to-pyflyt-20"></span><h1>Migration from PyFlyt 1.0 to PyFlyt 2.0<a class="headerlink" href="#migration-from-pyflyt-1-0-to-pyflyt-2-0" title="Link to this heading">#</a></h1>
+<p>PyFlyt 2.0 is not compatible with the PyFlyt 1.0 API.
+PyFlyt 2.0 has no aliases and no deprecated wrappers for the 1.0 names.
+This guide gives the 2.0 replacement for each 1.0 name and each 1.0 pattern.</p>
+<p>One idea causes each change: <strong>a Config describes, an Instance does.</strong>
+PyFlyt 1.0 used constructor keyword arguments, option dicts, YAML files and registration calls.
+In PyFlyt 2.0, each of these values is a field of a typed, frozen Config.
+<code class="docutils literal notranslate"><span class="pre">config.instantiate(...)</span></code> builds the Instance.</p>
+<p>A code block that starts with <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">PyFlyt</span> <span class="pre">1.0</span></code> is old code.
+The docs build does not run the old code.
+Each other code block is a 2.0 snippet that runs as written.</p>
+<section id="requirements">
+<h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>1.0</p></th>
+<th class="head"><p>2.0</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Python</p></td>
+<td><p>3.11 or newer</p></td>
+<td><p>3.10 or newer</p></td>
+</tr>
+<tr class="row-odd"><td><p>numpy</p></td>
+<td><p>below 2.0</p></td>
+<td><p>2.0 or newer</p></td>
+</tr>
+<tr class="row-even"><td><p>New dependency</p></td>
+<td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pydantic</span> <span class="pre">&gt;=</span> <span class="pre">2.10,</span> <span class="pre">&lt;</span> <span class="pre">3</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Removed dependency</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pyyaml</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Recommended installer</p></td>
+<td><p>pip</p></td>
+<td><p>uv. You can also use pip.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="tables-of-replacements">
+<h2>Tables of replacements<a class="headerlink" href="#tables-of-replacements" title="Link to this heading">#</a></h2>
+<section id="simulation-pyflyt-core">
+<span id="simulation-pyflytcore"></span><h3>Simulation (<code class="docutils literal notranslate"><span class="pre">PyFlyt.core</span></code>)<a class="headerlink" href="#simulation-pyflyt-core" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>#</p></th>
+<th class="head"><p>1.0</p></th>
+<th class="head"><p>2.0</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Aviary(start_pos,</span> <span class="pre">start_orn,</span> <span class="pre">drone_type,</span> <span class="pre">...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AviaryConfig(drones=[...],</span> <span class="pre">...).instantiate()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">start_pos</span></code>, <code class="docutils literal notranslate"><span class="pre">start_orn</span></code> arrays on the <code class="docutils literal notranslate"><span class="pre">Aviary</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">start_pos</span></code>, <code class="docutils literal notranslate"><span class="pre">start_orn_euler</span></code> on each vehicle Config. Use <code class="docutils literal notranslate"><span class="pre">config.with_pose(start_pos,</span> <span class="pre">start_orn_euler)</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drone_type=&quot;quadx&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;fixedwing&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;rocket&quot;</span></code></p></td>
+<td><p>The presets <code class="docutils literal notranslate"><span class="pre">QUADX_CF2X</span></code>, <code class="docutils literal notranslate"><span class="pre">FIXEDWING_DEFAULT</span></code>, <code class="docutils literal notranslate"><span class="pre">ROCKET_DEFAULT</span></code> in <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.vehicles</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drone_options=dict(drone_model=&quot;acrowing&quot;)</span></code></p></td>
+<td><p>The preset <code class="docutils literal notranslate"><span class="pre">ACROWING</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drone_type_mappings={&quot;name&quot;:</span> <span class="pre">MyDroneClass}</span></code></p></td>
+<td><p>No replacement is necessary. Put your <code class="docutils literal notranslate"><span class="pre">DroneConfig</span></code> subclass in <code class="docutils literal notranslate"><span class="pre">drones</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drone_options=dict(...)</span></code></p></td>
+<td><p>Fields of the vehicle Config. Change them with <code class="docutils literal notranslate"><span class="pre">config.replace({...})</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drone_options=dict(use_camera=True,</span> <span class="pre">camera_*=...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">camera=CameraConfig(...)</span></code> on the vehicle Config</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drone_options=dict(control_hz=...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">control_hz</span></code> on the vehicle Config</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drone_options=dict(starting_velocity=...)</span></code>, <code class="docutils literal notranslate"><span class="pre">dict(starting_fuel_ratio=...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">starting_velocity</span></code> on <code class="docutils literal notranslate"><span class="pre">FixedwingConfig</span></code> / <code class="docutils literal notranslate"><span class="pre">QuadplaneConfig</span></code>; <code class="docutils literal notranslate"><span class="pre">starting_fuel_ratio</span></code> on <code class="docutils literal notranslate"><span class="pre">RocketConfig</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drone_options=dict(model_dir=...,</span> <span class="pre">drone_model=...)</span></code> and a YAML file adjacent to the URDF</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">urdf_path</span></code> on the vehicle Config: an absolute path, or a path relative to the PyFlyt models. Each parameter is a field.</p></td>
+</tr>
+<tr class="row-even"><td><p>11</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wind_type=MyWindField,</span> <span class="pre">wind_options=dict(...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wind=MyWindFieldConfig(...)</span></code> on the <code class="docutils literal notranslate"><span class="pre">AviaryConfig</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>12</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">seed=...</span></code> or <code class="docutils literal notranslate"><span class="pre">np_random=...</span></code> on the <code class="docutils literal notranslate"><span class="pre">Aviary</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">config.instantiate(np_random=np.random.default_rng(seed))</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>13</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aviary.&lt;pybullet</span> <span class="pre">function&gt;(...)</span></code>, for example <code class="docutils literal notranslate"><span class="pre">aviary.loadURDF(...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aviary.client.&lt;pybullet</span> <span class="pre">function&gt;(...)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>14</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">isinstance(aviary,</span> <span class="pre">BulletClient)</span></code> is true</p></td>
+<td><p>The Aviary owns a client: <code class="docutils literal notranslate"><span class="pre">aviary.client</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>15</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AviaryInitException</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pydantic.ValidationError</span></code> when you make a Config. <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> when you instantiate it.</p></td>
+</tr>
+<tr class="row-odd"><td><p>16</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.core.CameraRecorder</span></code></p></td>
+<td><p>No replacement. Read <code class="docutils literal notranslate"><span class="pre">drone.rgbaImg</span></code>, or use <code class="docutils literal notranslate"><span class="pre">RecordVideo</span></code> from Gymnasium on an environment.</p></td>
+</tr>
+<tr class="row-even"><td><p>17</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">PyFlyt</span></code> gives the subpackages</p></td>
+<td><p>The root package gives <code class="docutils literal notranslate"><span class="pre">__version__</span></code> only. Import <code class="docutils literal notranslate"><span class="pre">PyFlyt.core</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt.pz_envs</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These names did not change: <code class="docutils literal notranslate"><span class="pre">set_mode</span></code>, <code class="docutils literal notranslate"><span class="pre">set_setpoint</span></code>, <code class="docutils literal notranslate"><span class="pre">set_all_setpoints</span></code>, <code class="docutils literal notranslate"><span class="pre">set_armed</span></code>, <code class="docutils literal notranslate"><span class="pre">step</span></code>, <code class="docutils literal notranslate"><span class="pre">reset</span></code>, <code class="docutils literal notranslate"><span class="pre">state</span></code>, <code class="docutils literal notranslate"><span class="pre">aux_state</span></code>, <code class="docutils literal notranslate"><span class="pre">all_states</span></code>, <code class="docutils literal notranslate"><span class="pre">all_aux_states</span></code>, <code class="docutils literal notranslate"><span class="pre">contact_array</span></code>, <code class="docutils literal notranslate"><span class="pre">register_all_new_bodies</span></code>, <code class="docutils literal notranslate"><span class="pre">register_wind_field_function</span></code>, <code class="docutils literal notranslate"><span class="pre">disconnect</span></code>, <code class="docutils literal notranslate"><span class="pre">drones</span></code>, <code class="docutils literal notranslate"><span class="pre">elapsed_time</span></code>.
+The integers of the flight modes and the layout of the <code class="docutils literal notranslate"><span class="pre">(4,</span> <span class="pre">3)</span></code> state also did not change.</p>
+</section>
+<section id="vehicles-and-components">
+<h3>Vehicles and components<a class="headerlink" href="#vehicles-and-components" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>#</p></th>
+<th class="head"><p>1.0</p></th>
+<th class="head"><p>2.0</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>18</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.core.drones</span></code> (<code class="docutils literal notranslate"><span class="pre">QuadX</span></code>, <code class="docutils literal notranslate"><span class="pre">Fixedwing</span></code>, <code class="docutils literal notranslate"><span class="pre">Rocket</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.core.vehicles</span></code> (<code class="docutils literal notranslate"><span class="pre">MultirotorConfig</span></code>/<code class="docutils literal notranslate"><span class="pre">Multirotor</span></code>, <code class="docutils literal notranslate"><span class="pre">FixedwingConfig</span></code>/<code class="docutils literal notranslate"><span class="pre">Fixedwing</span></code>, <code class="docutils literal notranslate"><span class="pre">RocketConfig</span></code>/<code class="docutils literal notranslate"><span class="pre">Rocket</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>19</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">QuadX</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Multirotor</span></code>, which a <code class="docutils literal notranslate"><span class="pre">MultirotorConfig</span></code> builds. The quad-X is the preset <code class="docutils literal notranslate"><span class="pre">QUADX_CF2X</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>20</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.core.abstractions</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.core.components</span></code> (components), <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.vehicles</span></code> (base classes, camera), <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.vehicles.controllers</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.wind</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>21</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DroneClass</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DroneConfig</span></code> and <code class="docutils literal notranslate"><span class="pre">DroneInstance</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>22</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Motors(p,</span> <span class="pre">physics_period,</span> <span class="pre">np_random,</span> <span class="pre">uav_id,</span> <span class="pre">motor_ids,</span> <span class="pre">tau,</span> <span class="pre">max_rpm,</span> <span class="pre">thrust_coef,</span> <span class="pre">...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RotorsConfig(rotors=[RotorSpec(...),</span> <span class="pre">...]).instantiate(ctx)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>23</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LiftingSurfaces([LiftingSurface(...),</span> <span class="pre">...])</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LiftingSurfacesConfig(surfaces=[LiftingSurfaceSpec(...),</span> <span class="pre">...])</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>24</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BoringBodies(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">Boosters(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">Gimbals(...)</span></code> with array arguments</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BoringBodiesConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">BoostersConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">GimbalsConfig</span></code>. Each contains a list of Specs.</p></td>
+</tr>
+<tr class="row-odd"><td><p>25</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Camera(p,</span> <span class="pre">uav_id,</span> <span class="pre">camera_id,</span> <span class="pre">...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CameraConfig(...)</span></code> on the vehicle Config</p></td>
+</tr>
+<tr class="row-even"><td><p>26</p></td>
+<td><p>The motor map and the PID gains in <code class="docutils literal notranslate"><span class="pre">QuadX</span></code> and its YAML file</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mixer=SignMixerConfig(...)</span></code> or <code class="docutils literal notranslate"><span class="pre">GeometryMixerConfig()</span></code>, <code class="docutils literal notranslate"><span class="pre">controller=QuadXCascadeConfig(...)</span></code> on the <code class="docutils literal notranslate"><span class="pre">MultirotorConfig</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>27</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PID(kp,</span> <span class="pre">ki,</span> <span class="pre">kd,</span> <span class="pre">limits,</span> <span class="pre">period)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PIDConfig(kp,</span> <span class="pre">ki,</span> <span class="pre">kd,</span> <span class="pre">lim).instantiate(period)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>28</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ControlClass</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ModeControllerConfig</span></code> and <code class="docutils literal notranslate"><span class="pre">ModeController</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>29</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drone.register_controller(controller_id,</span> <span class="pre">controller_constructor,</span> <span class="pre">base_mode)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mode_controllers=[MyControllerConfig(mode=...,</span> <span class="pre">base_mode=...)]</span></code> on the vehicle Config</p></td>
+</tr>
+<tr class="row-even"><td><p>30</p></td>
+<td><p>A <code class="docutils literal notranslate"><span class="pre">WindFieldClass</span></code> subclass as <code class="docutils literal notranslate"><span class="pre">wind_type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WindFieldConfig</span></code> and <code class="docutils literal notranslate"><span class="pre">WindField</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>31</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.core.abstractions.Obstacle</span></code></p></td>
+<td><p>No replacement. Add bodies through <code class="docutils literal notranslate"><span class="pre">aviary.client</span></code> or with <code class="docutils literal notranslate"><span class="pre">loadOBJ</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>32</p></td>
+<td><p>Vehicle YAML files (<code class="docutils literal notranslate"><span class="pre">cf2x.yaml</span></code>, …)</p></td>
+<td><p>The presets in <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.vehicles.presets</span></code>: a function and a constant for each</p></td>
+</tr>
+<tr class="row-odd"><td><p>33</p></td>
+<td><p>A direction vector that is not orthogonal or not of length 1 gives a warning. PyFlyt normalizes it.</p></td>
+<td><p>PyFlyt normalizes a unit vector without a warning. A pair that is not orthogonal raises when you make the Config.</p></td>
+</tr>
+<tr class="row-even"><td><p>34</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BoringBodies.get_states()</span></code> raises <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code></p></td>
+<td><p>It returns an empty array.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="gymnasium-environments-pyflyt-gym-envs">
+<span id="gymnasium-environments-pyflytgym_envs"></span><h3>Gymnasium environments (<code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs</span></code>)<a class="headerlink" href="#gymnasium-environments-pyflyt-gym-envs" title="Link to this heading">#</a></h3>
+<p>The behaviour of each environment changed, thus each id has a new version.
+PyFlyt 2.0 does not register the old ids.
+<code class="docutils literal notranslate"><span class="pre">CHANGELOG.md</span></code> gives the changes behind each new version.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>1.0 id</p></th>
+<th class="head"><p>2.0 id</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Hover-v4</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Hover-v5</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Waypoints-v4</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Waypoints-v5</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Gates-v3</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Gates-v4</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Pole-Balance-v4</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Pole-Balance-v5</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Pole-Waypoints-v4</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Pole-Waypoints-v5</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Ball-In-Cup-v4</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Ball-In-Cup-v5</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/Fixedwing-Waypoints-v4</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/Fixedwing-Waypoints-v5</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/Rocket-Landing-v4</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/Rocket-Landing-v5</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The constructor arguments also changed.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>#</p></th>
+<th class="head"><p>1.0</p></th>
+<th class="head"><p>2.0</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>35</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gymnasium.make(id,</span> <span class="pre">sparse_reward=True,</span> <span class="pre">agent_hz=30,</span> <span class="pre">...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gymnasium.make(id,</span> <span class="pre">config=&lt;Env&gt;Config(sparse_reward=True,</span> <span class="pre">agent_hz=30,</span> <span class="pre">...))</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>36</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">render_mode=...</span></code>, a keyword argument among the others</p></td>
+<td><p>A keyword argument of <code class="docutils literal notranslate"><span class="pre">make</span></code> and of the environment, adjacent to <code class="docutils literal notranslate"><span class="pre">config</span></code>. It is not a field.</p></td>
+</tr>
+<tr class="row-even"><td><p>37</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">QuadXHoverEnv(sparse_reward=True)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">QuadXHoverEnv(QuadXHoverEnvConfig(sparse_reward=True))</span></code> or <code class="docutils literal notranslate"><span class="pre">QuadXHoverEnvConfig(sparse_reward=True).instantiate()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>38</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">env.env</span></code> (the Aviary)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">env.aviary</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>39</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">env.unwrapped.env.drones[0]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">env.unwrapped.aviary.drones[0]</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>40</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_targets</span></code>, <code class="docutils literal notranslate"><span class="pre">use_yaw_targets</span></code>, <code class="docutils literal notranslate"><span class="pre">goal_reach_distance</span></code>, <code class="docutils literal notranslate"><span class="pre">goal_reach_angle</span></code> keyword arguments of the waypoint environments</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">waypoints=WaypointHandlerConfig(...)</span></code> on the environment Config</p></td>
+</tr>
+<tr class="row-even"><td><p>41</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">camera_resolution=...</span></code> on the gates environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">camera=CameraConfig(resolution=...)</span></code> on <code class="docutils literal notranslate"><span class="pre">QuadXGatesEnvConfig</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>42</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">start_pos</span></code>, <code class="docutils literal notranslate"><span class="pre">start_orn</span></code> as <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">3)</span></code> arrays on the base environments</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">start_pos</span></code>, <code class="docutils literal notranslate"><span class="pre">start_orn</span></code> as 3-tuples on the environment Config</p></td>
+</tr>
+<tr class="row-even"><td><p>43</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drone_options</span></code>, which the environment gave to the Aviary</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vehicle_pool=(...,)</span></code> on the environment Config. Each entry is a vehicle Config of the correct class, or a <code class="docutils literal notranslate"><span class="pre">Randomizer</span></code> of one. For one vehicle, write a tuple of one entry: <code class="docutils literal notranslate"><span class="pre">vehicle_pool=(HEX_X,)</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>44</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">info</span></code> has no fixed keys. A key appears when its event occurs.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">info</span></code> has a fixed set of keys for each environment. Each key is always there.</p></td>
+</tr>
+<tr class="row-even"><td><p>45</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reset(options=...)</span></code> ignores an unknown key.</p></td>
+<td><p>An unknown key raises <code class="docutils literal notranslate"><span class="pre">pydantic.ValidationError</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>46</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WaypointHandler(enable_render,</span> <span class="pre">num_targets,</span> <span class="pre">...,</span> <span class="pre">np_random)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WaypointHandlerConfig(...).instantiate(WaypointContext(...))</span></code>. Give the random generator to <code class="docutils literal notranslate"><span class="pre">reset</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>47</p></td>
+<td><p>No randomization of vehicle parameters</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vehicle_pool=(Randomizer(base=...,</span> <span class="pre">rules={...}),)</span></code> on the environment Config</p></td>
+</tr>
+<tr class="row-odd"><td><p>48</p></td>
+<td><p>An incorrect value fails in <code class="docutils literal notranslate"><span class="pre">reset</span></code> or in <code class="docutils literal notranslate"><span class="pre">step</span></code>.</p></td>
+<td><p>An incorrect value raises when you make the Config.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These items did not change: the action layouts and the observation layouts.
+These items changed: the QuadX action bounds in flight modes other than <code class="docutils literal notranslate"><span class="pre">0</span></code>, and the <code class="docutils literal notranslate"><span class="pre">render()</span></code> frame.
+Each QuadX action bound is finite. <code class="docutils literal notranslate"><span class="pre">max_setpoint_velocity</span></code> on the environment Config sets the bound of a linear velocity.
+If a flight mode has a position or a height, the environment Config must have a finite <code class="docutils literal notranslate"><span class="pre">flight_dome_size</span></code>.
+The frame is RGB, with 3 channels.
+Some rewards, success limits and <code class="docutils literal notranslate"><span class="pre">info</span></code> keys also changed. <code class="docutils literal notranslate"><span class="pre">CHANGELOG.md</span></code> gives each change.
+If an agent step ends in a failure, its reward is exactly the failure penalty: <code class="docutils literal notranslate"><span class="pre">-100</span></code>, or <code class="docutils literal notranslate"><span class="pre">-1000</span></code> in the dogfight.
+<code class="docutils literal notranslate"><span class="pre">FlattenWaypointEnv(env,</span> <span class="pre">context_length)</span></code> and the rocket reset options <code class="docutils literal notranslate"><span class="pre">randomize_drop</span></code> and <code class="docutils literal notranslate"><span class="pre">accelerate_drop</span></code> also did not change.</p>
+</section>
+<section id="pettingzoo-environments-pyflyt-pz-envs">
+<span id="pettingzoo-environments-pyflytpz_envs"></span><h3>PettingZoo environments (<code class="docutils literal notranslate"><span class="pre">PyFlyt.pz_envs</span></code>)<a class="headerlink" href="#pettingzoo-environments-pyflyt-pz-envs" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">env.aviary</span></code>, the agent names (for example <code class="docutils literal notranslate"><span class="pre">uav_0</span></code>) and the parallel API did not change.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>#</p></th>
+<th class="head"><p>1.0</p></th>
+<th class="head"><p>2.0</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>49</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MAQuadXHoverEnvV2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MAQuadXHoverEnv</span></code>. Its <code class="docutils literal notranslate"><span class="pre">metadata[&quot;name&quot;]</span></code> is <code class="docutils literal notranslate"><span class="pre">ma_quadx_hover_v3</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>50</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MAFixedwingDogfightEnvV2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MAFixedwingDogfightEnv</span></code>. Its <code class="docutils literal notranslate"><span class="pre">metadata[&quot;name&quot;]</span></code> is <code class="docutils literal notranslate"><span class="pre">ma_fixedwing_team_dogfight_v3</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>51</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MAFixedwingDogfightEnvV2(team_size=2,</span> <span class="pre">...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MAFixedwingDogfightEnv(MAFixedwingDogfightEnvConfig(team_size=2,</span> <span class="pre">...))</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>52</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">start_pos</span></code>, <code class="docutils literal notranslate"><span class="pre">start_orn</span></code> as <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">3)</span></code> arrays on the QuadX environments</p></td>
+<td><p>Lists of 3-tuples on <code class="docutils literal notranslate"><span class="pre">MAQuadXEnvConfig</span></code>. The number of agents is <code class="docutils literal notranslate"><span class="pre">len(start_pos)</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>53</p></td>
+<td><p>One <code class="docutils literal notranslate"><span class="pre">info</span></code> for each agent. A key appears when its event occurs.</p></td>
+<td><p>A fixed set of keys for each environment (<code class="docutils literal notranslate"><span class="pre">DogfightEnvInfo</span></code>, <code class="docutils literal notranslate"><span class="pre">AircraftEnvInfo</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="examples-pyflyt-1-0-and-pyflyt-2-0">
+<span id="examples-pyflyt-10-and-pyflyt-20"></span><h2>Examples: PyFlyt 1.0 and PyFlyt 2.0<a class="headerlink" href="#examples-pyflyt-1-0-and-pyflyt-2-0" title="Link to this heading">#</a></h2>
+<section id="a-simulation">
+<h3>A simulation<a class="headerlink" href="#a-simulation" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># PyFlyt 1.0</span>
+<span class="c1"># doc: no-run: PyFlyt 1.0 API, shown for comparison</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Aviary</span>
+
+<span class="n">start_pos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]])</span>
+<span class="n">start_orn</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]])</span>
+<span class="n">env</span> <span class="o">=</span> <span class="n">Aviary</span><span class="p">(</span><span class="n">start_pos</span><span class="o">=</span><span class="n">start_pos</span><span class="p">,</span> <span class="n">start_orn</span><span class="o">=</span><span class="n">start_orn</span><span class="p">,</span> <span class="n">render</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">drone_type</span><span class="o">=</span><span class="s2">&quot;quadx&quot;</span><span class="p">)</span>
+
+<span class="n">env</span><span class="o">.</span><span class="n">set_mode</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+<span class="n">env</span><span class="o">.</span><span class="n">set_setpoint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]))</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">):</span>
+    <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">AviaryConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles</span><span class="w"> </span><span class="kn">import</span> <span class="n">QUADX_CF2X</span>
+
+<span class="n">env</span> <span class="o">=</span> <span class="n">AviaryConfig</span><span class="p">(</span><span class="n">drones</span><span class="o">=</span><span class="p">[</span><span class="n">QUADX_CF2X</span><span class="p">],</span> <span class="n">render</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">instantiate</span><span class="p">()</span>
+
+<span class="n">env</span><span class="o">.</span><span class="n">set_mode</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+<span class="n">env</span><span class="o">.</span><span class="n">set_setpoint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]))</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">):</span>
+    <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+<span class="n">env</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="vehicles-of-different-types">
+<h3>Vehicles of different types<a class="headerlink" href="#vehicles-of-different-types" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># PyFlyt 1.0</span>
+<span class="c1"># doc: no-run: PyFlyt 1.0 API, shown for comparison</span>
+<span class="n">start_pos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]])</span>
+<span class="n">start_orn</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">start_pos</span><span class="p">)</span>
+<span class="n">env</span> <span class="o">=</span> <span class="n">Aviary</span><span class="p">(</span>
+    <span class="n">start_pos</span><span class="o">=</span><span class="n">start_pos</span><span class="p">,</span>
+    <span class="n">start_orn</span><span class="o">=</span><span class="n">start_orn</span><span class="p">,</span>
+    <span class="n">drone_type</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;quadx&quot;</span><span class="p">,</span> <span class="s2">&quot;fixedwing&quot;</span><span class="p">,</span> <span class="s2">&quot;rocket&quot;</span><span class="p">],</span>
+    <span class="n">drone_options</span><span class="o">=</span><span class="p">[</span><span class="nb">dict</span><span class="p">(</span><span class="n">control_hz</span><span class="o">=</span><span class="mi">60</span><span class="p">),</span> <span class="nb">dict</span><span class="p">(),</span> <span class="nb">dict</span><span class="p">()],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles</span><span class="w"> </span><span class="kn">import</span> <span class="n">FIXEDWING_DEFAULT</span><span class="p">,</span> <span class="n">ROCKET_DEFAULT</span>
+
+<span class="n">env</span> <span class="o">=</span> <span class="n">AviaryConfig</span><span class="p">(</span>
+    <span class="n">drones</span><span class="o">=</span><span class="p">[</span>
+        <span class="n">QUADX_CF2X</span><span class="o">.</span><span class="n">with_pose</span><span class="p">(</span><span class="n">start_pos</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">))</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;control_hz&quot;</span><span class="p">:</span> <span class="mi">60</span><span class="p">}),</span>
+        <span class="n">FIXEDWING_DEFAULT</span><span class="o">.</span><span class="n">with_pose</span><span class="p">(</span><span class="n">start_pos</span><span class="o">=</span><span class="p">(</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)),</span>
+        <span class="n">ROCKET_DEFAULT</span><span class="o">.</span><span class="n">with_pose</span><span class="p">(</span><span class="n">start_pos</span><span class="o">=</span><span class="p">(</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)),</span>
+    <span class="p">]</span>
+<span class="p">)</span><span class="o">.</span><span class="n">instantiate</span><span class="p">()</span>
+<span class="n">env</span><span class="o">.</span><span class="n">set_mode</span><span class="p">([</span><span class="mi">7</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+<span class="n">env</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="vehicle-parameters-and-the-camera">
+<h3>Vehicle parameters and the camera<a class="headerlink" href="#vehicle-parameters-and-the-camera" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># PyFlyt 1.0</span>
+<span class="c1"># doc: no-run: PyFlyt 1.0 API, shown for comparison</span>
+<span class="n">env</span> <span class="o">=</span> <span class="n">Aviary</span><span class="p">(</span>
+    <span class="n">start_pos</span><span class="o">=</span><span class="n">start_pos</span><span class="p">,</span>
+    <span class="n">start_orn</span><span class="o">=</span><span class="n">start_orn</span><span class="p">,</span>
+    <span class="n">drone_type</span><span class="o">=</span><span class="s2">&quot;quadx&quot;</span><span class="p">,</span>
+    <span class="n">drone_options</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span>
+        <span class="n">use_camera</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">camera_angle_degrees</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span>
+        <span class="n">camera_FOV_degrees</span><span class="o">=</span><span class="mi">110</span><span class="p">,</span>
+        <span class="n">camera_fps</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+<span class="n">image</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">drones</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">rgbaImg</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles</span><span class="w"> </span><span class="kn">import</span> <span class="n">CameraConfig</span>
+
+<span class="n">drone</span> <span class="o">=</span> <span class="n">QUADX_CF2X</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
+    <span class="p">{</span><span class="s2">&quot;camera&quot;</span><span class="p">:</span> <span class="n">CameraConfig</span><span class="p">(</span><span class="n">fps</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">angle_degrees</span><span class="o">=</span><span class="mf">30.0</span><span class="p">,</span> <span class="n">FOV_degrees</span><span class="o">=</span><span class="mf">110.0</span><span class="p">)}</span>
+<span class="p">)</span>
+<span class="n">env</span> <span class="o">=</span> <span class="n">AviaryConfig</span><span class="p">(</span><span class="n">drones</span><span class="o">=</span><span class="p">[</span><span class="n">drone</span><span class="p">])</span><span class="o">.</span><span class="n">instantiate</span><span class="p">()</span>
+<span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+<span class="n">image</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">drones</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">rgbaImg</span>
+<span class="n">env</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="raw-pybullet-calls">
+<h3>Raw PyBullet calls<a class="headerlink" href="#raw-pybullet-calls" title="Link to this heading">#</a></h3>
+<p>The 1.0 <code class="docutils literal notranslate"><span class="pre">Aviary</span></code> was a <code class="docutils literal notranslate"><span class="pre">BulletClient</span></code>. Thus you called each PyBullet function on the <code class="docutils literal notranslate"><span class="pre">Aviary</span></code>.
+The 2.0 Aviary owns its client. Call each PyBullet function on <code class="docutils literal notranslate"><span class="pre">aviary.client</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># PyFlyt 1.0</span>
+<span class="c1"># doc: no-run: PyFlyt 1.0 API, shown for comparison</span>
+<span class="n">body_id</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">loadURDF</span><span class="p">(</span><span class="s2">&quot;duck_vhacd.urdf&quot;</span><span class="p">,</span> <span class="n">basePosition</span><span class="o">=</span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">])</span>
+<span class="n">env</span><span class="o">.</span><span class="n">changeDynamics</span><span class="p">(</span><span class="n">body_id</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">lateralFriction</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">env</span><span class="o">.</span><span class="n">register_all_new_bodies</span><span class="p">()</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">env</span> <span class="o">=</span> <span class="n">AviaryConfig</span><span class="p">(</span><span class="n">drones</span><span class="o">=</span><span class="p">[</span><span class="n">QUADX_CF2X</span><span class="p">])</span><span class="o">.</span><span class="n">instantiate</span><span class="p">()</span>
+
+<span class="n">body_id</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">loadURDF</span><span class="p">(</span><span class="s2">&quot;duck_vhacd.urdf&quot;</span><span class="p">,</span> <span class="n">basePosition</span><span class="o">=</span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">])</span>
+<span class="n">env</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">changeDynamics</span><span class="p">(</span><span class="n">body_id</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">lateralFriction</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">env</span><span class="o">.</span><span class="n">register_all_new_bodies</span><span class="p">()</span>
+<span class="n">env</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="a-mode-controller">
+<h3>A mode controller<a class="headerlink" href="#a-mode-controller" title="Link to this heading">#</a></h3>
+<p>A mode controller Config replaces <code class="docutils literal notranslate"><span class="pre">ControlClass</span></code> and <code class="docutils literal notranslate"><span class="pre">register_controller</span></code>.
+The vehicle Config lists it in <code class="docutils literal notranslate"><span class="pre">mode_controllers</span></code>.
+Thus the mode controller is in the config tree.
+PyFlyt validates it when you make the vehicle Config.
+The serialized data and the hash of the vehicle Config include it.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># PyFlyt 1.0</span>
+<span class="c1"># doc: no-run: PyFlyt 1.0 API, shown for comparison</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.abstractions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ControlClass</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CustomController</span><span class="p">(</span><span class="n">ControlClass</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">pass</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">reset</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">pass</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">setpoint</span><span class="p">):</span>
+        <span class="n">target_velocity</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span> <span class="o">-</span> <span class="n">state</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">*</span><span class="n">target_velocity</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">target_velocity</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
+
+
+<span class="n">env</span><span class="o">.</span><span class="n">drones</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">register_controller</span><span class="p">(</span>
+    <span class="n">controller_constructor</span><span class="o">=</span><span class="n">CustomController</span><span class="p">,</span> <span class="n">controller_id</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">base_mode</span><span class="o">=</span><span class="mi">6</span>
+<span class="p">)</span>
+<span class="n">env</span><span class="o">.</span><span class="n">set_mode</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">Vec3</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles.controllers</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModeController</span><span class="p">,</span> <span class="n">ModeControllerConfig</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CustomControllerConfig</span><span class="p">(</span><span class="n">ModeControllerConfig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Holds a position while yawing.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        target (Vec3): the position to hold.</span>
+<span class="sd">        yaw_rate (float): the yaw rate in rad/s.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">target</span><span class="p">:</span> <span class="n">Vec3</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">yaw_rate</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">instantiate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">control_period</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;CustomController&quot;</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Instantiates the live controller.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            control_period (float): seconds per control step.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            CustomController: the live controller.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">CustomController</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">control_period</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CustomController</span><span class="p">(</span><span class="n">ModeController</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The live controller.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">CustomControllerConfig</span><span class="p">,</span> <span class="n">control_period</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Stacks the target into an array.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            config (CustomControllerConfig): the config describing this controller.</span>
+<span class="sd">            control_period (float): seconds per control step.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">control_period</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">:</span> <span class="n">CustomControllerConfig</span> <span class="o">=</span> <span class="n">config</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">target</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">target</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">reset</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Resets the controller; it has no state.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">setpoint</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Computes the mode 6 setpoint.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            state (FloatArray): the (4, 3) state of the vehicle.</span>
+<span class="sd">            setpoint (FloatArray): the setpoint given to this mode, unused.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            FloatArray: ``[vx, vy, yaw rate, vz]``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">target_velocity</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">target</span> <span class="o">-</span> <span class="n">state</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">*</span><span class="n">target_velocity</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">yaw_rate</span><span class="p">,</span> <span class="n">target_velocity</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
+
+
+<span class="n">drone</span> <span class="o">=</span> <span class="n">QUADX_CF2X</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
+    <span class="p">{</span><span class="s2">&quot;mode_controllers&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">CustomControllerConfig</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">base_mode</span><span class="o">=</span><span class="mi">6</span><span class="p">)]}</span>
+<span class="p">)</span>
+<span class="n">env</span> <span class="o">=</span> <span class="n">AviaryConfig</span><span class="p">(</span><span class="n">drones</span><span class="o">=</span><span class="p">[</span><span class="n">drone</span><span class="p">])</span><span class="o">.</span><span class="n">instantiate</span><span class="p">()</span>
+<span class="n">env</span><span class="o">.</span><span class="n">set_mode</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">):</span>
+    <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+<span class="n">env</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="pid-gains">
+<h3>PID gains<a class="headerlink" href="#pid-gains" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># PyFlyt 1.0</span>
+<span class="c1"># doc: no-run: PyFlyt 1.0 API, shown for comparison</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.abstractions</span><span class="w"> </span><span class="kn">import</span> <span class="n">PID</span>
+
+<span class="n">pid</span> <span class="o">=</span> <span class="n">PID</span><span class="p">(</span><span class="n">kp</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">]),</span> <span class="n">ki</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.1</span><span class="p">]),</span> <span class="n">kd</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">]),</span> <span class="n">limits</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">]),</span> <span class="n">period</span><span class="o">=</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">120</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles.controllers</span><span class="w"> </span><span class="kn">import</span> <span class="n">PIDConfig</span>
+
+<span class="n">pid</span> <span class="o">=</span> <span class="n">PIDConfig</span><span class="p">(</span><span class="n">kp</span><span class="o">=</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,),</span> <span class="n">ki</span><span class="o">=</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,),</span> <span class="n">kd</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,),</span> <span class="n">lim</span><span class="o">=</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,))</span><span class="o">.</span><span class="n">instantiate</span><span class="p">(</span><span class="n">period</span><span class="o">=</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">120</span><span class="p">)</span>
+<span class="n">output</span> <span class="o">=</span> <span class="n">pid</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.5</span><span class="p">]))</span>
+</pre></div>
+</div>
+<p>The gains of the quadrotor flight controller are <code class="docutils literal notranslate"><span class="pre">PIDConfig</span></code> fields of its <code class="docutils literal notranslate"><span class="pre">QuadXCascadeConfig</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cascade</span> <span class="o">=</span> <span class="n">QUADX_CF2X</span><span class="o">.</span><span class="n">controller</span>
+<span class="k">assert</span> <span class="n">cascade</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+<span class="n">tuned</span> <span class="o">=</span> <span class="n">QUADX_CF2X</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">&quot;controller&quot;</span><span class="p">:</span> <span class="n">cascade</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
+            <span class="p">{</span><span class="s2">&quot;z_pos&quot;</span><span class="p">:</span> <span class="n">PIDConfig</span><span class="p">(</span><span class="n">kp</span><span class="o">=</span><span class="p">(</span><span class="mf">2.0</span><span class="p">,),</span> <span class="n">ki</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,),</span> <span class="n">kd</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,),</span> <span class="n">lim</span><span class="o">=</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,))}</span>
+        <span class="p">)</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Early 2.0 code used <code class="docutils literal notranslate"><span class="pre">PIDGains</span></code> and <code class="docutils literal notranslate"><span class="pre">ControlClass</span></code> from <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.vehicles.controllers</span></code>.
+Change these names to <code class="docutils literal notranslate"><span class="pre">PIDConfig</span></code> and <code class="docutils literal notranslate"><span class="pre">ModeControllerConfig</span></code>.</p>
+</section>
+<section id="a-wind-field">
+<h3>A wind field<a class="headerlink" href="#a-wind-field" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># PyFlyt 1.0</span>
+<span class="c1"># doc: no-run: PyFlyt 1.0 API, shown for comparison</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.abstractions</span><span class="w"> </span><span class="kn">import</span> <span class="n">WindFieldClass</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MyWindField</span><span class="p">(</span><span class="n">WindFieldClass</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">my_parameter</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">np_random</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">np_random</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">strength</span> <span class="o">=</span> <span class="n">my_parameter</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">time</span><span class="p">,</span> <span class="n">position</span><span class="p">):</span>
+        <span class="n">wind</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">position</span><span class="p">)</span>
+        <span class="n">wind</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">position</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">strength</span>
+        <span class="k">return</span> <span class="n">wind</span>
+
+
+<span class="n">env</span> <span class="o">=</span> <span class="n">Aviary</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">wind_type</span><span class="o">=</span><span class="n">MyWindField</span><span class="p">,</span> <span class="n">wind_options</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">my_parameter</span><span class="o">=</span><span class="mf">1.2</span><span class="p">))</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.wind</span><span class="w"> </span><span class="kn">import</span> <span class="n">WindField</span><span class="p">,</span> <span class="n">WindFieldConfig</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MyWindFieldConfig</span><span class="p">(</span><span class="n">WindFieldConfig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;An updraft that grows with height.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        strength (float): scale of the updraft.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">strength</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">instantiate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">np_random</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;MyWindField&quot;</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Instantiates the live wind field.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            np_random (np.random.Generator): the simulation&#39;s random generator.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            MyWindField: the live wind field.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">MyWindField</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">np_random</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MyWindField</span><span class="p">(</span><span class="n">WindField</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The live wind field.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">MyWindFieldConfig</span><span class="p">,</span> <span class="n">np_random</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Stores the config.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            config (MyWindFieldConfig): the config describing this wind field.</span>
+<span class="sd">            np_random (np.random.Generator): the simulation&#39;s random generator.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">np_random</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">:</span> <span class="n">MyWindFieldConfig</span> <span class="o">=</span> <span class="n">config</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">time</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">position</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Computes the wind velocity at each queried position.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            time (float): simulation time in seconds.</span>
+<span class="sd">            position (FloatArray): (n, 3) query positions.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            FloatArray: (n, 3) wind velocities.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">wind</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">position</span><span class="p">)</span>
+        <span class="n">wind</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">position</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">strength</span>
+        <span class="k">return</span> <span class="n">wind</span>
+
+
+<span class="n">env</span> <span class="o">=</span> <span class="n">AviaryConfig</span><span class="p">(</span><span class="n">drones</span><span class="o">=</span><span class="p">[</span><span class="n">QUADX_CF2X</span><span class="p">],</span> <span class="n">wind</span><span class="o">=</span><span class="n">MyWindFieldConfig</span><span class="p">(</span><span class="n">strength</span><span class="o">=</span><span class="mf">1.2</span><span class="p">))</span><span class="o">.</span><span class="n">instantiate</span><span class="p">()</span>
+<span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+<span class="n">env</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>PyFlyt 2.0 supplies 3 wind fields: <code class="docutils literal notranslate"><span class="pre">ConstantWindConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">PowerLawWindConfig</span></code> and <code class="docutils literal notranslate"><span class="pre">GustWindConfig</span></code>.
+You can also register a function with <code class="docutils literal notranslate"><span class="pre">aviary.register_wind_field_function(function)</span></code>.
+The config tree does not contain this function, and <code class="docutils literal notranslate"><span class="pre">aviary.reset()</span></code> removes it.</p>
+</section>
+<section id="a-custom-vehicle">
+<h3>A custom vehicle<a class="headerlink" href="#a-custom-vehicle" title="Link to this heading">#</a></h3>
+<p>A 1.0 custom vehicle was a <code class="docutils literal notranslate"><span class="pre">DroneClass</span></code> subclass with a YAML file.
+You registered it through <code class="docutils literal notranslate"><span class="pre">drone_type_mappings</span></code>.
+A 2.0 custom vehicle is a <code class="docutils literal notranslate"><span class="pre">DroneConfig</span></code> subclass and a <code class="docutils literal notranslate"><span class="pre">DroneInstance</span></code> subclass.
+No registration call is necessary. The definition of the Config class registers it.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># PyFlyt 1.0</span>
+<span class="c1"># doc: no-run: PyFlyt 1.0 API, shown for comparison</span>
+<span class="n">env</span> <span class="o">=</span> <span class="n">Aviary</span><span class="p">(</span>
+    <span class="n">start_pos</span><span class="o">=</span><span class="n">start_pos</span><span class="p">,</span>
+    <span class="n">start_orn</span><span class="o">=</span><span class="n">start_orn</span><span class="p">,</span>
+    <span class="n">drone_type_mappings</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;rocket_brick&quot;</span><span class="p">:</span> <span class="n">RocketBrick</span><span class="p">},</span>
+    <span class="n">drone_type</span><span class="o">=</span><span class="s2">&quot;rocket_brick&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># PyFlyt 2.0. The file examples/core/custom_uavs/rocket_brick_v2.py defines ROCKET_BRICK.</span>
+<span class="c1">#</span>
+<span class="c1">#     from custom_uavs.rocket_brick_v2 import ROCKET_BRICK</span>
+<span class="c1">#     env = AviaryConfig(drones=[ROCKET_BRICK]).instantiate()</span>
+</pre></div>
+</div>
+<p>This table gives the replacement for each element of a <code class="docutils literal notranslate"><span class="pre">DroneClass</span></code>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>1.0 <code class="docutils literal notranslate"><span class="pre">DroneClass</span></code></p></th>
+<th class="head"><p>2.0</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Constructor arguments and the YAML file</p></td>
+<td><p>Fields of your <code class="docutils literal notranslate"><span class="pre">DroneConfig</span></code> subclass</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">__init__</span></code> makes the components from arrays.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">__init__</span></code> calls <code class="docutils literal notranslate"><span class="pre">config.&lt;component&gt;.instantiate(self.drone_ctx)</span></code> and adds the result to <code class="docutils literal notranslate"><span class="pre">self.components</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reset()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">_reset_hook()</span></code>. The base class resets the spawn pose and each component.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">update_state()</span></code></p></td>
+<td><p>The base class supplies it. If a component needs the airflow, override <code class="docutils literal notranslate"><span class="pre">_component_state_update(rotation)</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">update_control(physics_step)</span></code>, <code class="docutils literal notranslate"><span class="pre">update_physics()</span></code></p></td>
+<td><p>The same two methods</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">update_last(physics_step)</span></code></p></td>
+<td><p>The base class supplies it. It captures the camera image.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_mode(mode)</span></code></p></td>
+<td><p>Call <code class="docutils literal notranslate"><span class="pre">self._select_mode(mode)</span></code>. It validates the flight mode.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">self.registered_controllers</span></code>, <code class="docutils literal notranslate"><span class="pre">self.instanced_controllers</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">self.mode_controllers</span></code> and <code class="docutils literal notranslate"><span class="pre">self._cascade_mode_controller()</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Many 1.0 custom vehicles need no new class in 2.0.
+A multirotor of each layout is a <code class="docutils literal notranslate"><span class="pre">MultirotorConfig</span></code> with your URDF, your <code class="docutils literal notranslate"><span class="pre">RotorSpec</span></code> list and a <code class="docutils literal notranslate"><span class="pre">GeometryMixerConfig</span></code>.</p>
+</section>
+<section id="a-gymnasium-environment">
+<h3>A Gymnasium environment<a class="headerlink" href="#a-gymnasium-environment" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># PyFlyt 1.0</span>
+<span class="c1"># doc: no-run: PyFlyt 1.0 API, shown for comparison</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">gymnasium</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span>
+
+<span class="n">env</span> <span class="o">=</span> <span class="n">gymnasium</span><span class="o">.</span><span class="n">make</span><span class="p">(</span>
+    <span class="s2">&quot;PyFlyt/QuadX-Waypoints-v4&quot;</span><span class="p">,</span>
+    <span class="n">sparse_reward</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">num_targets</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">goal_reach_distance</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+    <span class="n">flight_dome_size</span><span class="o">=</span><span class="mf">8.0</span><span class="p">,</span>
+    <span class="n">agent_hz</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span>
+    <span class="n">render_mode</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">obs</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+<span class="n">aviary</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">unwrapped</span><span class="o">.</span><span class="n">env</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gymnasium</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXWaypointsEnvConfig</span><span class="p">,</span> <span class="n">WaypointHandlerConfig</span>
+
+<span class="n">config</span> <span class="o">=</span> <span class="n">QuadXWaypointsEnvConfig</span><span class="p">(</span>
+    <span class="n">sparse_reward</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">waypoints</span><span class="o">=</span><span class="n">WaypointHandlerConfig</span><span class="p">(</span><span class="n">num_targets</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">goal_reach_distance</span><span class="o">=</span><span class="mf">0.5</span><span class="p">),</span>
+    <span class="n">flight_dome_size</span><span class="o">=</span><span class="mf">8.0</span><span class="p">,</span>
+    <span class="n">agent_hz</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">env</span> <span class="o">=</span> <span class="n">gymnasium</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">&quot;PyFlyt/QuadX-Waypoints-v5&quot;</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span> <span class="n">render_mode</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">obs</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">aviary</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">unwrapped</span><span class="o">.</span><span class="n">aviary</span>
+<span class="n">env</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">gymnasium.make</span></code> does not accept the 1.0 keyword arguments:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
+    <span class="n">gymnasium</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">&quot;PyFlyt/QuadX-Waypoints-v5&quot;</span><span class="p">,</span> <span class="n">sparse_reward</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This table gives the 2.0 location of each 1.0 keyword argument:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>1.0 keyword argument</p></th>
+<th class="head"><p>2.0</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sparse_reward</span></code>, <code class="docutils literal notranslate"><span class="pre">flight_mode</span></code>, <code class="docutils literal notranslate"><span class="pre">flight_dome_size</span></code>, <code class="docutils literal notranslate"><span class="pre">max_duration_seconds</span></code>, <code class="docutils literal notranslate"><span class="pre">angle_representation</span></code>, <code class="docutils literal notranslate"><span class="pre">agent_hz</span></code>, <code class="docutils literal notranslate"><span class="pre">render_resolution</span></code></p></td>
+<td><p>The field with the same name on the environment Config</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_targets</span></code>, <code class="docutils literal notranslate"><span class="pre">use_yaw_targets</span></code>, <code class="docutils literal notranslate"><span class="pre">goal_reach_distance</span></code>, <code class="docutils literal notranslate"><span class="pre">goal_reach_angle</span></code> (waypoint environments)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">waypoints=WaypointHandlerConfig(...)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_targets</span></code>, <code class="docutils literal notranslate"><span class="pre">goal_reach_distance</span></code>, <code class="docutils literal notranslate"><span class="pre">min_gate_height</span></code>, <code class="docutils literal notranslate"><span class="pre">max_gate_angles</span></code>, <code class="docutils literal notranslate"><span class="pre">min_gate_distance</span></code>, <code class="docutils literal notranslate"><span class="pre">max_gate_distance</span></code> (gates environment)</p></td>
+<td><p>The field with the same name on <code class="docutils literal notranslate"><span class="pre">QuadXGatesEnvConfig</span></code>. <code class="docutils literal notranslate"><span class="pre">max_gate_angles</span></code> is a 3-tuple.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">camera_resolution</span></code> (gates environment)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">camera=CameraConfig(resolution=...)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">goal_reach_distance</span></code>, <code class="docutils literal notranslate"><span class="pre">goal_reach_velocity</span></code> (ball-in-cup)</p></td>
+<td><p>The field with the same name on <code class="docutils literal notranslate"><span class="pre">QuadXBallInCupEnvConfig</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ceiling</span></code>, <code class="docutils literal notranslate"><span class="pre">max_displacement</span></code> (rocket)</p></td>
+<td><p>The field with the same name on <code class="docutils literal notranslate"><span class="pre">RocketLandingEnvConfig</span></code>. <code class="docutils literal notranslate"><span class="pre">start_pos</span></code> and <code class="docutils literal notranslate"><span class="pre">starting_fuel_ratio</span></code> are new fields.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">render_mode</span></code></p></td>
+<td><p>No change: a keyword argument adjacent to <code class="docutils literal notranslate"><span class="pre">config</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>This paragraph applies to a rocket environment that you make without <code class="docutils literal notranslate"><span class="pre">gymnasium.make</span></code>.
+In 2.0, <code class="docutils literal notranslate"><span class="pre">reset()</span></code> with no options randomizes the drop and accelerates the drop.
+Through <code class="docutils literal notranslate"><span class="pre">gymnasium.make</span></code>, 1.0 had the same behaviour.
+To drop the rocket from the spawn pose with no velocity, give <code class="docutils literal notranslate"><span class="pre">options={}</span></code>.</p>
+</section>
+<section id="a-pettingzoo-environment">
+<h3>A PettingZoo environment<a class="headerlink" href="#a-pettingzoo-environment" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># PyFlyt 1.0</span>
+<span class="c1"># doc: no-run: PyFlyt 1.0 API, shown for comparison</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.pz_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">MAFixedwingDogfightEnvV2</span>
+
+<span class="n">env</span> <span class="o">=</span> <span class="n">MAFixedwingDogfightEnvV2</span><span class="p">(</span><span class="n">team_size</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">flatten_observation</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">render_mode</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">observations</span><span class="p">,</span> <span class="n">infos</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.pz_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">MAFixedwingDogfightEnv</span><span class="p">,</span> <span class="n">MAFixedwingDogfightEnvConfig</span>
+
+<span class="n">config</span> <span class="o">=</span> <span class="n">MAFixedwingDogfightEnvConfig</span><span class="p">(</span><span class="n">team_size</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">flatten_observation</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">env</span> <span class="o">=</span> <span class="n">MAFixedwingDogfightEnv</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">render_mode</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">observations</span><span class="p">,</span> <span class="n">infos</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">env</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># PyFlyt 1.0</span>
+<span class="c1"># doc: no-run: PyFlyt 1.0 API, shown for comparison</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.pz_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">MAQuadXHoverEnvV2</span>
+
+<span class="n">env</span> <span class="o">=</span> <span class="n">MAQuadXHoverEnvV2</span><span class="p">(</span><span class="n">start_pos</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]]),</span> <span class="n">start_orn</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)))</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.pz_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">MAQuadXHoverEnv</span><span class="p">,</span> <span class="n">MAQuadXHoverEnvConfig</span>
+
+<span class="n">config</span> <span class="o">=</span> <span class="n">MAQuadXHoverEnvConfig</span><span class="p">(</span>
+    <span class="n">start_pos</span><span class="o">=</span><span class="p">[(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)],</span>
+    <span class="n">start_orn</span><span class="o">=</span><span class="p">[(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)],</span>
+<span class="p">)</span>
+<span class="n">env</span> <span class="o">=</span> <span class="n">MAQuadXHoverEnv</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+<span class="n">observations</span><span class="p">,</span> <span class="n">infos</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">env</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="changes-of-behaviour">
+<h2>Changes of behaviour<a class="headerlink" href="#changes-of-behaviour" title="Link to this heading">#</a></h2>
+<p>These changes are not new names. The same call can give a different result in 2.0.</p>
+<ul class="simple">
+<li><p><strong>Throttle noise.</strong> In 1.0, the throttle noise of motors and boosters was one draw for all actuators, with a bias. In 2.0, each actuator has its own draw with a mean of zero. If <code class="docutils literal notranslate"><span class="pre">noise_ratio</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>, the flight path of a vehicle is different from 1.0.</p></li>
+<li><p><strong>Height loops after a mode change.</strong> In 2.0, <code class="docutils literal notranslate"><span class="pre">set_mode</span></code> resets the height PID loops of the quadrotor. 1.0 kept their integrators.</p></li>
+<li><p><strong>Multi-agent action buffers.</strong> In 2.0, the PettingZoo environments set the current action and the previous action to zero on <code class="docutils literal notranslate"><span class="pre">reset</span></code>. In 1.0, the first observation of a rollout sometimes contained the last action of the previous rollout.</p></li>
+<li><p><strong>Rocket spawn pose.</strong> In 2.0, a <code class="docutils literal notranslate"><span class="pre">reset</span></code> with <code class="docutils literal notranslate"><span class="pre">randomize_drop</span></code> does not change the spawn pose of subsequent resets.</p></li>
+<li><p><strong>Dogfight spawn height.</strong> In 2.0, <code class="docutils literal notranslate"><span class="pre">spawn_min_height</span></code> and <code class="docutils literal notranslate"><span class="pre">spawn_max_height</span></code> set the height. 1.0 used the radius bounds for the height.</p></li>
+<li><p><strong>Validation.</strong> A Config rejects unknown fields, incorrect types and values that do not agree. In 1.0, PyFlyt ignored an unknown argument. In 2.0, the same code raises.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">info</span></code>.</strong> Each key of <code class="docutils literal notranslate"><span class="pre">info</span></code> is there from the first <code class="docutils literal notranslate"><span class="pre">reset</span></code>. Its value is <code class="docutils literal notranslate"><span class="pre">False</span></code> or zero until its event occurs.</p></li>
+</ul>
+</section>
+<section id="new-in-2-0">
+<span id="new-in-20"></span><h2>New in 2.0<a class="headerlink" href="#new-in-2-0" title="Link to this heading">#</a></h2>
+<p>These features have no 1.0 equivalent:</p>
+<ul class="simple">
+<li><p>the hash of a Config (<code class="docutils literal notranslate"><span class="pre">config.hash</span></code>)</p></li>
+<li><p>JSON serialization of a full simulation</p></li>
+<li><p>domain randomization (<code class="docutils literal notranslate"><span class="pre">Randomizer</span></code>)</p></li>
+<li><p>new presets: <code class="docutils literal notranslate"><span class="pre">HEX_X</span></code>, <code class="docutils literal notranslate"><span class="pre">OCT_X</span></code>, <code class="docutils literal notranslate"><span class="pre">COAX_X8</span></code>, <code class="docutils literal notranslate"><span class="pre">Y6</span></code>, <code class="docutils literal notranslate"><span class="pre">QUADPLANE_DEFAULT</span></code>, <code class="docutils literal notranslate"><span class="pre">AIRSHIP_DEFAULT</span></code></p></li>
+<li><p>the geometry mixer</p></li>
+<li><p>optional rotor effects: ground effect, rotor drag, battery sag</p></li>
+<li><p>wind fields that PyFlyt supplies</p></li>
+<li><p>the buoyancy component</p></li>
+</ul>
+<p>The changelog lists all the changes.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="reference/glossary.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Glossary</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="changelog.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Changelog</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#requirements">Requirements</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tables-of-replacements">Tables of replacements</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#simulation-pyflyt-core">Simulation (<code class="docutils literal notranslate"><span class="pre">PyFlyt.core</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vehicles-and-components">Vehicles and components</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gymnasium-environments-pyflyt-gym-envs">Gymnasium environments (<code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pettingzoo-environments-pyflyt-pz-envs">PettingZoo environments (<code class="docutils literal notranslate"><span class="pre">PyFlyt.pz_envs</span></code>)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples-pyflyt-1-0-and-pyflyt-2-0">Examples: PyFlyt 1.0 and PyFlyt 2.0</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-simulation">A simulation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vehicles-of-different-types">Vehicles of different types</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vehicle-parameters-and-the-camera">Vehicle parameters and the camera</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#raw-pybullet-calls">Raw PyBullet calls</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-mode-controller">A mode controller</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pid-gains">PID gains</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-wind-field">A wind field</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-custom-vehicle">A custom vehicle</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-gymnasium-environment">A Gymnasium environment</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-pettingzoo-environment">A PettingZoo environment</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changes-of-behaviour">Changes of behaviour</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new-in-2-0">New in 2.0</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/jjshoots/PyFlyt/edit/v2/docs_source/migration.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2023, Jet.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

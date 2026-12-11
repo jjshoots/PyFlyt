@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PyFlyt.core.components.base &#8212; PyFlyt</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=7b302b08" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../../_static/documentation_options.js?v=07cfa711"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/PyFlyt/core/components/base';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/PyFlyt/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.0.0a3';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../../_static/pyflyt.js?v=9167e7e8"></script>
+    <link rel="canonical" href="https://taijunjet.com/PyFlyt/2.0.0a3/_modules/PyFlyt/core/components/base.html" />
+    <link rel="icon" href="../../../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0a3" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">This is the documentation of PyFlyt 2.0.0a3, a pre-release. For the documentation of the stable release, go to <a href="/PyFlyt/stable/">stable</a>.</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/logo.svg" class="logo__image only-light" alt="PyFlyt documentation, home"/>
+    <img src="../../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="PyFlyt documentation, home"/>
+  
+  
+    <p class="title logo__title">PyFlyt</p>
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">PyFlyt.core.components.base</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for PyFlyt.core.components.base</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;Domain bases for drone components: configs, instances, and runtime context.</span>
+
+<span class="sd">A *component* is a physics element attached to a drone (rotors, lifting</span>
+<span class="sd">surfaces, boosters, ...). Components follow the config instance pattern:</span>
+
+<span class="sd">- a per-item **Spec** (a ``FrozenModel``) describes one physical element —</span>
+<span class="sd">  one rotor, one lifting surface;</span>
+<span class="sd">- a **Config** (member of the :class:`ComponentConfig` variant family) holds a</span>
+<span class="sd">  list of specs and instantiates the component;</span>
+<span class="sd">- an **Instance** (:class:`ComponentInstance`) is the live, vectorized</span>
+<span class="sd">  simulation object — specs are stacked into ``(n, ...)`` numpy arrays exactly</span>
+<span class="sd">  once at construction.</span>
+
+<span class="sd">Instances are constructed with a :class:`DroneContext` carrying the runtime</span>
+<span class="sd">handles (physics client, body id, ...) that must never appear in a config.</span>
+
+<span class="sd">Most components are *appliers*: their ``physics_update`` pushes forces into</span>
+<span class="sd">the simulation. A few are *modulators*: they produce values consumed by other</span>
+<span class="sd">components instead (e.g. ``Gimbals`` computes rotation matrices that the</span>
+<span class="sd">owning drone feeds into ``Boosters.physics_update``). Modulators participate</span>
+<span class="sd">in the reset/state protocol like any component, but have no ``physics_update``</span>
+<span class="sd">— the drone&#39;s ``update_physics`` wires their output explicitly.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">abstractmethod</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NamedTuple</span><span class="p">,</span> <span class="n">Protocol</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npt</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClassConfig</span><span class="p">,</span> <span class="n">ClassInstance</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">IntArray</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Vec4</span><span class="p">,</span> <span class="n">VectorLike</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.wind.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">WindFunction</span>
+
+<span class="n">LinkState</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span>
+<span class="sd">&quot;&quot;&quot;One link&#39;s state as PyBullet returns it.</span>
+
+<span class="sd">``(world_position, world_orientation, local_inertial_position,</span>
+<span class="sd">local_inertial_orientation, frame_position, frame_orientation)``, followed by</span>
+<span class="sd">``(linear_velocity, angular_velocity)`` when ``computeLinkVelocity`` is set.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="n">DynamicsInfo</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">[</span>
+    <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Vec4</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">float</span>
+<span class="p">]</span>
+<span class="sd">&quot;&quot;&quot;A link&#39;s dynamics as PyBullet returns them.</span>
+
+<span class="sd">``(mass, lateral_friction, local_inertia_diagonal, local_inertial_position,</span>
+<span class="sd">local_inertial_orientation, restitution, rolling_friction, spinning_friction,</span>
+<span class="sd">contact_damping, contact_stiffness, body_type, collision_margin)``.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+
+<span class="n">CameraImage</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">[</span>
+    <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">],</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">],</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">]</span>
+<span class="p">]</span>
+<span class="sd">&quot;&quot;&quot;A rendered frame as PyBullet returns it.</span>
+
+<span class="sd">``(width, height, rgba_pixels, depth_pixels, segmentation_mask)``; the three</span>
+<span class="sd">images are arrays only with a numpy-enabled PyBullet build.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+
+<div class="viewcode-block" id="SimulationHandle">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.base.SimulationHandle">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SimulationHandle</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The slice of the simulation a component acts on: ``DroneContext.p``.</span>
+
+<span class="sd">    It declares exactly what the consumers of a ``DroneContext`` (components,</span>
+<span class="sd">    control mixers and the onboard camera) use: a subset of the PyBullet</span>
+<span class="sd">    client API (names and argument order are PyBullet&#39;s), plus the simulation</span>
+<span class="sd">    clock and wind. PyBullet ships no types, so the signatures here are the</span>
+<span class="sd">    typed boundary; the ``Aviary`` satisfies this protocol.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">LINK_FRAME</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">WORLD_FRAME</span><span class="p">:</span> <span class="nb">int</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">elapsed_time</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Simulation time in seconds since the last reset.&quot;&quot;&quot;</span>
+        <span class="o">...</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">wind_field</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">WindFunction</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The active wind model, or ``None`` for still air.&quot;&quot;&quot;</span>
+        <span class="o">...</span>
+
+<div class="viewcode-block" id="SimulationHandle.applyExternalForce">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.base.SimulationHandle.applyExternalForce">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">applyExternalForce</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">objectUniqueId</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">linkIndex</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">forceObj</span><span class="p">:</span> <span class="n">VectorLike</span><span class="p">,</span>
+        <span class="n">posObj</span><span class="p">:</span> <span class="n">VectorLike</span><span class="p">,</span>
+        <span class="n">flags</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Applies a force to a link for the next physics step.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            objectUniqueId (int): body id.</span>
+<span class="sd">            linkIndex (int): link index, -1 for the base.</span>
+<span class="sd">            forceObj (VectorLike): (3,) force vector.</span>
+<span class="sd">            posObj (VectorLike): (3,) point of application.</span>
+<span class="sd">            flags (int): ``LINK_FRAME`` or ``WORLD_FRAME``, the frame of both</span>
+<span class="sd">                vectors.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="o">...</span></div>
+
+
+<div class="viewcode-block" id="SimulationHandle.applyExternalTorque">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.base.SimulationHandle.applyExternalTorque">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">applyExternalTorque</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">objectUniqueId</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">linkIndex</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">torqueObj</span><span class="p">:</span> <span class="n">VectorLike</span><span class="p">,</span> <span class="n">flags</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Applies a torque to a link for the next physics step.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            objectUniqueId (int): body id.</span>
+<span class="sd">            linkIndex (int): link index, -1 for the base.</span>
+<span class="sd">            torqueObj (VectorLike): (3,) torque vector.</span>
+<span class="sd">            flags (int): ``LINK_FRAME`` or ``WORLD_FRAME``, the frame of the</span>
+<span class="sd">                vector.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="o">...</span></div>
+
+
+<div class="viewcode-block" id="SimulationHandle.changeDynamics">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.base.SimulationHandle.changeDynamics">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">changeDynamics</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">bodyUniqueId</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">linkIndex</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">mass</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">localInertiaDiagonal</span><span class="p">:</span> <span class="n">VectorLike</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Sets the mass and inertia of a link.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            bodyUniqueId (int): body id.</span>
+<span class="sd">            linkIndex (int): link index, -1 for the base.</span>
+<span class="sd">            mass (float): the new mass.</span>
+<span class="sd">            localInertiaDiagonal (VectorLike): (3,) diagonal of the new inertia</span>
+<span class="sd">                tensor.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="o">...</span></div>
+
+
+<div class="viewcode-block" id="SimulationHandle.computeProjectionMatrixFOV">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.base.SimulationHandle.computeProjectionMatrixFOV">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">computeProjectionMatrixFOV</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">fov</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">aspect</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">nearVal</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">farVal</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Computes a perspective projection matrix from a field of view.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            fov (float): vertical field of view, in degrees.</span>
+<span class="sd">            aspect (float): aspect ratio, width over height.</span>
+<span class="sd">            nearVal (float): distance of the near clipping plane.</span>
+<span class="sd">            farVal (float): distance of the far clipping plane.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            tuple[float, ...]: the (4, 4) projection matrix, flattened.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="o">...</span></div>
+
+
+<div class="viewcode-block" id="SimulationHandle.computeViewMatrix">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.base.SimulationHandle.computeViewMatrix">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">computeViewMatrix</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">cameraEyePosition</span><span class="p">:</span> <span class="n">VectorLike</span><span class="p">,</span>
+        <span class="n">cameraTargetPosition</span><span class="p">:</span> <span class="n">VectorLike</span><span class="p">,</span>
+        <span class="n">cameraUpVector</span><span class="p">:</span> <span class="n">VectorLike</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Computes the view matrix of a camera looking at a target.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            cameraEyePosition (VectorLike): (3,) world position of the eye.</span>
+<span class="sd">            cameraTargetPosition (VectorLike): (3,) world position of the</span>
+<span class="sd">                focus point.</span>
+<span class="sd">            cameraUpVector (VectorLike): (3,) up direction of the camera.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            tuple[float, ...]: the (4, 4) view matrix, flattened.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="o">...</span></div>
+
+
+<div class="viewcode-block" id="SimulationHandle.getBasePositionAndOrientation">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.base.SimulationHandle.getBasePositionAndOrientation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getBasePositionAndOrientation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bodyUniqueId</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Vec3</span><span class="p">,</span> <span class="n">Vec4</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Gets the world pose of a body&#39;s base.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            bodyUniqueId (int): body id.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            tuple[Vec3, Vec4]: position and orientation quaternion.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="o">...</span></div>
+
+
+<div class="viewcode-block" id="SimulationHandle.getCameraImage">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.base.SimulationHandle.getCameraImage">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getCameraImage</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">height</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">viewMatrix</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span>
+        <span class="n">projectionMatrix</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CameraImage</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Renders one frame.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            width (int): horizontal resolution, in pixels.</span>
+<span class="sd">            height (int): vertical resolution, in pixels.</span>
+<span class="sd">            viewMatrix (Sequence[float]): the (4, 4) view matrix, flattened.</span>
+<span class="sd">            projectionMatrix (Sequence[float]): the (4, 4) projection matrix,</span>
+<span class="sd">                flattened.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            CameraImage: the frame&#39;s size, colour, depth and segmentation.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="o">...</span></div>
+
+
+<div class="viewcode-block" id="SimulationHandle.getDynamicsInfo">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.base.SimulationHandle.getDynamicsInfo">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getDynamicsInfo</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bodyUniqueId</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">linkIndex</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DynamicsInfo</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Gets the mass and contact properties of a link.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            bodyUniqueId (int): body id.</span>
+<span class="sd">            linkIndex (int): link index, -1 for the base.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            DynamicsInfo: the link&#39;s dynamics.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="o">...</span></div>
+
+
+<div class="viewcode-block" id="SimulationHandle.getEulerFromQuaternion">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.base.SimulationHandle.getEulerFromQuaternion">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getEulerFromQuaternion</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">quaternion</span><span class="p">:</span> <span class="n">VectorLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vec3</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Converts a quaternion to Euler angles.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            quaternion (VectorLike): (4,) quaternion.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Vec3: roll, pitch and yaw, in radians.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="o">...</span></div>
+
+
+<div class="viewcode-block" id="SimulationHandle.getLinkState">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.base.SimulationHandle.getLinkState">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getLinkState</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bodyUniqueId</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">linkIndex</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LinkState</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Gets the state of one link.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            bodyUniqueId (int): body id.</span>
+<span class="sd">            linkIndex (int): link index.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            LinkState: the link&#39;s state.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="o">...</span></div>
+
+
+<div class="viewcode-block" id="SimulationHandle.getLinkStates">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.base.SimulationHandle.getLinkStates">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getLinkStates</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">bodyUniqueId</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">linkIndices</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="n">IntArray</span><span class="p">,</span>
+        <span class="n">computeLinkVelocity</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">LinkState</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Gets the states of several links in one call.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            bodyUniqueId (int): body id.</span>
+<span class="sd">            linkIndices (Sequence[int] | IntArray): link indices.</span>
+<span class="sd">            computeLinkVelocity (int): nonzero to append the link velocities</span>
+<span class="sd">                to each state.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            tuple[LinkState, ...]: one state per link, in order.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="o">...</span></div>
+
+
+<div class="viewcode-block" id="SimulationHandle.getMatrixFromQuaternion">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.base.SimulationHandle.getMatrixFromQuaternion">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getMatrixFromQuaternion</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">quaternion</span><span class="p">:</span> <span class="n">VectorLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Converts a quaternion to a rotation matrix.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            quaternion (VectorLike): (4,) quaternion.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            tuple[float, ...]: the (3, 3) rotation matrix, flattened row-major.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="o">...</span></div>
+
+
+<div class="viewcode-block" id="SimulationHandle.getNumJoints">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.base.SimulationHandle.getNumJoints">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getNumJoints</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bodyUniqueId</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Gets the number of joints (and so of non-base links) of a body.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            bodyUniqueId (int): body id.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            int: the joint count.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="o">...</span></div>
+
+
+<div class="viewcode-block" id="SimulationHandle.getQuaternionFromEuler">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.base.SimulationHandle.getQuaternionFromEuler">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getQuaternionFromEuler</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">eulerAngles</span><span class="p">:</span> <span class="n">VectorLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vec4</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Converts Euler angles to a quaternion.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            eulerAngles (VectorLike): (3,) roll, pitch and yaw, in radians.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Vec4: the quaternion.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="o">...</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="DroneContext">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.base.DroneContext">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DroneContext</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Runtime handles a component needs to act on the simulation.</span>
+
+<span class="sd">    This is runtime-only state — it is never serialized and never part of a</span>
+<span class="sd">    config&#39;s hash.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        p (SimulationHandle): the simulation the component acts on (the 2.0</span>
+<span class="sd">            ``Aviary``): PyBullet calls, the simulation clock and the wind.</span>
+<span class="sd">        uav_id (int): PyBullet body ID of the drone the component belongs to.</span>
+<span class="sd">        physics_period (float): seconds per physics step.</span>
+<span class="sd">        np_random (np.random.Generator): the simulation&#39;s random generator.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">p</span><span class="p">:</span> <span class="n">SimulationHandle</span>
+    <span class="n">uav_id</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">physics_period</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">np_random</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span></div>
+
+
+
+<div class="viewcode-block" id="ComponentConfig">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.base.ComponentConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ComponentConfig</span><span class="p">(</span><span class="n">ClassConfig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Family root for all drone component configs.&quot;&quot;&quot;</span>
+
+    <span class="n">__variant_family__</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">__registry_module__</span> <span class="o">=</span> <span class="s2">&quot;PyFlyt.core.components._registry&quot;</span>
+
+<div class="viewcode-block" id="ComponentConfig.instantiate">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.base.ComponentConfig.instantiate">[docs]</a>
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">instantiate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ctx</span><span class="p">:</span> <span class="n">DroneContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ComponentInstance</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Instantiates the live component this config describes.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            ctx (DroneContext): runtime handles for the owning drone.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            ComponentInstance: the live component.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ComponentInstance">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.base.ComponentInstance">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ComponentInstance</span><span class="p">(</span><span class="n">ClassInstance</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A live, vectorized drone component.</span>
+
+<span class="sd">    The owning drone drives every component uniformly through ``reset`` and</span>
+<span class="sd">    ``get_states``. The per-step methods are not part of this base, because</span>
+<span class="sd">    their arguments differ per component: an applier defines its own</span>
+<span class="sd">    ``physics_update(...)`` (and ``state_update(...)`` if it needs simulation</span>
+<span class="sd">    state), and the drone calls those on the concrete component.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">ComponentConfig</span><span class="p">,</span> <span class="n">ctx</span><span class="p">:</span> <span class="n">DroneContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Stores the config and context; subclasses stack spec arrays here.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            config (ComponentConfig): the config describing this component.</span>
+<span class="sd">            ctx (DroneContext): runtime handles for the owning drone.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">config</span> <span class="o">=</span> <span class="n">config</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ctx</span> <span class="o">=</span> <span class="n">ctx</span>
+
+<div class="viewcode-block" id="ComponentInstance.reset">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.base.ComponentInstance.reset">[docs]</a>
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reset</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Resets the component to its initial state.&quot;&quot;&quot;</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span></div>
+
+
+<div class="viewcode-block" id="ComponentInstance.get_states">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.base.ComponentInstance.get_states">[docs]</a>
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_states</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Gets the component&#39;s state vector.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            FloatArray: flattened state contribution of this component.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span></div>
+</div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2023, Jet.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
