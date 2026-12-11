@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=09c852cc" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2b2f4902" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -118,7 +118,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">This is the documentation of the development version of PyFlyt. For the documentation of the stable release, go to <a href="/PyFlyt/stable/">stable</a>.</div>
+  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
 </aside>
 
   
@@ -599,8 +599,6 @@
 
 <span class="n">config</span> <span class="o">=</span> <span class="n">RocketLandingEnvConfig</span><span class="p">(</span><span class="n">sparse_reward</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">env</span> <span class="o">=</span> <span class="n">gymnasium</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">&quot;PyFlyt/Rocket-Landing-v5&quot;</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span>
-<span class="n">observation</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-<span class="n">observation</span><span class="p">,</span> <span class="n">reward</span><span class="p">,</span> <span class="n">termination</span><span class="p">,</span> <span class="n">truncation</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">action_space</span><span class="o">.</span><span class="n">sample</span><span class="p">())</span>
 <span class="n">env</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -619,7 +617,7 @@
 <tbody>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">sparse_reward</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">bool</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Whether to use sparse rewards or not.<span class="pyflyt-constraint">Constraint: no type conversion</span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Whether to use sparse rewards or not.<span class="pyflyt-constraint">Constraint: <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code> only, not <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">1</span></code></span></p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">starting_fuel_ratio</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">0.05</span></code></p></td>
@@ -647,7 +645,7 @@
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">vehicle_pool</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[RocketConfig | Randomizer[RocketConfig], …]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(ROCKET_DEFAULT,)</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The vehicles to fly, one per episode; defaults to the SpaceX-style booster (<code class="docutils literal notranslate"><span class="pre">ROCKET_DEFAULT</span></code>) alone.<span class="pyflyt-constraint">Constraint: min length 1</span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The vehicles to fly, one per episode; defaults to the rocket (<code class="docutils literal notranslate"><span class="pre">ROCKET_DEFAULT</span></code>, a Falcon 9 first stage at 1:10 length) alone.<span class="pyflyt-constraint">Constraint: min length 1</span></p></td>
 </tr>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">max_duration_seconds</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">30.0</span></code></p></td>
@@ -663,7 +661,7 @@
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">world_scale</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Scaling factor for the ground plane.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Size factor of the ground plane only: at 1.0 a flat floor 200 m x 200 m centred on the origin, top face at z = 0. It scales nothing else (vehicles, distances, gravity).<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">camera</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">CameraConfig</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">CameraConfig()</span></code></p></td>
@@ -706,28 +704,7 @@
 </table>
 </div>
 </div>
-<p class="pyflyt-table-caption">Observation space with <code class="docutils literal notranslate"><span class="pre">angle_representation='euler'</span></code>.</p>
-<div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-space-table table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Space</p></th>
-<th class="head"><p>Shape</p></th>
-<th class="head"><p>Dtype</p></th>
-<th class="head"><p>Low</p></th>
-<th class="head"><p>High</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Space</span> <code class="docutils literal notranslate"><span class="pre">Box</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Shape</span> <code class="docutils literal notranslate"><span class="pre">(29,)</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Dtype</span> <code class="docutils literal notranslate"><span class="pre">float64</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Low</span> <code class="docutils literal notranslate"><span class="pre">-inf;</span> <span class="pre">[28]:</span> <span class="pre">0</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">High</span> <code class="docutils literal notranslate"><span class="pre">inf;</span> <span class="pre">[28]:</span> <span class="pre">1</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
+<p>With <code class="docutils literal notranslate"><span class="pre">angle_representation=&quot;euler&quot;</span></code>, the orientation has 3 Euler angles in place of the 4 values of the quaternion: 1 value less.</p>
 <p>The observation is one vector with these parts, in this order:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>

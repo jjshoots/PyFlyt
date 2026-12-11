@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=09c852cc" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2b2f4902" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -118,7 +118,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">This is the documentation of the development version of PyFlyt. For the documentation of the stable release, go to <a href="/PyFlyt/stable/">stable</a>.</div>
+  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
 </aside>
 
   
@@ -610,8 +610,6 @@ On each <code class="docutils literal notranslate"><span class="pre">reset</span
 
 <span class="n">config</span> <span class="o">=</span> <span class="n">MultirotorWaypointsEnvConfig</span><span class="p">()</span>
 <span class="n">env</span> <span class="o">=</span> <span class="n">MultirotorWaypointsEnv</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
-<span class="n">observation</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-<span class="n">observation</span><span class="p">,</span> <span class="n">reward</span><span class="p">,</span> <span class="n">termination</span><span class="p">,</span> <span class="n">truncation</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">action_space</span><span class="o">.</span><span class="n">sample</span><span class="p">())</span>
 <span class="n">env</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -630,7 +628,7 @@ On each <code class="docutils literal notranslate"><span class="pre">reset</span
 <tbody>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">sparse_reward</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">bool</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Whether to use sparse rewards or not.<span class="pyflyt-constraint">Constraint: no type conversion</span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Whether to use sparse rewards or not.<span class="pyflyt-constraint">Constraint: <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code> only, not <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">1</span></code></span></p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">waypoints</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">WaypointHandlerConfig</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">WaypointHandlerConfig()</span></code></p></td>
@@ -638,14 +636,14 @@ On each <code class="docutils literal notranslate"><span class="pre">reset</span
 </tr>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">flight_mode</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The flight mode of every vehicle; it fixes the meaning and the bounds of the action. Mode -1 has one value per rotor, so it needs one rotor count over the pool.<span class="pyflyt-constraint">Constraint: no type conversion</span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The flight mode of every vehicle; it fixes the meaning and the bounds of the action. Mode -1 has one value per rotor, so it needs one rotor count over the pool.<span class="pyflyt-constraint">Constraint: an <code class="docutils literal notranslate"><span class="pre">int</span></code> only, not <code class="docutils literal notranslate"><span class="pre">1.0</span></code> or <code class="docutils literal notranslate"><span class="pre">'1'</span></code></span></p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">flight_dome_size</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">5.0</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Radius of the flight dome, m: a sphere centred on the origin. The episode ends as a failure (<code class="docutils literal notranslate"><span class="pre">out_of_bounds</span></code>) when the vehicle is farther than this from the origin. It bounds the position actions, and the waypoints are sampled inside it.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">max_setpoint_velocity</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">3.141592653589793</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">pi</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The bound of a linear-velocity action, m/s.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">start_pos</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
@@ -678,7 +676,7 @@ On each <code class="docutils literal notranslate"><span class="pre">reset</span
 </tr>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">world_scale</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Scaling factor for the ground plane.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Size factor of the ground plane only: at 1.0 a flat floor 200 m x 200 m centred on the origin, top face at z = 0. It scales nothing else (vehicles, distances, gravity).<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">camera</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">CameraConfig</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">CameraConfig()</span></code></p></td>
@@ -761,37 +759,7 @@ Each vehicle of the pool must keep its default spawn pose.</p>
 </table>
 </div>
 </div>
-<p class="pyflyt-table-caption">Observation space with <code class="docutils literal notranslate"><span class="pre">angle_representation='euler'</span></code>.</p>
-<div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-space-table table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Key</p></th>
-<th class="head"><p>Space</p></th>
-<th class="head"><p>Shape</p></th>
-<th class="head"><p>Dtype</p></th>
-<th class="head"><p>Low</p></th>
-<th class="head"><p>High</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Key</span> <code class="docutils literal notranslate"><span class="pre">attitude</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Space</span> <code class="docutils literal notranslate"><span class="pre">Box</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Shape</span> <code class="docutils literal notranslate"><span class="pre">(24,)</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Dtype</span> <code class="docutils literal notranslate"><span class="pre">float64</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Low</span> <code class="docutils literal notranslate"><span class="pre">-inf</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">High</span> <code class="docutils literal notranslate"><span class="pre">inf</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Key</span> <code class="docutils literal notranslate"><span class="pre">target_deltas</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Space</span> <code class="docutils literal notranslate"><span class="pre">Sequence</span> <span class="pre">of</span> <span class="pre">Box</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Shape</span> <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">3)</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Dtype</span> <code class="docutils literal notranslate"><span class="pre">float64</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Low</span> <code class="docutils literal notranslate"><span class="pre">-10</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">High</span> <code class="docutils literal notranslate"><span class="pre">10</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
+<p>With <code class="docutils literal notranslate"><span class="pre">angle_representation=&quot;euler&quot;</span></code>, the orientation has 3 Euler angles in place of the 4 values of the quaternion: 1 value less.</p>
 <p class="pyflyt-table-caption">Observation space with <code class="docutils literal notranslate"><span class="pre">waypoints={'use_yaw_targets':</span> <span class="pre">True}</span></code>.</p>
 <div class="pyflyt-table-wrap docutils container">
 <div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-space-table table">
@@ -926,36 +894,6 @@ The action has 4 values for each vehicle of the pool.</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">-pi,</span> <span class="pre">-pi,</span> <span class="pre">-pi,</span> <span class="pre">0</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">pi,</span> <span class="pre">pi,</span> <span class="pre">pi,</span> <span class="pre">0.8</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">p,</span> <span class="pre">q,</span> <span class="pre">r,</span> <span class="pre">vz</span></code>: angles in rad, then the vertical velocity in m/s</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">-pi,</span> <span class="pre">-pi,</span> <span class="pre">-pi,</span> <span class="pre">-V</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">pi,</span> <span class="pre">pi,</span> <span class="pre">pi,</span> <span class="pre">V</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">vp,</span> <span class="pre">vq,</span> <span class="pre">vr,</span> <span class="pre">z</span></code>: angular velocities in rad/s, then the height in m</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">-pi,</span> <span class="pre">-pi,</span> <span class="pre">-pi,</span> <span class="pre">0</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">pi,</span> <span class="pre">pi,</span> <span class="pre">pi,</span> <span class="pre">D</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">3</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">p,</span> <span class="pre">q,</span> <span class="pre">r,</span> <span class="pre">z</span></code>: angles in rad, then the height in m</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">-pi,</span> <span class="pre">-pi,</span> <span class="pre">-pi,</span> <span class="pre">0</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">pi,</span> <span class="pre">pi,</span> <span class="pre">pi,</span> <span class="pre">D</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">u,</span> <span class="pre">v,</span> <span class="pre">vr,</span> <span class="pre">z</span></code>: local velocities in m/s, the yaw rate in rad/s, the height in m</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">-V,</span> <span class="pre">-V,</span> <span class="pre">-pi,</span> <span class="pre">0</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">V,</span> <span class="pre">V,</span> <span class="pre">pi,</span> <span class="pre">D</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">5</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">u,</span> <span class="pre">v,</span> <span class="pre">vr,</span> <span class="pre">vz</span></code>: local velocities in m/s, the yaw rate in rad/s, the vertical velocity in m/s</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">-V,</span> <span class="pre">-V,</span> <span class="pre">-pi,</span> <span class="pre">-V</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">V,</span> <span class="pre">V,</span> <span class="pre">pi,</span> <span class="pre">V</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">6</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">vx,</span> <span class="pre">vy,</span> <span class="pre">vr,</span> <span class="pre">vz</span></code>: ground velocities in m/s, the yaw rate in rad/s, the vertical velocity in m/s</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">-V,</span> <span class="pre">-V,</span> <span class="pre">-pi,</span> <span class="pre">-V</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">V,</span> <span class="pre">V,</span> <span class="pre">pi,</span> <span class="pre">V</span></code></p></td>
-</tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">7</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">x,</span> <span class="pre">y,</span> <span class="pre">r,</span> <span class="pre">z</span></code>: the position in m, the yaw angle <code class="docutils literal notranslate"><span class="pre">r</span></code> in rad, the height in m</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">-D,</span> <span class="pre">-D,</span> <span class="pre">-pi,</span> <span class="pre">0</span></code></p></td>
@@ -964,8 +902,8 @@ The action has 4 values for each vehicle of the pool.</p>
 </tbody>
 </table>
 </div>
+<p>The <a class="reference internal" href="../reference/flight_modes.html#action-bounds-of-the-quadx-environments"><span class="std std-ref">flight modes page</span></a> gives the action and the bounds of each other flight mode.</p>
 <p><code class="docutils literal notranslate"><span class="pre">D</span></code> is <code class="docutils literal notranslate"><span class="pre">flight_dome_size</span></code>, in m.
-<code class="docutils literal notranslate"><span class="pre">V</span></code> is <code class="docutils literal notranslate"><span class="pre">max_setpoint_velocity</span></code>, in m/s.
 The Config does not accept the flight mode <code class="docutils literal notranslate"><span class="pre">-1</span></code> or a custom flight mode.</p>
 </section>
 <section id="reward">
@@ -1098,6 +1036,8 @@ No trained policy exists.
 To verify it, train PPO for 10,000,000 agent steps with the default Config, <code class="docutils literal notranslate"><span class="pre">FlattenWaypointEnv</span></code> and 3 seeds.
 The check passes if the mean <code class="docutils literal notranslate"><span class="pre">num_targets_reached</span></code> is 3 or more for each vehicle and each seed, over 50 evaluation episodes.
 The policy must also complete 50% of the episodes for each vehicle.</p>
+<p>The test <code class="docutils literal notranslate"><span class="pre">test_scripted_policy_reaches_waypoints</span></code> in <a class="reference external" href="https://github.com/jjshoots/PyFlyt/blob/v2/tests/test_morphology_waypoints.py"><code class="docutils literal notranslate"><span class="pre">tests/test_morphology_waypoints.py</span></code></a> has the code of a scripted policy for this environment.
+The test runs fewer episodes than the counts above.</p>
 </section>
 </section>
 

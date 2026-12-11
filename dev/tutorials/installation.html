@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=09c852cc" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2b2f4902" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -118,7 +118,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">This is the documentation of the development version of PyFlyt. For the documentation of the stable release, go to <a href="/PyFlyt/stable/">stable</a>.</div>
+  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
 </aside>
 
   
@@ -552,8 +552,13 @@ PyFlyt needs Python 3.10 or newer.</p>
 <section id="install-the-package">
 <h2>Install the package<a class="headerlink" href="#install-the-package" title="Link to this heading">#</a></h2>
 <p>Use the installer that your project uses.
-The version <code class="docutils literal notranslate"><span class="pre">&gt;=2.0.0a1</span></code> selects the newest PyFlyt 2.0 pre-release. <code class="docutils literal notranslate"><span class="pre">2.0.0a1</span></code> is the lowest version that it accepts, not the version that it installs.
-With no version, the installer gets PyFlyt 1.0 (version 0.x on PyPI), which these pages do not describe.</p>
+The version <code class="docutils literal notranslate"><span class="pre">&gt;=2.0.0a1</span></code> selects the newest PyFlyt 2.0 pre-release. <code class="docutils literal notranslate"><span class="pre">2.0.0a1</span></code> is the lowest version that it accepts, not the version that it installs.</p>
+<p>PyFlyt has 2 APIs, PyFlyt 1.0 and PyFlyt 2.0. These pages describe PyFlyt 2.0.
+PyFlyt 1.0 is the earlier API. PyPI has its releases under the version numbers 0.x, for example <code class="docutils literal notranslate"><span class="pre">0.29.0</span></code>.
+No release has the version number 1.0.
+With no version, the installer gets the newest 0.x release, that is PyFlyt 1.0.
+The two APIs are not compatible.
+The <a class="reference external" href="https://taijunjet.com/PyFlyt/stable/">documentation of PyFlyt 1.0</a> describes PyFlyt 1.0.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-0-content" class="sd-tab-label" for="sd-tab-item-0">
@@ -619,7 +624,11 @@ The page <a class="reference internal" href="../how_to/install_platforms.html"><
 </section>
 <section id="next">
 <h2>Next<a class="headerlink" href="#next" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="first_simulation.html"><span class="doc std std-doc">Fly your first simulation</span></a>.</p>
+<p>Choose one of 2 routes:</p>
+<ul class="simple">
+<li><p>If you only use the environments, do <a class="reference internal" href="first_environment.html"><span class="doc std std-doc">Run your first environment</span></a>.</p></li>
+<li><p>If you also build simulations and vehicles, do <a class="reference internal" href="first_simulation.html"><span class="doc std std-doc">Fly your first simulation</span></a>, then the other tutorials in order.</p></li>
+</ul>
 </section>
 </section>
 

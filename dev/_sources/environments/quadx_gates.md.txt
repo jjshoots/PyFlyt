@@ -25,7 +25,6 @@ from PyFlyt.gym_envs import QuadXGatesEnvConfig
 config = QuadXGatesEnvConfig(num_targets=3)
 env = gymnasium.make("PyFlyt/QuadX-Gates-v4", config=config)
 observation, info = env.reset(seed=0)
-observation, reward, termination, truncation, info = env.step(env.action_space.sample())
 
 print(observation["rgba_cam"].shape)  # (4, 128, 128)
 env.close()
@@ -46,10 +45,7 @@ The [rules for each environment](../environments.md#rules-for-each-environment) 
 :kind: observation
 ```
 
-```{pyflyt-space} PyFlyt.gym_envs.QuadXGatesEnv
-:kind: observation
-:config: {"angle_representation": "euler"}
-```
+With `angle_representation="euler"`, the orientation has 3 Euler angles in place of the 4 values of the quaternion: 1 value less.
 
 `attitude` is one vector with these parts, in this order:
 
@@ -83,17 +79,12 @@ The [flight modes](../reference/flight_modes) page gives the meaning of each fli
 | --- | --- | --- | --- |
 | `0` (default) | `vp, vq, vr, T`: body rates in rad/s, then the thrust command, a fraction of the full thrust | `-pi, -pi, -pi, 0` | `pi, pi, pi, 0.8` |
 | `-1` | The pwm of each rotor, a fraction of `max_rpm` | `0, 0, 0, 0` | `0.8, 0.8, 0.8, 0.8` |
-| `1` | `p, q, r, vz`: angles in rad, then the vertical velocity in m/s | `-pi, -pi, -pi, -V` | `pi, pi, pi, V` |
 | `2` | `vp, vq, vr, z`: angular velocities in rad/s, then the height in m | `-pi, -pi, -pi, 0` | `pi, pi, pi, D` |
-| `3` | `p, q, r, z`: angles in rad, then the height in m | `-pi, -pi, -pi, 0` | `pi, pi, pi, D` |
-| `4` | `u, v, vr, z`: local velocities in m/s, the yaw rate in rad/s, the height in m | `-V, -V, -pi, 0` | `V, V, pi, D` |
-| `5` | `u, v, vr, vz`: local velocities in m/s, the yaw rate in rad/s, the vertical velocity in m/s | `-V, -V, -pi, -V` | `V, V, pi, V` |
-| `6` | `vx, vy, vr, vz`: ground velocities in m/s, the yaw rate in rad/s, the vertical velocity in m/s | `-V, -V, -pi, -V` | `V, V, pi, V` |
-| `7` | `x, y, r, z`: the position in m, the yaw angle `r` in rad, the height in m | `-D, -D, -pi, 0` | `D, D, pi, D` |
+
+The [flight modes page](../reference/flight_modes.md#action-bounds-of-the-quadx-environments) gives the action and the bounds of each other flight mode.
 
 Each flight mode has its own bounds, and each bound is finite.
 `D` is `flight_dome_size`, in m.
-`V` is `max_setpoint_velocity`, in m/s.
 If a flight mode has a position or a height, the Config must have a finite `flight_dome_size`.
 The default `flight_dome_size` of this environment is `inf`.
 Thus, set `flight_dome_size` to use flight mode `2`, `3`, `4` or `7`.

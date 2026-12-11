@@ -294,7 +294,25 @@ body {
   transition: border-color 0.15s ease, transform 0.15s ease;
 }
 
+/* an environment card: the title is the one link, and it covers the whole
+   card, so that the page text names the environment one time only */
+.bd-article .sd-card.pyflyt-env-card {
+  position: relative;
+}
+
+.bd-article .sd-card.pyflyt-env-card .sd-card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.bd-article .sd-card.pyflyt-env-card .sd-card-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
 .bd-article .sd-card.sd-card-hover:hover,
+.bd-article .sd-card.pyflyt-env-card:hover,
 .bd-article .sd-card:has(.sd-stretched-link):hover {
   border-color: var(--pf-accent);
   transform: translateY(-2px);

@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=09c852cc" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2b2f4902" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -118,7 +118,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">This is the documentation of the development version of PyFlyt. For the documentation of the stable release, go to <a href="/PyFlyt/stable/">stable</a>.</div>
+  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
 </aside>
 
   
@@ -608,10 +608,6 @@
 
 <span class="n">config</span> <span class="o">=</span> <span class="n">MARelayScoutEnvConfig</span><span class="p">(</span><span class="n">num_scouts</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">num_targets</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
 <span class="n">env</span> <span class="o">=</span> <span class="n">MARelayScoutEnv</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
-<span class="n">observations</span><span class="p">,</span> <span class="n">infos</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-
-<span class="n">actions</span> <span class="o">=</span> <span class="p">{</span><span class="n">agent</span><span class="p">:</span> <span class="n">env</span><span class="o">.</span><span class="n">action_space</span><span class="p">(</span><span class="n">agent</span><span class="p">)</span><span class="o">.</span><span class="n">sample</span><span class="p">()</span> <span class="k">for</span> <span class="n">agent</span> <span class="ow">in</span> <span class="n">env</span><span class="o">.</span><span class="n">agents</span><span class="p">}</span>
-<span class="n">observations</span><span class="p">,</span> <span class="n">rewards</span><span class="p">,</span> <span class="n">terminations</span><span class="p">,</span> <span class="n">truncations</span><span class="p">,</span> <span class="n">infos</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">actions</span><span class="p">)</span>
 <span class="n">env</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -638,7 +634,7 @@
 </tr>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">sparse_reward</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">bool</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> <code class="docutils literal notranslate"><span class="pre">True</span></code> gives only the score bonus and the failure penalty, without the potential term.<span class="pyflyt-constraint">Constraint: no type conversion</span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> <code class="docutils literal notranslate"><span class="pre">True</span></code> gives only the score bonus and the failure penalty, without the potential term.<span class="pyflyt-constraint">Constraint: <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code> only, not <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">1</span></code></span></p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">num_targets</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
@@ -678,7 +674,7 @@
 </tr>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">flight_mode</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The flight mode of every scout.<span class="pyflyt-constraint">Constraint: no type conversion</span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The flight mode of every scout.<span class="pyflyt-constraint">Constraint: an <code class="docutils literal notranslate"><span class="pre">int</span></code> only, not <code class="docutils literal notranslate"><span class="pre">1.0</span></code> or <code class="docutils literal notranslate"><span class="pre">'1'</span></code></span></p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">max_setpoint_velocity</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">2.0</span></code></p></td>
@@ -706,7 +702,7 @@
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">world_scale</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Scaling factor for the ground plane.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Size factor of the ground plane only: at 1.0 a flat floor 200 m x 200 m centred on the origin, top face at z = 0. It scales nothing else (vehicles, distances, gravity).<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">camera</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">CameraConfig</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">CameraConfig()</span></code></p></td>
@@ -1085,6 +1081,8 @@ The failure rate must also be 10 % or less.
 A scripted team scores each target in 18 of 20 seeded episodes, in 23.7 s to 57.0 s, with no failure.
 In the other 2 episodes, it scores 3 targets before the truncation at 60 s.
 A random policy scores 0 targets in 20 episodes.</p>
+<p>The test <code class="docutils literal notranslate"><span class="pre">test_scripted_team_completes_the_default_task</span></code> in <a class="reference external" href="https://github.com/jjshoots/PyFlyt/blob/v2/tests/test_heterogeneous_team.py"><code class="docutils literal notranslate"><span class="pre">tests/test_heterogeneous_team.py</span></code></a> has the code of a scripted policy for this environment.
+The test runs fewer episodes than the counts above.</p>
 </section>
 </section>
 

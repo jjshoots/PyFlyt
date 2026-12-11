@@ -10,10 +10,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://taijunjet.com/PyFlyt/dev/environments/fixedwing_thermal_soaring.html" />
 <meta property="og:site_name" content="PyFlyt" />
-<meta property="og:description" content="The agent flies a glider that has no motor. It must find thermals and climb in them to stay in the air. A thermal is a column of rising air. The updraft is the vertical speed of that air. A scripte..." />
+<meta property="og:description" content="The agent flies a glider that has no motor. It must find thermals and climb in them to stay in the air. A thermal is a column of rising air. The updraft is the vertical speed of that air. The obser..." />
 <meta property="og:image" content="https://taijunjet.com/PyFlyt/dev/_static/img/pyflyt_cover.jpg" />
 <meta property="og:image:alt" content="PyFlyt" />
-<meta name="description" content="The agent flies a glider that has no motor. It must find thermals and climb in them to stay in the air. A thermal is a column of rising air. The updraft is the vertical speed of that air. A scripte..." />
+<meta name="description" content="The agent flies a glider that has no motor. It must find thermals and climb in them to stay in the air. A thermal is a column of rising air. The updraft is the vertical speed of that air. The obser..." />
 
     <title>PyFlyt/Fixedwing-Thermal-Soaring-v0 &#8212; PyFlyt</title>
   
@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=09c852cc" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2b2f4902" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -118,7 +118,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">This is the documentation of the development version of PyFlyt. For the documentation of the stable release, go to <a href="/PyFlyt/stable/">stable</a>.</div>
+  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
 </aside>
 
   
@@ -571,7 +571,9 @@
 <p>A later release can change the task: the reward, the spaces and the termination.</p>
 </div>
 <p>The agent flies a glider that has no motor. It must find thermals and climb in them to stay in the air.
-A thermal is a column of rising air. The updraft is the vertical speed of that air.</p>
+A thermal is a column of rising air. The updraft is the vertical speed of that air.
+The observation gives the updraft at the glider and at 2 updraft probes.
+A probe is a point at <code class="docutils literal notranslate"><span class="pre">updraft_probe_offset</span></code> to the left or to the right of the glider. It is not a physical sensor.</p>
 <div class="pyflyt-clip docutils container">
 <video class="pyflyt-clip-video" data-autoplay loop muted playsinline preload="none" poster="../_static/clips/fixedwing_thermal_soaring.jpg" aria-label="A glider with blue wing tips in a banked turn." width="480" height="360"><source src="../_static/clips/fixedwing_thermal_soaring.mp4" type="video/mp4"></video><p class="pyflyt-diagram-caption">A scripted turn in <code class="docutils literal notranslate"><span class="pre">PyFlyt/Fixedwing-Thermal-Soaring-v0</span></code>.</p>
 </div>
@@ -609,8 +611,6 @@ A thermal is a column of rising air. The updraft is the vertical speed of that a
 
 <span class="n">config</span> <span class="o">=</span> <span class="n">FixedwingThermalSoaringEnvConfig</span><span class="p">(</span><span class="n">updraft_probe_offset</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span>
 <span class="n">env</span> <span class="o">=</span> <span class="n">FixedwingThermalSoaringEnv</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
-<span class="n">observation</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-<span class="n">observation</span><span class="p">,</span> <span class="n">reward</span><span class="p">,</span> <span class="n">termination</span><span class="p">,</span> <span class="n">truncation</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">action_space</span><span class="o">.</span><span class="n">sample</span><span class="p">())</span>
 <span class="n">env</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -638,7 +638,7 @@ The <a class="reference internal" href="../environments.html#rules-for-each-envi
 </tr>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">flight_mode</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The flight mode of the vehicle.<span class="pyflyt-constraint">Constraint: no type conversion</span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The flight mode of the vehicle.<span class="pyflyt-constraint">Constraint: an <code class="docutils literal notranslate"><span class="pre">int</span></code> only, not <code class="docutils literal notranslate"><span class="pre">1.0</span></code> or <code class="docutils literal notranslate"><span class="pre">'1'</span></code></span></p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">flight_dome_size</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">600.0</span></code></p></td>
@@ -674,7 +674,7 @@ The <a class="reference internal" href="../environments.html#rules-for-each-envi
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">world_scale</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Scaling factor for the ground plane.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Size factor of the ground plane only: at 1.0 a flat floor 200 m x 200 m centred on the origin, top face at z = 0. It scales nothing else (vehicles, distances, gravity).<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">camera</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">CameraConfig</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">CameraConfig()</span></code></p></td>
@@ -778,28 +778,7 @@ To use the same thermals in each episode, set <code class="docutils literal notr
 </table>
 </div>
 </div>
-<p class="pyflyt-table-caption">Observation space with <code class="docutils literal notranslate"><span class="pre">angle_representation='euler'</span></code>.</p>
-<div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-space-table table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Space</p></th>
-<th class="head"><p>Shape</p></th>
-<th class="head"><p>Dtype</p></th>
-<th class="head"><p>Low</p></th>
-<th class="head"><p>High</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Space</span> <code class="docutils literal notranslate"><span class="pre">Box</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Shape</span> <code class="docutils literal notranslate"><span class="pre">(23,)</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Dtype</span> <code class="docutils literal notranslate"><span class="pre">float64</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Low</span> <code class="docutils literal notranslate"><span class="pre">-inf</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">High</span> <code class="docutils literal notranslate"><span class="pre">inf</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
+<p>With <code class="docutils literal notranslate"><span class="pre">angle_representation=&quot;euler&quot;</span></code>, the orientation has 3 Euler angles in place of the 4 values of the quaternion: 1 value less.</p>
 <p>The observation is one vector with these parts, in this order:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -989,6 +968,8 @@ The check must pass for 2 of the 3 seeds.
 A scripted policy flies a circle with a bank of 0.5 rad from the start. It completes 7 of 100 episodes, with a mean <code class="docutils literal notranslate"><span class="pre">altitude_gain</span></code> of -85 m.
 A scripted policy flies straight at the minimum sink. It completes 0 of 100 episodes: it goes out of the flight dome after about 38 s.
 In a thermal at a known place, the circle policy climbs 39 m in 60 s. No trained policy exists.</p>
+<p>The test <code class="docutils literal notranslate"><span class="pre">test_scripted_circling_climbs_in_a_thermal</span></code> in <a class="reference external" href="https://github.com/jjshoots/PyFlyt/blob/v2/tests/test_thermal_soaring.py"><code class="docutils literal notranslate"><span class="pre">tests/test_thermal_soaring.py</span></code></a> has the code of a scripted policy for this environment.
+The test runs fewer episodes than the counts above.</p>
 </section>
 </section>
 

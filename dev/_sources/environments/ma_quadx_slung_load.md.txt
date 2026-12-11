@@ -27,10 +27,6 @@ from PyFlyt.pz_envs import MAQuadXSlungLoadEnv, MAQuadXSlungLoadEnvConfig
 
 config = MAQuadXSlungLoadEnvConfig(payload_mass=0.01)
 env = MAQuadXSlungLoadEnv(config)
-observations, infos = env.reset(seed=0, options={"goal": (1.5, 0.0, 1.0)})
-
-actions = {agent: env.action_space(agent).sample() for agent in env.agents}
-observations, rewards, terminations, truncations, infos = env.step(actions)
 env.close()
 ```
 
@@ -129,3 +125,6 @@ A random policy completes the task in 1 of the same 100 episodes.
 To verify it, train parameter-shared PPO for 5000000 agent steps with the default Config and 3 seeds.
 Evaluate each seed over 100 episodes.
 The check passes if 2 of the 3 seeds have a success rate of 0.8 or more and a failure rate of 0.1 or less.
+
+The test `test_scripted_carry_reaches_goal` in [`tests/test_slung_load.py`](https://github.com/jjshoots/PyFlyt/blob/v2/tests/test_slung_load.py) has the code of a scripted policy for this environment.
+The test runs fewer episodes than the counts above.

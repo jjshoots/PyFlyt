@@ -4,7 +4,9 @@ In this tutorial, you build a new quadrotor as a Config and fly it.
 You write data only. You do not write a new class.
 
 A multirotor is a `MultirotorConfig`.
-It contains a URDF file, one `RotorSpec` for each rotor, a mixer and a flight controller.
+It contains a URDF file, one `RotorSpec` for each rotor, a mixer, a flight controller and a drag body.
+The {term}`mixer` changes the `[roll, pitch, yaw, thrust]` command of the flight controller into one pwm for each rotor.
+A {term}`drag body` is a link that feels only aerodynamic drag. Its Config is a `BoringBodiesConfig`.
 This tutorial uses the Crazyflie URDF file that PyFlyt supplies.
 
 ## Describe the rotors
@@ -88,6 +90,9 @@ The Config has 4 parts:
 - `GeometryMixerConfig` calculates the mixer from the positions of the rotor links in the URDF file.
 - `controller` is the flight controller. It supplies flight modes 0 to 7.
 - `body` is a component that applies drag to the body link.
+  `drag_coefs` holds the drag coefficients along the x, y and z axes, with no unit.
+  `normal_areas` holds the areas that face these axes, in m².
+  On each axis, the drag force is `0.5 * 1.225 * drag_coef * normal_area * v²` in N, with `v` the airspeed along that axis in m/s.
 
 ## Fly the vehicle
 

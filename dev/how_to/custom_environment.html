@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=09c852cc" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2b2f4902" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -118,7 +118,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">This is the documentation of the development version of PyFlyt. For the documentation of the stable release, go to <a href="/PyFlyt/stable/">stable</a>.</div>
+  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
 </aside>
 
   
@@ -602,15 +602,15 @@ Override the hooks. Do not write <code class="docutils literal notranslate"><spa
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compute_state()</span></code></p></td>
 <td><p>End of <code class="docutils literal notranslate"><span class="pre">reset</span></code>, and after each control step</p></td>
-<td><p>You implement it. Write the observation to <code class="docutils literal notranslate"><span class="pre">self.state</span></code>.</p></td>
+<td><p>You implement it. Write the observation to <code class="docutils literal notranslate"><span class="pre">self.state</span></code>, and each measured field to <code class="docutils literal notranslate"><span class="pre">self.info</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">action_to_setpoint(action)</span></code></p></td>
 <td><p>Start of <code class="docutils literal notranslate"><span class="pre">step</span></code></p></td>
 <td><p>Returns the action</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compute_term_trunc_reward()</span></code></p></td>
-<td><p>After each control step</p></td>
-<td><p>You implement it. Update <code class="docutils literal notranslate"><span class="pre">self.reward</span></code>, <code class="docutils literal notranslate"><span class="pre">self.termination</span></code>, <code class="docutils literal notranslate"><span class="pre">self.truncation</span></code> and <code class="docutils literal notranslate"><span class="pre">self.info</span></code>.</p></td>
+<td><p>After each control step, after <code class="docutils literal notranslate"><span class="pre">compute_state</span></code>. Not in <code class="docutils literal notranslate"><span class="pre">reset</span></code>.</p></td>
+<td><p>You implement it. Update <code class="docutils literal notranslate"><span class="pre">self.reward</span></code>, <code class="docutils literal notranslate"><span class="pre">self.termination</span></code>, <code class="docutils literal notranslate"><span class="pre">self.truncation</span></code> and the event flags of <code class="docutils literal notranslate"><span class="pre">self.info</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">post_step()</span></code></p></td>
 <td><p>End of <code class="docutils literal notranslate"><span class="pre">step</span></code></p></td>
@@ -772,9 +772,13 @@ Each field becomes a key of the info.</p>
         <span class="bp">self</span><span class="o">.</span><span class="n">target_height</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">np_random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="n">low</span><span class="p">,</span> <span class="n">high</span><span class="p">))</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">compute_state</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Computes the observation: the shared vector, then the height error.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Computes the observation and the height error of the info.&quot;&quot;&quot;</span>
         <span class="n">ang_vel</span><span class="p">,</span> <span class="n">ang_pos</span><span class="p">,</span> <span class="n">lin_vel</span><span class="p">,</span> <span class="n">lin_pos</span><span class="p">,</span> <span class="n">quaternion</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_attitude</span><span class="p">()</span>
         <span class="n">aux_state</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_auxiliary</span><span class="p">()</span>
+
+        <span class="c1"># a measured info field goes here: `reset` also calls this hook</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">height_error</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">target_height</span> <span class="o">-</span> <span class="nb">float</span><span class="p">(</span><span class="n">lin_pos</span><span class="p">[</span><span class="mi">2</span><span class="p">]))</span>
+
         <span class="bp">self</span><span class="o">.</span><span class="n">state</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span>
             <span class="p">[</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">attitude_observation</span><span class="p">(</span>
@@ -789,19 +793,36 @@ Each field becomes a key of the info.</p>
         <span class="c1"># step limit, floor collision and flight dome, from the QuadX base</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">compute_base_term_trunc_reward</span><span class="p">()</span>
 
-        <span class="n">error</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">target_height</span> <span class="o">-</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">state</span><span class="p">(</span><span class="mi">0</span><span class="p">)[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">]))</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">height_error</span> <span class="o">=</span> <span class="n">error</span>
+        <span class="c1"># `compute_state` set the error for this control step</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">height_error</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">sparse_reward</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">reward</span> <span class="o">-=</span> <span class="n">error</span>
+            <span class="c1"># this hook runs once for each control step: divide by</span>
+            <span class="c1"># `env_step_ratio` to subtract the error one time per agent step</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">reward</span> <span class="o">-=</span> <span class="n">error</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">env_step_ratio</span>
 
         <span class="n">speed</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">state</span><span class="p">(</span><span class="mi">0</span><span class="p">)[</span><span class="mi">2</span><span class="p">]))</span>
         <span class="k">if</span> <span class="n">error</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">reach_distance</span> <span class="ow">and</span> <span class="n">speed</span> <span class="o">&lt;</span> <span class="mf">0.1</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">reward</span> <span class="o">=</span> <span class="mf">100.0</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">env_complete</span> <span class="o">=</span> <span class="kc">True</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">truncation</span> <span class="o">|=</span> <span class="kc">True</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">termination</span> <span class="o">=</span> <span class="kc">True</span>
 </pre></div>
 </div>
+<p>The reward of an agent step is the sum over its control steps.
+<code class="docutils literal notranslate"><span class="pre">compute_term_trunc_reward</span></code> runs one time for each control step, <code class="docutils literal notranslate"><span class="pre">env_step_ratio</span></code> times in each agent step.
+With the default Config of this example, <code class="docutils literal notranslate"><span class="pre">env_step_ratio</span></code> is 4: <code class="docutils literal notranslate"><span class="pre">control_hz</span></code> 120 divided by <code class="docutils literal notranslate"><span class="pre">agent_hz</span></code> 30.
+Thus <code class="docutils literal notranslate"><span class="pre">self.reward</span> <span class="pre">-=</span> <span class="pre">error</span></code> subtracts about 4 times the error in each agent step.
+The division by <code class="docutils literal notranslate"><span class="pre">self.env_step_ratio</span></code> gives a penalty of one error for each agent step.
+The built-in environments do not divide. Their reward pages give the terms for each control step.</p>
+<p><code class="docutils literal notranslate"><span class="pre">reset</span></code> does not call <code class="docutils literal notranslate"><span class="pre">compute_term_trunc_reward</span></code>. It calls <code class="docutils literal notranslate"><span class="pre">compute_state</span></code> at its end.
+Thus the example sets <code class="docutils literal notranslate"><span class="pre">height_error</span></code> in <code class="docutils literal notranslate"><span class="pre">compute_state</span></code>, and the info of <code class="docutils literal notranslate"><span class="pre">reset</span></code> holds the real error.
+A field that only <code class="docutils literal notranslate"><span class="pre">compute_term_trunc_reward</span></code> sets keeps its default value in the info of <code class="docutils literal notranslate"><span class="pre">reset</span></code>.</p>
+<p>A success is an event of the task, thus the example sets <code class="docutils literal notranslate"><span class="pre">self.termination</span></code>.
+After a termination, an algorithm that bootstraps uses no value of the next state.
+A truncation tells it that the episode can continue, thus it adds the value of the next state.
+The built-in environments do not all use the same flag.
+On a success, these environments set <code class="docutils literal notranslate"><span class="pre">self.truncation</span></code>: <code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Waypoints-v5</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Pole-Waypoints-v5</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Ball-In-Cup-v5</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt/Fixedwing-Waypoints-v5</span></code> and <code class="docutils literal notranslate"><span class="pre">PyFlyt/Rocket-Landing-v5</span></code>.
+On a success, these environments set <code class="docutils literal notranslate"><span class="pre">self.termination</span></code>: <code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Gates-v4</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Obstacle-Avoidance-v0</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Platform-Landing-v0</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt/Multirotor-Waypoints-v0</span></code> and <code class="docutils literal notranslate"><span class="pre">PyFlyt/Quadplane-Transition-v0</span></code>.</p>
 </section>
 <section id="run-the-environment">
 <span id="4-run-the-environment"></span><h2>4. Run the environment<a class="headerlink" href="#run-the-environment" title="Link to this heading">#</a></h2>

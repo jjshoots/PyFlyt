@@ -31,7 +31,7 @@
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=09c852cc" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=2b2f4902" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -107,7 +107,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">This is the documentation of the development version of PyFlyt. For the documentation of the stable release, go to <a href="/PyFlyt/stable/">stable</a>.</div>
+  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
 </aside>
 
   
@@ -628,7 +628,9 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">quadx_cf2x</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">MultirotorConfig</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds the Crazyflie 2.x in the quad-X configuration.</span>
 
-<span class="sd">    The 2.0 twin of 1.0&#39;s ``drone_type=&quot;quadx&quot;`` on the ``cf2x`` model.</span>
+<span class="sd">    Four rotors in an X, as the Bitcraze Crazyflie 2.x nano quadrotor</span>
+<span class="sd">    (model ``cf2x``). It has the parameters of the PyFlyt 1.0 vehicle that</span>
+<span class="sd">    ``drone_type=&quot;quadx&quot;`` loaded, field for field.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        MultirotorConfig: the preset.</span>
@@ -672,7 +674,7 @@
 
 
 <span class="n">QUADX_CF2X</span><span class="p">:</span> <span class="n">MultirotorConfig</span> <span class="o">=</span> <span class="n">quadx_cf2x</span><span class="p">()</span>
-<span class="sd">&quot;&quot;&quot;The Crazyflie 2.x in the quad-X configuration — 2.0 twin of 1.0&#39;s ``quadx``.&quot;&quot;&quot;</span>
+<span class="sd">&quot;&quot;&quot;The Crazyflie 2.x in the quad-X configuration: the parameters of PyFlyt 1.0&#39;s ``quadx``.&quot;&quot;&quot;</span>
 
 
 <span class="c1"># ===========================================================================</span>
@@ -1163,7 +1165,7 @@
 <div class="viewcode-block" id="fixedwing_default">
 <a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.presets.fixedwing_default">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">fixedwing_default</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">FixedwingConfig</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds the default fixed-wing plane, twin of 1.0&#39;s ``fixedwing``.</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds the default fixed-wing plane, with the parameters of PyFlyt 1.0&#39;s ``fixedwing``.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        FixedwingConfig: the preset.</span>
@@ -1194,11 +1196,12 @@
 <div class="viewcode-block" id="acrowing">
 <a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.presets.acrowing">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">acrowing</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">FixedwingConfig</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds the aerobatic ``acrowing`` plane.</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds the aerobatic plane, named ``acrowing`` in PyFlyt 1.0.</span>
 
 <span class="sd">    The same class, surface layout (links 3, 4, 1, 2, 5) and units as the</span>
-<span class="sd">    default plane; only the per-surface parameters differ, baked from the</span>
-<span class="sd">    PyFlyt 1.0 acrowing.yaml.</span>
+<span class="sd">    default plane, with its own URDF, a stronger motor (30 N of total thrust</span>
+<span class="sd">    against 18 N) and its own per-surface parameters, baked from the PyFlyt</span>
+<span class="sd">    1.0 acrowing.yaml. The PettingZoo fixed-wing envs fly it by default.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        FixedwingConfig: the preset.</span>
@@ -1246,10 +1249,10 @@
 
 
 <span class="n">FIXEDWING_DEFAULT</span><span class="p">:</span> <span class="n">FixedwingConfig</span> <span class="o">=</span> <span class="n">fixedwing_default</span><span class="p">()</span>
-<span class="sd">&quot;&quot;&quot;The default fixed-wing plane — 2.0 twin of 1.0&#39;s ``fixedwing``.&quot;&quot;&quot;</span>
+<span class="sd">&quot;&quot;&quot;The default fixed-wing plane: the parameters of PyFlyt 1.0&#39;s ``fixedwing``.&quot;&quot;&quot;</span>
 
 <span class="n">ACROWING</span><span class="p">:</span> <span class="n">FixedwingConfig</span> <span class="o">=</span> <span class="n">acrowing</span><span class="p">()</span>
-<span class="sd">&quot;&quot;&quot;The aerobatic ``acrowing`` plane — same class and layout, different params.&quot;&quot;&quot;</span>
+<span class="sd">&quot;&quot;&quot;The aerobatic plane (``acrowing`` in PyFlyt 1.0): the default plane&#39;s layout, a stronger motor.&quot;&quot;&quot;</span>
 
 <span class="n">GLIDER</span><span class="p">:</span> <span class="n">FixedwingConfig</span> <span class="o">=</span> <span class="n">glider</span><span class="p">()</span>
 <span class="sd">&quot;&quot;&quot;An unpowered glider — the default airframe without its motor.&quot;&quot;&quot;</span>
@@ -1294,7 +1297,10 @@
 <div class="viewcode-block" id="rocket_default">
 <a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.presets.rocket_default">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">rocket_default</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">RocketConfig</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds the 1:10 scale SpaceX-style rocket, twin of 1.0&#39;s ``rocket``.</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds the rocket, with the parameters of PyFlyt 1.0&#39;s ``rocket``.</span>
+
+<span class="sd">    Its URDF approximates the first stage and interstage of a SpaceX Falcon 9</span>
+<span class="sd">    at 1:10 scale in length, with every mass scaled 1:1000.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        RocketConfig: the preset.</span>
@@ -1364,7 +1370,7 @@
 
 
 <span class="n">ROCKET_DEFAULT</span><span class="p">:</span> <span class="n">RocketConfig</span> <span class="o">=</span> <span class="n">rocket_default</span><span class="p">()</span>
-<span class="sd">&quot;&quot;&quot;The 1:10 scale SpaceX rocket — 2.0 twin of 1.0&#39;s ``rocket``.&quot;&quot;&quot;</span>
+<span class="sd">&quot;&quot;&quot;The rocket: a Falcon 9 first stage at 1:10 length and 1:1000 mass; the parameters of PyFlyt 1.0&#39;s ``rocket``.&quot;&quot;&quot;</span>
 </pre></div>
 
                 </article>

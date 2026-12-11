@@ -31,7 +31,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=09c852cc" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=2b2f4902" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -107,7 +107,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">This is the documentation of the development version of PyFlyt. For the documentation of the stable release, go to <a href="/PyFlyt/stable/">stable</a>.</div>
+  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
 </aside>
 
   
@@ -562,7 +562,7 @@
 <span class="sd">    Hooks, in the order a ``reset`` calls them: :meth:`parse_reset_options`,</span>
 <span class="sd">    :meth:`spawn_pose`, :meth:`draw_pool_index`, :meth:`sample_drone_config`,</span>
 <span class="sd">    :meth:`sample_wind_config`, :meth:`scene_obstacles`, :meth:`post_spawn`,</span>
-<span class="sd">    :meth:`reset_task`, then :meth:`compute_state`. On every simulation step</span>
+<span class="sd">    :meth:`reset_task`, then :meth:`compute_state`. On every control step</span>
 <span class="sd">    of a ``step``: :meth:`compute_state` and</span>
 <span class="sd">    :meth:`compute_term_trunc_reward`; :meth:`post_step` closes it.</span>
 
@@ -877,7 +877,13 @@
 <a class="viewcode-back" href="../../../reference/gym_envs.html#PyFlyt.gym_envs.base_env.PyFlytBaseEnv.compute_state">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">compute_state</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Computes the observation of the current timestep into ``self.state``.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Computes the observation of the current timestep into ``self.state``.</span>
+
+<span class="sd">        This is the one task hook that also runs at the end of ``reset``, so</span>
+<span class="sd">        an info field that measures the state (a distance, an error) is set</span>
+<span class="sd">        here: then the info that ``reset`` returns holds its true value, not</span>
+<span class="sd">        the default.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span></div>
 
 
@@ -965,7 +971,12 @@
 <a class="viewcode-back" href="../../../reference/gym_envs.html#PyFlyt.gym_envs.base_env.PyFlytBaseEnv.compute_term_trunc_reward">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">compute_term_trunc_reward</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Computes the termination, truncation, and reward of the current timestep.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Computes the termination, truncation, and reward of the current timestep.</span>
+
+<span class="sd">        It runs after each control step of ``step``, never in ``reset``: an</span>
+<span class="sd">        info field set only here keeps its default in the info that ``reset``</span>
+<span class="sd">        returns. Set a measured info field in :meth:`compute_state` instead.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span></div>
 
 
@@ -1012,7 +1023,7 @@
 <div class="viewcode-block" id="PyFlytBaseEnv.post_step">
 <a class="viewcode-back" href="../../../reference/gym_envs.html#PyFlyt.gym_envs.base_env.PyFlytBaseEnv.post_step">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">post_step</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Acts after the simulation steps of one agent step, e.g. render effects.&quot;&quot;&quot;</span></div>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Acts after the control steps of one agent step, e.g. render effects.&quot;&quot;&quot;</span></div>
 
 
 <div class="viewcode-block" id="PyFlytBaseEnv.step">

@@ -22,10 +22,6 @@ from PyFlyt.pz_envs import MAFixedwingDogfightEnv, MAFixedwingDogfightEnvConfig
 
 config = MAFixedwingDogfightEnvConfig(team_size=2)
 env = MAFixedwingDogfightEnv(config)
-observations, infos = env.reset(seed=0)
-
-actions = {agent: env.action_space(agent).sample() for agent in env.agents}
-observations, rewards, terminations, truncations, infos = env.step(actions)
 env.close()
 ```
 

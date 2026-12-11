@@ -31,7 +31,7 @@
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=09c852cc" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=2b2f4902" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -107,7 +107,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">This is the documentation of the development version of PyFlyt. For the documentation of the stable release, go to <a href="/PyFlyt/stable/">stable</a>.</div>
+  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
 </aside>
 
   
@@ -868,6 +868,39 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">captured</span> <span class="o">|=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">in_game</span><span class="p">[</span><span class="n">EVADER_ID</span><span class="p">]</span> <span class="ow">and</span> <span class="n">hunting</span><span class="o">.</span><span class="n">any</span><span class="p">())</span></div>
 
 
+<div class="viewcode-block" id="MAQuadXPursuitEvasionEnv.end_reset">
+<a class="viewcode-back" href="../../../../reference/pz_envs.html#PyFlyt.pz_envs.quadx_envs.ma_quadx_pursuit_evasion_env.MAQuadXPursuitEvasionEnv.end_reset">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">end_reset</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Settles the simulation, then reports the measures of every agent.&quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">end_reset</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">agent_id</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">num_possible_agents</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_report_measures</span><span class="p">(</span><span class="n">agent_id</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_report_measures</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">agent_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Writes the distance, capture and opponents-down state of one agent to its info.</span>
+
+<span class="sd">        The evader&#39;s distance is to the nearest pursuer still in the game, or</span>
+<span class="sd">        to the nearest pursuer when none is; a pursuer&#39;s is to the evader.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            agent_id (int): the agent id.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">info</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">infos</span><span class="p">[</span><span class="n">agent_id</span><span class="p">]</span>
+        <span class="n">pursuers_in_game</span> <span class="o">=</span> <span class="o">~</span><span class="bp">self</span><span class="o">.</span><span class="n">down</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+        <span class="k">if</span> <span class="n">agent_id</span> <span class="o">==</span> <span class="n">EVADER_ID</span><span class="p">:</span>
+            <span class="n">distances</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">evader_distances</span><span class="p">[</span><span class="n">pursuers_in_game</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">pursuers_in_game</span><span class="o">.</span><span class="n">any</span><span class="p">()</span>
+                <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">evader_distances</span>
+            <span class="p">)</span>
+            <span class="n">info</span><span class="o">.</span><span class="n">evader_distance</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">distances</span><span class="o">.</span><span class="n">min</span><span class="p">())</span>
+            <span class="n">info</span><span class="o">.</span><span class="n">opponents_down</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">down</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">all</span><span class="p">())</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">info</span><span class="o">.</span><span class="n">evader_distance</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">evader_distances</span><span class="p">[</span><span class="n">agent_id</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span>
+            <span class="n">info</span><span class="o">.</span><span class="n">opponents_down</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">down</span><span class="p">[</span><span class="n">EVADER_ID</span><span class="p">])</span>
+        <span class="n">info</span><span class="o">.</span><span class="n">captured</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">captured</span>
+
     <span class="c1"># ------------------------------------------------------------------ #</span>
     <span class="c1"># per-agent hooks</span>
     <span class="c1"># ------------------------------------------------------------------ #</span>
@@ -939,21 +972,9 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">info</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">infos</span><span class="p">[</span><span class="n">agent_id</span><span class="p">]</span>
         <span class="n">is_evader</span> <span class="o">=</span> <span class="n">agent_id</span> <span class="o">==</span> <span class="n">EVADER_ID</span>
-        <span class="n">pursuers_in_game</span> <span class="o">=</span> <span class="o">~</span><span class="bp">self</span><span class="o">.</span><span class="n">down</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
-        <span class="k">if</span> <span class="n">is_evader</span><span class="p">:</span>
-            <span class="n">distances</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">evader_distances</span><span class="p">[</span><span class="n">pursuers_in_game</span><span class="p">]</span>
-                <span class="k">if</span> <span class="n">pursuers_in_game</span><span class="o">.</span><span class="n">any</span><span class="p">()</span>
-                <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">evader_distances</span>
-            <span class="p">)</span>
-            <span class="n">distance</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">distances</span><span class="o">.</span><span class="n">min</span><span class="p">())</span>
-            <span class="n">opponents_down</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">down</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">all</span><span class="p">())</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">distance</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">evader_distances</span><span class="p">[</span><span class="n">agent_id</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span>
-            <span class="n">opponents_down</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">down</span><span class="p">[</span><span class="n">EVADER_ID</span><span class="p">])</span>
-        <span class="n">info</span><span class="o">.</span><span class="n">evader_distance</span> <span class="o">=</span> <span class="n">distance</span>
-        <span class="n">info</span><span class="o">.</span><span class="n">captured</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">captured</span>
-        <span class="n">info</span><span class="o">.</span><span class="n">opponents_down</span> <span class="o">=</span> <span class="n">opponents_down</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_report_measures</span><span class="p">(</span><span class="n">agent_id</span><span class="p">)</span>
+        <span class="n">distance</span> <span class="o">=</span> <span class="n">info</span><span class="o">.</span><span class="n">evader_distance</span>
+        <span class="n">opponents_down</span> <span class="o">=</span> <span class="n">info</span><span class="o">.</span><span class="n">opponents_down</span>
 
         <span class="c1"># failures: the base sets the reward to `failure_penalty` after this hook</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">collided</span><span class="p">[</span><span class="n">agent_id</span><span class="p">]:</span>

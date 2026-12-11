@@ -10,10 +10,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://taijunjet.com/PyFlyt/dev/environments.html" />
 <meta property="og:site_name" content="PyFlyt" />
-<meta property="og:description" content="PyFlyt supplies 16 Gymnasium environments and 6 PettingZoo environments. 12 of them are unverified environments. Each unverified environment has the mark Unverified on its card and on its page. Eac..." />
+<meta property="og:description" content="PyFlyt supplies 16 Gymnasium environments and 6 PettingZoo environments. 12 of them are unverified environments: 8 Gymnasium environments and 4 PettingZoo environments. Each unverified environment ..." />
 <meta property="og:image" content="https://taijunjet.com/PyFlyt/dev/_static/img/pyflyt_cover.jpg" />
 <meta property="og:image:alt" content="PyFlyt" />
-<meta name="description" content="PyFlyt supplies 16 Gymnasium environments and 6 PettingZoo environments. 12 of them are unverified environments. Each unverified environment has the mark Unverified on its card and on its page. Eac..." />
+<meta name="description" content="PyFlyt supplies 16 Gymnasium environments and 6 PettingZoo environments. 12 of them are unverified environments: 8 Gymnasium environments and 4 PettingZoo environments. Each unverified environment ..." />
 
     <title>Environments &#8212; PyFlyt</title>
   
@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=09c852cc" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=2b2f4902" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -118,7 +118,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">This is the documentation of the development version of PyFlyt. For the documentation of the stable release, go to <a href="/PyFlyt/stable/">stable</a>.</div>
+  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
 </aside>
 
   
@@ -563,16 +563,19 @@
   <section class="tex2jax_ignore mathjax_ignore" id="environments">
 <h1>Environments<a class="headerlink" href="#environments" title="Link to this heading">#</a></h1>
 <p>PyFlyt supplies 16 Gymnasium environments and 6 PettingZoo environments.
-12 of them are unverified environments. Each unverified environment has the mark Unverified on its card and on its page.
+12 of them are unverified environments: 8 Gymnasium environments and 4 PettingZoo environments. Each unverified environment has the mark Unverified on its card and on its page.
 Each environment page has the same sections: Config, observation space, action space, reward, termination and info keys.
 The <a class="reference internal" href="reference/performance.html"><span class="doc std std-doc">performance page</span></a> gives the steps per second of an environment.</p>
 <section id="names-and-versions">
 <h2>Names and versions<a class="headerlink" href="#names-and-versions" title="Link to this heading">#</a></h2>
 <p>A Gymnasium id has the form <code class="docutils literal notranslate"><span class="pre">PyFlyt/&lt;Task&gt;-v&lt;N&gt;</span></code>.
 The version <code class="docutils literal notranslate"><span class="pre">N</span></code> increases when the behaviour of the environment changes.
-The 8 tasks of PyFlyt 1.0 have the version of PyFlyt 1.0 plus 1, for example <code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Hover-v5</span></code> in place of <code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Hover-v4</span></code>.
-A task that is new in PyFlyt 2.0 starts at <code class="docutils literal notranslate"><span class="pre">v0</span></code>.
-The PettingZoo environments have no id. Their names start with <code class="docutils literal notranslate"><span class="pre">MA</span></code>, for multi-agent, and <code class="docutils literal notranslate"><span class="pre">metadata[&quot;name&quot;]</span></code> holds the version, for example <code class="docutils literal notranslate"><span class="pre">ma_quadx_hover_v3</span></code>.</p>
+Each task of PyFlyt 1.0 has its PyFlyt 1.0 version plus 1.
+The versions are not all equal, because each task had its own version in PyFlyt 1.0.
+For example, <code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Hover-v4</span></code> became <code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Hover-v5</span></code>, and <code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Gates-v3</span></code> became <code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Gates-v4</span></code>.
+A task that is new in PyFlyt 2.0 starts at <code class="docutils literal notranslate"><span class="pre">v0</span></code>.</p>
+<p>The PettingZoo environments have no id. Their names start with <code class="docutils literal notranslate"><span class="pre">MA</span></code>, for multi-agent, and <code class="docutils literal notranslate"><span class="pre">metadata[&quot;name&quot;]</span></code> holds the version.
+PyFlyt 1.0 had 2 PettingZoo environments at version 2, <code class="docutils literal notranslate"><span class="pre">MAQuadXHoverEnvV2</span></code> and <code class="docutils literal notranslate"><span class="pre">MAFixedwingDogfightEnvV2</span></code>. Thus their PyFlyt 2.0 names end in <code class="docutils literal notranslate"><span class="pre">v3</span></code>, for example <code class="docutils literal notranslate"><span class="pre">ma_quadx_hover_v3</span></code>.</p>
 </section>
 <section id="rules-for-each-environment">
 <h2>Rules for each environment<a class="headerlink" href="#rules-for-each-environment" title="Link to this heading">#</a></h2>
@@ -593,7 +596,7 @@ The PettingZoo environments have no id. Their names start with <code class="docu
 <td><p>A Gymnasium environment accepts <code class="docutils literal notranslate"><span class="pre">None</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;human&quot;</span></code> (the PyBullet window) or <code class="docutils literal notranslate"><span class="pre">&quot;rgb_array&quot;</span></code> (frames from <code class="docutils literal notranslate"><span class="pre">env.render()</span></code>). A PettingZoo environment accepts <code class="docutils literal notranslate"><span class="pre">None</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;human&quot;</span></code>, and raises an error for each other value.</p></td>
 </tr>
 <tr class="row-odd"><td><p>Rates</p></td>
-<td><p>The agent acts at <code class="docutils literal notranslate"><span class="pre">agent_hz</span></code>. One agent step contains <code class="docutils literal notranslate"><span class="pre">control_hz</span> <span class="pre">/</span> <span class="pre">agent_hz</span></code> control steps. <code class="docutils literal notranslate"><span class="pre">metadata[&quot;render_fps&quot;]</span></code> is <code class="docutils literal notranslate"><span class="pre">agent_hz</span></code>.</p></td>
+<td><p>The agent acts at <code class="docutils literal notranslate"><span class="pre">agent_hz</span></code>. One agent step contains <code class="docutils literal notranslate"><span class="pre">env_step_ratio</span></code> control steps: <code class="docutils literal notranslate"><span class="pre">env_step_ratio</span></code> is the <code class="docutils literal notranslate"><span class="pre">control_hz</span></code> of the vehicle divided by <code class="docutils literal notranslate"><span class="pre">agent_hz</span></code>, a property of the Config. <code class="docutils literal notranslate"><span class="pre">metadata[&quot;render_fps&quot;]</span></code> is <code class="docutils literal notranslate"><span class="pre">agent_hz</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p>Reset</p></td>
 <td><p>Each <code class="docutils literal notranslate"><span class="pre">reset</span></code> makes a new Aviary and sets the flight mode. Then it runs 10 control steps before the first observation. A Gymnasium <code class="docutils literal notranslate"><span class="pre">reset</span></code> rejects an unknown option key; a PettingZoo <code class="docutils literal notranslate"><span class="pre">reset</span></code> ignores it.</p></td>
@@ -627,84 +630,84 @@ If you have code for PyFlyt 1.0, read the <a class="reference internal" href="mi
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-3 sd-row-cols-lg-3 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm pyflyt-env-card docutils">
 <img alt="A quadrotor that holds a point above the floor" class="sd-card-img-top" src="_images/quadx_hover.jpg" />
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-PyFlyt/QuadX-Hover-v5</div>
+<a class="reference internal" href="environments/quadx_hover.html"><span class="doc std std-doc">PyFlyt/QuadX-Hover-v5</span></a></div>
 <p class="sd-card-text">Hold a quadrotor at one point.</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="environments/quadx_hover.html"><span class="doc">PyFlyt/QuadX-Hover-v5</span></a></div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm pyflyt-env-card docutils">
 <img alt="A small red quadrotor that flies above a checkered floor" class="sd-card-img-top" src="_images/quadx_waypoints.jpg" />
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-PyFlyt/QuadX-Waypoints-v5</div>
+<a class="reference internal" href="environments/quadx_waypoints.html"><span class="doc std std-doc">PyFlyt/QuadX-Waypoints-v5</span></a></div>
 <p class="sd-card-text">Fly a quadrotor to a sequence of waypoints.</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="environments/quadx_waypoints.html"><span class="doc">PyFlyt/QuadX-Waypoints-v5</span></a></div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm pyflyt-env-card docutils">
 <img alt="A quadrotor near a green gate and a yellow gate" class="sd-card-img-top" src="_images/quadx_gates.jpg" />
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-PyFlyt/QuadX-Gates-v4</div>
+<a class="reference internal" href="environments/quadx_gates.html"><span class="doc std std-doc">PyFlyt/QuadX-Gates-v4</span></a></div>
 <p class="sd-card-text">Fly a quadrotor through gates with camera images.</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="environments/quadx_gates.html"><span class="doc">PyFlyt/QuadX-Gates-v4</span></a></div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm pyflyt-env-card docutils">
 <img alt="A quadrotor that balances a vertical pole" class="sd-card-img-top" src="_images/quadx_pole_balance.jpg" />
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-PyFlyt/QuadX-Pole-Balance-v5</div>
+<a class="reference internal" href="environments/quadx_pole_balance.html"><span class="doc std std-doc">PyFlyt/QuadX-Pole-Balance-v5</span></a></div>
 <p class="sd-card-text">Hold a point and balance a pole on the quadrotor.</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="environments/quadx_pole_balance.html"><span class="doc">PyFlyt/QuadX-Pole-Balance-v5</span></a></div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm pyflyt-env-card docutils">
 <img alt="A quadrotor that balances a thin vertical pole while it flies" class="sd-card-img-top" src="_images/quadx_pole_waypoints.jpg" />
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-PyFlyt/QuadX-Pole-Waypoints-v5</div>
+<a class="reference internal" href="environments/quadx_pole_waypoints.html"><span class="doc std std-doc">PyFlyt/QuadX-Pole-Waypoints-v5</span></a></div>
 <p class="sd-card-text">Fly to waypoints and balance a pole.</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="environments/quadx_pole_waypoints.html"><span class="doc">PyFlyt/QuadX-Pole-Waypoints-v5</span></a></div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm pyflyt-env-card docutils">
 <img alt="A quadrotor with a red cup and a ball on a string" class="sd-card-img-top" src="_images/quadx_ball_in_cup.jpg" />
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-PyFlyt/QuadX-Ball-In-Cup-v5</div>
+<a class="reference internal" href="environments/quadx_ball_in_cup.html"><span class="doc std std-doc">PyFlyt/QuadX-Ball-In-Cup-v5</span></a></div>
 <p class="sd-card-text">Swing a ball into a cup on the quadrotor.</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="environments/quadx_ball_in_cup.html"><span class="doc">PyFlyt/QuadX-Ball-In-Cup-v5</span></a></div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm pyflyt-env-card docutils">
 <img alt="A fixed-wing plane with blue wing tips in flight" class="sd-card-img-top" src="_images/fixedwing_waypoints.jpg" />
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-PyFlyt/Fixedwing-Waypoints-v5</div>
+<a class="reference internal" href="environments/fixedwing_waypoints.html"><span class="doc std std-doc">PyFlyt/Fixedwing-Waypoints-v5</span></a></div>
 <p class="sd-card-text">Fly a fixed-wing plane to a sequence of waypoints.</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="environments/fixedwing_waypoints.html"><span class="doc">PyFlyt/Fixedwing-Waypoints-v5</span></a></div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm pyflyt-env-card docutils">
 <img alt="A yellow rocket that descends high above the floor" class="sd-card-img-top" src="_images/rocket_landing.jpg" />
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-PyFlyt/Rocket-Landing-v5</div>
+<a class="reference internal" href="environments/rocket_landing.html"><span class="doc std std-doc">PyFlyt/Rocket-Landing-v5</span></a></div>
 <p class="sd-card-text">Land a rocket on a pad.</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="environments/rocket_landing.html"><span class="doc">PyFlyt/Rocket-Landing-v5</span></a></div>
+</div>
 </div>
 </div>
 </div>
@@ -716,108 +719,108 @@ A later release can change the task of an unverified environment.</p>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-3 sd-row-cols-lg-3 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm pyflyt-env-card docutils">
 <img alt="A quadrotor that flies between grey pillars, seen from above" class="sd-card-img-top" src="_images/quadx_obstacle_avoidance.jpg" />
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-PyFlyt/QuadX-Obstacle-Avoidance-v0</div>
+<a class="reference internal" href="environments/quadx_obstacle_avoidance.html"><span class="doc std std-doc">PyFlyt/QuadX-Obstacle-Avoidance-v0</span></a></div>
 <p class="sd-card-text">Fly a quadrotor to a goal through pillars, with a depth image from the onboard camera.</p>
 </div>
 <div class="sd-card-footer pyflyt-card-unverified docutils">
 <p class="sd-card-text">Unverified</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="environments/quadx_obstacle_avoidance.html"><span class="doc">PyFlyt/QuadX-Obstacle-Avoidance-v0</span></a></div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm pyflyt-env-card docutils">
 <img alt="A quadrotor above a grey platform that moves" class="sd-card-img-top" src="_images/quadx_platform_landing.jpg" />
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-PyFlyt/QuadX-Platform-Landing-v0</div>
+<a class="reference internal" href="environments/quadx_platform_landing.html"><span class="doc std std-doc">PyFlyt/QuadX-Platform-Landing-v0</span></a></div>
 <p class="sd-card-text">Land a quadrotor on a platform that moves.</p>
 </div>
 <div class="sd-card-footer pyflyt-card-unverified docutils">
 <p class="sd-card-text">Unverified</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="environments/quadx_platform_landing.html"><span class="doc">PyFlyt/QuadX-Platform-Landing-v0</span></a></div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm pyflyt-env-card docutils">
 <img alt="An octorotor that flies above a checkered floor" class="sd-card-img-top" src="_images/multirotor_waypoints.jpg" />
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-PyFlyt/Multirotor-Waypoints-v0</div>
+<a class="reference internal" href="environments/multirotor_waypoints.html"><span class="doc std std-doc">PyFlyt/Multirotor-Waypoints-v0</span></a></div>
 <p class="sd-card-text">Fly a different multirotor to waypoints in each episode.</p>
 </div>
 <div class="sd-card-footer pyflyt-card-unverified docutils">
 <p class="sd-card-text">Unverified</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="environments/multirotor_waypoints.html"><span class="doc">PyFlyt/Multirotor-Waypoints-v0</span></a></div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm pyflyt-env-card docutils">
 <img alt="A hexarotor above the floor" class="sd-card-img-top" src="_images/multirotor_rotor_fault.jpg" />
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-PyFlyt/Multirotor-Rotor-Fault-v0</div>
+<a class="reference internal" href="environments/multirotor_rotor_fault.html"><span class="doc std std-doc">PyFlyt/Multirotor-Rotor-Fault-v0</span></a></div>
 <p class="sd-card-text">Hold a hexarotor at its spawn point. One rotor stops at a random time.</p>
 </div>
 <div class="sd-card-footer pyflyt-card-unverified docutils">
 <p class="sd-card-text">Unverified</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="environments/multirotor_rotor_fault.html"><span class="doc">PyFlyt/Multirotor-Rotor-Fault-v0</span></a></div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm pyflyt-env-card docutils">
 <img alt="A glider with blue wing tips in a banked turn" class="sd-card-img-top" src="_images/fixedwing_thermal_soaring.jpg" />
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-PyFlyt/Fixedwing-Thermal-Soaring-v0</div>
+<a class="reference internal" href="environments/fixedwing_thermal_soaring.html"><span class="doc std std-doc">PyFlyt/Fixedwing-Thermal-Soaring-v0</span></a></div>
 <p class="sd-card-text">Fly a glider that has no motor. Find thermals and climb in them to stay in the air.</p>
 </div>
 <div class="sd-card-footer pyflyt-card-unverified docutils">
 <p class="sd-card-text">Unverified</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="environments/fixedwing_thermal_soaring.html"><span class="doc">PyFlyt/Fixedwing-Thermal-Soaring-v0</span></a></div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm pyflyt-env-card docutils">
 <img alt="A quadplane that hovers on its lift rotors" class="sd-card-img-top" src="_images/quadplane.jpg" />
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-PyFlyt/Quadplane-Transition-v0</div>
+<a class="reference internal" href="environments/quadplane_transition.html"><span class="doc std std-doc">PyFlyt/Quadplane-Transition-v0</span></a></div>
 <p class="sd-card-text">Take off from a pad, fly 2 waypoints on the wing, and land on the pad.</p>
 </div>
 <div class="sd-card-footer pyflyt-card-unverified docutils">
 <p class="sd-card-text">Unverified</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="environments/quadplane_transition.html"><span class="doc">PyFlyt/Quadplane-Transition-v0</span></a></div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm pyflyt-env-card docutils">
 <img alt="A yellow rocket that descends in wind toward a grey pad" class="sd-card-img-top" src="_images/rocket_landing_wind.jpg" />
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-PyFlyt/Rocket-Landing-Wind-v0</div>
+<a class="reference internal" href="environments/rocket_landing_wind.html"><span class="doc std std-doc">PyFlyt/Rocket-Landing-Wind-v0</span></a></div>
 <p class="sd-card-text">Land a rocket on a pad at the origin. A new wind field blows in each episode.</p>
 </div>
 <div class="sd-card-footer pyflyt-card-unverified docutils">
 <p class="sd-card-text">Unverified</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="environments/rocket_landing_wind.html"><span class="doc">PyFlyt/Rocket-Landing-Wind-v0</span></a></div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm pyflyt-env-card docutils">
 <img alt="An airship that turns into the wind and holds a point above the floor" class="sd-card-img-top" src="_images/airship_station_keeping.jpg" />
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-PyFlyt/Airship-Station-Keeping-v0</div>
+<a class="reference internal" href="environments/airship_station_keeping.html"><span class="doc std std-doc">PyFlyt/Airship-Station-Keeping-v0</span></a></div>
 <p class="sd-card-text">Hold an airship near a fixed point in a gusty wind.</p>
 </div>
 <div class="sd-card-footer pyflyt-card-unverified docutils">
 <p class="sd-card-text">Unverified</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="environments/airship_station_keeping.html"><span class="doc">PyFlyt/Airship-Station-Keeping-v0</span></a></div>
+</div>
 </div>
 </div>
 </div>
@@ -839,24 +842,24 @@ They have no registry id. Make them from their class in <code class="docutils li
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-3 sd-row-cols-lg-3 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm pyflyt-env-card docutils">
 <img alt="Four quadrotors that each hold a point" class="sd-card-img-top" src="_images/ma_quadx_hover.jpg" />
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-MAQuadXHoverEnv</div>
+<a class="reference internal" href="environments/ma_quadx_hover.html"><span class="doc std std-doc">MAQuadXHoverEnv</span></a></div>
 <p class="sd-card-text">Many quadrotors each hold a point.</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="environments/ma_quadx_hover.html"><span class="doc">MAQuadXHoverEnv</span></a></div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm pyflyt-env-card docutils">
 <img alt="Two teams of fixed-wing planes in flight" class="sd-card-img-top" src="_images/ma_fixedwing_dogfight.jpg" />
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-MAFixedwingDogfightEnv</div>
+<a class="reference internal" href="environments/ma_fixedwing_dogfight.html"><span class="doc std std-doc">MAFixedwingDogfightEnv</span></a></div>
 <p class="sd-card-text">Two teams of fixed-wing planes fight.</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="environments/ma_fixedwing_dogfight.html"><span class="doc">MAFixedwingDogfightEnv</span></a></div>
+</div>
 </div>
 </div>
 </div>
@@ -868,56 +871,56 @@ A later release can change the task of an unverified environment.</p>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-3 sd-row-cols-lg-3 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm pyflyt-env-card docutils">
 <img alt="Four quadrotors in a square that fly together" class="sd-card-img-top" src="_images/ma_quadx_formation.jpg" />
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-MAQuadXFormationEnv</div>
+<a class="reference internal" href="environments/ma_quadx_formation.html"><span class="doc std std-doc">MAQuadXFormationEnv</span></a></div>
 <p class="sd-card-text">The quadrotors keep the shape of their spawn positions while the centre flies to waypoints.</p>
 </div>
 <div class="sd-card-footer pyflyt-card-unverified docutils">
 <p class="sd-card-text">Unverified</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="environments/ma_quadx_formation.html"><span class="doc">MAQuadXFormationEnv</span></a></div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm pyflyt-env-card docutils">
 <img alt="Two quadrotors that fly toward a third quadrotor" class="sd-card-img-top" src="_images/ma_quadx_pursuit_evasion.jpg" />
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-MAQuadXPursuitEvasionEnv</div>
+<a class="reference internal" href="environments/ma_quadx_pursuit_evasion.html"><span class="doc std std-doc">MAQuadXPursuitEvasionEnv</span></a></div>
 <p class="sd-card-text">Pursuer quadrotors try to come near one evader quadrotor.</p>
 </div>
 <div class="sd-card-footer pyflyt-card-unverified docutils">
 <p class="sd-card-text">Unverified</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="environments/ma_quadx_pursuit_evasion.html"><span class="doc">MAQuadXPursuitEvasionEnv</span></a></div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm pyflyt-env-card docutils">
 <img alt="Two quadrotors that carry a ball on ropes to a green sphere" class="sd-card-img-top" src="_images/ma_quadx_slung_load.jpg" />
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-MAQuadXSlungLoadEnv</div>
+<a class="reference internal" href="environments/ma_quadx_slung_load.html"><span class="doc std std-doc">MAQuadXSlungLoadEnv</span></a></div>
 <p class="sd-card-text">A team of quadrotors carries one payload on tethers to a goal.</p>
 </div>
 <div class="sd-card-footer pyflyt-card-unverified docutils">
 <p class="sd-card-text">Unverified</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="environments/ma_quadx_slung_load.html"><span class="doc">MAQuadXSlungLoadEnv</span></a></div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm pyflyt-env-card docutils">
 <img alt="An airship and two small quadrotors that fly to targets" class="sd-card-img-top" src="_images/ma_relay_scout.jpg" />
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-MARelayScoutEnv</div>
+<a class="reference internal" href="environments/ma_relay_scout.html"><span class="doc std std-doc">MARelayScoutEnv</span></a></div>
 <p class="sd-card-text">An airship relay and quadrotor scouts go to targets as one team.</p>
 </div>
 <div class="sd-card-footer pyflyt-card-unverified docutils">
 <p class="sd-card-text">Unverified</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="environments/ma_relay_scout.html"><span class="doc">MARelayScoutEnv</span></a></div>
+</div>
 </div>
 </div>
 </div>

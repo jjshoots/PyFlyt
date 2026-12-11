@@ -24,8 +24,6 @@ from PyFlyt.gym_envs import FixedwingWaypointsEnvConfig
 
 config = FixedwingWaypointsEnvConfig(sparse_reward=False)
 env = gymnasium.make("PyFlyt/Fixedwing-Waypoints-v5", config=config)
-observation, info = env.reset(seed=0)
-observation, reward, termination, truncation, info = env.step(env.action_space.sample())
 env.close()
 ```
 
@@ -47,10 +45,7 @@ The `waypoints` field is a `WaypointHandlerConfig`:
 :kind: observation
 ```
 
-```{pyflyt-space} PyFlyt.gym_envs.FixedwingWaypointsEnv
-:kind: observation
-:config: {"angle_representation": "euler"}
-```
+With `angle_representation="euler"`, the orientation has 3 Euler angles in place of the 4 values of the quaternion: 1 value less.
 
 The `attitude` entry is one vector with these parts, in this order:
 

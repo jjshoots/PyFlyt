@@ -31,7 +31,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=09c852cc" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=2b2f4902" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -107,7 +107,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">This is the documentation of the development version of PyFlyt. For the documentation of the stable release, go to <a href="/PyFlyt/stable/">stable</a>.</div>
+  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
 </aside>
 
   
@@ -577,7 +577,9 @@
 <span class="sd">            quaternion (4 values).</span>
 <span class="sd">        agent_hz (PositiveInt): rate of the agent to environment interaction;</span>
 <span class="sd">            must roundly divide the vehicle&#39;s `control_hz`.</span>
-<span class="sd">        world_scale (PositiveFloat): scaling factor for the ground plane.</span>
+<span class="sd">        world_scale (PositiveFloat): size factor of the ground plane only:</span>
+<span class="sd">            at 1.0 a flat floor 200 m x 200 m centred on the origin, top face</span>
+<span class="sd">            at z = 0. It scales nothing else (vehicles, distances, gravity).</span>
 <span class="sd">        camera (CameraConfig): the onboard camera of the agents that carry</span>
 <span class="sd">            one. Its `fps` must be left unset: the env captures one image per</span>
 <span class="sd">            agent step.</span>
@@ -663,7 +665,7 @@
 <span class="sd">    :meth:`configure_drone` (once per agent, in agent order),</span>
 <span class="sd">    :meth:`sample_wind_config`, :meth:`post_spawn`, :meth:`reset_task`,</span>
 <span class="sd">    :meth:`update_states`, then :meth:`compute_observation_by_id`. On a ``step``: :meth:`update_states`</span>
-<span class="sd">    after every simulation step, :meth:`compute_term_trunc_reward_by_id` and</span>
+<span class="sd">    after every control step, :meth:`compute_term_trunc_reward_by_id` and</span>
 <span class="sd">    :meth:`compute_observation_by_id` for every live agent, then</span>
 <span class="sd">    :meth:`post_step`.</span>
 
@@ -685,7 +687,7 @@
     <span class="n">metadata</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;render_modes&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;human&quot;</span><span class="p">],</span> <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;ma_pyflyt_base&quot;</span><span class="p">}</span>
 
     <span class="n">results_per_substep</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Whether per-agent results are computed after every simulation step of</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Whether per-agent results are computed after every control step of</span>
 <span class="sd">    an agent step and accumulated, instead of once after the last.&quot;&quot;&quot;</span>
 
     <span class="n">failure_penalty</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">FAILURE_PENALTY</span>
@@ -1074,7 +1076,7 @@
 <div class="viewcode-block" id="MAPyFlytBaseEnv.update_states">
 <a class="viewcode-back" href="../../../reference/pz_envs.html#PyFlyt.pz_envs.ma_base_env.MAPyFlytBaseEnv.update_states">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">update_states</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Updates task state shared by all agents, after each simulation step.&quot;&quot;&quot;</span></div>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Updates task state shared by all agents, after each control step.&quot;&quot;&quot;</span></div>
 
 
 <div class="viewcode-block" id="MAPyFlytBaseEnv.compute_attitude_by_id">
@@ -1145,6 +1147,10 @@
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Computes the termination, truncation and reward of one agent.</span>
 
 <span class="sd">        What the agent reports beside these goes into ``self.infos[agent_id]``.</span>
+<span class="sd">        This hook runs in ``step`` only, never in ``reset``: an info field</span>
+<span class="sd">        that measures the state is also written in an ``end_reset`` override</span>
+<span class="sd">        (after ``super().end_reset()``), so that the info ``reset`` returns</span>
+<span class="sd">        holds its true value, not the default.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            agent_id (int): the agent id.</span>
@@ -1210,7 +1216,7 @@
 <div class="viewcode-block" id="MAPyFlytBaseEnv.post_step">
 <a class="viewcode-back" href="../../../reference/pz_envs.html#PyFlyt.pz_envs.ma_base_env.MAPyFlytBaseEnv.post_step">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">post_step</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Acts after the simulation steps of one agent step, e.g. render effects.&quot;&quot;&quot;</span></div>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Acts after the control steps of one agent step, e.g. render effects.&quot;&quot;&quot;</span></div>
 
 
     <span class="c1"># ------------------------------------------------------------------ #</span>

@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=09c852cc" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2b2f4902" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -118,7 +118,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">This is the documentation of the development version of PyFlyt. For the documentation of the stable release, go to <a href="/PyFlyt/stable/">stable</a>.</div>
+  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
 </aside>
 
   
@@ -760,7 +760,7 @@ You turn each effect on in the Config only.</p>
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">ground_effect</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">bool</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Enable Cheeseman-Bennett ground-effect thrust augmentation; requires every rotor to set <code class="docutils literal notranslate"><span class="pre">radius</span></code>.<span class="pyflyt-constraint">Constraint: no type conversion</span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Enable Cheeseman-Bennett ground-effect thrust augmentation; requires every rotor to set <code class="docutils literal notranslate"><span class="pre">radius</span></code>.<span class="pyflyt-constraint">Constraint: <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code> only, not <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">1</span></code></span></p></td>
 </tr>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">ground_effect_cap</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">2.0</span></code></p></td>
@@ -829,6 +829,18 @@ You turn each effect on in the Config only.</p>
 </div>
 <p>The numbers in this snippet are examples. They do not come from a measurement.</p>
 </section>
+<section id="what-pyflyt-does-not-model">
+<h2>What PyFlyt does not model<a class="headerlink" href="#what-pyflyt-does-not-model" title="Link to this heading">#</a></h2>
+<p>This list gives limits of the physics model. Each limit comes from the code:</p>
+<ul class="simple">
+<li><p>Each link is a rigid body of PyBullet. No part of a vehicle bends.</p></li>
+<li><p>The thrust of a rotor is <code class="docutils literal notranslate"><span class="pre">thrust_coef</span> <span class="pre">*</span> <span class="pre">rpm²</span></code>. Airspeed and wind do not change it. Only the optional rotor drag uses the airspeed of a rotor.</p></li>
+<li><p>The air of one rotor or one surface does not change the air of another one. For example, PyFlyt has no downwash from a rotor or a wing.</p></li>
+<li><p>The air density is <code class="docutils literal notranslate"><span class="pre">1.225</span></code> kg/m³ for the drag and the lift at each height. A buoyancy component has its own <code class="docutils literal notranslate"><span class="pre">fluid_density</span></code> field.</p></li>
+<li><p>The state of a vehicle comes directly from PyBullet. PyFlyt adds no sensor noise, no sensor delay and no state estimator.</p></li>
+<li><p>The repository has no comparison of the simulation with flight data.</p></li>
+</ul>
+</section>
 <section id="related-pages">
 <h2>Related pages<a class="headerlink" href="#related-pages" title="Link to this heading">#</a></h2>
 <ul class="simple">
@@ -888,6 +900,7 @@ You turn each effect on in the Config only.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-components-of-pyflyt">The components of PyFlyt</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-an-instance-does">What an Instance does</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-rotor-effects">Optional rotor effects</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-pyflyt-does-not-model">What PyFlyt does not model</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#related-pages">Related pages</a></li>
 </ul>
   </nav></div>

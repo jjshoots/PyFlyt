@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=09c852cc" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2b2f4902" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -118,7 +118,7 @@
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 <aside class="bd-header-announcement" aria-label="Announcement">
-  <div class="bd-header-announcement__content">This is the documentation of the development version of PyFlyt. For the documentation of the stable release, go to <a href="/PyFlyt/stable/">stable</a>.</div>
+  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
 </aside>
 
   
@@ -561,6 +561,9 @@
 <li><p>An <strong>Instance</strong>. It is the live object. Its constructor takes the Config and a context.</p></li>
 </ul>
 <p>The <code class="docutils literal notranslate"><span class="pre">instantiate</span></code> method of the Config builds the Instance.</p>
+<p>Most Instance names are the Config name without <code class="docutils literal notranslate"><span class="pre">Config</span></code>: <code class="docutils literal notranslate"><span class="pre">AviaryConfig</span></code> builds an <code class="docutils literal notranslate"><span class="pre">Aviary</span></code>, and <code class="docutils literal notranslate"><span class="pre">MultirotorConfig</span></code> builds a <code class="docutils literal notranslate"><span class="pre">Multirotor</span></code>.
+Some names are different. For example, <code class="docutils literal notranslate"><span class="pre">RotorsConfig</span></code> builds a <code class="docutils literal notranslate"><span class="pre">Motors</span></code> component.
+The <a class="reference internal" href="components.html"><span class="doc std std-doc">components page</span></a> gives the name of each component Instance.</p>
 <div class="pyflyt-diagram pyflyt-diagram-config_tree docutils container">
 <div class="pyflyt-diagram-svg"><svg role="img" aria-labelledby="diagram-config_tree-title" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 428" width="780" height="428"><title id="diagram-config_tree-title">A config tree on the left: AviaryConfig contains a MultirotorConfig, a FixedwingConfig and a GustWindConfig, and each vehicle Config contains component Configs. An arrow labelled instantiate goes from each Config to its Instance on the right, such as Aviary, Multirotor and Motors.</title>
   <defs><marker id="config_tree-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="pf-head" d="M0 0L10 5L0 10z"/></marker><marker id="config_tree-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="pf-head-accent" d="M0 0L10 5L0 10z"/></marker></defs>
@@ -771,7 +774,8 @@ The hash is the same in each process and on each platform.</p>
 </pre></div>
 </div>
 <p>The hash of an <code class="docutils literal notranslate"><span class="pre">AviaryConfig</span></code> or of an environment Config is a good label for a run.
-The hash changes only when the description of the experiment changes.</p>
+The hash changes only when the description of the experiment changes.
+The hash does not include the PyFlyt version. A new PyFlyt version can change the physics with the same Config. Record the hash and the PyFlyt version of each run.</p>
 </section>
 <section id="field-types-and-validation">
 <h2>Field types and validation<a class="headerlink" href="#field-types-and-validation" title="Link to this heading">#</a></h2>

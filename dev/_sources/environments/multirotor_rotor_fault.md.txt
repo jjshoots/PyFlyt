@@ -34,7 +34,6 @@ config = MultirotorRotorFaultEnvConfig(
 )
 env = MultirotorRotorFaultEnv(config)
 observation, info = env.reset(seed=0)
-observation, reward, termination, truncation, info = env.step(env.action_space.sample())
 print(info["fault_active"], info["num_faults_active"])
 env.close()
 ```
@@ -174,3 +173,5 @@ No trained policy exists.
 To verify the environment, train PPO for 10 million agent steps with the default Config and 5 seeds.
 The check passes if, for 3 of the 5 seeds, at least 80 % of 100 evaluation episodes are a success.
 A success is a truncation with a mean distance to `start_pos` of less than 0.5 m in the last 2 s.
+
+The repository does not contain the code of the scripted controller above.

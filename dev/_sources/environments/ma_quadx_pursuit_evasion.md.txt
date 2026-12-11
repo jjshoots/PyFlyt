@@ -27,10 +27,6 @@ from PyFlyt.pz_envs import MAQuadXPursuitEvasionEnv, MAQuadXPursuitEvasionEnvCon
 
 config = MAQuadXPursuitEvasionEnvConfig(num_pursuers=2)
 env = MAQuadXPursuitEvasionEnv(config)
-observations, infos = env.reset(seed=0)
-
-actions = {agent: env.action_space(agent).sample() for agent in env.agents}
-observations, rewards, terminations, truncations, infos = env.step(actions)
 env.close()
 ```
 
@@ -150,3 +146,6 @@ No trained policy exists.
 To verify it, train the pursuers with shared-parameter PPO for 5 million agent steps against the circle evader, with 3 seeds.
 The check passes if the capture rate over 100 evaluation episodes is 60% or more for each seed.
 The capture rate must also be 20 points more than the rate of the scripted pursuers.
+
+The test `test_scripted_pursuers_capture_a_hovering_evader` in [`tests/test_pursuit_evasion.py`](https://github.com/jjshoots/PyFlyt/blob/v2/tests/test_pursuit_evasion.py) has the code of a scripted policy for this environment.
+The test runs fewer episodes than the counts above.
