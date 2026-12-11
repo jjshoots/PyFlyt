@@ -10,12 +10,16 @@ Covers:
   flight mode via a seeded 2.0 :class:`~PyFlyt.core.simulation.AviaryConfig` and
   compared state-for-state and aux-state-for-aux-state against ``.npz`` fixtures
   captured from the current 2.0 stack (proven bit-exact to PyFlyt 1.0 in git
-  history). The rollout logic is shared verbatim with the capture script in
+  history before the hover-thrust feedforward, which 1.0 lacks, changed
+  modes 1 to 7). The rollout logic is shared verbatim with the capture script in
   :mod:`golden.rollouts`, so the two can never drift;
 - the geometry-derived mixer: its rank, its sign agreement with the
   hand-written motor map, and its controllability rank check;
 - the sign mixer's row count, validated on the vehicle config;
-- the configured mode controllers.
+- the configured mode controllers;
+- the hover-thrust feedforward of the height loops: its value holds the weight
+  of every multirotor preset and of the quadplane's lift rotors, it follows
+  the rotors of a changed vehicle, and a height hold does not sag.
 """
 
 from __future__ import annotations
@@ -28,7 +32,7 @@ from golden import assert_matches_golden
 from golden.rollouts import rollout_quadx_mode, rollout_quadx_waypoint
 from pydantic import ValidationError
 
-from PyFlyt.core.components.motors import BatterySpec
+from PyFlyt.core.components.motors import BatterySpec, Motors
 from PyFlyt.core.simulation import Aviary, AviaryConfig
 from PyFlyt.core.vehicles.base import DroneConfig
 from PyFlyt.core.vehicles.controllers.base import (
@@ -39,10 +43,19 @@ from PyFlyt.core.vehicles.controllers.base import (
 from PyFlyt.core.vehicles.controllers.pid import PIDConfig
 from PyFlyt.core.vehicles.multirotor import (
     GeometryMixerConfig,
+    Multirotor,
     MultirotorConfig,
     SignMixerConfig,
 )
-from PyFlyt.core.vehicles.presets import QUADX_CF2X
+from PyFlyt.core.vehicles.presets import (
+    COAX_X8,
+    HEX_X,
+    OCT_X,
+    QUADPLANE_DEFAULT,
+    QUADX_CF2X,
+    Y6,
+)
+from PyFlyt.core.vehicles.quadplane import Quadplane
 
 SEED = 42
 
@@ -121,7 +134,9 @@ def test_full_trajectory_matches_golden(mode):
     :data:`QUADX_CF2X` is driven in ``mode`` through a seeded 2.0 ``AviaryConfig``
     and every ``state`` / ``aux_state`` array is required to equal (floats within the
     golden tolerance) the ``.npz`` fixture captured from the current 2.0 stack (bit-exact to 1.0 in
-    git history). The rollout is the shared :func:`rollout_quadx_mode`.
+    git history for modes -1 and 0; modes 1 to 7 add the hover-thrust
+    feedforward, which 1.0 lacks). The rollout is the shared
+    :func:`rollout_quadx_mode`.
 
     Args:
         mode (int): the flight mode under test.
@@ -351,5 +366,104 @@ def test_unconfigured_mode_rejected():
     try:
         with pytest.raises(ValueError, match="`mode` must be one of"):
             env.drones[0].set_mode(8)
+    finally:
+        env.disconnect()
+
+
+# ===========================================================================
+# 5. hover-thrust feedforward of the height loops
+# ===========================================================================
+
+_HOVER_PRESETS = [QUADX_CF2X, HEX_X, OCT_X, COAX_X8, Y6]
+
+
+def _vertical_thrust(pwm: np.ndarray, motors: Motors) -> float:
+    """The total vertical thrust of level rotors at the given pwm, N.
+
+    Args:
+        pwm (np.ndarray): (num_rotors,) pwm of each rotor.
+        motors (Motors): the live rotors.
+
+    Returns:
+        float: the sum of the vertical thrust of the rotors.
+    """
+    rpm = pwm * motors.max_rpm
+    return float(
+        np.sum(motors.thrust_coef[:, 0] * rpm**2 * motors.thrust_unit[:, 2, 0])
+    )
+
+
+@pytest.mark.parametrize("preset", _HOVER_PRESETS)
+def test_hover_thrust_holds_the_weight(preset: MultirotorConfig):
+    """The mixed hover thrust of each multirotor preset lifts its weight."""
+    env = _make_env(preset)
+    try:
+        drone = env.drones[0]
+        assert isinstance(drone, Multirotor) and drone.controller is not None
+        hover = drone.controller.hover_thrust
+        assert 0.0 < hover < 1.0
+        pwm = drone.mixer.mix(np.array([0.0, 0.0, 0.0, hover]))
+        assert _vertical_thrust(pwm, drone.motors) == pytest.approx(
+            drone.weight(), rel=1e-9
+        )
+    finally:
+        env.disconnect()
+
+
+def test_quadplane_hover_thrust_holds_the_weight():
+    """The quadplane's lift rotors at the hover thrust lift the whole airframe."""
+    env = AviaryConfig(drones=[QUADPLANE_DEFAULT]).instantiate(
+        np_random=np.random.default_rng(SEED)
+    )
+    try:
+        drone = env.drones[0]
+        assert isinstance(drone, Quadplane) and drone.controller is not None
+        hover = drone.controller.hover_thrust
+        pwm = drone.mixer.mix(np.array([0.0, 0.0, 0.0, hover]))
+        assert _vertical_thrust(pwm, drone.lift_motors) == pytest.approx(
+            drone.weight(), rel=1e-9
+        )
+    finally:
+        env.disconnect()
+
+
+def test_hover_thrust_follows_the_rotors():
+    """Rotors with 1.21 times the thrust coefficient need 1/1.1 the hover thrust."""
+    stronger = QUADX_CF2X.replace(
+        {
+            "rotors": QUADX_CF2X.rotors.replace(
+                {
+                    "rotors": [
+                        r.replace({"thrust_coef": 1.21 * r.thrust_coef})
+                        for r in QUADX_CF2X.rotors.rotors
+                    ]
+                }
+            )
+        }
+    )
+    hovers = []
+    for config in (QUADX_CF2X, stronger):
+        env = _make_env(config)
+        try:
+            drone = env.drones[0]
+            assert isinstance(drone, Multirotor) and drone.controller is not None
+            hovers.append(drone.controller.hover_thrust)
+        finally:
+            env.disconnect()
+    assert hovers[1] == pytest.approx(hovers[0] / 1.1, rel=1e-12)
+
+
+@pytest.mark.parametrize("preset", [QUADX_CF2X, HEX_X])
+def test_height_hold_does_not_sag(preset: MultirotorConfig):
+    """In mode 7, a vehicle that holds its spawn pose stays within 1 cm of it for 2 s."""
+    env = _make_env(preset)
+    try:
+        env.set_mode(7)
+        start = env.state(0)[3, 2]
+        heights = []
+        for _ in range(240):
+            env.step()
+            heights.append(env.state(0)[3, 2])
+        assert np.max(np.abs(np.array(heights) - start)) < 0.01
     finally:
         env.disconnect()

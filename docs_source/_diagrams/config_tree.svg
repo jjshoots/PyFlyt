@@ -31,7 +31,7 @@
   <rect class="pf-box" x="592" y="222" width="172" height="30" rx="6"/>
   <text x="678" y="241.5" text-anchor="middle" class="pf-title pf-code">QuadXCascade</text>
   <path class="pf-arrow-accent" d="M238 242 L584 242" marker-end="url(#config_tree-a)"/>
-  <text x="396" y="235" text-anchor="middle" class="pf-sub pf-code">instantiate(control_period)</text>
+  <text x="396" y="235" text-anchor="middle" class="pf-sub pf-code">instantiate(control_period, hover_thrust)</text>
   <rect class="pf-box" x="38" y="268" width="172" height="30" rx="6"/>
   <text x="124" y="287.5" text-anchor="middle" class="pf-title pf-code">FixedwingConfig</text>
   <rect class="pf-box" x="570" y="268" width="172" height="30" rx="6"/>

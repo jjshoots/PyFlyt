@@ -147,7 +147,7 @@ def _carry_actions(env: MAQuadXSlungLoadEnv) -> dict[str, FloatArray]:
         )
         error = target - env.aviary.state(i)[3]
         vx, vy = np.clip(1.0 * error[:2] - 0.3 * env.payload_vel[:2], -1.0, 1.0)
-        vz = np.clip(1.0 * error[2] + 0.3, -1.0, 1.0)  # bias for the sag of vz
+        vz = np.clip(1.0 * error[2], -1.0, 1.0)
         actions[agent] = np.array([vx, vy, 0.0, vz])
     return actions
 

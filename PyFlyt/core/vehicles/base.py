@@ -367,6 +367,22 @@ class DroneInstance(ClassInstance):
         if self.camera is not None and (physics_step % self.physics_camera_ratio == 0):
             self.rgbaImg, self.depthImg, self.segImg = self.camera.capture_image()
 
+    def weight(self) -> float:
+        """The weight of the vehicle: its whole-body mass times gravity.
+
+        Both are read from the simulation: the mass of the base and every link
+        of the loaded body, and the downward gravity the aviary set.
+
+        Returns:
+            float: the weight, N; zero if gravity does not point down.
+        """
+        mass = sum(
+            self.p.getDynamicsInfo(self.Id, link)[0]
+            for link in range(-1, self.p.getNumJoints(self.Id))
+        )
+        gravity = self.p.client.getPhysicsEngineParameters()["gravityAccelerationZ"]
+        return float(mass * max(0.0, -gravity))
+
     # ------------------------------------------------------------------ #
     # modes and mode controllers
     # ------------------------------------------------------------------ #

@@ -82,7 +82,8 @@ FRAMES: dict[str, tuple[float, list[tuple[float, float, float, int]]]] = {
     "oct_x": (0.14, _ring(8, 22.5)),
     # coaxial X8: 4 quad-X arms, each a counter-rotating coaxial pair
     "coax_x8": (0.14, _coaxial([45.0, 135.0, 225.0, 315.0])),
-    # Y6: tricopter airframe, 3 arms (one forward), each a coaxial pair
+    # Y6: tricopter airframe, 3 arms at 90, 210 and 330 degrees (one on +y,
+    # none on the +x nose axis), each a coaxial pair
     "y6": (0.10, _coaxial([90.0, 210.0, 330.0])),
     # flat tricopter: 3 coplanar rotors. Provably uncontrollable — 4 command
     # axes but only 3 rotors, so the allocation is rank <= 3. It exists solely

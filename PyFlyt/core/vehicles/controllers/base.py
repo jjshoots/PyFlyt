@@ -4,7 +4,9 @@ A *flight controller* (:class:`FlightControllerConfig`) owns everything about a
 vehicle's built-in flight modes: which modes exist, the setpoint preset applied
 on a mode change, and the cascade that turns a setpoint into a normalized
 command vector each control step. Controllers are configs like everything
-else — gains are data.
+else — gains are data. The vehicle hands its controller one runtime value
+besides the control period: the hover thrust, the collective command that
+holds the vehicle's weight at level hover, read from the simulated body.
 
 A *mode controller* (:class:`ModeControllerConfig`) adds a custom flight mode
 on top of any vehicle. It is bound to a new mode id and cascades into one of
@@ -101,11 +103,16 @@ class FlightControllerConfig(ClassConfig):
         raise NotImplementedError
 
     @abstractmethod
-    def instantiate(self, control_period: float) -> FlightController:
+    def instantiate(
+        self, control_period: float, hover_thrust: float
+    ) -> FlightController:
         """Instantiates the live controller.
 
         Args:
             control_period (float): seconds per control step.
+            hover_thrust (float): the collective thrust command, on the pwm
+                scale, that holds the vehicle's weight at level hover; the
+                vehicle computes it from the simulated body and its rotors.
 
         Returns:
             FlightController: the live controller.
@@ -126,16 +133,21 @@ class FlightController(ClassInstance):
     reaches the controller.
     """
 
-    def __init__(self, config: FlightControllerConfig, control_period: float) -> None:
-        """Stores the config and control period.
+    def __init__(
+        self, config: FlightControllerConfig, control_period: float, hover_thrust: float
+    ) -> None:
+        """Stores the config, the control period and the hover thrust.
 
         Args:
             config (FlightControllerConfig): the config describing this
                 controller.
             control_period (float): seconds per control step.
+            hover_thrust (float): the collective thrust command, on the pwm
+                scale, that holds the vehicle's weight at level hover.
         """
         self.config = config
         self.control_period = control_period
+        self.hover_thrust = hover_thrust
 
     @abstractmethod
     def default_setpoint(self, mode: int, state: FloatArray) -> FloatArray:

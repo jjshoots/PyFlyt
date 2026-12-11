@@ -23,8 +23,9 @@ def test_new_aviary_matches_golden(mode: int) -> None:
     """The 2.0 Aviary reproduces the captured golden QuadX trajectory.
 
     The golden fixtures were captured from the current 2.0 stack, which is proven
-    bit-exact to PyFlyt 1.0 in git history; asserting against them freezes the
-    1.0-equivalent behaviour without importing any 1.0 code.
+    bit-exact to PyFlyt 1.0 in git history for modes -1 and 0; asserting against
+    them freezes the 1.0-equivalent behaviour without importing any 1.0 code.
+    Mode 7 adds the hover-thrust feedforward, which 1.0 lacks.
 
     Args:
         mode (int): the flight mode driven during the trajectory.

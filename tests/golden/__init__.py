@@ -2,7 +2,8 @@
 
 The 2.0 test suite no longer compares against a live PyFlyt 1.0 stack (which is
 being removed). Instead, canonical seeded trajectories are captured once from the
-*current* 2.0 stack — already proven bit-exact to 1.0 in git history — into
+*current* 2.0 stack — proven bit-exact to 1.0 in git history, except where 2.0
+changed behaviour on purpose (the hover-thrust feedforward) — into
 compact ``.npz`` fixtures under ``tests/golden/data/``, and the tests assert
 future 2.0 output reproduces them exactly.
 

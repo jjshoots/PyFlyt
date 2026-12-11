@@ -15,6 +15,7 @@ Mixers form their own small variant family:
 
 from __future__ import annotations
 
+import math
 from abc import abstractmethod
 from collections.abc import Sequence
 from typing import TYPE_CHECKING
@@ -245,6 +246,45 @@ else:
     AnyMixerConfig = AnyVariant(MixerConfig)
 
 
+def hover_thrust(mixer: Mixer, motors: Motors, weight: float) -> float:
+    """The collective thrust command that holds ``weight`` at level hover.
+
+    A collective command ``T`` with zero roll, pitch and yaw mixes to the pwm
+    ``c_i * T`` on rotor ``i``, where ``c_i`` is the thrust column of the
+    mixing matrix. The rotor then thrusts ``k_i * (c_i * T * max_rpm_i)^2``
+    along its ``thrust_unit``, so the vertical thrust of the level vehicle is
+    ``T^2 * sum_i k_i * (c_i * max_rpm_i)^2 * sign(c_i) * u_i``, with ``u_i``
+    the vertical part of the thrust unit. Setting it equal to ``weight``
+    gives ``T``. The rotor constants are those of the live ``motors``, so a
+    randomized vehicle gets the value of its own sampled rotors.
+
+    It leaves out tilt, battery sag, ground effect, rotor faults, rotor drag,
+    and the pwm saturation of the mixer; the height loops correct for them.
+
+    Args:
+        mixer (Mixer): the live mixer of the rotors.
+        motors (Motors): the live rotors.
+        weight (float): the weight to hold up, N.
+
+    Returns:
+        float: the collective thrust command, on the pwm scale; ``0.0`` if a
+            collective command gives no upward thrust.
+    """
+    column = mixer.matrix[:, 3]
+    vertical = motors.thrust_unit[:, 2, 0]
+    lift = float(
+        np.sum(
+            motors.thrust_coef[:, 0]
+            * (column * motors.max_rpm) ** 2
+            * np.sign(column)
+            * vertical
+        )
+    )
+    if lift <= 0.0:
+        return 0.0
+    return math.sqrt(weight / lift)
+
+
 class MultirotorConfig(DroneConfig):
     """A generic multirotor described entirely by data.
 
@@ -326,7 +366,10 @@ class Multirotor(DroneInstance):
         self.motors: Motors = config.rotors.instantiate(self.drone_ctx)
         self.mixer = config.mixer.instantiate(self.drone_ctx, config.rotors.rotors)
         self.controller = (
-            config.controller.instantiate(self.control_period)
+            config.controller.instantiate(
+                self.control_period,
+                hover_thrust(self.mixer, self.motors, self.weight()),
+            )
             if config.controller is not None
             else None
         )

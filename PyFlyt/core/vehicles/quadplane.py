@@ -40,7 +40,7 @@ from PyFlyt.core.components.lifting_surfaces import (
 from PyFlyt.core.components.motors import Motors, RotorsConfig
 from PyFlyt.core.vehicles.base import AviaryContext, DroneConfig, DroneInstance
 from PyFlyt.core.vehicles.controllers.base import AnyFlightControllerConfig
-from PyFlyt.core.vehicles.multirotor import AnyMixerConfig
+from PyFlyt.core.vehicles.multirotor import AnyMixerConfig, hover_thrust
 
 
 class QuadplaneConfig(DroneConfig):
@@ -126,8 +126,12 @@ class Quadplane(DroneInstance):
         self.mixer = config.hover_mixer.instantiate(
             self.drone_ctx, config.lift_rotors.rotors
         )
+        # the lift rotors hold up the whole airframe in hover
         self.controller = (
-            config.hover_controller.instantiate(self.control_period)
+            config.hover_controller.instantiate(
+                self.control_period,
+                hover_thrust(self.mixer, self.lift_motors, self.weight()),
+            )
             if config.hover_controller is not None
             else None
         )

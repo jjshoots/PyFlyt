@@ -185,7 +185,7 @@ env.close()
 ## Verification
 
 This environment is unverified.
-A scripted policy in flight mode `7` flies to the next waypoint. It completed 27 of 30 episodes: 6 seeds for each vehicle of the pool. The 3 other episodes ended in 2 collisions and 1 exit from the flight dome.
+A scripted policy in flight mode `7` flies to the next waypoint. It completed 29 of 30 episodes: 6 seeds for each vehicle of the pool. The other episode ended in 1 exit from the flight dome.
 A random policy in flight mode `0` reached 0 waypoints in 20 episodes.
 No trained policy exists.
 To verify it, train PPO for 10,000,000 agent steps with the default Config, `FlattenWaypointEnv` and 3 seeds.

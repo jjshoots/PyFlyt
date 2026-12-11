@@ -56,7 +56,8 @@ The caller gives these objects to `instantiate` as the context.
 | A `DroneConfig` | `AviaryContext`: the Aviary, `physics_hz`, `np_random` | A `DroneInstance` |
 | A `ComponentConfig`, a `CameraConfig` | `DroneContext`: the Aviary, the body id, `physics_period`, `np_random` | The component, the camera |
 | A `WindFieldConfig` | `np_random` | A `WindField` |
-| A `FlightControllerConfig`, a `ModeControllerConfig` | `control_period` | The controller |
+| A `FlightControllerConfig` | `control_period`, `hover_thrust` | The flight controller |
+| A `ModeControllerConfig` | `control_period` | The mode controller |
 | An environment Config | `render_mode` (optional) | The environment |
 
 You call `instantiate` on an `AviaryConfig` and on an environment Config.

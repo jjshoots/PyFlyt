@@ -998,8 +998,7 @@ def ma_quadx_slung_load() -> Iterator[Frame]:
                 )
                 error = target - env.aviary.state(i)[3]
                 vx, vy = np.clip(error[:2] - 0.3 * env.payload_vel[:2], -1.0, 1.0)
-                # a bias for the sag of the vertical velocity under the load
-                vz = np.clip(error[2] + 0.3, -1.0, 1.0)
+                vz = np.clip(error[2], -1.0, 1.0)
                 actions[agent] = np.array([vx, vy, 0.0, vz])
             env.step(actions)
         yield capture(

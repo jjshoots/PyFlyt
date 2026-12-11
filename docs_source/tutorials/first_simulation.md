@@ -31,7 +31,7 @@ The simulator is in the package `PyFlyt.core`.
    ```
 
 3. Run the file.
-4. Make sure that the output is a position near `(0, 0, 1)`. A height of 0.9 m is usual.
+4. Make sure that the output is a position near `(0, 0, 1)`.
 
 The code does 4 things:
 
@@ -60,10 +60,10 @@ Thus the quadrotor stayed in its position in the first part.
    ```
 
 2. Run the file.
-3. Make sure that the second output is a position near `(1.1, 0.0, 1.9)`.
+3. Make sure that the second output is a position near `(1.1, 0.0, 2.0)`.
 
-After 4 s, the vehicle is still below and past the setpoint. It settles at `(1, 0, 2)` in 10 s to 20 s.
-The [flight modes page](../reference/flight_modes) explains why.
+After 4 s, the vehicle is at the setpoint height, but it is past the setpoint in x. It stops at `(1, 0, 2)` in approximately 10 s.
+The [flight modes page](../reference/flight_modes) tells how the vehicle holds a height.
 
 The vehicle keeps a setpoint until you give a new setpoint.
 

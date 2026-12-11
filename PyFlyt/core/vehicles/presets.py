@@ -10,7 +10,8 @@ The 1.0 vehicles (:data:`QUADX_CF2X`, :data:`FIXEDWING_DEFAULT`,
 :data:`ACROWING`, :data:`ROCKET_DEFAULT`) are chosen field for field to
 bit-match the corresponding 1.0 drone as it was loaded from its YAML: same
 URDF, same motor/aero constants, same mixing tables, and the same cascaded PID
-gains.
+gains. The cascade adds a hover-thrust feedforward to its height loops, which
+1.0 lacked, so a multirotor flown in modes 1 to 7 does not fly the 1.0 path.
 """
 
 from __future__ import annotations
@@ -242,7 +243,10 @@ def coax_x8() -> MultirotorConfig:
 
 
 def y6() -> MultirotorConfig:
-    """Builds the Y6: 3 arms (one forward), each a counter-rotating rotor pair.
+    """Builds the Y6: 3 arms, each a counter-rotating coaxial rotor pair.
+
+    The arms are at 90, 210 and 330 degrees counterclockwise from the body
+    ``+x`` (nose) axis: one arm points along ``+y``, and no arm points forward.
 
     Returns:
         MultirotorConfig: the preset.
@@ -260,7 +264,7 @@ COAX_X8: MultirotorConfig = coax_x8()
 """Coaxial X8 — 4 quad-X arms, each a counter-rotating coaxial rotor pair."""
 
 Y6: MultirotorConfig = y6()
-"""Y6 tricopter — 3 arms (one forward), each a counter-rotating coaxial pair."""
+"""Y6 tricopter — 3 arms at 90, 210 and 330 degrees from the nose, each a counter-rotating coaxial pair."""
 
 
 def morphology_frames() -> tuple[Randomizer[MultirotorConfig], ...]:

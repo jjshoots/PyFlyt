@@ -617,6 +617,7 @@ These changes are not new names. The same call can give a different result in 2.
 
 - **Throttle noise.** In 1.0, the throttle noise of motors and boosters was one draw for all actuators, with a bias. In 2.0, each actuator has its own draw with a mean of zero. If `noise_ratio > 0`, the flight path of a vehicle is different from 1.0.
 - **Height loops after a mode change.** In 2.0, `set_mode` resets the height PID loops of the quadrotor. 1.0 kept their integrators.
+- **Hover thrust in the height loops.** In 2.0, the height controller of a multirotor adds the hover thrust to its output in flight modes 1 to 7. The vehicle calculates the hover thrust from its mass and its rotors. In 1.0, the integrator had to build this thrust, and the vehicle fell below a height setpoint at the start. In these flight modes, the flight path of a vehicle is different from 1.0.
 - **Multi-agent action buffers.** In 2.0, the PettingZoo environments set the current action and the previous action to zero on `reset`. In 1.0, the first observation of a rollout sometimes contained the last action of the previous rollout.
 - **Rocket spawn pose.** In 2.0, a `reset` with `randomize_drop` does not change the spawn pose of subsequent resets.
 - **Dogfight spawn height.** In 2.0, `spawn_min_height` and `spawn_max_height` set the height. 1.0 used the radius bounds for the height.

@@ -8,9 +8,13 @@ against the loaded fixture (floats within ``FLOAT_RTOL``/``FLOAT_ATOL``). Becaus
 both paths call the *same* function, the captured and asserted rollouts can never
 drift.
 
-The numbers themselves are meaningful regression anchors: the current 2.0 stack
-is proven bit-exact to PyFlyt 1.0 (that proof lives in git history), so freezing
-its output freezes the 1.0-equivalent behaviour without importing 1.0 code.
+The numbers themselves are meaningful regression anchors: the 2.0 stack was
+proven bit-exact to PyFlyt 1.0 (that proof lives in git history), so freezing
+its output froze the 1.0-equivalent behaviour without importing 1.0 code. Since
+the hover-thrust feedforward of the multirotor height loops, the rollouts that
+fly a multirotor or the quadplane in flight modes 1 to 7 (the quadx modes 1-7
+and waypoint, the frames, the fidelity effects and the quadplane) no longer
+match 1.0; the others still do.
 """
 
 from __future__ import annotations

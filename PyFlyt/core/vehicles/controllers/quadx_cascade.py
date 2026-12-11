@@ -1,6 +1,6 @@
 """The QuadX cascaded PID flight controller, ported from PyFlyt 1.0.
 
-This is a verbatim port of the flight-control cascade that lived inside 1.0's
+This is a port of the flight-control cascade that lived inside 1.0's
 ``QuadX.set_mode`` / ``QuadX.update_control``, re-expressed as a
 :class:`~PyFlyt.core.vehicles.controllers.base.FlightController`. All gains are
 config data (:class:`~PyFlyt.core.vehicles.controllers.pid.PIDConfig`); the
@@ -28,6 +28,13 @@ fraction of its ``max_rpm`` (thrust goes as rpm squared).
 Mode ``-1`` (raw per-rotor pwm) is a drone-level convention handled entirely by
 the :class:`~PyFlyt.core.vehicles.multirotor.Multirotor`; it never reaches this
 controller, which is why :meth:`QuadXCascadeConfig.valid_modes` excludes it.
+
+One change from 1.0: in modes 1 to 7 the thrust command is the hover thrust
+(the collective command that holds the vehicle's weight at level hover, which
+the vehicle computes from the simulated body) plus the output of the z loops.
+The z-velocity integrator thus carries only the residual (tilt, drag, battery
+sag, model error), and a vehicle commanded to hold a height does not first
+sag below it while the integrator winds up.
 """
 
 from __future__ import annotations
@@ -84,34 +91,46 @@ class QuadXCascadeConfig(FlightControllerConfig):
         """
         return range(0, 8)
 
-    def instantiate(self, control_period: float) -> QuadXCascade:
+    def instantiate(self, control_period: float, hover_thrust: float) -> QuadXCascade:
         """Instantiates the live QuadX cascade controller.
 
         Args:
             control_period (float): seconds per control step.
+            hover_thrust (float): the collective thrust command, on the pwm
+                scale, that holds the vehicle's weight at level hover; the
+                feedforward of the height loops.
 
         Returns:
             QuadXCascade: the live controller.
         """
-        return QuadXCascade(self, control_period)
+        return QuadXCascade(self, control_period, hover_thrust)
 
 
 class QuadXCascade(FlightController):
     """The live QuadX cascaded PID controller implementing modes 0..7.
 
-    The cascade mirrors 1.0 exactly: on a mode change, only the PID loops that
-    mode uses are (re)instantiated and reset; each control step runs the setpoint
-    down through those loops to a ``[roll, pitch, yaw, thrust]`` command.
+    The cascade mirrors 1.0: on a mode change, only the PID loops that mode
+    uses are (re)instantiated and reset; each control step runs the setpoint
+    down through those loops to a ``[roll, pitch, yaw, thrust]`` command. In
+    modes 1 to 7 the thrust adds ``hover_thrust``, which 1.0 did not.
+
+    Attributes:
+        hover_thrust (float): the collective thrust command, on the pwm scale,
+            that holds the vehicle's weight at level hover.
     """
 
-    def __init__(self, config: QuadXCascadeConfig, control_period: float) -> None:
+    def __init__(
+        self, config: QuadXCascadeConfig, control_period: float, hover_thrust: float
+    ) -> None:
         """Prepares empty PID slots; loops are built per-mode in :meth:`reset`.
 
         Args:
             config (QuadXCascadeConfig): the config describing this controller.
             control_period (float): seconds per control step.
+            hover_thrust (float): the collective thrust command, on the pwm
+                scale, that holds the vehicle's weight at level hover.
         """
-        super().__init__(config, control_period)
+        super().__init__(config, control_period, hover_thrust)
         self.config: QuadXCascadeConfig = config
         self.PIDs: list[PID] = []
         self.z_PIDs: list[PID] = []
@@ -195,9 +214,10 @@ class QuadXCascade(FlightController):
     def step(self, mode: int, state: FloatArray, setpoint: FloatArray) -> FloatArray:
         """Runs one control step, cascading the setpoint down to a command.
 
-        Verbatim port of 1.0 ``QuadX.update_control``'s cascade, up to (but not
-        including) the motor-map mixing: the returned 4-vector is exactly 1.0's
-        ``cmd`` that fed ``np.matmul(self.motor_map, cmd)``. Mixing and pwm
+        Port of 1.0 ``QuadX.update_control``'s cascade, up to (but not
+        including) the motor-map mixing: the returned 4-vector is 1.0's ``cmd``
+        that fed ``np.matmul(self.motor_map, cmd)``, except that in modes 1 to
+        7 its thrust adds the hover-thrust feedforward. Mixing and pwm
         saturation now live in the owning
         :class:`~PyFlyt.core.vehicles.multirotor.Multirotor`.
 
@@ -249,16 +269,17 @@ class QuadXCascade(FlightController):
             a_output = self.PIDs[1].step(state[1], a_output)
             a_output = self.PIDs[0].step(state[0], a_output)
 
-        # height controllers
+        # height controllers; the closed loops add the hover-thrust feedforward,
+        # so the z-velocity integrator carries only the residual
         if mode == 0:
             z_output = np.clip(z_output, 0.0, 1.0).flatten()
         elif mode in [1, 5, 6]:
             z_output = self.z_PIDs[0].step(state[2][-1].flatten(), z_output)
-            z_output = np.clip(z_output, 0, 1)
+            z_output = np.clip(self.hover_thrust + z_output, 0, 1)
         elif mode in [2, 3, 4, 7]:
             z_output = self.z_PIDs[1].step(state[3][-1].flatten(), z_output)
             z_output = self.z_PIDs[0].step(state[2][-1].flatten(), z_output)
-            z_output = np.clip(z_output, 0, 1)
+            z_output = np.clip(self.hover_thrust + z_output, 0, 1)
 
         # the 4-vector command (1.0's `cmd`); mixing happens in the Multirotor
         return np.array([*a_output, *z_output])

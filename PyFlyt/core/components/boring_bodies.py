@@ -67,8 +67,14 @@ class BoringBodiesConfig(ComponentConfig):
 class BoringBodies(ComponentInstance):
     """Vectorized implementation of a series of plain bodies feeling drag.
 
-    Each body feels a quadratic drag force opposing its local velocity, scaled
-    by ``0.5 * rho * drag_coef * normal_area`` per axis.
+    Each body feels a quadratic drag force opposing its velocity relative to
+    the wind, scaled by ``0.5 * rho * drag_coef * normal_area`` per axis. The
+    velocity is not taken in each link's own frame: :meth:`state_update`
+    rotates it with the rotation the vehicle passes in, which every bundled
+    vehicle sets to the rotation of its base. :meth:`physics_update` then
+    applies the force along the link's own axes (``LINK_FRAME``). The two
+    frames agree for a link fixed to the base without rotation, as in every
+    preset.
     """
 
     def __init__(self, config: BoringBodiesConfig, ctx: DroneContext) -> None:
@@ -108,11 +114,16 @@ class BoringBodies(ComponentInstance):
         return np.zeros((0,))
 
     def state_update(self, rotation_matrix: FloatArray) -> None:
-        """Updates the local velocities of the boring bodies.
+        """Updates the velocities of the boring bodies, in the given frame.
+
+        Each body's world velocity, less the wind, is rotated by
+        ``rotation_matrix``; the link's own orientation is not read.
 
         Args:
-            rotation_matrix (FloatArray): (3, 3) OR (num_bodies, 3, 3) rotation
-                matrix expressing world velocities in the local frame.
+            rotation_matrix (FloatArray): (3, 3) rotation matrix expressing
+                world vectors in the frame of the base (the vehicle's body
+                frame; what every bundled vehicle passes), OR a
+                (num_bodies, 3, 3) array of one such matrix per body.
 
         Raises:
             ValueError: if ``rotation_matrix`` is not (3, 3) or
@@ -150,7 +161,7 @@ class BoringBodies(ComponentInstance):
         self.local_body_velocities = body_velocities
 
     def physics_update(self) -> None:
-        """Applies drag forces depending on the bodies' local velocities."""
+        """Applies drag forces from the rotated velocities, along each link's axes."""
         forces = (
             -np.sign(self.local_body_velocities)
             * self.drag_consts

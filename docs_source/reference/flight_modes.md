@@ -23,17 +23,19 @@ The `QuadXCascadeConfig` flight controller supplies flight modes 0 to 7. Each mu
 In PyFlyt, `p`, `q` and `r` are the roll angle, the pitch angle and the yaw angle, in rad.
 They are not body rates. In much of the aerospace literature, `p`, `q` and `r` are the body rates: here, the body rates are `vp`, `vq` and `vr`.
 `vp`, `vq` and `vr` are the angular velocities about the axes of the body frame, in rad/s.
-`T` is the thrust command, a fraction of the full thrust: `0` is no thrust and `1` is full thrust. It has no unit.
+`T` is the thrust command, on the scale of the pwm: `0` is no thrust and `1` is full thrust. It has no unit.
 The {term}`pwm` of a rotor is its command, a fraction of `max_rpm` from `0` to `1`. The thrust of a rotor goes as the square of its rpm.
 The {term}`throttle` of a rotor is its output. It follows the pwm with a delay, the time constant `tau` of the rotor, and with noise. The auxiliary state holds it.
 In flight modes 0 to 7, the controller mixes `T` and the attitude commands into one pwm for each rotor. Then it keeps each pwm in `[0.05, 1]`.
 `u` and `v` are the velocities along the x axis and the y axis of the body frame, in m/s. `vx`, `vy` and `vz` are velocities in the ground frame, in m/s. `x`, `y` and `z` are positions in the ground frame, in m.
 If a `MultirotorConfig` has `controller=None`, it has flight mode `-1` only.
 
-The height controller has no feedforward of the hover thrust.
-Thus in a flight mode with a height setpoint, the vehicle first sags below the setpoint, then it converges in 10 s to 20 s.
-For example, `QUADX_CF2X` in flight mode 7 with the setpoint `(1, 0, 0, 2)` is near `(1.10, 0.00, 1.90)` after 4 s and near `(1.00, 0.00, 2.00)` after 20 s.
-A heavier vehicle, such as `HEX_X`, sags more.
+In flight modes 1 to 7, the height controller adds the hover thrust to its output.
+The hover thrust is the value of `T` that holds the weight of the vehicle when the vehicle is level.
+The vehicle calculates it from the mass of its body, the gravity and its rotors, when the Aviary builds the vehicle.
+Thus the vehicle does not fall below a height setpoint at the start.
+For example, `QUADX_CF2X` in flight mode 7 with the setpoint `(1, 0, 0, 2)` is near `(1.10, 0.00, 1.99)` after 4 s and near `(1.00, 0.00, 2.00)` after 10 s.
+The hover thrust does not include the tilt, the battery, the ground effect, a rotor fault or a load on a tether. The integral term of the height controller corrects these.
 
 ### Action bounds of the QuadX environments
 
