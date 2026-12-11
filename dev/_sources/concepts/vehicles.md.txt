@@ -3,6 +3,8 @@
 A vehicle is a `DroneConfig` subclass that contains component Configs, and the `DroneInstance` that the Config builds.
 
 The classes are in `PyFlyt.core.vehicles`.
+The prose of these pages says "vehicle". The API uses the name `drone` for a vehicle: `AviaryConfig.drones`, `DroneConfig` and `aviary.drones`.
+The info model `AircraftEnvInfo` also names a vehicle.
 
 ```{pyflyt-diagram} vehicle_composition
 :alt: The parts of a Multirotor. A setpoint goes through an optional mode controller, then the flight controller, then the mixer, then the Motors component, which applies forces to the PyBullet body. The state goes from PyBullet to the controllers again. Flight mode -1 sends the setpoint to the Motors component directly.

@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7b302b08" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=09c852cc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -672,6 +672,9 @@ Then <code class="docutils literal notranslate"><span class="pre">gymnasium.make
 It sorts the keys, serializes the data to JSON and applies SHA-256.
 The hash is the same in each process and on each platform.
 The hash changes when a field in the config tree changes.</p>
+<p>The hash identifies the Config, not the trajectory.
+Two machines with the same Config and the same seed give trajectories that agree to about <code class="docutils literal notranslate"><span class="pre">1e-11</span></code>, not bit for bit.
+The PyFlyt tests measured differences of up to <code class="docutils literal notranslate"><span class="pre">2.3e-13</span></code> between compilers and platforms.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">hash</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;physics_hz&quot;</span><span class="p">:</span> <span class="mi">480</span><span class="p">})</span><span class="o">.</span><span class="n">hash</span> <span class="o">==</span> <span class="n">config</span><span class="o">.</span><span class="n">hash</span><span class="p">)</span>  <span class="c1"># False</span>
 </pre></div>

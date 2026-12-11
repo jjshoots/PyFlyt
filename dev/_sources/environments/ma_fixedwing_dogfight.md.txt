@@ -24,17 +24,12 @@ config = MAFixedwingDogfightEnvConfig(team_size=2)
 env = MAFixedwingDogfightEnv(config)
 observations, infos = env.reset(seed=0)
 
-while env.agents:
-    actions = {agent: env.action_space(agent).sample() for agent in env.agents}
-    observations, rewards, terminations, truncations, infos = env.step(actions)
+actions = {agent: env.action_space(agent).sample() for agent in env.agents}
+observations, rewards, terminations, truncations, infos = env.step(actions)
 env.close()
 ```
 
-The `config` argument is optional.
-If you do not give it, the environment uses the default Config.
-The only render mode is the PyBullet window: `render_mode` is `"human"` or `None`.
-Any other value raises an error. Thus `env.render()` does not give frames.
-A `reset` ignores option keys that it does not know.
+The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
 
@@ -173,8 +168,6 @@ This environment does not set `env_complete`.
 - The `self` position is the centre of the body, 0.35 m behind the nose.
 - An agent leaves `env.agents` after its termination or its truncation. The episode ends when the list is empty.
 - If the Config has a Randomizer, each agent gets a different sample of the vehicle.
-- A `reset` makes a new simulation and runs 10 control steps before the first observation.
-- `env.aviary` is the Aviary of the current episode.
 
 At each `reset`, the environment samples the start of each plane:
 

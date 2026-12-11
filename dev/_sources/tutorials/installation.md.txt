@@ -3,17 +3,11 @@
 This tutorial installs PyFlyt 2.0 and makes sure that the installation works.
 PyFlyt needs Python 3.10 or newer.
 
-```{note}
-PyFlyt 2.0 is an alpha (a pre-release).
-The API can change between alphas.
-The twelve environments marked "Unverified" have no trained policy.
-The command `pip install pyflyt` without a version installs the stable PyFlyt 1.0, and these pages do not describe PyFlyt 1.0.
-Install PyFlyt 2.0 with the version `>=2.0.0a1`, as this page shows.
-```
-
 ## Install the package
 
 Use the installer that your project uses.
+The version `>=2.0.0a1` selects the newest PyFlyt 2.0 pre-release. `2.0.0a1` is the lowest version that it accepts, not the version that it installs.
+With no version, the installer gets PyFlyt 1.0 (version 0.x on PyPI), which these pages do not describe.
 
 ::::{tab-set}
 
@@ -71,8 +65,10 @@ If the installation fails, read [Install on macOS, on Windows or from source](..
    ```
 
 2. Run the script with the Python of your project.
-3. Make sure that line 1 of the output starts with `2.0`.
+3. Make sure that line 1 of the output starts with `2.0`. It is the version that you installed.
 4. Make sure that line 2 of the output is `1`.
+
+PyBullet prints the line `pybullet build time: ...` when Python imports it. This line is not an error: you can ignore it.
 
 If line 2 is `0`, PyBullet has no numpy support and cameras are slow.
 The page [Install on macOS, on Windows or from source](../how_to/install_platforms) gives the repair.

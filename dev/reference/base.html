@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7b302b08" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=09c852cc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -69,7 +69,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Simulation" href="simulation.html" />
-    <link rel="prev" title="Flight modes and state" href="flight_modes.html" />
+    <link rel="prev" title="Performance" href="performance.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -483,6 +483,7 @@
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="presets.html">Presets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="flight_modes.html">Flight modes and state</a></li>
+<li class="toctree-l1"><a class="reference internal" href="performance.html">Performance</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Kernel</a></li>
 <li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="components.html">Components</a></li>
@@ -722,11 +723,11 @@ config: it has no <code class="docutils literal notranslate"><span class="pre">h
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">origin</span></code><span class="pyflyt-field-type">type[BaseModel]</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">origin</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">type[BaseModel]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The unparametrized generic class.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">args</span></code><span class="pyflyt-field-type">tuple[object, …]</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">args</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[object, …]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The type arguments; a parametrized model class among them is itself a <code class="docutils literal notranslate"><span class="pre">ParametrizedClass</span></code>.</p></td>
 </tr>
@@ -1140,11 +1141,11 @@ exact type — <code class="docutils literal notranslate"><span class="pre">Rand
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">base</span></code><span class="pyflyt-field-type">T</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">base</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">T</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The config all samples derive from.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">rules</span></code><span class="pyflyt-field-type">dict[str, AnyDistributionConfig]</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">rules</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">dict[str, DistributionConfig]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Dotted field paths (<code class="docutils literal notranslate"><span class="pre">*</span></code> matches every list element) mapped to their sampling distribution.</p></td>
 </tr>
@@ -1195,7 +1196,7 @@ method), so <code class="docutils literal notranslate"><span class="pre">instant
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-type">str</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">str</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">''</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.<span class="pyflyt-constraint">Constraint: no type conversion</span></p></td>
 </tr>
@@ -1261,15 +1262,15 @@ relative distributions, ignored by absolute ones.</p></li>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">low</span></code><span class="pyflyt-field-type">float</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">low</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Lower bound.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">high</span></code><span class="pyflyt-field-type">float</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">high</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Upper bound; must not be below <code class="docutils literal notranslate"><span class="pre">low</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-type">str</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">str</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">''</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.<span class="pyflyt-constraint">Constraint: no type conversion</span></p></td>
 </tr>
@@ -1293,15 +1294,15 @@ relative distributions, ignored by absolute ones.</p></li>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">low</span></code><span class="pyflyt-field-type">float</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">low</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Lower bound.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">high</span></code><span class="pyflyt-field-type">float</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">high</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Upper bound.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-type">Literal[‘uniform’]</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘uniform’</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'uniform'</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
 </tr>
@@ -1352,15 +1353,15 @@ relative distributions, ignored by absolute ones.</p></li>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">mean</span></code><span class="pyflyt-field-type">float</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">mean</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Distribution mean.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">std</span></code><span class="pyflyt-field-type">PositiveFloat</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">std</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Standard deviation.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-type">Literal[‘normal’]</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘normal’</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'normal'</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
 </tr>
@@ -1411,15 +1412,15 @@ relative distributions, ignored by absolute ones.</p></li>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">low</span></code><span class="pyflyt-field-type">float</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">low</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Lower factor bound.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">high</span></code><span class="pyflyt-field-type">float</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">high</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Upper factor bound.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-type">Literal[‘scaled’]</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘scaled’</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'scaled'</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
 </tr>
@@ -1470,15 +1471,15 @@ relative distributions, ignored by absolute ones.</p></li>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">low</span></code><span class="pyflyt-field-type">float</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">low</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Lower offset bound.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">high</span></code><span class="pyflyt-field-type">float</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">high</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Upper offset bound.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-type">Literal[‘shifted’]</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘shifted’</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'shifted'</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
 </tr>
@@ -1529,11 +1530,11 @@ relative distributions, ignored by absolute ones.</p></li>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">choices</span></code><span class="pyflyt-field-type">FrozenSequence[float]</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">choices</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, …]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The candidate values; at least one.<span class="pyflyt-constraint">Constraint: min length 1</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-type">Literal[‘choice’]</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘choice’</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'choice'</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
 </tr>
@@ -1584,12 +1585,12 @@ relative distributions, ignored by absolute ones.</p></li>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="flight_modes.html"
+       href="performance.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Flight modes and state</p>
+        <p class="prev-next-title">Performance</p>
       </div>
     </a>
     <a class="right-next"

@@ -31,7 +31,7 @@
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=7b302b08" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=09c852cc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -556,14 +556,16 @@
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        vehicle_pool (FrozenSequence[MultirotorConfig | Randomizer[MultirotorConfig]]):</span>
-<span class="sd">            the vehicles the agents fly; defaults to the CrazyFlie quad-X</span>
+<span class="sd">            the vehicles the agents fly; defaults to the Crazyflie quad-X</span>
 <span class="sd">            (`QUADX_CF2X`) alone. Any multirotor works: the auxiliary state</span>
 <span class="sd">            and a flight mode -1 action have one value per rotor. Every entry</span>
 <span class="sd">            must have the same rotor count and the same action bounds.</span>
-<span class="sd">        flight_mode (StrictInt): the flight mode of all UAVs.</span>
-<span class="sd">        flight_dome_size (PositiveFloat): radius of the allowable flying area</span>
-<span class="sd">            around the origin, m. A flight mode that commands a position</span>
-<span class="sd">            needs it finite: it bounds that action.</span>
+<span class="sd">        flight_mode (StrictInt): the flight mode of every vehicle.</span>
+<span class="sd">        flight_dome_size (PositiveFloat): radius of the flight dome, m: a</span>
+<span class="sd">            sphere centred on the origin. An agent farther than this from the</span>
+<span class="sd">            origin is out (`out_of_bounds`) and its episode ends as a failure.</span>
+<span class="sd">            A flight mode that commands a position needs it finite: it bounds</span>
+<span class="sd">            that action (x and y in [-size, size], the height in [0, size]).</span>
 <span class="sd">        max_setpoint_velocity (PositiveFloat): the bound of a linear-velocity</span>
 <span class="sd">            action, m/s; the action is in [-`max_setpoint_velocity`,</span>
 <span class="sd">            `max_setpoint_velocity`].</span>
@@ -680,7 +682,7 @@
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        vehicle_pool (FrozenSequence[MultirotorConfig | Randomizer[MultirotorConfig]]):</span>
-<span class="sd">            the vehicles the agents fly; defaults to the CrazyFlie quad-X</span>
+<span class="sd">            the vehicles the agents fly; defaults to the Crazyflie quad-X</span>
 <span class="sd">            (`QUADX_CF2X`) alone. Any multirotor works: the auxiliary state</span>
 <span class="sd">            and a flight mode -1 action have one value per rotor. Every entry</span>
 <span class="sd">            must have the same rotor count and the same action bounds.</span>
@@ -688,10 +690,12 @@
 <span class="sd">            the number of agents.</span>
 <span class="sd">        start_orn (FrozenSequence[Vec3]): spawn orientation of every agent, in Euler</span>
 <span class="sd">            angles (radians); one per entry of `start_pos`.</span>
-<span class="sd">        flight_mode (StrictInt): the flight mode of all UAVs.</span>
-<span class="sd">        flight_dome_size (PositiveFloat): radius of the allowable flying area</span>
-<span class="sd">            around the origin, m. A flight mode that commands a position</span>
-<span class="sd">            needs it finite: it bounds that action.</span>
+<span class="sd">        flight_mode (StrictInt): the flight mode of every vehicle.</span>
+<span class="sd">        flight_dome_size (PositiveFloat): radius of the flight dome, m: a</span>
+<span class="sd">            sphere centred on the origin. An agent farther than this from the</span>
+<span class="sd">            origin is out (`out_of_bounds`) and its episode ends as a failure.</span>
+<span class="sd">            A flight mode that commands a position needs it finite: it bounds</span>
+<span class="sd">            that action (x and y in [-size, size], the height in [0, size]).</span>
 <span class="sd">        max_setpoint_velocity (PositiveFloat): the bound of a linear-velocity</span>
 <span class="sd">            action, m/s; the action is in [-`max_setpoint_velocity`,</span>
 <span class="sd">            `max_setpoint_velocity`].</span>

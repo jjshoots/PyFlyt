@@ -10,10 +10,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://taijunjet.com/PyFlyt/dev/reference/glossary.html" />
 <meta property="og:site_name" content="PyFlyt" />
-<meta property="og:description" content="The documentation uses one approved term for each concept. The build generates this page from the controlled vocabulary in docs_source/STYLE.md... glossary:::sorted: Config A frozen pydantic model ..." />
+<meta property="og:description" content="This page defines each term that the documentation uses. agent step, One call of step on an environment. It occurs at agent_hz.,, auxiliary state, The joined state of the components of a vehicle, s..." />
 <meta property="og:image" content="https://taijunjet.com/PyFlyt/dev/_static/img/pyflyt_cover.jpg" />
 <meta property="og:image:alt" content="PyFlyt" />
-<meta name="description" content="The documentation uses one approved term for each concept. The build generates this page from the controlled vocabulary in docs_source/STYLE.md... glossary:::sorted: Config A frozen pydantic model ..." />
+<meta name="description" content="This page defines each term that the documentation uses. agent step, One call of step on an environment. It occurs at agent_hz.,, auxiliary state, The joined state of the components of a vehicle, s..." />
 
     <title>Glossary &#8212; PyFlyt</title>
   
@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7b302b08" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=09c852cc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -483,6 +483,7 @@
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="presets.html">Presets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="flight_modes.html">Flight modes and state</a></li>
+<li class="toctree-l1"><a class="reference internal" href="performance.html">Performance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="base.html">Kernel</a></li>
 <li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="components.html">Components</a></li>
@@ -554,183 +555,80 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="glossary">
 <h1>Glossary<a class="headerlink" href="#glossary" title="Link to this heading">#</a></h1>
-<p>The documentation uses one approved term for each concept.
-The build generates this page from the controlled vocabulary in <code class="docutils literal notranslate"><span class="pre">docs_source/STYLE.md</span></code>.</p>
+<p>This page defines each term that the documentation uses.</p>
 <div class="pyflyt-glossary docutils container">
-<p>.. glossary::
-:sorted:</p>
-<p>Config
-A frozen pydantic model that holds each parameter of one object. Its <code class="docutils literal notranslate"><span class="pre">instantiate</span></code> method builds the Instance.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: &quot;config&quot;, &quot;configs&quot;, configuration object, settings object.
-</pre></div>
-</div>
-<p>Instance
-The live object that a Config builds. It holds the runtime state.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: &quot;instance&quot;, &quot;instances&quot;, live class, runtime object.
-</pre></div>
-</div>
-<p>Spec
-The data of one physical element of a component, such as one rotor.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: &quot;spec&quot;, &quot;specs&quot;, specification.
-</pre></div>
-</div>
-<p>config tree
-A Config together with each Config that it contains. An <code class="docutils literal notranslate"><span class="pre">AviaryConfig</span></code> is the root of a simulation.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: configuration tree, config hierarchy, config graph.
-</pre></div>
-</div>
-<p>context
-The runtime inputs that <code class="docutils literal notranslate"><span class="pre">instantiate</span></code> receives, such as the random generator. A Config does not hold them.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: runtime arguments, runtime inputs.
-</pre></div>
-</div>
-<p>field
-One named value of a Config.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: attribute, setting, knob, hyperparameter.
-</pre></div>
-</div>
-<p>variant
-The string that names a Config class in its variant family.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: discriminator, type tag, kind tag.
-</pre></div>
-</div>
-<p>variant family
-A root Config class and each subclass that is registered below it.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: polymorphic family, config family, class family.
-</pre></div>
-</div>
-<p>preset
-A complete vehicle Config that PyFlyt supplies as a constant, such as <code class="docutils literal notranslate"><span class="pre">QUADX_CF2X</span></code>.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: stock vehicle, prefab, bundled vehicle, ready-made vehicle.
-</pre></div>
-</div>
-<p>Aviary
-The Instance of an <code class="docutils literal notranslate"><span class="pre">AviaryConfig</span></code>: one live simulation with its vehicles.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: &quot;aviary&quot;, simulator object, world object.
-</pre></div>
-</div>
-<p>vehicle
-One simulated flying machine.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: drone, aircraft, craft.
-</pre></div>
-</div>
-<p>component
-One group of physics elements of a vehicle, such as its rotors.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: abstraction, building block, sub-system.
-</pre></div>
-</div>
-<p>flight controller
-The object that supplies the built-in flight modes of a vehicle.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: autopilot, low-level controller, inner controller.
-</pre></div>
-</div>
-<p>mode controller
-An object that adds one custom flight mode to a vehicle.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: custom controller, user controller, outer controller.
-</pre></div>
-</div>
-<p>flight mode
-An integer that selects the meaning of the setpoint.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: control mode, mode id, mode number.
-</pre></div>
-</div>
-<p>setpoint
-The command vector that a vehicle follows in its flight mode.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: set point, target command, reference command.
-</pre></div>
-</div>
-<p>auxiliary state
-The joined state of the components of a vehicle, such as each throttle.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: aux state, extra state, internal state.
-</pre></div>
-</div>
-<p>rotor fault
-A scheduled change of one rotor: a loss of thrust or a stuck command.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: rotor failure, motor failure, engine out.
-</pre></div>
-</div>
-<p>spawn pose
-The position and the orientation of a vehicle at the start.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: start pose, initial pose, starting pose.
-</pre></div>
-</div>
-<p>ground frame
-The fixed reference frame: X is East, Y is North, Z is Up.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: world frame, inertial frame, global frame.
-</pre></div>
-</div>
-<p>body frame
-The reference frame that moves with the vehicle.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: local frame, vehicle frame.
-</pre></div>
-</div>
-<p>wind field
-A function from a time and positions to wind velocities.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: wind model, wind function.
-</pre></div>
-</div>
-<p>Randomizer
-A base Config together with rules. It samples new Configs for domain randomization.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: &quot;randomizer&quot;, sampler, perturber.
-</pre></div>
-</div>
-<p>environment
-A task with the Gymnasium API or the PettingZoo API.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: &quot;env&quot;, &quot;envs&quot;, gym, task environment.
-</pre></div>
-</div>
-<p>unverified environment
-An environment that no trained policy confirms: no result shows that an agent can learn its task. A later release can change the task.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: untested environment, experimental environment, unvalidated environment.
-</pre></div>
-</div>
-<p>episode
-The agent steps of an environment from one <code class="docutils literal notranslate"><span class="pre">reset</span></code> to termination or truncation. Gymnasium and PettingZoo use the same word.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: playthrough, run of the environment.
-</pre></div>
-</div>
-<p>rollout
-A recorded or sampled trajectory of a simulation, such as the saved states of one flight. Do not use it for the run of an environment: that is an episode.</p>
-<p>agent step
-One call of <code class="docutils literal notranslate"><span class="pre">step</span></code> on an environment. It occurs at <code class="docutils literal notranslate"><span class="pre">agent_hz</span></code>.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: env step, environment step, policy step.
-</pre></div>
-</div>
-<p>control step
-One update of the flight controller. It occurs at <code class="docutils literal notranslate"><span class="pre">control_hz</span></code>.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: control tick, controller step, control loop iteration.
-</pre></div>
-</div>
-<p>physics step
-One integration step of PyBullet. It occurs at <code class="docutils literal notranslate"><span class="pre">physics_hz</span></code>.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: physics tick, sim step, simulation tick.
-</pre></div>
-</div>
-<p>termination
-The end of an episode because of an event of the task.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: terminal state, done flag.
-</pre></div>
-</div>
-<p>truncation
-The end of an episode because of a limit that is not part of the task.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: timeout, time limit end.
-</pre></div>
-</div>
-<p>PyBullet window
-The interactive window that PyBullet opens when it renders.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: GUI, viewer, debug window.
-</pre></div>
-</div>
-<p>headless
-With no PyBullet window and no display.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: offscreen, windowless, displayless.
-</pre></div>
-</div>
-<p>snippet
-A Python code block of the documentation that the docs build runs.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Do not write: code sample, listing, code example.
-</pre></div>
-</div>
+<dl class="simple glossary">
+<dt id="term-agent-step">agent step<a class="headerlink" href="#term-agent-step" title="Link to this term">#</a></dt><dd><p>One call of <code class="docutils literal notranslate"><span class="pre">step</span></code> on an environment. It occurs at <code class="docutils literal notranslate"><span class="pre">agent_hz</span></code>.</p>
+</dd>
+<dt id="term-auxiliary-state">auxiliary state<a class="headerlink" href="#term-auxiliary-state" title="Link to this term">#</a></dt><dd><p>The joined state of the components of a vehicle, such as each throttle.</p>
+</dd>
+<dt id="term-Aviary">Aviary<a class="headerlink" href="#term-Aviary" title="Link to this term">#</a></dt><dd><p>The Instance of an <code class="docutils literal notranslate"><span class="pre">AviaryConfig</span></code>: one live simulation with its vehicles.</p>
+</dd>
+<dt id="term-body-frame">body frame<a class="headerlink" href="#term-body-frame" title="Link to this term">#</a></dt><dd><p>The reference frame that moves with the vehicle.</p>
+</dd>
+<dt id="term-component">component<a class="headerlink" href="#term-component" title="Link to this term">#</a></dt><dd><p>One group of physics elements of a vehicle, such as its rotors.</p>
+</dd>
+<dt id="term-Config">Config<a class="headerlink" href="#term-Config" title="Link to this term">#</a></dt><dd><p>A frozen pydantic model that holds each parameter of one object. Its <code class="docutils literal notranslate"><span class="pre">instantiate</span></code> method builds the Instance.</p>
+</dd>
+<dt id="term-config-tree">config tree<a class="headerlink" href="#term-config-tree" title="Link to this term">#</a></dt><dd><p>A Config together with each Config that it contains. An <code class="docutils literal notranslate"><span class="pre">AviaryConfig</span></code> is the root of a simulation.</p>
+</dd>
+<dt id="term-context">context<a class="headerlink" href="#term-context" title="Link to this term">#</a></dt><dd><p>The runtime inputs that <code class="docutils literal notranslate"><span class="pre">instantiate</span></code> receives, such as the random generator. A Config does not hold them.</p>
+</dd>
+<dt id="term-control-step">control step<a class="headerlink" href="#term-control-step" title="Link to this term">#</a></dt><dd><p>One update of the flight controller. It occurs at <code class="docutils literal notranslate"><span class="pre">control_hz</span></code>.</p>
+</dd>
+<dt id="term-environment">environment<a class="headerlink" href="#term-environment" title="Link to this term">#</a></dt><dd><p>A task with the Gymnasium API or the PettingZoo API. The API uses the short name env, for example in <code class="docutils literal notranslate"><span class="pre">EnvConfig</span></code>.</p>
+</dd>
+<dt id="term-episode">episode<a class="headerlink" href="#term-episode" title="Link to this term">#</a></dt><dd><p>The agent steps of an environment from one <code class="docutils literal notranslate"><span class="pre">reset</span></code> to termination or truncation. Gymnasium and PettingZoo use the same word.</p>
+</dd>
+<dt id="term-field">field<a class="headerlink" href="#term-field" title="Link to this term">#</a></dt><dd><p>One named value of a Config.</p>
+</dd>
+<dt id="term-flight-controller">flight controller<a class="headerlink" href="#term-flight-controller" title="Link to this term">#</a></dt><dd><p>The object that supplies the built-in flight modes of a vehicle.</p>
+</dd>
+<dt id="term-flight-mode">flight mode<a class="headerlink" href="#term-flight-mode" title="Link to this term">#</a></dt><dd><p>An integer that selects the meaning of the setpoint.</p>
+</dd>
+<dt id="term-ground-frame">ground frame<a class="headerlink" href="#term-ground-frame" title="Link to this term">#</a></dt><dd><p>The fixed reference frame: X is East, Y is North, Z is Up.</p>
+</dd>
+<dt id="term-headless">headless<a class="headerlink" href="#term-headless" title="Link to this term">#</a></dt><dd><p>With no PyBullet window and no display.</p>
+</dd>
+<dt id="term-Instance">Instance<a class="headerlink" href="#term-Instance" title="Link to this term">#</a></dt><dd><p>The live object that a Config builds. It holds the runtime state.</p>
+</dd>
+<dt id="term-mode-controller">mode controller<a class="headerlink" href="#term-mode-controller" title="Link to this term">#</a></dt><dd><p>An object that adds one custom flight mode to a vehicle.</p>
+</dd>
+<dt id="term-physics-step">physics step<a class="headerlink" href="#term-physics-step" title="Link to this term">#</a></dt><dd><p>One integration step of PyBullet. It occurs at <code class="docutils literal notranslate"><span class="pre">physics_hz</span></code>.</p>
+</dd>
+<dt id="term-preset">preset<a class="headerlink" href="#term-preset" title="Link to this term">#</a></dt><dd><p>A complete vehicle Config that PyFlyt supplies as a constant, such as <code class="docutils literal notranslate"><span class="pre">QUADX_CF2X</span></code>.</p>
+</dd>
+<dt id="term-PyBullet-window">PyBullet window<a class="headerlink" href="#term-PyBullet-window" title="Link to this term">#</a></dt><dd><p>The interactive window that PyBullet opens when it renders.</p>
+</dd>
+<dt id="term-Randomizer">Randomizer<a class="headerlink" href="#term-Randomizer" title="Link to this term">#</a></dt><dd><p>A base Config together with rules. It samples new Configs for domain randomization.</p>
+</dd>
+<dt id="term-rollout">rollout<a class="headerlink" href="#term-rollout" title="Link to this term">#</a></dt><dd><p>A recorded or sampled trajectory of a simulation, such as the saved states of one flight. The run of an environment is an episode, not a rollout.</p>
+</dd>
+<dt id="term-rotor-fault">rotor fault<a class="headerlink" href="#term-rotor-fault" title="Link to this term">#</a></dt><dd><p>A scheduled change of one rotor: a loss of thrust or a stuck command.</p>
+</dd>
+<dt id="term-setpoint">setpoint<a class="headerlink" href="#term-setpoint" title="Link to this term">#</a></dt><dd><p>The command vector that a vehicle follows in its flight mode.</p>
+</dd>
+<dt id="term-snippet">snippet<a class="headerlink" href="#term-snippet" title="Link to this term">#</a></dt><dd><p>A Python code block of the documentation that the docs build runs.</p>
+</dd>
+<dt id="term-spawn-pose">spawn pose<a class="headerlink" href="#term-spawn-pose" title="Link to this term">#</a></dt><dd><p>The position and the orientation of a vehicle at the start.</p>
+</dd>
+<dt id="term-Spec">Spec<a class="headerlink" href="#term-Spec" title="Link to this term">#</a></dt><dd><p>The data of one physical element of a component, such as one rotor.</p>
+</dd>
+<dt id="term-termination">termination<a class="headerlink" href="#term-termination" title="Link to this term">#</a></dt><dd><p>The end of an episode because of an event of the task.</p>
+</dd>
+<dt id="term-truncation">truncation<a class="headerlink" href="#term-truncation" title="Link to this term">#</a></dt><dd><p>The end of an episode because of a limit that is not part of the task.</p>
+</dd>
+<dt id="term-unverified-environment">unverified environment<a class="headerlink" href="#term-unverified-environment" title="Link to this term">#</a></dt><dd><p>An environment that no trained policy confirms: no result shows that an agent can learn its task. A later release can change the task.</p>
+</dd>
+<dt id="term-variant">variant<a class="headerlink" href="#term-variant" title="Link to this term">#</a></dt><dd><p>The string that names a Config class in its variant family.</p>
+</dd>
+<dt id="term-variant-family">variant family<a class="headerlink" href="#term-variant-family" title="Link to this term">#</a></dt><dd><p>A root Config class and each subclass that is registered below it.</p>
+</dd>
+<dt id="term-vehicle">vehicle<a class="headerlink" href="#term-vehicle" title="Link to this term">#</a></dt><dd><p>One simulated flying machine. The API calls a vehicle a drone, for example in <code class="docutils literal notranslate"><span class="pre">AviaryConfig.drones</span></code> and <code class="docutils literal notranslate"><span class="pre">DroneConfig</span></code>, and an aircraft in <code class="docutils literal notranslate"><span class="pre">AircraftEnvInfo</span></code>.</p>
+</dd>
+<dt id="term-wind-field">wind field<a class="headerlink" href="#term-wind-field" title="Link to this term">#</a></dt><dd><p>A function from a time and positions to wind velocities.</p>
+</dd>
+</dl>
 </div>
 </section>
 

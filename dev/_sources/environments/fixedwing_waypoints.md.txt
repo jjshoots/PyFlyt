@@ -25,17 +25,11 @@ from PyFlyt.gym_envs import FixedwingWaypointsEnvConfig
 config = FixedwingWaypointsEnvConfig(sparse_reward=False)
 env = gymnasium.make("PyFlyt/Fixedwing-Waypoints-v5", config=config)
 observation, info = env.reset(seed=0)
-
-termination, truncation = False, False
-while not (termination or truncation):
-    action = env.action_space.sample()
-    observation, reward, termination, truncation, info = env.step(action)
+observation, reward, termination, truncation, info = env.step(env.action_space.sample())
 env.close()
 ```
 
-The `config` argument is optional.
-If you do not give it, the environment uses the default Config.
-Give `render_mode="rgb_array"` to get frames from `env.render()`.
+The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
 
@@ -123,7 +117,6 @@ It counts the waypoints that the plane reached in the episode.
 
 ## Notes
 
-- A failure is a termination because of a crash or a limit. The reward of that agent step is exactly the failure penalty, `-100`.
 - The environment applies the failure penalty last. It replaces the dense terms and each bonus of that agent step.
 - The reward of `100` for a waypoint replaces all other terms of that control step, but not a failure penalty.
 - If the plane reaches a waypoint in an agent step that ends in a failure, the reward is `-100`. `num_targets_reached` counts the waypoint.
@@ -131,5 +124,3 @@ It counts the waypoints that the plane reached in the episode.
 - The Config rejects `waypoints.use_yaw_targets=True`. This environment does not observe yaw targets.
 - The default `waypoints` field sets `goal_reach_distance=2.0` and `min_height=0.5`.
 - `FlattenWaypointEnv` in `PyFlyt.gym_envs` changes the observation into one vector of fixed size.
-- A `reset` makes a new simulation and runs 10 control steps before the first observation.
-- `env.unwrapped.aviary` is the Aviary of the current episode.

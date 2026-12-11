@@ -31,7 +31,7 @@
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=7b302b08" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=09c852cc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -603,8 +603,9 @@
 <span class="sd">        sparse_reward (StrictBool): if ``True``, no dense term.</span>
 <span class="sd">        flight_mode (StrictInt): the flight mode of every vehicle; 6 is</span>
 <span class="sd">            `vx, vy, vr, vz` in the ground frame.</span>
-<span class="sd">        flight_dome_size (PositiveFloat): radius of the dome around the</span>
-<span class="sd">            origin, m.</span>
+<span class="sd">        flight_dome_size (PositiveFloat): radius of the flight dome, m: a</span>
+<span class="sd">            sphere centred on the origin. An agent farther than this from the</span>
+<span class="sd">            origin is out (`out_of_bounds`) and its episode ends as a failure.</span>
 <span class="sd">        max_setpoint_velocity (PositiveFloat): bound of each linear-velocity</span>
 <span class="sd">            action, m/s.</span>
 <span class="sd">        max_duration_seconds (PositiveFloat): simulated time after which every</span>

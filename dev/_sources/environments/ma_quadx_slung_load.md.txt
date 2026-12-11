@@ -17,7 +17,7 @@ A scripted policy in `MAQuadXSlungLoadEnv` with 2 agents.
 | PettingZoo name | `ma_quadx_slung_load_v0` |
 | Environment class | `PyFlyt.pz_envs.MAQuadXSlungLoadEnv` |
 | Config class | `PyFlyt.pz_envs.MAQuadXSlungLoadEnvConfig` |
-| Default vehicle | `QUADX_CF2X` |
+| Default vehicle | `QUADX_CF2X`, a quadrotor. Each multirotor preset works: set `vehicle_pool`, for example `vehicle_pool=(HEX_X,)`. |
 | Status | Unverified |
 
 ## Quick start
@@ -29,16 +29,12 @@ config = MAQuadXSlungLoadEnvConfig(payload_mass=0.01)
 env = MAQuadXSlungLoadEnv(config)
 observations, infos = env.reset(seed=0, options={"goal": (1.5, 0.0, 1.0)})
 
-while env.agents:
-    actions = {agent: env.action_space(agent).sample() for agent in env.agents}
-    observations, rewards, terminations, truncations, infos = env.step(actions)
+actions = {agent: env.action_space(agent).sample() for agent in env.agents}
+observations, rewards, terminations, truncations, infos = env.step(actions)
 env.close()
 ```
 
-The `config` argument is optional.
-If you do not give it, the environment uses the default Config.
-The only render mode is the PyBullet window: `render_mode` is `"human"` or `None`.
-A `reset` ignores option keys that it does not know.
+The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
 
@@ -67,8 +63,8 @@ The observation of an agent is one vector with these parts, in this order:
 | Orientation | 3 or 4 | Euler angles. Quaternion if `angle_representation="quaternion"`. |
 | Linear velocity | 3 | Body frame, in m/s |
 | Position | 3 | Ground frame, in m |
-| Auxiliary state | 4 | The throttle of each rotor |
-| Previous action | 4 | The action of the agent in the previous agent step |
+| Auxiliary state | 1 for each rotor, 4 for a quadrotor | The throttle of each rotor |
+| Previous action | 4, or 1 for each rotor in flight mode `-1` | The action of the agent in the previous agent step |
 | Payload position | 3 | The payload position minus the vehicle position, ground frame, in m |
 | Payload velocity | 3 | Ground frame, in m/s |
 | Goal | 3 | The goal minus the payload position, ground frame, in m |
@@ -116,7 +112,6 @@ The value of `distance_to_goal` is the distance from the payload to the goal, in
 
 ## Notes
 
-- A failure is a termination because of a crash or a limit. The reward of that agent step is exactly the failure penalty, `-100`.
 - A failure of one vehicle ends the episode of the team. A failure has priority over the goal.
 - The environment keeps a contact from each control step of the agent step.
 - A rope becomes slack when its ends come closer than `tether.length`. A rope does not stretch more than `tether.length`.
@@ -125,7 +120,6 @@ The value of `distance_to_goal` is the distance from the payload to the goal, in
 - The environment samples the goal from the horizontal distance range and the height range of the Config.
 - The reset option `goal` sets the goal of the episode, in the ground frame, in m.
 - In flight mode 6 with a zero setpoint, a vehicle with the payload goes down at approximately 0.1 m/s.
-- A `reset` makes a new simulation and runs 10 control steps before the first observation.
 
 ## Verification
 

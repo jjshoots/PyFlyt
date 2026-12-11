@@ -115,6 +115,10 @@ It sorts the keys, serializes the data to JSON and applies SHA-256.
 The hash is the same in each process and on each platform.
 The hash changes when a field in the config tree changes.
 
+The hash identifies the Config, not the trajectory.
+Two machines with the same Config and the same seed give trajectories that agree to about `1e-11`, not bit for bit.
+The PyFlyt tests measured differences of up to `2.3e-13` between compilers and platforms.
+
 ```python
 print(config.hash)
 print(config.replace({"physics_hz": 480}).hash == config.hash)  # False

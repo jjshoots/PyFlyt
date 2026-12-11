@@ -31,7 +31,7 @@
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=7b302b08" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=09c852cc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -541,8 +541,10 @@
 <span class="sd">            the vehicles to fly, one per episode; defaults to the quadplane</span>
 <span class="sd">            VTOL (`QUADPLANE_DEFAULT`) alone. Every entry must have the same</span>
 <span class="sd">            actuator counts and the same cruise thrust axis.</span>
-<span class="sd">        flight_dome_size (PositiveFloat): radius of the allowable flying area</span>
-<span class="sd">            around the origin, m.</span>
+<span class="sd">        flight_dome_size (PositiveFloat): radius of the flight dome, m: a</span>
+<span class="sd">            sphere centred on the origin. The episode ends as a failure</span>
+<span class="sd">            (`out_of_bounds`) when the vehicle is farther than this from the</span>
+<span class="sd">            origin.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="n">vehicle_pool</span><span class="p">:</span> <span class="n">FrozenSequence</span><span class="p">[</span><span class="n">QuadplaneConfig</span> <span class="o">|</span> <span class="n">Randomizer</span><span class="p">[</span><span class="n">QuadplaneConfig</span><span class="p">]]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>

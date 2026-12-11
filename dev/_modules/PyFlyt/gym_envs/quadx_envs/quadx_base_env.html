@@ -31,7 +31,7 @@
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=7b302b08" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=09c852cc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -573,7 +573,7 @@
 
 <span class="sd">    Args:</span>
 <span class="sd">        kind (SetpointKind): what the value commands.</span>
-<span class="sd">        flight_dome_size (float): radius of the allowable flying area, m.</span>
+<span class="sd">        flight_dome_size (float): radius of the flight dome, m.</span>
 <span class="sd">        max_setpoint_velocity (float): largest linear-velocity setpoint, m/s.</span>
 
 <span class="sd">    Returns:</span>
@@ -582,7 +582,7 @@
     <span class="k">if</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;rate&quot;</span><span class="p">,</span> <span class="s2">&quot;angle&quot;</span><span class="p">):</span>
         <span class="k">return</span> <span class="p">(</span><span class="o">-</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>  <span class="c1"># rad/s or rad</span>
     <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">&quot;thrust&quot;</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">)</span>  <span class="c1"># a normalized thrust or rotor pwm</span>
+        <span class="k">return</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">)</span>  <span class="c1"># a pwm, a fraction of max rpm; 0.8 is 1.0&#39;s bound</span>
     <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">&quot;velocity&quot;</span><span class="p">:</span>
         <span class="k">return</span> <span class="p">(</span><span class="o">-</span><span class="n">max_setpoint_velocity</span><span class="p">,</span> <span class="n">max_setpoint_velocity</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">&quot;height&quot;</span><span class="p">:</span>
@@ -601,15 +601,24 @@
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SetpointBounds</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;The finite action bounds of a QuadX env flown in `flight_mode`.</span>
 
-<span class="sd">    Angles and angular rates are in [-pi, pi], thrust and pwm in [0, 0.8],</span>
-<span class="sd">    linear velocities in [-`max_setpoint_velocity`, `max_setpoint_velocity`],</span>
-<span class="sd">    x and y in [-`flight_dome_size`, `flight_dome_size`] and a height in</span>
+<span class="sd">    Angles (rad) and angular rates (rad/s) are in [-pi, pi], thrust and pwm</span>
+<span class="sd">    in [0, 0.8], linear velocities in</span>
+<span class="sd">    [-`max_setpoint_velocity`, `max_setpoint_velocity`], x and y in</span>
+<span class="sd">    [-`flight_dome_size`, `flight_dome_size`] and a height in</span>
 <span class="sd">    [0, `flight_dome_size`]. A custom mode takes the bounds that its mode</span>
 <span class="sd">    controller declares.</span>
 
+<span class="sd">    A pwm (flight mode -1, one per rotor) is the rotor&#39;s throttle command,</span>
+<span class="sd">    a fraction of its `max_rpm`; thrust goes as rpm squared, so a held pwm</span>
+<span class="sd">    of 0.8 gives 0.64 of the rotor&#39;s peak thrust. The thrust T (flight mode</span>
+<span class="sd">    0) is the collective command on the same scale: the mixer sums it with</span>
+<span class="sd">    the attitude commands into each rotor&#39;s pwm (on a symmetric frame T</span>
+<span class="sd">    adds equally to every rotor), then fits the result into</span>
+<span class="sd">    [`pwm_floor`, 1]. The 0.8 bound is kept from PyFlyt 1.0.</span>
+
 <span class="sd">    Args:</span>
 <span class="sd">        flight_mode (int): the flight mode of the vehicle.</span>
-<span class="sd">        flight_dome_size (float): radius of the allowable flying area, m.</span>
+<span class="sd">        flight_dome_size (float): radius of the flight dome, m.</span>
 <span class="sd">        max_setpoint_velocity (float): largest linear-velocity setpoint, m/s.</span>
 <span class="sd">        mode_controllers (Sequence[ModeControllerConfig]): the custom modes of</span>
 <span class="sd">            the vehicle.</span>
@@ -669,17 +678,20 @@
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        vehicle_pool (FrozenSequence[MultirotorConfig | Randomizer[MultirotorConfig]]):</span>
-<span class="sd">            the vehicles to fly, one per episode; defaults to the CrazyFlie</span>
+<span class="sd">            the vehicles to fly, one per episode; defaults to the Crazyflie</span>
 <span class="sd">            quad-X (`QUADX_CF2X`) alone. Any multirotor works. The auxiliary</span>
 <span class="sd">            state has one value per rotor of the largest vehicle of the pool,</span>
 <span class="sd">            zero-padded for a smaller one. Every entry must fly `flight_mode`</span>
 <span class="sd">            with the same action bounds, so flight mode -1 (one pwm per</span>
 <span class="sd">            rotor) needs one rotor count over the pool.</span>
-<span class="sd">        flight_mode (StrictInt): the flight mode of the UAV; it fixes the</span>
+<span class="sd">        flight_mode (StrictInt): the flight mode of the vehicle; it fixes the</span>
 <span class="sd">            meaning and the bounds of the action.</span>
-<span class="sd">        flight_dome_size (PositiveFloat): radius of the allowable flying area</span>
-<span class="sd">            around the origin, m. A flight mode that commands a position</span>
-<span class="sd">            needs it finite: it bounds that action.</span>
+<span class="sd">        flight_dome_size (PositiveFloat): radius of the flight dome, m: a</span>
+<span class="sd">            sphere centred on the origin. The episode ends as a failure</span>
+<span class="sd">            (`out_of_bounds`) when the vehicle is farther than this from the</span>
+<span class="sd">            origin. `inf` (the default) sets no bound. A flight mode that</span>
+<span class="sd">            commands a position needs it finite: it bounds that action (x and y</span>
+<span class="sd">            in [-size, size], the height in [0, size]).</span>
 <span class="sd">        max_setpoint_velocity (PositiveFloat): the bound of a linear-velocity</span>
 <span class="sd">            action, m/s; the action is in [-`max_setpoint_velocity`,</span>
 <span class="sd">            `max_setpoint_velocity`].</span>

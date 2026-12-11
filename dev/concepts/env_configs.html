@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7b302b08" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=09c852cc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -703,35 +703,35 @@ For example, <code class="docutils literal notranslate"><span class="pre">QuadXH
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">vehicle_pool</span></code><span class="pyflyt-field-type">FrozenSequence[DroneT | Randomizer[DroneT]]</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">vehicle_pool</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[DroneT | Randomizer[DroneT], …]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The vehicles to fly, at least one. Write one vehicle as a one-entry tuple, <code class="docutils literal notranslate"><span class="pre">(HEX_X,)</span></code>. Repeat an entry to weight it. Every entry must share one <code class="docutils literal notranslate"><span class="pre">control_hz</span></code> and keep its default pose.<span class="pyflyt-constraint">Constraint: min length 1</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">max_duration_seconds</span></code><span class="pyflyt-field-type">PositiveFloat</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">max_duration_seconds</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">10.0</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Simulated time after which an episode is truncated.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">angle_representation</span></code><span class="pyflyt-field-type">AngleRepresentation</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">angle_representation</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘euler’ | ‘quaternion’</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'quaternion'</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Whether the observation carries the orientation as Euler angles (3 values) or as a quaternion (4 values).</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">agent_hz</span></code><span class="pyflyt-field-type">PositiveInt</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">agent_hz</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">30</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Rate of the agent to environment interaction; must roundly divide the vehicle’s <code class="docutils literal notranslate"><span class="pre">control_hz</span></code>.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">world_scale</span></code><span class="pyflyt-field-type">PositiveFloat</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">world_scale</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Scaling factor for the ground plane.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">camera</span></code><span class="pyflyt-field-type">CameraConfig</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">camera</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">CameraConfig</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">CameraConfig()</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The onboard camera, mounted when the env renders or when the task observes images. Its <code class="docutils literal notranslate"><span class="pre">fps</span></code> must be left unset: the env captures one image per agent step.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">wind</span></code><span class="pyflyt-field-type">None | AnyWindFieldConfig</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">wind</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | WindFieldConfig</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The wind field of every episode; <code class="docutils literal notranslate"><span class="pre">None</span></code> is still air.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code><span class="pyflyt-field-type">None | Randomizer[AnyWindFieldConfig]</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | Randomizer[WindFieldConfig]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> When set, a new wind is sampled from it on every reset, from the env’s generator. Set at most one of <code class="docutils literal notranslate"><span class="pre">wind</span></code> and <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code>.</p></td>
 </tr>
@@ -749,15 +749,15 @@ For example, <code class="docutils literal notranslate"><span class="pre">QuadXH
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">start_pos</span></code><span class="pyflyt-field-type">Vec3</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">start_pos</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">1.0)</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Spawn position of the vehicle.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">start_orn</span></code><span class="pyflyt-field-type">Vec3</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">start_orn</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Spawn orientation of the vehicle, in Euler angles (radians).</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">render_resolution</span></code><span class="pyflyt-field-type">tuple[PositiveInt, PositiveInt]</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">render_resolution</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[int, int]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(480,</span> <span class="pre">480)</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> [height, width] of the frames returned by <code class="docutils literal notranslate"><span class="pre">render()</span></code>.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
@@ -913,11 +913,11 @@ The rocket environments take options. Some other environments also take options.
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">randomize_drop</span></code><span class="pyflyt-field-type">StrictBool</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">randomize_drop</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">bool</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Spawn at a random position near the ceiling with a random tilt, instead of at the configured pose.<span class="pyflyt-constraint">Constraint: no type conversion</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">accelerate_drop</span></code><span class="pyflyt-field-type">StrictBool</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">accelerate_drop</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">bool</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Start with a downward velocity of 100 m/s, instead of at rest.<span class="pyflyt-constraint">Constraint: no type conversion</span></p></td>
 </tr>

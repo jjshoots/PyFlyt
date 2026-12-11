@@ -31,7 +31,7 @@
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=7b302b08" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=09c852cc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -596,8 +596,9 @@
 <span class="sd">            in Euler angles (radians); one per entry of `start_pos`.</span>
 <span class="sd">        flight_mode (StrictInt): the flight mode of all vehicles; the default</span>
 <span class="sd">            6 commands a ground-frame velocity and a yaw rate.</span>
-<span class="sd">        flight_dome_size (PositiveFloat): radius of the allowable flying area</span>
-<span class="sd">            around the origin, m.</span>
+<span class="sd">        flight_dome_size (PositiveFloat): radius of the flight dome, m: a</span>
+<span class="sd">            sphere centred on the origin. An agent farther than this from the</span>
+<span class="sd">            origin is out (`out_of_bounds`) and its episode ends as a failure.</span>
 <span class="sd">        max_setpoint_velocity (PositiveFloat): the bound of a linear-velocity</span>
 <span class="sd">            action, m/s.</span>
 <span class="sd">        sparse_reward (StrictBool): whether to drop the dense progress term.</span>

@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7b302b08" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=09c852cc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -603,39 +603,39 @@ Keep <code class="docutils literal notranslate"><span class="pre">fps</span></co
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">fps</span></code><span class="pyflyt-field-type">None | PositiveInt</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">fps</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | int</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Capture rate; must roundly divide the aviary’s <code class="docutils literal notranslate"><span class="pre">physics_hz</span></code> (validated at drone instantiation). <code class="docutils literal notranslate"><span class="pre">None</span></code> captures every physics step.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">link_id</span></code><span class="pyflyt-field-type">StrictInt</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">link_id</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> URDF link the camera is attached to.<span class="pyflyt-constraint">Constraint: no type conversion</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">use_gimbal</span></code><span class="pyflyt-field-type">StrictBool</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">use_gimbal</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">bool</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Whether to lock the camera horizon.<span class="pyflyt-constraint">Constraint: no type conversion</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">FOV_degrees</span></code><span class="pyflyt-field-type">float</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">FOV_degrees</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">90.0</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Field of view.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">angle_degrees</span></code><span class="pyflyt-field-type">float</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">angle_degrees</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Downtilt from horizon when gimballed, else uptilt from horizon.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">resolution</span></code><span class="pyflyt-field-type">tuple[PositiveInt, PositiveInt]</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">resolution</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[int, int]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(128,</span> <span class="pre">128)</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> (height, width) of the captured images, in pixels. Note the order: rows first.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">position_offset</span></code><span class="pyflyt-field-type">Vec3</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">position_offset</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Camera offset from the link center.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">is_tracking_camera</span></code><span class="pyflyt-field-type">StrictBool</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">is_tracking_camera</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">bool</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Focus on the vehicle body instead of at infinity.<span class="pyflyt-constraint">Constraint: no type conversion</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">cinematic</span></code><span class="pyflyt-field-type">StrictBool</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">cinematic</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">bool</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> It’s not a bug, it’s a feature.<span class="pyflyt-constraint">Constraint: no type conversion</span></p></td>
 </tr>

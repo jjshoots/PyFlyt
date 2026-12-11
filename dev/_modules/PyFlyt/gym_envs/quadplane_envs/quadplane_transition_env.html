@@ -31,7 +31,7 @@
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=7b302b08" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=09c852cc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -582,8 +582,10 @@
 <span class="sd">        sparse_reward (StrictBool): whether to drop the dense reward terms.</span>
 <span class="sd">        waypoints (WaypointHandlerConfig): the waypoints to pass while</span>
 <span class="sd">            wing-borne; yaw targets are not supported.</span>
-<span class="sd">        flight_dome_size (PositiveFloat): radius of the allowable flying area</span>
-<span class="sd">            around the origin, m; the waypoints are sampled within 0.9 of it.</span>
+<span class="sd">        flight_dome_size (PositiveFloat): radius of the flight dome, m: a</span>
+<span class="sd">            sphere centred on the origin. The episode ends as a failure</span>
+<span class="sd">            (`out_of_bounds`) when the vehicle is farther than this from the</span>
+<span class="sd">            origin. The waypoints are sampled within 0.9 of it.</span>
 <span class="sd">        world_scale (PositiveFloat): scaling factor for the floor; at 2.0 the</span>
 <span class="sd">            floor is 400 m x 400 m, so it covers the default dome.</span>
 <span class="sd">        max_duration_seconds (PositiveFloat): simulated time after which an</span>

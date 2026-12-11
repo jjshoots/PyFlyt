@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=7b302b08" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=09c852cc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -564,9 +564,63 @@
 <h1>Environments<a class="headerlink" href="#environments" title="Link to this heading">#</a></h1>
 <p>PyFlyt supplies 16 Gymnasium environments and 6 PettingZoo environments.
 12 of them are unverified environments. Each unverified environment has the mark Unverified on its card and on its page.
-Each environment page has the same sections: Config, observation space, action space, reward, termination and info keys.</p>
+Each environment page has the same sections: Config, observation space, action space, reward, termination and info keys.
+The <a class="reference internal" href="reference/performance.html"><span class="doc std std-doc">performance page</span></a> gives the steps per second of an environment.</p>
+<section id="names-and-versions">
+<h2>Names and versions<a class="headerlink" href="#names-and-versions" title="Link to this heading">#</a></h2>
+<p>A Gymnasium id has the form <code class="docutils literal notranslate"><span class="pre">PyFlyt/&lt;Task&gt;-v&lt;N&gt;</span></code>.
+The version <code class="docutils literal notranslate"><span class="pre">N</span></code> increases when the behaviour of the environment changes.
+The 8 tasks of PyFlyt 1.0 have the version of PyFlyt 1.0 plus 1, for example <code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Hover-v5</span></code> in place of <code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Hover-v4</span></code>.
+A task that is new in PyFlyt 2.0 starts at <code class="docutils literal notranslate"><span class="pre">v0</span></code>.
+The PettingZoo environments have no id. Their names start with <code class="docutils literal notranslate"><span class="pre">MA</span></code>, for multi-agent, and <code class="docutils literal notranslate"><span class="pre">metadata[&quot;name&quot;]</span></code> holds the version, for example <code class="docutils literal notranslate"><span class="pre">ma_quadx_hover_v3</span></code>.</p>
+</section>
+<section id="rules-for-each-environment">
+<h2>Rules for each environment<a class="headerlink" href="#rules-for-each-environment" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Topic</p></th>
+<th class="head"><p>Rule</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Arguments</p></td>
+<td><p>An environment accepts 2 arguments: a <code class="docutils literal notranslate"><span class="pre">config</span></code> and a <code class="docutils literal notranslate"><span class="pre">render_mode</span></code>. Each parameter of the task is a field of the Config. A <code class="docutils literal notranslate"><span class="pre">config</span></code> of a different class raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Default Config</p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">config</span></code> argument is optional. If you do not give it, the environment uses the default Config of its class.</p></td>
+</tr>
+<tr class="row-even"><td><p>Render mode</p></td>
+<td><p>A Gymnasium environment accepts <code class="docutils literal notranslate"><span class="pre">None</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;human&quot;</span></code> (the PyBullet window) or <code class="docutils literal notranslate"><span class="pre">&quot;rgb_array&quot;</span></code> (frames from <code class="docutils literal notranslate"><span class="pre">env.render()</span></code>). A PettingZoo environment accepts <code class="docutils literal notranslate"><span class="pre">None</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;human&quot;</span></code>, and raises an error for each other value.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Rates</p></td>
+<td><p>The agent acts at <code class="docutils literal notranslate"><span class="pre">agent_hz</span></code>. One agent step contains <code class="docutils literal notranslate"><span class="pre">control_hz</span> <span class="pre">/</span> <span class="pre">agent_hz</span></code> control steps. <code class="docutils literal notranslate"><span class="pre">metadata[&quot;render_fps&quot;]</span></code> is <code class="docutils literal notranslate"><span class="pre">agent_hz</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>Reset</p></td>
+<td><p>Each <code class="docutils literal notranslate"><span class="pre">reset</span></code> makes a new Aviary and sets the flight mode. Then it runs 10 control steps before the first observation. A Gymnasium <code class="docutils literal notranslate"><span class="pre">reset</span></code> rejects an unknown option key; a PettingZoo <code class="docutils literal notranslate"><span class="pre">reset</span></code> ignores it.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Seed</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reset(seed=...)</span></code> seeds the one random generator of the environment. The task, the Randomizer and the simulation use this generator.</p></td>
+</tr>
+<tr class="row-even"><td><p>Info</p></td>
+<td><p>Each environment has a fixed set of keys in <code class="docutils literal notranslate"><span class="pre">info</span></code>. Each key is present after each <code class="docutils literal notranslate"><span class="pre">reset</span></code> and each <code class="docutils literal notranslate"><span class="pre">step</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Failure</p></td>
+<td><p>A crash or a limit ends the episode with a termination. The page of each environment gives the penalty and the events in its termination table.</p></td>
+</tr>
+<tr class="row-even"><td><p>Vehicle</p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">vehicle_pool</span></code> field sets the vehicles. Each entry is a vehicle Config or a Randomizer. Each episode uses one entry. Each pose must be the default pose: <code class="docutils literal notranslate"><span class="pre">start_pos</span></code> and <code class="docutils literal notranslate"><span class="pre">start_orn</span></code> set the start.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Simulation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">env.unwrapped.aviary</span></code> is the Aviary of the current episode.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The <a class="reference internal" href="concepts/env_configs.html"><span class="doc std std-doc">environment Configs page</span></a> explains the design.
+If you have code for PyFlyt 1.0, read the <a class="reference internal" href="migration.html"><span class="doc std std-doc">migration guide</span></a>. The constructor arguments are different.</p>
 <div class="toctree-wrapper compound">
 </div>
+</section>
 <section id="gymnasium-environments">
 <h2>Gymnasium environments<a class="headerlink" href="#gymnasium-environments" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">PyFlyt.gym_envs</span></code> registers these ids with <a class="reference external" href="https://gymnasium.farama.org/">Gymnasium</a>.</p>
@@ -767,27 +821,21 @@ PyFlyt/Airship-Station-Keeping-v0</div>
 </div>
 </div>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gymnasium</span>
-
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXHoverEnvConfig</span>
-
-<span class="n">env</span> <span class="o">=</span> <span class="n">gymnasium</span><span class="o">.</span><span class="n">make</span><span class="p">(</span>
-    <span class="s2">&quot;PyFlyt/QuadX-Hover-v5&quot;</span><span class="p">,</span>
-    <span class="n">config</span><span class="o">=</span><span class="n">QuadXHoverEnvConfig</span><span class="p">(</span><span class="n">sparse_reward</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
-    <span class="n">render_mode</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="n">observation</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-<span class="n">action</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">action_space</span><span class="o">.</span><span class="n">sample</span><span class="p">()</span>
-<span class="n">observation</span><span class="p">,</span> <span class="n">reward</span><span class="p">,</span> <span class="n">termination</span><span class="p">,</span> <span class="n">truncation</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">action</span><span class="p">)</span>
-<span class="n">env</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
-</pre></div>
-</div>
 </section>
 </section>
 <section id="pettingzoo-environments">
 <h2>PettingZoo environments<a class="headerlink" href="#pettingzoo-environments" title="Link to this heading">#</a></h2>
 <p>The multi-agent environments use the parallel API of <a class="reference external" href="https://pettingzoo.farama.org/">PettingZoo</a>.
 They have no registry id. Make them from their class in <code class="docutils literal notranslate"><span class="pre">PyFlyt.pz_envs</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.pz_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">MAQuadXHoverEnv</span><span class="p">,</span> <span class="n">MAQuadXHoverEnvConfig</span>
+
+<span class="n">env</span> <span class="o">=</span> <span class="n">MAQuadXHoverEnv</span><span class="p">(</span><span class="n">MAQuadXHoverEnvConfig</span><span class="p">(</span><span class="n">sparse_reward</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="n">observations</span><span class="p">,</span> <span class="n">infos</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">actions</span> <span class="o">=</span> <span class="p">{</span><span class="n">agent</span><span class="p">:</span> <span class="n">env</span><span class="o">.</span><span class="n">action_space</span><span class="p">(</span><span class="n">agent</span><span class="p">)</span><span class="o">.</span><span class="n">sample</span><span class="p">()</span> <span class="k">for</span> <span class="n">agent</span> <span class="ow">in</span> <span class="n">env</span><span class="o">.</span><span class="n">agents</span><span class="p">}</span>
+<span class="n">observations</span><span class="p">,</span> <span class="n">rewards</span><span class="p">,</span> <span class="n">terminations</span><span class="p">,</span> <span class="n">truncations</span><span class="p">,</span> <span class="n">infos</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">actions</span><span class="p">)</span>
+<span class="n">env</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</pre></div>
+</div>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-3 sd-row-cols-lg-3 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-row docutils">
@@ -873,58 +921,7 @@ MARelayScoutEnv</div>
 </div>
 </div>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.pz_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">MAQuadXHoverEnv</span><span class="p">,</span> <span class="n">MAQuadXHoverEnvConfig</span>
-
-<span class="n">env</span> <span class="o">=</span> <span class="n">MAQuadXHoverEnv</span><span class="p">(</span><span class="n">MAQuadXHoverEnvConfig</span><span class="p">(</span><span class="n">sparse_reward</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
-<span class="n">observations</span><span class="p">,</span> <span class="n">infos</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-<span class="n">actions</span> <span class="o">=</span> <span class="p">{</span><span class="n">agent</span><span class="p">:</span> <span class="n">env</span><span class="o">.</span><span class="n">action_space</span><span class="p">(</span><span class="n">agent</span><span class="p">)</span><span class="o">.</span><span class="n">sample</span><span class="p">()</span> <span class="k">for</span> <span class="n">agent</span> <span class="ow">in</span> <span class="n">env</span><span class="o">.</span><span class="n">agents</span><span class="p">}</span>
-<span class="n">observations</span><span class="p">,</span> <span class="n">rewards</span><span class="p">,</span> <span class="n">terminations</span><span class="p">,</span> <span class="n">truncations</span><span class="p">,</span> <span class="n">infos</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">actions</span><span class="p">)</span>
-<span class="n">env</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
-</pre></div>
-</div>
 </section>
-</section>
-<section id="rules-for-each-environment">
-<h2>Rules for each environment<a class="headerlink" href="#rules-for-each-environment" title="Link to this heading">#</a></h2>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Topic</p></th>
-<th class="head"><p>Rule</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Arguments</p></td>
-<td><p>An environment accepts 2 arguments: a <code class="docutils literal notranslate"><span class="pre">config</span></code> and a <code class="docutils literal notranslate"><span class="pre">render_mode</span></code>. Each parameter of the task is a field of the Config. A <code class="docutils literal notranslate"><span class="pre">config</span></code> of a different class raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Default Config</p></td>
-<td><p>The <code class="docutils literal notranslate"><span class="pre">config</span></code> argument is optional. If you do not give it, the environment uses the default Config of its class.</p></td>
-</tr>
-<tr class="row-even"><td><p>Render mode</p></td>
-<td><p>A Gymnasium environment accepts <code class="docutils literal notranslate"><span class="pre">None</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;human&quot;</span></code> (the PyBullet window) or <code class="docutils literal notranslate"><span class="pre">&quot;rgb_array&quot;</span></code> (frames from <code class="docutils literal notranslate"><span class="pre">env.render()</span></code>). A PettingZoo environment accepts <code class="docutils literal notranslate"><span class="pre">None</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;human&quot;</span></code>.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Rates</p></td>
-<td><p>The agent acts at <code class="docutils literal notranslate"><span class="pre">agent_hz</span></code>. One agent step contains <code class="docutils literal notranslate"><span class="pre">control_hz</span> <span class="pre">/</span> <span class="pre">agent_hz</span></code> control steps. <code class="docutils literal notranslate"><span class="pre">metadata[&quot;render_fps&quot;]</span></code> is <code class="docutils literal notranslate"><span class="pre">agent_hz</span></code>.</p></td>
-</tr>
-<tr class="row-even"><td><p>Reset</p></td>
-<td><p>Each <code class="docutils literal notranslate"><span class="pre">reset</span></code> makes a new Aviary and sets the flight mode. Then it runs 10 control steps before the first observation. A Gymnasium <code class="docutils literal notranslate"><span class="pre">reset</span></code> rejects an unknown option key; a PettingZoo <code class="docutils literal notranslate"><span class="pre">reset</span></code> ignores it.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Seed</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">reset(seed=...)</span></code> seeds the one random generator of the environment. The task, the Randomizer and the simulation use this generator.</p></td>
-</tr>
-<tr class="row-even"><td><p>Info</p></td>
-<td><p>Each environment has a fixed set of keys in <code class="docutils literal notranslate"><span class="pre">info</span></code>. Each key is present after each <code class="docutils literal notranslate"><span class="pre">reset</span></code> and each <code class="docutils literal notranslate"><span class="pre">step</span></code>.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Vehicle</p></td>
-<td><p>The <code class="docutils literal notranslate"><span class="pre">vehicle_pool</span></code> field sets the vehicles. Each entry is a vehicle Config or a Randomizer. Each episode uses one entry. Each pose must be the default pose: <code class="docutils literal notranslate"><span class="pre">start_pos</span></code> and <code class="docutils literal notranslate"><span class="pre">start_orn</span></code> set the start.</p></td>
-</tr>
-<tr class="row-even"><td><p>Simulation</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">env.unwrapped.aviary</span></code> is the Aviary of the current episode.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>The <a class="reference internal" href="concepts/env_configs.html"><span class="doc std std-doc">environment Configs page</span></a> explains the design.
-If you have code for PyFlyt 1.0, read the <a class="reference internal" href="migration.html"><span class="doc std std-doc">migration guide</span></a>. The ids are the same, but the constructor arguments are different.</p>
 </section>
 </section>
 
@@ -975,6 +972,8 @@ If you have code for PyFlyt 1.0, read the <a class="reference internal" href="mi
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#names-and-versions">Names and versions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rules-for-each-environment">Rules for each environment</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gymnasium-environments">Gymnasium environments</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#unverified-gymnasium-environments">Unverified Gymnasium environments</a></li>
 </ul>
@@ -983,7 +982,6 @@ If you have code for PyFlyt 1.0, read the <a class="reference internal" href="mi
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#unverified-pettingzoo-environments">Unverified PettingZoo environments</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rules-for-each-environment">Rules for each environment</a></li>
 </ul>
   </nav></div>
 

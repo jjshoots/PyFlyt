@@ -31,7 +31,7 @@
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=7b302b08" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=09c852cc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -555,13 +555,13 @@
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Info of one agent of the dogfight.</span>
 
 <span class="sd">    Attributes:</span>
-<span class="sd">        out_of_bounds (StrictBool): the aircraft left the flight dome.</span>
+<span class="sd">        out_of_bounds (StrictBool): the vehicle left the flight dome.</span>
 <span class="sd">        env_complete (StrictBool): the task was completed.</span>
-<span class="sd">        collision (StrictBool): the aircraft collided.</span>
-<span class="sd">        health (float): remaining health of the aircraft, from 1.0 down to 0.0.</span>
-<span class="sd">        received_hits (StrictInt): number of hits the aircraft has taken this</span>
+<span class="sd">        collision (StrictBool): the vehicle collided.</span>
+<span class="sd">        health (float): remaining health of the vehicle, from 1.0 down to 0.0.</span>
+<span class="sd">        received_hits (StrictInt): number of hits the vehicle has taken this</span>
 <span class="sd">            episode.</span>
-<span class="sd">        dead (StrictBool): the aircraft ran out of health.</span>
+<span class="sd">        dead (StrictBool): the vehicle ran out of health.</span>
 <span class="sd">        team_win (StrictBool): every opponent is out of health while any of</span>
 <span class="sd">            the agent&#39;s own team has health left.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
@@ -588,7 +588,7 @@
 <span class="sd">            at the beginning of the simulation.</span>
 <span class="sd">        spawn_max_height (PositiveFloat): maximum height to spawn the agents</span>
 <span class="sd">            at the beginning of the simulation.</span>
-<span class="sd">        damage_per_hit (NonNegativeFloat): health taken from an aircraft for</span>
+<span class="sd">        damage_per_hit (NonNegativeFloat): health taken from a vehicle for</span>
 <span class="sd">            each opponent that hits it (in the lethal cone, in range and</span>
 <span class="sd">            chasing), once per simulation step (one ``Aviary.step``, a control</span>
 <span class="sd">            step; an env step runs ``env_step_ratio`` of them); each agent</span>
@@ -604,7 +604,9 @@
 <span class="sd">        sparse_reward (StrictBool): whether to use sparse rewards or not.</span>
 <span class="sd">        flatten_observation (StrictBool): if False, this returns a Dict style</span>
 <span class="sd">            observation.</span>
-<span class="sd">        flight_dome_size (PositiveFloat): size of the allowable flying area.</span>
+<span class="sd">        flight_dome_size (PositiveFloat): radius of the flight dome, m: a</span>
+<span class="sd">            sphere centred on the origin. An agent farther than this from the</span>
+<span class="sd">            origin is out (`out_of_bounds`) and its episode ends as a failure.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="n">team_size</span><span class="p">:</span> <span class="n">PositiveInt</span> <span class="o">=</span> <span class="mi">2</span>

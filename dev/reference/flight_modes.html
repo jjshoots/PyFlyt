@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7b302b08" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=09c852cc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -68,7 +68,7 @@
     <link rel="icon" href="../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Kernel" href="base.html" />
+    <link rel="next" title="Performance" href="performance.html" />
     <link rel="prev" title="Presets" href="presets.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -483,6 +483,7 @@
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="presets.html">Presets</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Flight modes and state</a></li>
+<li class="toctree-l1"><a class="reference internal" href="performance.html">Performance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="base.html">Kernel</a></li>
 <li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="components.html">Components</a></li>
@@ -607,9 +608,19 @@
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">p</span></code>, <code class="docutils literal notranslate"><span class="pre">q</span></code> and <code class="docutils literal notranslate"><span class="pre">r</span></code> are the roll angle, the pitch angle and the yaw angle.
-A <code class="docutils literal notranslate"><span class="pre">v</span></code> before a name gives the rate of that value.
+<p>In PyFlyt, <code class="docutils literal notranslate"><span class="pre">p</span></code>, <code class="docutils literal notranslate"><span class="pre">q</span></code> and <code class="docutils literal notranslate"><span class="pre">r</span></code> are the roll angle, the pitch angle and the yaw angle, in rad.
+They are not body rates. In much of the aerospace literature, <code class="docutils literal notranslate"><span class="pre">p</span></code>, <code class="docutils literal notranslate"><span class="pre">q</span></code> and <code class="docutils literal notranslate"><span class="pre">r</span></code> are the body rates: here, the body rates are <code class="docutils literal notranslate"><span class="pre">vp</span></code>, <code class="docutils literal notranslate"><span class="pre">vq</span></code> and <code class="docutils literal notranslate"><span class="pre">vr</span></code>.
+<code class="docutils literal notranslate"><span class="pre">vp</span></code>, <code class="docutils literal notranslate"><span class="pre">vq</span></code> and <code class="docutils literal notranslate"><span class="pre">vr</span></code> are the angular velocities about the axes of the body frame, in rad/s.
+<code class="docutils literal notranslate"><span class="pre">T</span></code> is the thrust command, a fraction of the full thrust: <code class="docutils literal notranslate"><span class="pre">0</span></code> is no thrust and <code class="docutils literal notranslate"><span class="pre">1</span></code> is full thrust. It has no unit.
+The pwm of a rotor is its throttle command, a fraction of <code class="docutils literal notranslate"><span class="pre">max_rpm</span></code> from <code class="docutils literal notranslate"><span class="pre">0</span></code> to <code class="docutils literal notranslate"><span class="pre">1</span></code>. The thrust of a rotor goes as the square of its rpm.
+The throttle of a rotor in the auxiliary state follows the pwm with a delay, the time constant <code class="docutils literal notranslate"><span class="pre">tau</span></code> of the rotor, and with noise.
+In flight modes 0 to 7, the controller mixes <code class="docutils literal notranslate"><span class="pre">T</span></code> and the attitude commands into one pwm for each rotor. Then it keeps each pwm in <code class="docutils literal notranslate"><span class="pre">[0.05,</span> <span class="pre">1]</span></code>.
+<code class="docutils literal notranslate"><span class="pre">u</span></code> and <code class="docutils literal notranslate"><span class="pre">v</span></code> are the velocities along the x axis and the y axis of the body frame, in m/s. <code class="docutils literal notranslate"><span class="pre">vx</span></code>, <code class="docutils literal notranslate"><span class="pre">vy</span></code> and <code class="docutils literal notranslate"><span class="pre">vz</span></code> are velocities in the ground frame, in m/s. <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code> and <code class="docutils literal notranslate"><span class="pre">z</span></code> are positions in the ground frame, in m.
 If a <code class="docutils literal notranslate"><span class="pre">MultirotorConfig</span></code> has <code class="docutils literal notranslate"><span class="pre">controller=None</span></code>, it has flight mode <code class="docutils literal notranslate"><span class="pre">-1</span></code> only.</p>
+<p>The height controller has no feedforward of the hover thrust.
+Thus in a flight mode with a height setpoint, the vehicle first sags below the setpoint, then it converges in 10 s to 20 s.
+For example, <code class="docutils literal notranslate"><span class="pre">QUADX_CF2X</span></code> in flight mode 7 with the setpoint <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">2)</span></code> is near <code class="docutils literal notranslate"><span class="pre">(1.10,</span> <span class="pre">0.00,</span> <span class="pre">1.90)</span></code> after 4 s and near <code class="docutils literal notranslate"><span class="pre">(1.00,</span> <span class="pre">0.00,</span> <span class="pre">2.00)</span></code> after 20 s.
+A heavier vehicle, such as <code class="docutils literal notranslate"><span class="pre">HEX_X</span></code>, sags more.</p>
 <section id="action-bounds-of-the-quadx-environments">
 <h3>Action bounds of the QuadX environments<a class="headerlink" href="#action-bounds-of-the-quadx-environments" title="Link to this heading">#</a></h3>
 <p>In a QuadX environment, the action is the setpoint of the flight mode.
@@ -647,7 +658,8 @@ The Gymnasium and the PettingZoo QuadX environments use the same table.</p>
 </tbody>
 </table>
 </div>
-<p>The default <code class="docutils literal notranslate"><span class="pre">max_setpoint_velocity</span></code> is <code class="docutils literal notranslate"><span class="pre">pi</span></code> m/s, the same bound as PyFlyt 1.0.
+<p>The thrust bound <code class="docutils literal notranslate"><span class="pre">0.8</span></code> is the same as in PyFlyt 1.0. In flight mode <code class="docutils literal notranslate"><span class="pre">-1</span></code>, a pwm of <code class="docutils literal notranslate"><span class="pre">0.8</span></code> gives <code class="docutils literal notranslate"><span class="pre">0.64</span></code> of the full thrust of the rotor.
+The default <code class="docutils literal notranslate"><span class="pre">max_setpoint_velocity</span></code> is <code class="docutils literal notranslate"><span class="pre">pi</span></code> m/s, the same bound as PyFlyt 1.0.
 If a flight mode has a position or a height, the Config must have a finite <code class="docutils literal notranslate"><span class="pre">flight_dome_size</span></code>.
 If not, the Config raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.
 The environment does not clip an action to its bounds.</p>
@@ -682,7 +694,8 @@ The order is: lift rotors, cruise rotor, surfaces.
 </section>
 <section id="rocket">
 <h2>Rocket<a class="headerlink" href="#rocket" title="Link to this heading">#</a></h2>
-<p>The rocket has flight mode <code class="docutils literal notranslate"><span class="pre">0</span></code> only. The setpoint has 7 values.</p>
+<p>The rocket has flight mode <code class="docutils literal notranslate"><span class="pre">0</span></code> only. The setpoint has 7 values.
+The finlets are the 4 small fins near the top of the rocket. The booster is the main engine at the bottom. The gimbal tilts the booster.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Index</p></th>
@@ -849,11 +862,11 @@ The vehicle joins the state of each of its components, in the order of its compo
       </div>
     </a>
     <a class="right-next"
-       href="base.html"
+       href="performance.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Kernel</p>
+        <p class="prev-next-title">Performance</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

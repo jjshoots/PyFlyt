@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7b302b08" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=09c852cc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -483,6 +483,7 @@
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="presets.html">Presets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="flight_modes.html">Flight modes and state</a></li>
+<li class="toctree-l1"><a class="reference internal" href="performance.html">Performance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="base.html">Kernel</a></li>
 <li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="components.html">Components</a></li>
@@ -627,7 +628,7 @@ tree. <code class="docutils literal notranslate"><span class="pre">__call__</spa
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-type">str</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">str</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">''</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.<span class="pyflyt-constraint">Constraint: no type conversion</span></p></td>
 </tr>
@@ -698,11 +699,11 @@ in metres above the ground plane.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">velocity</span></code><span class="pyflyt-field-type">Vec3</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">velocity</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The wind velocity.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-type">Literal[‘constant_wind’]</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘constant_wind’</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'constant_wind'</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
 </tr>
@@ -766,19 +767,19 @@ vanishes at and below the ground.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">reference_velocity</span></code><span class="pyflyt-field-type">Vec3</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">reference_velocity</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The wind velocity at <code class="docutils literal notranslate"><span class="pre">reference_height</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">reference_height</span></code><span class="pyflyt-field-type">PositiveFloat</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">reference_height</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">10.0</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The height at which the wind equals <code class="docutils literal notranslate"><span class="pre">reference_velocity</span></code>.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">exponent</span></code><span class="pyflyt-field-type">NonNegativeFloat</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">exponent</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">0.14285714285714285</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The shear exponent; 1/7 is the usual value for open terrain in neutral conditions, 0 is constant wind.<span class="pyflyt-constraint">Constraint: ≥ 0</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-type">Literal[‘power_law_wind’]</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘power_law_wind’</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'power_law_wind'</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
 </tr>
@@ -843,19 +844,19 @@ so a seeded simulation reproduces the same gusts.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">intensity</span></code><span class="pyflyt-field-type">NonNegativeVec3</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">intensity</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Per-axis standard deviation of the gust.<span class="pyflyt-constraint">Constraint: ≥ 0</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">mean_velocity</span></code><span class="pyflyt-field-type">Vec3</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">mean_velocity</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The steady wind velocity the gust fluctuates about.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">time_constant</span></code><span class="pyflyt-field-type">PositiveFloat</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">time_constant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Correlation time of the gust in seconds.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-type">Literal[‘gust_wind’]</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘gust_wind’</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'gust_wind'</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
 </tr>
@@ -941,15 +942,15 @@ metres per second, world <code class="docutils literal notranslate"><span class=
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">center</span></code><span class="pyflyt-field-type">Vec2</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">center</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Ground-frame (x, y) of the thermal axis, metres.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">radius</span></code><span class="pyflyt-field-type">PositiveFloat</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">radius</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Radius at which the updraft falls to zero, metres; the sink ring peaks at sqrt(2) * radius.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">core_velocity</span></code><span class="pyflyt-field-type">PositiveFloat</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">core_velocity</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Updraft on the axis, m/s.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
@@ -973,19 +974,19 @@ metres per second, world <code class="docutils literal notranslate"><span class=
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">thermals</span></code><span class="pyflyt-field-type">FrozenSequence[ThermalSpec]</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">thermals</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[ThermalSpec, …]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The thermals; their updrafts add.<span class="pyflyt-constraint">Constraint: min length 1</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">ceiling</span></code><span class="pyflyt-field-type">PositiveFloat</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">ceiling</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">300.0</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Height at and above which every updraft is zero, metres.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">fade_depth</span></code><span class="pyflyt-field-type">PositiveFloat</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">fade_depth</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">30.0</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Depth below <code class="docutils literal notranslate"><span class="pre">ceiling</span></code> over which the updraft fades linearly to zero, metres.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-type">Literal[‘thermal_wind’]</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘thermal_wind’</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'thermal_wind'</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
 </tr>

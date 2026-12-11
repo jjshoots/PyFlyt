@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7b302b08" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=09c852cc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -483,6 +483,7 @@
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="presets.html">Presets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="flight_modes.html">Flight modes and state</a></li>
+<li class="toctree-l1"><a class="reference internal" href="performance.html">Performance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="base.html">Kernel</a></li>
 <li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="components.html">Components</a></li>
@@ -600,11 +601,11 @@ space. Every bound is finite.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">low</span></code><span class="pyflyt-field-type">FrozenSequence[float]</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">low</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, …]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The lower bound of each setpoint value.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">high</span></code><span class="pyflyt-field-type">FrozenSequence[float]</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">high</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, …]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The upper bound of each setpoint value.</p></td>
 </tr>
@@ -628,7 +629,7 @@ space. Every bound is finite.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-type">str</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">str</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">''</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.<span class="pyflyt-constraint">Constraint: no type conversion</span></p></td>
 </tr>
@@ -777,15 +778,15 @@ vehicle’s built-in mode <code class="docutils literal notranslate"><span class
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">mode</span></code><span class="pyflyt-field-type">StrictInt</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">mode</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The flight mode id this controller is selected by; must not collide with one of the vehicle’s built-in modes.<span class="pyflyt-constraint">Constraint: no type conversion</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">base_mode</span></code><span class="pyflyt-field-type">StrictInt</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">base_mode</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The built-in mode this controller’s output is interpreted in.<span class="pyflyt-constraint">Constraint: no type conversion</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-type">str</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">str</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">''</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.<span class="pyflyt-constraint">Constraint: no type conversion</span></p></td>
 </tr>
@@ -903,19 +904,19 @@ once per control step ahead of the base mode it cascades into.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">kp</span></code><span class="pyflyt-field-type">FrozenSequence[float]</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">kp</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, …]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Proportional gains.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">ki</span></code><span class="pyflyt-field-type">FrozenSequence[float]</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">ki</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, …]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Integral gains.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">kd</span></code><span class="pyflyt-field-type">FrozenSequence[float]</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">kd</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, …]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Derivative gains.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">lim</span></code><span class="pyflyt-field-type">FrozenSequence[float]</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">lim</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, …]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Symmetric output/integral limits.</p></td>
 </tr>
@@ -1024,6 +1025,10 @@ saturates that into per-rotor pwm.</p>
 <li><p>6: vx, vy, vr, vz         (ground xy-velocity, yaw-rate, z-velocity)</p></li>
 <li><p>7: x, y, r, z             (position, yaw, height)</p></li>
 </ul>
+<p>Here <code class="docutils literal notranslate"><span class="pre">p,</span> <span class="pre">q,</span> <span class="pre">r</span></code> are the roll, pitch and yaw angles (rad) and <code class="docutils literal notranslate"><span class="pre">vp,</span> <span class="pre">vq,</span> <span class="pre">vr</span></code>
+their rates (rad/s). <code class="docutils literal notranslate"><span class="pre">T</span></code> is the collective thrust command, clipped to
+<code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>: it is on the pwm scale, where a rotor’s pwm is its throttle as a
+fraction of its <code class="docutils literal notranslate"><span class="pre">max_rpm</span></code> (thrust goes as rpm squared).</p>
 <p>Mode <code class="docutils literal notranslate"><span class="pre">-1</span></code> (raw per-rotor pwm) is a drone-level convention handled entirely by
 the <a class="reference internal" href="vehicles.html#PyFlyt.core.vehicles.multirotor.Multirotor" title="PyFlyt.core.vehicles.multirotor.Multirotor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Multirotor</span></code></a>; it never reaches this
 controller, which is why <a class="reference internal" href="#PyFlyt.core.vehicles.controllers.quadx_cascade.QuadXCascadeConfig.valid_modes" title="PyFlyt.core.vehicles.controllers.quadx_cascade.QuadXCascadeConfig.valid_modes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">QuadXCascadeConfig.valid_modes()</span></code></a> excludes it.</p>
@@ -1045,31 +1050,31 @@ loops (<code class="docutils literal notranslate"><span class="pre">z_pos</span>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">ang_vel</span></code><span class="pyflyt-field-type">PIDConfig</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">ang_vel</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">PIDConfig</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Angular-velocity loop; outputs normalized body torque. Three-dimensional.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">ang_pos</span></code><span class="pyflyt-field-type">PIDConfig</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">ang_pos</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">PIDConfig</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Angular-position loop; outputs an angular-velocity command. Three-dimensional.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">lin_vel</span></code><span class="pyflyt-field-type">PIDConfig</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">lin_vel</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">PIDConfig</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Horizontal linear-velocity loop; outputs an angular-position command. Two-dimensional.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">lin_pos</span></code><span class="pyflyt-field-type">PIDConfig</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">lin_pos</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">PIDConfig</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Horizontal linear-position loop; outputs a linear-velocity command. Two-dimensional.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">z_pos</span></code><span class="pyflyt-field-type">PIDConfig</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">z_pos</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">PIDConfig</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Height-position loop; outputs a z-velocity command. One-dimensional.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">z_vel</span></code><span class="pyflyt-field-type">PIDConfig</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">z_vel</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">PIDConfig</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Z-velocity loop; outputs a normalized thrust command. One-dimensional.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-type">Literal[‘quad_x_cascade’]</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘quad_x_cascade’</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'quad_x_cascade'</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
 </tr>

@@ -31,7 +31,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=7b302b08" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=09c852cc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -528,6 +528,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Sequence</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pprint</span><span class="w"> </span><span class="kn">import</span> <span class="n">pprint</span>
@@ -578,6 +579,27 @@
 <span class="sd">&quot;&quot;&quot;</span>
 
 
+<span class="k">class</span><span class="w"> </span><span class="nc">_QuietBulletClient</span><span class="p">(</span><span class="n">bullet_client</span><span class="o">.</span><span class="n">BulletClient</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A ``BulletClient`` that connects without printing ``argv[0]=``.</span>
+
+<span class="sd">    ``BulletClient.__init__`` always passes ``options=&quot;&quot;`` to</span>
+<span class="sd">    ``pybullet.connect``, and PyBullet&#39;s C code prints each parsed option</span>
+<span class="sd">    (``argv[0]=``) to stdout on every connect. With no ``options`` argument</span>
+<span class="sd">    PyBullet connects the same way and prints nothing. This sets the three</span>
+<span class="sd">    attributes that ``BulletClient.__init__`` sets, and inherits the rest.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">connection_mode</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Connects a new physics client.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            connection_mode (int): ``pybullet.DIRECT`` or ``pybullet.GUI``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_shapes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_pid</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getpid</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_client</span> <span class="o">=</span> <span class="n">pybullet</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">connection_mode</span><span class="p">)</span>
+
+
 <span class="n">ObstacleShape</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;box&quot;</span><span class="p">,</span> <span class="s2">&quot;cylinder&quot;</span><span class="p">,</span> <span class="s2">&quot;sphere&quot;</span><span class="p">]</span>
 <span class="sd">&quot;&quot;&quot;The geometry of a static obstacle.&quot;&quot;&quot;</span>
 
@@ -588,7 +610,7 @@
 <div class="viewcode-block" id="ObstacleSpec">
 <a class="viewcode-back" href="../../../reference/simulation.html#PyFlyt.core.simulation.ObstacleSpec">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ObstacleSpec</span><span class="p">(</span><span class="n">FrozenModel</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;One static obstacle: a fixed body that drones collide with.</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;One static obstacle: a fixed body that vehicles collide with.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        shape (ObstacleShape): the geometry.</span>
@@ -641,14 +663,14 @@
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        drones (FrozenSequence[AnyDroneConfig]): the vehicles to spawn, any mix of</span>
-<span class="sd">            variants; spawn poses live on each drone config.</span>
+<span class="sd">            variants; spawn poses live on each vehicle config.</span>
 <span class="sd">        physics_hz (PositiveInt): physics looprate; pybullet recommends 240.</span>
 <span class="sd">        world_scale (PositiveFloat): scaling factor for the ground plane.</span>
 <span class="sd">        render (StrictBool): whether to run the GUI client.</span>
 <span class="sd">        wind (None | AnyWindFieldConfig): optional wind field; ``None`` is</span>
 <span class="sd">            still air.</span>
-<span class="sd">        obstacles (tuple[ObstacleSpec, ...]): static bodies that drones</span>
-<span class="sd">            collide with, spawned after the drones; empty by default.</span>
+<span class="sd">        obstacles (tuple[ObstacleSpec, ...]): static bodies that the</span>
+<span class="sd">            vehicles collide with, spawned after the vehicles; empty by default.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="n">drones</span><span class="p">:</span> <span class="n">FrozenSequence</span><span class="p">[</span><span class="n">AnyDroneConfig</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">min_length</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
@@ -703,8 +725,8 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">np_random</span> <span class="o">=</span> <span class="n">np_random</span> <span class="k">if</span> <span class="n">np_random</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">()</span>
 
         <span class="c1"># the owned physics client — 2.0 composes what 1.0 inherited</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">bullet_client</span><span class="o">.</span><span class="n">BulletClient</span><span class="p">(</span>
-            <span class="n">connection_mode</span><span class="o">=</span><span class="n">pybullet</span><span class="o">.</span><span class="n">GUI</span> <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">render</span> <span class="k">else</span> <span class="n">pybullet</span><span class="o">.</span><span class="n">DIRECT</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="p">:</span> <span class="n">bullet_client</span><span class="o">.</span><span class="n">BulletClient</span> <span class="o">=</span> <span class="n">_QuietBulletClient</span><span class="p">(</span>
+            <span class="n">pybullet</span><span class="o">.</span><span class="n">GUI</span> <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">render</span> <span class="k">else</span> <span class="n">pybullet</span><span class="o">.</span><span class="n">DIRECT</span>
         <span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">physics_hz</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">physics_hz</span>

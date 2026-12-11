@@ -20,9 +20,20 @@ The `QuadXCascadeConfig` flight controller supplies flight modes 0 to 7. Each mu
 | `6` | `vx, vy, vr, vz` | Horizontal velocity in the ground frame, yaw rate, vertical velocity |
 | `7` | `x, y, r, z` | Position, yaw, height |
 
-`p`, `q` and `r` are the roll angle, the pitch angle and the yaw angle.
-A `v` before a name gives the rate of that value.
+In PyFlyt, `p`, `q` and `r` are the roll angle, the pitch angle and the yaw angle, in rad.
+They are not body rates. In much of the aerospace literature, `p`, `q` and `r` are the body rates: here, the body rates are `vp`, `vq` and `vr`.
+`vp`, `vq` and `vr` are the angular velocities about the axes of the body frame, in rad/s.
+`T` is the thrust command, a fraction of the full thrust: `0` is no thrust and `1` is full thrust. It has no unit.
+The pwm of a rotor is its throttle command, a fraction of `max_rpm` from `0` to `1`. The thrust of a rotor goes as the square of its rpm.
+The throttle of a rotor in the auxiliary state follows the pwm with a delay, the time constant `tau` of the rotor, and with noise.
+In flight modes 0 to 7, the controller mixes `T` and the attitude commands into one pwm for each rotor. Then it keeps each pwm in `[0.05, 1]`.
+`u` and `v` are the velocities along the x axis and the y axis of the body frame, in m/s. `vx`, `vy` and `vz` are velocities in the ground frame, in m/s. `x`, `y` and `z` are positions in the ground frame, in m.
 If a `MultirotorConfig` has `controller=None`, it has flight mode `-1` only.
+
+The height controller has no feedforward of the hover thrust.
+Thus in a flight mode with a height setpoint, the vehicle first sags below the setpoint, then it converges in 10 s to 20 s.
+For example, `QUADX_CF2X` in flight mode 7 with the setpoint `(1, 0, 0, 2)` is near `(1.10, 0.00, 1.90)` after 4 s and near `(1.00, 0.00, 2.00)` after 20 s.
+A heavier vehicle, such as `HEX_X`, sags more.
 
 ### Action bounds of the QuadX environments
 
@@ -39,6 +50,7 @@ The Gymnasium and the PettingZoo QuadX environments use the same table.
 | Horizontal position `x` or `y` | `-flight_dome_size` | `flight_dome_size` |
 | Height `z` | `0` | `flight_dome_size` |
 
+The thrust bound `0.8` is the same as in PyFlyt 1.0. In flight mode `-1`, a pwm of `0.8` gives `0.64` of the full thrust of the rotor.
 The default `max_setpoint_velocity` is `pi` m/s, the same bound as PyFlyt 1.0.
 If a flight mode has a position or a height, the Config must have a finite `flight_dome_size`.
 If not, the Config raises a `ValueError`.
@@ -63,6 +75,7 @@ The order is: lift rotors, cruise rotor, surfaces.
 ## Rocket
 
 The rocket has flight mode `0` only. The setpoint has 7 values.
+The finlets are the 4 small fins near the top of the rocket. The booster is the main engine at the bottom. The gimbal tilts the booster.
 
 | Index | Meaning | Range |
 | --- | --- | --- |

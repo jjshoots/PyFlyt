@@ -13,7 +13,7 @@ A scripted policy in `MAQuadXHoverEnv` with 4 agents.
 | API | PettingZoo parallel, 1 agent for each entry of `start_pos` (default 4) |
 | Environment class | `PyFlyt.pz_envs.MAQuadXHoverEnv` |
 | Config class | `PyFlyt.pz_envs.MAQuadXHoverEnvConfig` |
-| Default vehicle | `QUADX_CF2X` |
+| Default vehicle | `QUADX_CF2X`, a quadrotor. Each multirotor preset works: set `vehicle_pool`, for example `vehicle_pool=(HEX_X,)`. |
 
 ## Quick start
 
@@ -24,17 +24,12 @@ config = MAQuadXHoverEnvConfig(sparse_reward=False)
 env = MAQuadXHoverEnv(config)
 observations, infos = env.reset(seed=0)
 
-while env.agents:
-    actions = {agent: env.action_space(agent).sample() for agent in env.agents}
-    observations, rewards, terminations, truncations, infos = env.step(actions)
+actions = {agent: env.action_space(agent).sample() for agent in env.agents}
+observations, rewards, terminations, truncations, infos = env.step(actions)
 env.close()
 ```
 
-The `config` argument is optional.
-If you do not give it, the environment uses the default Config.
-The only render mode is the PyBullet window: `render_mode` is `"human"` or `None`.
-Any other value raises an error. Thus `env.render()` does not give frames.
-A `reset` ignores option keys that it does not know.
+The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
 
@@ -60,8 +55,8 @@ The observation of an agent is one vector with these parts, in this order:
 | Orientation | 4 or 3 | Quaternion. Euler angles if `angle_representation="euler"`. |
 | Linear velocity | 3 | Body frame, in m/s |
 | Position | 3 | Ground frame, in m |
-| Auxiliary state | 4 | The throttle of each rotor |
-| Previous action | 4 | The action of the agent in the previous agent step |
+| Auxiliary state | 1 for each rotor, 4 for a quadrotor | The throttle of each rotor |
+| Previous action | 4, or 1 for each rotor in flight mode `-1` | The action of the agent in the previous agent step |
 | Hover point | 3 | The start position of the agent, in the ground frame, in m |
 
 ## Action space
@@ -115,5 +110,3 @@ This environment does not set `env_complete`.
 - The auxiliary state comes before the previous action. The Gymnasium environments use the opposite order.
 - An agent leaves `env.agents` after its termination or its truncation. The episode ends when the list is empty.
 - If the Config has a Randomizer, each agent gets a different sample of the vehicle.
-- A `reset` makes a new simulation and runs 10 control steps before the first observation.
-- `env.aviary` is the Aviary of the current episode.

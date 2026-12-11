@@ -7,6 +7,7 @@ The build generates the API pages from the docstrings and from the live pydantic
 :hidden:
 reference/presets
 reference/flight_modes
+reference/performance
 reference/base
 reference/simulation
 reference/components
@@ -41,7 +42,14 @@ The setpoint of each flight mode. The layout of the state and of the auxiliary s
 :link: reference/glossary
 :link-type: doc
 
-The approved term for each concept of PyFlyt.
+The definition of each term that the documentation uses.
+:::
+
+:::{grid-item-card} Performance
+:link: reference/performance
+:link-type: doc
+
+The steps per second of a simulation and of an environment.
 :::
 
 ::::

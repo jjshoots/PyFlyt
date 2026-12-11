@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7b302b08" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=09c852cc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -610,22 +610,15 @@ A thermal is a column of rising air. The updraft is the vertical speed of that a
 <span class="n">config</span> <span class="o">=</span> <span class="n">FixedwingThermalSoaringEnvConfig</span><span class="p">(</span><span class="n">updraft_probe_offset</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span>
 <span class="n">env</span> <span class="o">=</span> <span class="n">FixedwingThermalSoaringEnv</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
 <span class="n">observation</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-
-<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">300</span><span class="p">):</span>
-    <span class="n">action</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">action_space</span><span class="o">.</span><span class="n">sample</span><span class="p">()</span>
-    <span class="n">observation</span><span class="p">,</span> <span class="n">reward</span><span class="p">,</span> <span class="n">termination</span><span class="p">,</span> <span class="n">truncation</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">action</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">termination</span> <span class="ow">or</span> <span class="n">truncation</span><span class="p">:</span>
-        <span class="k">break</span>
+<span class="n">observation</span><span class="p">,</span> <span class="n">reward</span><span class="p">,</span> <span class="n">termination</span><span class="p">,</span> <span class="n">truncation</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">action_space</span><span class="o">.</span><span class="n">sample</span><span class="p">())</span>
 <span class="n">env</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">config</span></code> argument is optional.
-If you do not give it, the environment uses the default Config.
-The loop stops after 300 agent steps. A full episode is 3600 agent steps.</p>
+<p>A full episode is 3600 agent steps.
+The <a class="reference internal" href="../environments.html#rules-for-each-environment"><span class="std std-ref">rules for each environment</span></a> give the arguments, the render modes and the reset.</p>
 </section>
 <section id="config">
 <h2>Config<a class="headerlink" href="#config" title="Link to this heading">#</a></h2>
-<p class="pyflyt-table-caption">Fields of <a class="reference internal" href="../reference/gym_envs.html#PyFlyt.gym_envs.fixedwing_envs.fixedwing_thermal_soaring_env.FixedwingThermalSoaringEnvConfig" title="PyFlyt.gym_envs.fixedwing_envs.fixedwing_thermal_soaring_env.FixedwingThermalSoaringEnvConfig"><code class="docutils literal notranslate"><span class="pre">FixedwingThermalSoaringEnvConfig</span></code></a></p>
 <div class="pyflyt-table-wrap docutils container">
 <div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
 <thead>
@@ -635,105 +628,63 @@ The loop stops after 300 agent steps. A full episode is 3600 agent steps.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">floor_height</span></code><span class="pyflyt-field-type">PositiveFloat</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">floor_height</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Altitude below which the vehicle has struck the ground (a failure), metres.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">updraft_probe_offset</span></code><span class="pyflyt-field-type">PositiveFloat</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">updraft_probe_offset</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">5.0</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Lateral distance of the left and right updraft probes from the vehicle, metres.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-</tbody>
-</table>
-</div>
-</div>
-<p class="pyflyt-table-caption">Fields from <a class="reference internal" href="../reference/gym_envs.html#PyFlyt.gym_envs.fixedwing_envs.fixedwing_base_env.FixedwingEnvConfig" title="PyFlyt.gym_envs.fixedwing_envs.fixedwing_base_env.FixedwingEnvConfig"><code class="docutils literal notranslate"><span class="pre">FixedwingEnvConfig</span></code></a></p>
-<div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Field and type</p></th>
-<th class="head"><p>Default</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">flight_mode</span></code><span class="pyflyt-field-type">StrictInt</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">flight_mode</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The flight mode of the UAV.<span class="pyflyt-constraint">Constraint: no type conversion</span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The flight mode of the vehicle.<span class="pyflyt-constraint">Constraint: no type conversion</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">flight_dome_size</span></code><span class="pyflyt-field-type">PositiveFloat</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">flight_dome_size</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">600.0</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Distance from the origin beyond which the episode fails, metres.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Radius of the flight dome, m: a sphere centred on the origin. The episode ends as a failure (<code class="docutils literal notranslate"><span class="pre">out_of_bounds</span></code>) when the vehicle is farther than this from the origin.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-</tbody>
-</table>
-</div>
-</div>
-<p class="pyflyt-table-caption">Fields from <a class="reference internal" href="../reference/gym_envs.html#PyFlyt.gym_envs.env_config.EnvConfig" title="PyFlyt.gym_envs.env_config.EnvConfig"><code class="docutils literal notranslate"><span class="pre">EnvConfig</span></code></a></p>
-<div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Field and type</p></th>
-<th class="head"><p>Default</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">start_pos</span></code><span class="pyflyt-field-type">Vec3</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">start_pos</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">100.0)</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Spawn position; the vehicle starts heading +x at the preset’s <code class="docutils literal notranslate"><span class="pre">starting_velocity</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">start_orn</span></code><span class="pyflyt-field-type">Vec3</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">start_orn</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Spawn orientation of the vehicle, in Euler angles (radians).</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">render_resolution</span></code><span class="pyflyt-field-type">tuple[PositiveInt, PositiveInt]</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">render_resolution</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[int, int]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(480,</span> <span class="pre">480)</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> [height, width] of the frames returned by <code class="docutils literal notranslate"><span class="pre">render()</span></code>.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-</tbody>
-</table>
-</div>
-</div>
-<p class="pyflyt-table-caption">Fields from <a class="reference internal" href="../reference/gym_envs.html#PyFlyt.gym_envs.env_config.BaseEnvConfig" title="PyFlyt.gym_envs.env_config.BaseEnvConfig"><code class="docutils literal notranslate"><span class="pre">BaseEnvConfig</span></code></a></p>
-<div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Field and type</p></th>
-<th class="head"><p>Default</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">vehicle_pool</span></code><span class="pyflyt-field-type">FrozenSequence[FixedwingConfig | Randomizer[FixedwingConfig]]</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">vehicle_pool</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[FixedwingConfig | Randomizer[FixedwingConfig], …]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(GLIDER,)</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The vehicles, one per episode; each must be unpowered (<code class="docutils literal notranslate"><span class="pre">rotors=None</span></code>). Defaults to <code class="docutils literal notranslate"><span class="pre">GLIDER</span></code> alone.<span class="pyflyt-constraint">Constraint: min length 1</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">max_duration_seconds</span></code><span class="pyflyt-field-type">PositiveFloat</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">max_duration_seconds</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">120.0</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Time limit of an episode.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">angle_representation</span></code><span class="pyflyt-field-type">AngleRepresentation</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">angle_representation</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘euler’ | ‘quaternion’</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'quaternion'</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Whether the observation carries the orientation as Euler angles (3 values) or as a quaternion (4 values).</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">agent_hz</span></code><span class="pyflyt-field-type">PositiveInt</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">agent_hz</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">30</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Rate of the agent to environment interaction; must roundly divide the vehicle’s <code class="docutils literal notranslate"><span class="pre">control_hz</span></code>.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">world_scale</span></code><span class="pyflyt-field-type">PositiveFloat</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">world_scale</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Scaling factor for the ground plane.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">camera</span></code><span class="pyflyt-field-type">CameraConfig</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">camera</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">CameraConfig</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">CameraConfig()</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The onboard camera, mounted when the env renders or when the task observes images. Its <code class="docutils literal notranslate"><span class="pre">fps</span></code> must be left unset: the env captures one image per agent step.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">wind</span></code><span class="pyflyt-field-type">None | AnyWindFieldConfig</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">wind</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | WindFieldConfig</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The wind field of every episode; <code class="docutils literal notranslate"><span class="pre">None</span></code> is still air.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code><span class="pyflyt-field-type">None | Randomizer[AnyWindFieldConfig]</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | Randomizer[WindFieldConfig]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">Randomizer(ThermalWindConfig(thermals=(ThermalSpec(...),</span> <span class="pre">...</span> <span class="pre">3</span> <span class="pre">entries)),</span> <span class="pre">3</span> <span class="pre">rules)</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Samples the thermals of each episode; defaults to three thermals in a 400 m x 400 m square.</p></td>
 </tr>
@@ -742,7 +693,6 @@ The loop stops after 300 agent steps. A full episode is 3600 agent steps.</p>
 </div>
 </div>
 <p>The thermals are the wind field of the episode. Their Config is a <code class="docutils literal notranslate"><span class="pre">ThermalWindConfig</span></code>:</p>
-<p class="pyflyt-table-caption">Fields of <a class="reference internal" href="../reference/wind.html#PyFlyt.core.wind.thermal.ThermalWindConfig" title="PyFlyt.core.wind.thermal.ThermalWindConfig"><code class="docutils literal notranslate"><span class="pre">ThermalWindConfig</span></code></a></p>
 <div class="pyflyt-table-wrap docutils container">
 <div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
 <thead>
@@ -752,33 +702,19 @@ The loop stops after 300 agent steps. A full episode is 3600 agent steps.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">thermals</span></code><span class="pyflyt-field-type">FrozenSequence[ThermalSpec]</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">thermals</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[ThermalSpec, …]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The thermals; their updrafts add.<span class="pyflyt-constraint">Constraint: min length 1</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">ceiling</span></code><span class="pyflyt-field-type">PositiveFloat</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">ceiling</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">300.0</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Height at and above which every updraft is zero, metres.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">fade_depth</span></code><span class="pyflyt-field-type">PositiveFloat</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">fade_depth</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">30.0</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Depth below <code class="docutils literal notranslate"><span class="pre">ceiling</span></code> over which the updraft fades linearly to zero, metres.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-</tbody>
-</table>
-</div>
-</div>
-<p class="pyflyt-table-caption">Fields from <a class="reference internal" href="../reference/wind.html#PyFlyt.core.wind.base.WindFieldConfig" title="PyFlyt.core.wind.base.WindFieldConfig"><code class="docutils literal notranslate"><span class="pre">WindFieldConfig</span></code></a></p>
-<div class="pyflyt-table-wrap docutils container">
-<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Field and type</p></th>
-<th class="head"><p>Default</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-type">Literal[‘thermal_wind’]</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘thermal_wind’</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'thermal_wind'</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
 </tr>
@@ -796,15 +732,15 @@ The loop stops after 300 agent steps. A full episode is 3600 agent steps.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">center</span></code><span class="pyflyt-field-type">Vec2</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">center</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Ground-frame (x, y) of the thermal axis, metres.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">radius</span></code><span class="pyflyt-field-type">PositiveFloat</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">radius</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Radius at which the updraft falls to zero, metres; the sink ring peaks at sqrt(2) * radius.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">core_velocity</span></code><span class="pyflyt-field-type">PositiveFloat</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">core_velocity</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Updraft on the axis, m/s.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
@@ -1027,7 +963,6 @@ The key <code class="docutils literal notranslate"><span class="pre">env_complet
 <section id="notes">
 <h2>Notes<a class="headerlink" href="#notes" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>A failure is a termination because of a crash or a limit. The reward of that agent step is exactly the failure penalty, <code class="docutils literal notranslate"><span class="pre">-100</span></code>.</p></li>
 <li><p>The environment applies the failure penalty last. It replaces the energy terms of that agent step.</p></li>
 <li><p>A thermal with the centre <code class="docutils literal notranslate"><span class="pre">c</span></code>, the radius <code class="docutils literal notranslate"><span class="pre">R</span></code> and the core updraft <code class="docutils literal notranslate"><span class="pre">W</span></code> gives the updraft <code class="docutils literal notranslate"><span class="pre">W</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">-</span> <span class="pre">x)</span> <span class="pre">*</span> <span class="pre">exp(-x)</span></code>, with <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">r^2</span> <span class="pre">/</span> <span class="pre">R^2</span></code>. The <code class="docutils literal notranslate"><span class="pre">r</span></code> is the horizontal distance from <code class="docutils literal notranslate"><span class="pre">c</span></code>.</p></li>
 <li><p>The updraft is <code class="docutils literal notranslate"><span class="pre">W</span></code> at the centre and <code class="docutils literal notranslate"><span class="pre">0</span></code> at the distance <code class="docutils literal notranslate"><span class="pre">R</span></code>. Outside <code class="docutils literal notranslate"><span class="pre">R</span></code>, the air goes down. The largest downdraft is <code class="docutils literal notranslate"><span class="pre">0.135</span> <span class="pre">*</span> <span class="pre">W</span></code>, at the distance <code class="docutils literal notranslate"><span class="pre">1.41</span> <span class="pre">*</span> <span class="pre">R</span></code>.</p></li>
@@ -1041,8 +976,6 @@ The key <code class="docutils literal notranslate"><span class="pre">env_complet
 <li><p>The Config rejects a vehicle with rotors, a <code class="docutils literal notranslate"><span class="pre">flight_mode</span></code> other than <code class="docutils literal notranslate"><span class="pre">0</span></code>, and a wind field that is not a <code class="docutils literal notranslate"><span class="pre">ThermalWindConfig</span></code>.</p></li>
 <li><p>The Config does not check a sampled radius. If a rule of the Randomizer gives a radius of <code class="docutils literal notranslate"><span class="pre">0</span></code> or less, the <code class="docutils literal notranslate"><span class="pre">reset</span></code> fails.</p></li>
 <li><p>The floor check uses <code class="docutils literal notranslate"><span class="pre">floor_height</span></code>, because a fast glider can go through the floor with no contact.</p></li>
-<li><p>A <code class="docutils literal notranslate"><span class="pre">reset</span></code> makes a new simulation and runs 10 control steps before the first observation.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">env.unwrapped.aviary</span></code> is the Aviary of the current episode.</p></li>
 </ul>
 </section>
 <section id="verification">

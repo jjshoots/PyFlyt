@@ -29,18 +29,12 @@ from PyFlyt.gym_envs import FixedwingThermalSoaringEnv, FixedwingThermalSoaringE
 config = FixedwingThermalSoaringEnvConfig(updraft_probe_offset=5.0)
 env = FixedwingThermalSoaringEnv(config)
 observation, info = env.reset(seed=0)
-
-for _ in range(300):
-    action = env.action_space.sample()
-    observation, reward, termination, truncation, info = env.step(action)
-    if termination or truncation:
-        break
+observation, reward, termination, truncation, info = env.step(env.action_space.sample())
 env.close()
 ```
 
-The `config` argument is optional.
-If you do not give it, the environment uses the default Config.
-The loop stops after 300 agent steps. A full episode is 3600 agent steps.
+A full episode is 3600 agent steps.
+The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
 
@@ -132,7 +126,6 @@ The key `env_complete` becomes `True` only at truncation, and only if `altitude_
 
 ## Notes
 
-- A failure is a termination because of a crash or a limit. The reward of that agent step is exactly the failure penalty, `-100`.
 - The environment applies the failure penalty last. It replaces the energy terms of that agent step.
 - A thermal with the centre `c`, the radius `R` and the core updraft `W` gives the updraft `W * (1 - x) * exp(-x)`, with `x = r^2 / R^2`. The `r` is the horizontal distance from `c`.
 - The updraft is `W` at the centre and `0` at the distance `R`. Outside `R`, the air goes down. The largest downdraft is `0.135 * W`, at the distance `1.41 * R`.
@@ -146,8 +139,6 @@ The key `env_complete` becomes `True` only at truncation, and only if `altitude_
 - The Config rejects a vehicle with rotors, a `flight_mode` other than `0`, and a wind field that is not a `ThermalWindConfig`.
 - The Config does not check a sampled radius. If a rule of the Randomizer gives a radius of `0` or less, the `reset` fails.
 - The floor check uses `floor_height`, because a fast glider can go through the floor with no contact.
-- A `reset` makes a new simulation and runs 10 control steps before the first observation.
-- `env.unwrapped.aviary` is the Aviary of the current episode.
 
 ## Verification
 

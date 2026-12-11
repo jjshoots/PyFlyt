@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7b302b08" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=09c852cc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -483,6 +483,7 @@
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="presets.html">Presets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="flight_modes.html">Flight modes and state</a></li>
+<li class="toctree-l1"><a class="reference internal" href="performance.html">Performance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="base.html">Kernel</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Simulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="components.html">Components</a></li>
@@ -579,7 +580,7 @@ verbatim from the 1.0 Aviary.</p>
 <dt class="sig sig-object py" id="PyFlyt.core.simulation.ObstacleSpec">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.core.simulation.</span></span><span class="sig-name descname"><span class="pre">ObstacleSpec</span></span><a class="reference internal" href="../_modules/PyFlyt/core/simulation.html#ObstacleSpec"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.simulation.ObstacleSpec" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="base.html#PyFlyt.base.config.FrozenModel" title="PyFlyt.base.config.FrozenModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">FrozenModel</span></code></a></p>
-<p>One static obstacle: a fixed body that drones collide with.</p>
+<p>One static obstacle: a fixed body that vehicles collide with.</p>
 <div class="pyflyt-table-wrap docutils container">
 <div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
 <thead>
@@ -589,23 +590,23 @@ verbatim from the 1.0 Aviary.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">shape</span></code><span class="pyflyt-field-type">ObstacleShape</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">shape</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘box’ | ‘cylinder’ | ‘sphere’</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The geometry.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">position</span></code><span class="pyflyt-field-type">Vec3</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">position</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The centre of the body in the ground frame, m.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">orientation</span></code><span class="pyflyt-field-type">Vec3</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">orientation</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Euler angles of the body, rad.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">half_extents</span></code><span class="pyflyt-field-type">_HalfExtents</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">half_extents</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">_HalfExtents</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(0.5,</span> <span class="pre">0.5,</span> <span class="pre">0.5)</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Half the size of the body along its own x, y and z axes, m. A box uses all three. A cylinder (axis along z) has radius <code class="docutils literal notranslate"><span class="pre">half_extents[0]</span></code>, which must equal <code class="docutils literal notranslate"><span class="pre">half_extents[1]</span></code>, and height <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">half_extents[2]</span></code>. A sphere has radius <code class="docutils literal notranslate"><span class="pre">half_extents[0]</span></code>, and all three must be equal.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">rgba</span></code><span class="pyflyt-field-type">Vec4</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">rgba</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float, float]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(0.5,</span> <span class="pre">0.5,</span> <span class="pre">0.5,</span> <span class="pre">1.0)</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Colour of the visual shape.</p></td>
 </tr>
@@ -629,29 +630,29 @@ verbatim from the 1.0 Aviary.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">drones</span></code><span class="pyflyt-field-type">FrozenSequence[AnyDroneConfig]</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">drones</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[DroneConfig, …]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The vehicles to spawn, any mix of variants; spawn poses live on each drone config.<span class="pyflyt-constraint">Constraint: min length 1</span></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The vehicles to spawn, any mix of variants; spawn poses live on each vehicle config.<span class="pyflyt-constraint">Constraint: min length 1</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">physics_hz</span></code><span class="pyflyt-field-type">PositiveInt</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">physics_hz</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">240</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Physics looprate; pybullet recommends 240.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">world_scale</span></code><span class="pyflyt-field-type">PositiveFloat</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">world_scale</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Scaling factor for the ground plane.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">render</span></code><span class="pyflyt-field-type">StrictBool</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">render</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">bool</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Whether to run the GUI client.<span class="pyflyt-constraint">Constraint: no type conversion</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">wind</span></code><span class="pyflyt-field-type">None | AnyWindFieldConfig</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">wind</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | WindFieldConfig</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Optional wind field; <code class="docutils literal notranslate"><span class="pre">None</span></code> is still air.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">obstacles</span></code><span class="pyflyt-field-type">tuple[ObstacleSpec, …]</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">obstacles</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[ObstacleSpec, …]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">()</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> Static bodies that drones collide with, spawned after the drones; empty by default.</p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Static bodies that the vehicles collide with, spawned after the vehicles; empty by default.</p></td>
 </tr>
 </tbody>
 </table>

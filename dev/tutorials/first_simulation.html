@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7b302b08" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=09c852cc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -591,7 +591,7 @@ To open the PyBullet window on your computer, change <code class="docutils liter
 </section>
 <section id="command-the-vehicle">
 <h2>Command the vehicle<a class="headerlink" href="#command-the-vehicle" title="Link to this heading">#</a></h2>
-<p>In flight mode 7, the setpoint is <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y,</span> <span class="pre">yaw,</span> <span class="pre">z)</span></code>.
+<p>In flight mode 7, the setpoint is <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y,</span> <span class="pre">r,</span> <span class="pre">z)</span></code>: the position in m, the yaw angle <code class="docutils literal notranslate"><span class="pre">r</span></code> in rad and the height in m.
 When you select a flight mode, the vehicle sets the setpoint to its current pose.
 Thus the quadrotor stayed in its position in the first part.</p>
 <ol class="arabic">
@@ -605,8 +605,10 @@ Thus the quadrotor stayed in its position in the first part.</p>
 </div>
 </li>
 <li><p>Run the file.</p></li>
-<li><p>Make sure that the second output is a position near <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">0,</span> <span class="pre">2)</span></code>.</p></li>
+<li><p>Make sure that the second output is a position near <code class="docutils literal notranslate"><span class="pre">(1.1,</span> <span class="pre">0.0,</span> <span class="pre">1.9)</span></code>.</p></li>
 </ol>
+<p>After 4 s, the vehicle is still below and past the setpoint. It settles at <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">0,</span> <span class="pre">2)</span></code> in 10 s to 20 s.
+The <a class="reference internal" href="../reference/flight_modes.html"><span class="doc std std-doc">flight modes page</span></a> explains why.</p>
 <p>The vehicle keeps a setpoint until you give a new setpoint.</p>
 </section>
 <section id="read-the-state">

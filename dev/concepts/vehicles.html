@@ -10,10 +10,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://taijunjet.com/PyFlyt/dev/concepts/vehicles.html" />
 <meta property="og:site_name" content="PyFlyt" />
-<meta property="og:description" content="A vehicle is a DroneConfig subclass that contains component Configs, and the DroneInstance that the Config builds. The classes are in PyFlyt.core.vehicles. The composition of a Multirotor and the p..." />
+<meta property="og:description" content="A vehicle is a DroneConfig subclass that contains component Configs, and the DroneInstance that the Config builds. The classes are in PyFlyt.core.vehicles. The prose of these pages says “vehicle”. ..." />
 <meta property="og:image" content="https://taijunjet.com/PyFlyt/dev/_static/img/pyflyt_cover.jpg" />
 <meta property="og:image:alt" content="PyFlyt" />
-<meta name="description" content="A vehicle is a DroneConfig subclass that contains component Configs, and the DroneInstance that the Config builds. The classes are in PyFlyt.core.vehicles. The composition of a Multirotor and the p..." />
+<meta name="description" content="A vehicle is a DroneConfig subclass that contains component Configs, and the DroneInstance that the Config builds. The classes are in PyFlyt.core.vehicles. The prose of these pages says “vehicle”. ..." />
 
     <title>Vehicles &#8212; PyFlyt</title>
   
@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7b302b08" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=09c852cc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -555,7 +555,9 @@
   <section class="tex2jax_ignore mathjax_ignore" id="vehicles">
 <h1>Vehicles<a class="headerlink" href="#vehicles" title="Link to this heading">#</a></h1>
 <p>A vehicle is a <code class="docutils literal notranslate"><span class="pre">DroneConfig</span></code> subclass that contains component Configs, and the <code class="docutils literal notranslate"><span class="pre">DroneInstance</span></code> that the Config builds.</p>
-<p>The classes are in <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.vehicles</span></code>.</p>
+<p>The classes are in <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.vehicles</span></code>.
+The prose of these pages says “vehicle”. The API uses the name <code class="docutils literal notranslate"><span class="pre">drone</span></code> for a vehicle: <code class="docutils literal notranslate"><span class="pre">AviaryConfig.drones</span></code>, <code class="docutils literal notranslate"><span class="pre">DroneConfig</span></code> and <code class="docutils literal notranslate"><span class="pre">aviary.drones</span></code>.
+The info model <code class="docutils literal notranslate"><span class="pre">AircraftEnvInfo</span></code> also names a vehicle.</p>
 <div class="pyflyt-diagram pyflyt-diagram-vehicle_composition docutils container">
 <div class="pyflyt-diagram-svg"><svg role="img" aria-labelledby="diagram-vehicle_composition-title" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 372" width="780" height="372"><title id="diagram-vehicle_composition-title">The parts of a Multirotor. A setpoint goes through an optional mode controller, then the flight controller, then the mixer, then the Motors component, which applies forces to the PyBullet body. The state goes from PyBullet to the controllers again. Flight mode -1 sends the setpoint to the Motors component directly.</title>
   <defs><marker id="vehicle_composition-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="pf-head" d="M0 0L10 5L0 10z"/></marker></defs>
@@ -628,31 +630,31 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">urdf_path</span></code><span class="pyflyt-field-type">StrictStr</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">urdf_path</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">str</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Path to the vehicle’s URDF; absolute, or relative to PyFlyt’s bundled <code class="docutils literal notranslate"><span class="pre">models/</span></code> directory.<span class="pyflyt-constraint">Constraint: no type conversion</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">start_pos</span></code><span class="pyflyt-field-type">Vec3</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">start_pos</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">1.0)</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Spawn position; part of the config tree so an experiment’s hash captures placement.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">start_orn_euler</span></code><span class="pyflyt-field-type">Vec3</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">start_orn_euler</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[float, float, float]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Spawn orientation in Euler angles (radians).</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">control_hz</span></code><span class="pyflyt-field-type">PositiveInt</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">control_hz</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">120</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Control looprate; must divide the aviary’s <code class="docutils literal notranslate"><span class="pre">physics_hz</span></code> (checked at instantiation).<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">camera</span></code><span class="pyflyt-field-type">None | CameraConfig</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">camera</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | CameraConfig</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Optional onboard camera.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">mode_controllers</span></code><span class="pyflyt-field-type">tuple[AnyModeControllerConfig, …]</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">mode_controllers</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[ModeControllerConfig, …]</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">()</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Custom flight modes; each controller adds its <code class="docutils literal notranslate"><span class="pre">mode</span></code> id to the vehicle and cascades into one of the built-in modes.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-type">str</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">str</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">''</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.<span class="pyflyt-constraint">Constraint: no type conversion</span></p></td>
 </tr>
@@ -713,27 +715,27 @@ For example, a hexacopter is a <code class="docutils literal notranslate"><span 
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">rotors</span></code><span class="pyflyt-field-type">RotorsConfig</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">rotors</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">RotorsConfig</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The rotor array; the order of its <code class="docutils literal notranslate"><span class="pre">rotors</span></code> list defines pwm ordering. The opt-in rotor fidelity effects (ground effect, rotor drag, battery sag) are fields of this config.</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">mixer</span></code><span class="pyflyt-field-type">AnyMixerConfig</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">mixer</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">MixerConfig</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> How commands map to rotors.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">controller</span></code><span class="pyflyt-field-type">None | AnyFlightControllerConfig</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">controller</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | FlightControllerConfig</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> The flight controller implementing this vehicle’s built-in modes; <code class="docutils literal notranslate"><span class="pre">None</span></code> restricts the vehicle to mode -1 (raw pwm).</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">body</span></code><span class="pyflyt-field-type">None | BoringBodiesConfig</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">body</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | BoringBodiesConfig</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Optional drag bodies.</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">rotational_drag_coef</span></code><span class="pyflyt-field-type">NonNegativeFloat</span></p></td>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">rotational_drag_coef</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Pseudo drag coefficient for body-frame rotational damping.<span class="pyflyt-constraint">Constraint: ≥ 0</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">pwm_floor</span></code><span class="pyflyt-field-type">NonNegativeFloat</span></p></td>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">pwm_floor</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
 <td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">0.05</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Lower pwm saturation bound (idle throttle) applied after mixing in controlled modes.<span class="pyflyt-constraint">Constraint: ≥ 0</span></p></td>
 </tr>

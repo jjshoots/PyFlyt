@@ -6,7 +6,21 @@ Each preset has a builder function, which returns a new Config, and a constant, 
 The build generates this table from `PyFlyt.core.vehicles.presets`.
 
 ```{pyflyt-presets}
+QUADX_CF2X: A small quadrotor, a model of the Crazyflie 2.x. It has 4 rotors in an X.
+HEX_X: A hexarotor with 6 rotors in an X, all in one plane.
+OCT_X: An octorotor with 8 rotors in an X, all in one plane.
+COAX_X8: An octorotor with 4 arms. Each arm has 2 rotors, one above the other, that turn in opposite directions.
+Y6: A hexarotor with 3 arms, one arm to the front. Each arm has 2 rotors, one above the other, that turn in opposite directions.
+QUADPLANE_DEFAULT: A plane that can also hover. It has 4 lift rotors for vertical flight, 1 cruise rotor for forward flight and a fixed wing.
+AIRSHIP_DEFAULT: An airship that almost floats in the air. It has 2 thrusters that tilt to push forward or up.
+FIXEDWING_DEFAULT: A small plane with a fixed wing, a tail and 1 motor.
+ACROWING: A small plane for aerobatics. It has the same layout as `FIXEDWING_DEFAULT` with different wing and tail parameters.
+GLIDER: The plane of `FIXEDWING_DEFAULT` with no motor. It starts at 15 m/s.
+ROCKET_DEFAULT: A rocket at 1:10 scale. It has 1 main engine (the booster) on a gimbal that tilts it, and 4 small fins near the top (the finlets).
 ```
+
+`QUADX_CF2X`, `FIXEDWING_DEFAULT`, `ACROWING` and `ROCKET_DEFAULT` have the parameters of the same vehicles in PyFlyt 1.0.
+The other multirotor presets use the rotors and the flight controller gains of `QUADX_CF2X`.
 
 A Config is frozen, thus it is safe to use the constant in many places.
 To make a different vehicle, call `replace` on the constant.

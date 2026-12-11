@@ -28,19 +28,12 @@ from PyFlyt.gym_envs import QuadplaneTransitionEnv, QuadplaneTransitionEnvConfig
 config = QuadplaneTransitionEnvConfig(sparse_reward=False)
 env = QuadplaneTransitionEnv(config)
 observation, info = env.reset(seed=0)
-
-for _ in range(100):
-    action = env.action_space.sample()
-    observation, reward, termination, truncation, info = env.step(action)
-    if termination or truncation:
-        break
+observation, reward, termination, truncation, info = env.step(env.action_space.sample())
 env.close()
 ```
 
-The loop stops after 100 agent steps. A full episode has 4500 agent steps.
-The `config` argument is optional.
-If you do not give it, the environment uses the default Config.
-Give `render_mode="rgb_array"` to get frames from `env.render()`.
+A full episode has 4500 agent steps.
+The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
 
@@ -143,7 +136,6 @@ The key `transitioned` is `True` if the vehicle was in wing-borne flight one tim
 
 ## Notes
 
-- A failure is a termination because of a crash or a limit. The reward of that agent step is exactly the failure penalty, `-100`.
 - The environment applies the failure penalty last. It replaces the dense terms and each bonus of that agent step.
 - The reward of `100` for a waypoint or for the landing replaces all other terms of that control step, but not a failure penalty.
 - The vehicle starts at rest on the landing pad, at `start_pos`.
@@ -154,8 +146,6 @@ The key `transitioned` is `True` if the vehicle was in wing-borne flight one tim
 - The Config rejects `waypoints.use_yaw_targets=True`. This environment does not observe yaw targets.
 - A contact with a waypoint marker has no effect. The markers exist only when the environment renders.
 - `FlattenWaypointEnv` in `PyFlyt.gym_envs` changes the observation into one vector of fixed size.
-- A `reset` makes a new simulation and runs 10 control steps before the first observation.
-- `env.unwrapped.aviary` is the Aviary of the current episode.
 
 ## Verification
 

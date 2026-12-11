@@ -387,6 +387,17 @@ body {
   overflow-wrap: anywhere;
 }
 
+/* the text between a field name and its type: the page text needs it, the eye
+   does not, because the type is on its own line (or after a margin) */
+.pyflyt-field-sep {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 /* the label of a cell shows only when the row is stacked */
 .pyflyt-cell-label {
   display: none;

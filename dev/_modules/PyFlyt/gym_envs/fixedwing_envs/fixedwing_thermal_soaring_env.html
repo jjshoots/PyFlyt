@@ -31,7 +31,7 @@
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=7b302b08" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=09c852cc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -606,8 +606,10 @@
 <span class="sd">            (`rotors=None`). Defaults to `GLIDER` alone.</span>
 <span class="sd">        start_pos (Vec3): spawn position; the vehicle starts heading +x at</span>
 <span class="sd">            the preset&#39;s `starting_velocity`.</span>
-<span class="sd">        flight_dome_size (PositiveFloat): distance from the origin beyond</span>
-<span class="sd">            which the episode fails, metres.</span>
+<span class="sd">        flight_dome_size (PositiveFloat): radius of the flight dome, m: a</span>
+<span class="sd">            sphere centred on the origin. The episode ends as a failure</span>
+<span class="sd">            (`out_of_bounds`) when the vehicle is farther than this from the</span>
+<span class="sd">            origin.</span>
 <span class="sd">        max_duration_seconds (PositiveFloat): time limit of an episode.</span>
 <span class="sd">        wind_randomizer (None | Randomizer[AnyWindFieldConfig]): samples the</span>
 <span class="sd">            thermals of each episode; defaults to three thermals in a</span>

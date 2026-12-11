@@ -31,7 +31,7 @@
     <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../../../_static/custom.css?v=7b302b08" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/custom.css?v=09c852cc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -531,6 +531,11 @@
 <span class="sd">- 5: u, v, vr, vz           (local xy-velocity, yaw-rate, z-velocity)</span>
 <span class="sd">- 6: vx, vy, vr, vz         (ground xy-velocity, yaw-rate, z-velocity)</span>
 <span class="sd">- 7: x, y, r, z             (position, yaw, height)</span>
+
+<span class="sd">Here ``p, q, r`` are the roll, pitch and yaw angles (rad) and ``vp, vq, vr``</span>
+<span class="sd">their rates (rad/s). ``T`` is the collective thrust command, clipped to</span>
+<span class="sd">``[0, 1]``: it is on the pwm scale, where a rotor&#39;s pwm is its throttle as a</span>
+<span class="sd">fraction of its ``max_rpm`` (thrust goes as rpm squared).</span>
 
 <span class="sd">Mode ``-1`` (raw per-rotor pwm) is a drone-level convention handled entirely by</span>
 <span class="sd">the :class:`~PyFlyt.core.vehicles.multirotor.Multirotor`; it never reaches this</span>

@@ -10,10 +10,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://taijunjet.com/PyFlyt/dev/tutorials/installation.html" />
 <meta property="og:site_name" content="PyFlyt" />
-<meta property="og:description" content="This tutorial installs PyFlyt 2.0 and makes sure that the installation works. PyFlyt needs Python 3.10 or newer. Install the package: Use the installer that your project uses. uv Run this command i..." />
+<meta property="og:description" content="This tutorial installs PyFlyt 2.0 and makes sure that the installation works. PyFlyt needs Python 3.10 or newer. Install the package: Use the installer that your project uses. The version&gt;=2.0.0..." />
 <meta property="og:image" content="https://taijunjet.com/PyFlyt/dev/_static/img/pyflyt_cover.jpg" />
 <meta property="og:image:alt" content="PyFlyt" />
-<meta name="description" content="This tutorial installs PyFlyt 2.0 and makes sure that the installation works. PyFlyt needs Python 3.10 or newer. Install the package: Use the installer that your project uses. uv Run this command i..." />
+<meta name="description" content="This tutorial installs PyFlyt 2.0 and makes sure that the installation works. PyFlyt needs Python 3.10 or newer. Install the package: Use the installer that your project uses. The version&gt;=2.0.0..." />
 
     <title>Install PyFlyt &#8212; PyFlyt</title>
   
@@ -40,7 +40,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7b302b08" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=09c852cc" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -549,17 +549,11 @@
 <h1>Install PyFlyt<a class="headerlink" href="#install-pyflyt" title="Link to this heading">#</a></h1>
 <p>This tutorial installs PyFlyt 2.0 and makes sure that the installation works.
 PyFlyt needs Python 3.10 or newer.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>PyFlyt 2.0 is an alpha (a pre-release).
-The API can change between alphas.
-The twelve environments marked “Unverified” have no trained policy.
-The command <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">pyflyt</span></code> without a version installs the stable PyFlyt 1.0, and these pages do not describe PyFlyt 1.0.
-Install PyFlyt 2.0 with the version <code class="docutils literal notranslate"><span class="pre">&gt;=2.0.0a1</span></code>, as this page shows.</p>
-</div>
 <section id="install-the-package">
 <h2>Install the package<a class="headerlink" href="#install-the-package" title="Link to this heading">#</a></h2>
-<p>Use the installer that your project uses.</p>
+<p>Use the installer that your project uses.
+The version <code class="docutils literal notranslate"><span class="pre">&gt;=2.0.0a1</span></code> selects the newest PyFlyt 2.0 pre-release. <code class="docutils literal notranslate"><span class="pre">2.0.0a1</span></code> is the lowest version that it accepts, not the version that it installs.
+With no version, the installer gets PyFlyt 1.0 (version 0.x on PyPI), which these pages do not describe.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-0-content" class="sd-tab-label" for="sd-tab-item-0">
@@ -612,9 +606,10 @@ If the installation fails, read <a class="reference internal" href="../how_to/in
 </div>
 </li>
 <li><p>Run the script with the Python of your project.</p></li>
-<li><p>Make sure that line 1 of the output starts with <code class="docutils literal notranslate"><span class="pre">2.0</span></code>.</p></li>
+<li><p>Make sure that line 1 of the output starts with <code class="docutils literal notranslate"><span class="pre">2.0</span></code>. It is the version that you installed.</p></li>
 <li><p>Make sure that line 2 of the output is <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></li>
 </ol>
+<p>PyBullet prints the line <code class="docutils literal notranslate"><span class="pre">pybullet</span> <span class="pre">build</span> <span class="pre">time:</span> <span class="pre">...</span></code> when Python imports it. This line is not an error: you can ignore it.</p>
 <p>If line 2 is <code class="docutils literal notranslate"><span class="pre">0</span></code>, PyBullet has no numpy support and cameras are slow.
 The page <a class="reference internal" href="../how_to/install_platforms.html"><span class="doc std std-doc">Install on macOS, on Windows or from source</span></a> gives the repair.</p>
 </section>
