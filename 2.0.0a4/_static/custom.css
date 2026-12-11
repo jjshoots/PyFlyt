@@ -1,0 +1,1206 @@
+/* PyFlyt documentation: one visual system on top of pydata-sphinx-theme.
+ *
+ * 1. Tokens          accent colour, surfaces, type scale, spacing rhythm
+ * 2. Layout          prose measure, article width, header
+ * 3. Type            headings, links, inline code
+ * 4. Blocks          code blocks, tables, admonitions, cards
+ * 5. PyFlyt          code in table cells, field tables, stacked tables,
+ *                    diagrams, clips, unverified mark, landing page, gallery,
+ *                    glossary
+ * 6. Reference       autodoc signatures
+ * 7. Motion          diagram animation, off for reduced motion
+ * 8. Landing, tabs   wide landing column, tab sets, scroll shadows, wrappers
+ * 9. No overflow     inline code, sidebars, page links, the indexes
+ *
+ * Every colour is a variable with a light and a dark value.
+ */
+
+/* ---------------------------------------------------------------- 1. Tokens */
+
+html {
+  --pf-space-1: 0.25rem;
+  --pf-space-2: 0.5rem;
+  --pf-space-3: 1rem;
+  --pf-space-4: 1.5rem;
+  --pf-space-5: 2.5rem;
+  --pf-space-6: 4rem;
+  --pf-radius: 8px;
+  --pf-measure: 75ch;
+
+  --pst-font-size-base: 1rem;
+  --pst-font-size-h1: 2.25rem;
+  --pst-font-size-h2: 1.6rem;
+  --pst-font-size-h3: 1.25rem;
+  --pst-font-size-h4: 1.05rem;
+  --pst-font-size-h5: 1rem;
+  --pst-font-size-h6: 1rem;
+  --pst-sidebar-font-size: 0.9rem;
+  --pst-font-family-heading: var(--pst-font-family-base);
+}
+
+html[data-theme="light"] {
+  --pf-accent: #b4420f;
+  --pf-accent-strong: #8a2f06;
+  --pf-accent-soft: #fdf1ea;
+  --pf-accent-line: #f0c4ab;
+  --pf-ink: #1c1f24;
+  --pf-ink-muted: #5b6370;
+  --pf-surface: #f7f7f5;
+  --pf-surface-raised: #ffffff;
+  --pf-line: #dcdfe4;
+
+  --pst-color-primary: var(--pf-accent);
+  --pst-color-secondary: var(--pf-accent-strong);
+  --pst-color-accent: var(--pf-accent);
+  --pst-color-link: var(--pf-accent);
+  --pst-color-link-hover: var(--pf-accent-strong);
+  --pst-color-inline-code: #7a2d0a;
+  --pst-color-inline-code-links: var(--pf-accent);
+  --pst-color-table-row-hover-bg: var(--pf-accent-soft);
+  --pst-color-target: var(--pf-accent-soft);
+}
+
+html[data-theme="dark"] {
+  --pf-accent: #ff9b6b;
+  --pf-accent-strong: #ffc2a1;
+  --pf-accent-soft: #2b1d16;
+  --pf-accent-line: #6b3a22;
+  --pf-ink: #e8eaed;
+  --pf-ink-muted: #a3abb8;
+  --pf-surface: #1b1f27;
+  --pf-surface-raised: #222733;
+  --pf-line: #363c48;
+
+  --pst-color-primary: var(--pf-accent);
+  --pst-color-secondary: var(--pf-accent-strong);
+  --pst-color-accent: var(--pf-accent);
+  --pst-color-link: var(--pf-accent);
+  --pst-color-link-hover: var(--pf-accent-strong);
+  --pst-color-inline-code: #ffb894;
+  --pst-color-inline-code-links: var(--pf-accent);
+  --pst-color-table-row-hover-bg: var(--pf-accent-soft);
+  --pst-color-target: var(--pf-accent-soft);
+}
+
+/* ---------------------------------------------------------------- 2. Layout */
+
+html,
+body {
+  overflow-x: clip;
+}
+
+.bd-main .bd-content .bd-article-container {
+  max-width: 56rem;
+}
+
+/* prose keeps a readable measure; tables, code and figures use the full column */
+.bd-article p,
+.bd-article li,
+.bd-article dd,
+.bd-article blockquote {
+  max-width: var(--pf-measure);
+}
+
+.bd-article table p,
+.bd-article .sd-card p,
+.bd-article .sd-card li,
+.bd-article .admonition p,
+.bd-article .pyflyt-hero p {
+  max-width: none;
+}
+
+.bd-article {
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+.bd-article > section > p,
+.bd-article section > section > p {
+  margin-bottom: var(--pf-space-3);
+}
+
+.version-switcher__container {
+  margin-left: var(--pf-space-2);
+}
+
+.navbar-brand.logo .logo__image {
+  height: 1.75rem;
+}
+
+.navbar-brand.logo .logo__title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* ------------------------------------------------------------------ 3. Type */
+
+.bd-article h1,
+.bd-article h2,
+.bd-article h3,
+.bd-article h4 {
+  color: var(--pf-ink);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  /* a title such as PyFlyt/QuadX-Pole-Waypoints-v5 wraps on a narrow screen */
+  overflow-wrap: anywhere;
+}
+
+.bd-article h1 {
+  margin-bottom: var(--pf-space-3);
+}
+
+.bd-article h2 {
+  margin-top: var(--pf-space-5);
+  margin-bottom: var(--pf-space-3);
+  padding-bottom: var(--pf-space-2);
+  border-bottom: 1px solid var(--pf-line);
+}
+
+.bd-article h3 {
+  margin-top: var(--pf-space-4);
+  margin-bottom: var(--pf-space-2);
+}
+
+/* the first paragraph of a page says what the page is for; on an unverified
+ * environment page it comes after the `pyflyt-unverified` mark */
+.bd-article > section > h1 + p,
+.bd-article > section > h1 + .pyflyt-unverified + p {
+  font-size: 1.15rem;
+  color: var(--pf-ink-muted);
+  margin-bottom: var(--pf-space-4);
+}
+
+.bd-article a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.bd-article code.literal {
+  font-size: 0.875em;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-line);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.bd-article a > code.literal {
+  color: var(--pf-accent);
+}
+
+/* ---------------------------------------------------------------- 4. Blocks */
+
+.bd-article div.highlight,
+.bd-article div[class*="highlight-"] {
+  border-radius: var(--pf-radius);
+}
+
+.bd-article div[class*="highlight-"] {
+  margin: var(--pf-space-3) 0 var(--pf-space-4);
+}
+
+.bd-article div.highlight pre {
+  border: 1px solid var(--pf-line);
+  border-radius: var(--pf-radius);
+  background: var(--pf-surface);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  padding: var(--pf-space-3);
+  overflow-x: auto;
+}
+
+.bd-article button.copybtn {
+  border-radius: 6px;
+  background: var(--pf-surface-raised);
+  border: 1px solid var(--pf-line);
+  color: var(--pf-ink-muted);
+}
+
+.bd-article button.copybtn:hover {
+  color: var(--pf-accent);
+  border-color: var(--pf-accent-line);
+}
+
+/* tables: compact, top-aligned, with a quiet header */
+.bd-article table.table {
+  font-size: 0.9rem;
+  border-collapse: collapse;
+  margin: var(--pf-space-3) 0 var(--pf-space-4);
+  width: 100%;
+}
+
+.bd-article table.table th {
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--pf-ink-muted);
+  background: var(--pf-surface);
+  border-bottom: 1px solid var(--pf-line);
+  padding: var(--pf-space-2) 0.75rem;
+}
+
+.bd-article table.table td {
+  vertical-align: top;
+  text-align: left;
+  padding: var(--pf-space-2) 0.75rem;
+  border-bottom: 1px solid var(--pf-line);
+}
+
+.bd-article table.table td p,
+.bd-article table.table th p {
+  margin: 0;
+}
+
+.bd-article table.table tbody tr:nth-child(odd) {
+  background: transparent;
+}
+
+.bd-article .pst-scrollable-table-container,
+.bd-article .pyflyt-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--pf-line);
+  border-radius: var(--pf-radius);
+  margin: var(--pf-space-3) 0 var(--pf-space-4);
+}
+
+.bd-article .pst-scrollable-table-container > table.table,
+.bd-article .pyflyt-table-wrap table.table {
+  margin: 0;
+}
+
+.bd-article .pst-scrollable-table-container tr:last-child td,
+.bd-article .pyflyt-table-wrap tr:last-child td {
+  border-bottom: 0;
+}
+
+.bd-article .pyflyt-table-wrap .pst-scrollable-table-container {
+  border: 0;
+  margin: 0;
+}
+
+.bd-article .admonition {
+  border-radius: var(--pf-radius);
+  box-shadow: none;
+  border: 1px solid var(--pf-line);
+  border-left-width: 4px;
+}
+
+/* cards */
+.bd-article .sd-card {
+  border: 1px solid var(--pf-line);
+  border-radius: var(--pf-radius);
+  background: var(--pf-surface-raised);
+  box-shadow: none;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+/* an environment card: the title is the one link, and it covers the whole
+   card, so that the page text names the environment one time only */
+.bd-article .sd-card.pyflyt-env-card {
+  position: relative;
+}
+
+.bd-article .sd-card.pyflyt-env-card .sd-card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.bd-article .sd-card.pyflyt-env-card .sd-card-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.bd-article .sd-card.sd-card-hover:hover,
+.bd-article .sd-card.pyflyt-env-card:hover,
+.bd-article .sd-card:has(.sd-stretched-link):hover {
+  border-color: var(--pf-accent);
+  transform: translateY(-2px);
+}
+
+.bd-article .sd-card .sd-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--pf-ink);
+  margin-bottom: var(--pf-space-1);
+  overflow-wrap: anywhere;
+}
+
+.bd-article .sd-card .sd-card-body {
+  padding: var(--pf-space-3);
+  font-size: 0.92rem;
+  color: var(--pf-ink-muted);
+}
+
+.bd-article .sd-card .sd-card-body p:last-child {
+  margin-bottom: 0;
+}
+
+.bd-article .sd-card .sd-card-img-top {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-bottom: 1px solid var(--pf-line);
+  border-radius: var(--pf-radius) var(--pf-radius) 0 0;
+  background: var(--pf-surface);
+}
+
+.bd-article .sd-card .sd-card-footer {
+  font-family: var(--pst-font-family-monospace);
+  font-size: 0.72rem;
+  color: var(--pf-ink-muted);
+  background: transparent;
+  border-top: 1px solid var(--pf-line);
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------------- 5. PyFlyt */
+
+.pyflyt-table-caption {
+  font-size: 0.82rem;
+  color: var(--pf-ink-muted);
+  margin: var(--pf-space-3) 0 calc(-1 * var(--pf-space-2)) !important;
+  max-width: none !important;
+}
+
+.pyflyt-config-table td:nth-child(1) code,
+.pyflyt-info-table td:nth-child(1) code,
+.pyflyt-space-table td:nth-child(1) code {
+  font-weight: 700;
+}
+
+.pyflyt-table td code.literal {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+/* code in a table cell: every rule for it is in this block.
+ *
+ * Code wraps at a space, for example in `tuple[float, float, float]`. A word
+ * of code does not break in the middle: "ConstantWindConfig" stays on one
+ * line, a column is at least as wide as its longest word, and a table that
+ * is wider than the content column scrolls inside its wrapper.
+ *
+ * The generated tables (_ext/pyflyt_docs.py) also put a break point (<wbr>)
+ * in each long word of code: after "_", "(", "[", "=" and ",", at a "." between
+ * names, and between the words of a CamelCase name. A line breaks there
+ * first. */
+.bd-article table td code.literal,
+.bd-article table td code.literal span.pre,
+.bd-article table th code.literal,
+.bd-article table .pyflyt-field-type {
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* a field table has fixed column shares, so that it always fits the content
+ * column and the Description column is the widest. A part of a word that is
+ * wider than its column, after the break points, breaks anywhere. */
+.bd-article table.pyflyt-config-table {
+  table-layout: fixed;
+}
+
+.pyflyt-config-table th:nth-child(1) {
+  width: 30%;
+}
+
+.pyflyt-config-table th:nth-child(2) {
+  width: 24%;
+}
+
+.bd-article table.pyflyt-config-table td code.literal,
+.bd-article table.pyflyt-config-table td code.literal span.pre,
+.bd-article table.pyflyt-config-table .pyflyt-field-type {
+  overflow-wrap: anywhere;
+}
+
+/* below 720 px a row of a stacked table is as wide as the page: a word breaks
+ * only if it is wider than the whole row */
+@media (max-width: 720px) {
+  .bd-article table.pyflyt-table td code.literal,
+  .bd-article table.pyflyt-table td code.literal span.pre,
+  .bd-article table.pyflyt-table .pyflyt-field-type,
+  .bd-article table.pyflyt-stack td code.literal,
+  .bd-article table.pyflyt-stack td code.literal span.pre {
+    overflow-wrap: break-word;
+  }
+}
+
+/* the heading of a field table is the class name; the code style of the
+   running text (border, background) is not used in a heading */
+.bd-article .pyflyt-config-section > :is(h2, h3, h4, h5, h6) {
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.bd-article .pyflyt-config-section > :is(h2, h3, h4, h5, h6) code.literal {
+  font-size: 1em;
+  font-weight: 700;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.bd-article .pyflyt-variant {
+  font-size: 0.9rem;
+  color: var(--pf-ink-muted);
+}
+
+.pyflyt-config-table td:nth-child(1) > p > code.literal {
+  display: block;
+}
+
+.pyflyt-field-type,
+.pyflyt-constraint {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--pf-ink-muted);
+  margin-top: 0.15rem;
+}
+
+.pyflyt-field-type {
+  font-family: var(--pst-font-family-monospace);
+}
+
+/* the text between a field name and its type: the page text needs it, the eye
+   does not, because the type is on its own line (or after a margin) */
+.pyflyt-field-sep {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* stacked tables: below 720 px each row of a table is a card. The first cell
+ * is the title, and each other cell starts with the name of its column.
+ * Two kinds of table share the card rules; only the label differs:
+ * - a generated table (.pyflyt-table) holds the label in its cells as a
+ *   span, .pyflyt-cell-label, written by _ext/pyflyt_docs.py;
+ * - a hand-written table (.pyflyt-stack) gets the label as a data-label
+ *   attribute from _static/pyflyt.js, and the CSS shows it. */
+
+/* the label of a cell shows only when the row is stacked */
+.pyflyt-cell-label {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .bd-article table.pyflyt-table,
+  .bd-article table.pyflyt-stack,
+  .pyflyt-table tbody,
+  .pyflyt-stack tbody,
+  .pyflyt-table tr,
+  .pyflyt-stack tr,
+  .pyflyt-table td,
+  .pyflyt-stack td {
+    display: block;
+    width: auto;
+  }
+
+  .pyflyt-table thead,
+  .pyflyt-stack thead {
+    display: none;
+  }
+
+  .bd-article .pyflyt-table tr,
+  .bd-article .pyflyt-stack tr {
+    padding: var(--pf-space-2) 0.75rem;
+    border-bottom: 1px solid var(--pf-line);
+  }
+
+  .bd-article .pyflyt-table tr:last-child,
+  .bd-article .pyflyt-stack tr:last-child {
+    border-bottom: 0;
+  }
+
+  .bd-article table.pyflyt-table td,
+  .bd-article table.pyflyt-stack td {
+    border: 0;
+    padding: 0.1rem 0;
+  }
+
+  /* the label: a span in a generated table, a data-label in a hand-written one */
+  .pyflyt-table td:not(:first-child) .pyflyt-cell-label,
+  .pyflyt-stack td:not(:first-child)[data-label]::before {
+    display: inline;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--pf-ink-muted);
+    margin-right: var(--pf-space-2);
+  }
+
+  .pyflyt-stack td:not(:first-child)[data-label]::before {
+    content: attr(data-label);
+  }
+
+  .pyflyt-table td:first-child .pyflyt-cell-label,
+  .pyflyt-config-table td:nth-child(3) .pyflyt-cell-label,
+  .pyflyt-table td:has(> p:empty) {
+    display: none;
+  }
+
+  /* a table of 2 columns needs no label: the title and its value */
+  .pyflyt-stack-2 td:not(:first-child)[data-label]::before {
+    content: none;
+  }
+
+  .bd-article table.pyflyt-stack td:first-child {
+    font-weight: 600;
+  }
+
+  .pyflyt-stack td > p {
+    display: inline;
+  }
+
+  .pyflyt-config-table td:nth-child(1) > p > code.literal,
+  .pyflyt-field-type {
+    display: inline;
+    margin-right: var(--pf-space-2);
+  }
+
+  /* the longest class name, FixedwingThermalSoaringEnvConfig, fits a 360 px
+     content column on one line */
+  .bd-article .pyflyt-config-section > :is(h2, h3, h4, h5, h6) {
+    font-size: 1.05rem;
+  }
+}
+
+/* diagrams: inline SVG that takes its colours from the theme */
+.pyflyt-diagram {
+  margin: var(--pf-space-4) 0;
+  border: 1px solid var(--pf-line);
+  border-radius: var(--pf-radius);
+  background: var(--pf-surface-raised);
+}
+
+.pyflyt-diagram-svg {
+  overflow-x: auto;
+  padding: var(--pf-space-3);
+  color: var(--pf-ink);
+}
+
+.pyflyt-diagram-svg svg {
+  display: block;
+  width: 100%;
+  min-width: 40rem;
+  height: auto;
+  margin: 0 auto;
+  font-family: var(--pst-font-family-base);
+}
+
+.pyflyt-diagram-caption {
+  font-size: 0.85rem;
+  color: var(--pf-ink-muted);
+  border-top: 1px solid var(--pf-line);
+  padding: var(--pf-space-2) var(--pf-space-3);
+  margin: 0 !important;
+  max-width: none !important;
+}
+
+.pyflyt-diagram svg .pf-box {
+  fill: var(--pf-surface);
+  stroke: var(--pf-ink-muted);
+  stroke-width: 1.25;
+}
+
+.pyflyt-diagram svg .pf-box-accent {
+  fill: var(--pf-accent-soft);
+  stroke: var(--pf-accent);
+  stroke-width: 1.5;
+}
+
+.pyflyt-diagram svg .pf-group {
+  fill: none;
+  stroke: var(--pf-ink-muted);
+  stroke-opacity: 0.5;
+  stroke-width: 1.25;
+  stroke-dasharray: 5 4;
+}
+
+.pyflyt-diagram svg text {
+  fill: var(--pf-ink);
+  font-size: 13px;
+}
+
+.pyflyt-diagram svg .pf-title {
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+.pyflyt-diagram svg .pf-sub {
+  fill: var(--pf-ink-muted);
+  font-size: 11.5px;
+}
+
+.pyflyt-diagram svg .pf-code {
+  font-family: var(--pst-font-family-monospace);
+  font-size: 12px;
+}
+
+.pyflyt-diagram svg .pf-accent-text {
+  fill: var(--pf-accent);
+  font-weight: 700;
+}
+
+.pyflyt-diagram svg .pf-arrow {
+  fill: none;
+  stroke: var(--pf-ink-muted);
+  stroke-width: 1.5;
+}
+
+.pyflyt-diagram svg .pf-arrow-accent {
+  fill: none;
+  stroke: var(--pf-accent);
+  stroke-width: 2;
+}
+
+.pyflyt-diagram svg .pf-head {
+  fill: var(--pf-ink-muted);
+}
+
+.pyflyt-diagram svg .pf-head-accent {
+  fill: var(--pf-accent);
+}
+
+.pyflyt-diagram svg .pf-dot {
+  fill: var(--pf-accent);
+}
+
+.pyflyt-diagram svg .pf-tick {
+  stroke: var(--pf-ink-muted);
+  stroke-width: 1.25;
+}
+
+.pyflyt-diagram svg .pf-tick-accent {
+  stroke: var(--pf-accent);
+  stroke-width: 2.5;
+}
+
+/* clips and still images */
+.pyflyt-clip {
+  margin: var(--pf-space-3) 0 var(--pf-space-4);
+  max-width: 30rem;
+  border: 1px solid var(--pf-line);
+  border-radius: var(--pf-radius);
+  overflow: hidden;
+  background: var(--pf-surface);
+}
+
+.pyflyt-clip-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.pyflyt-clip .pyflyt-diagram-caption {
+  border-top: 1px solid var(--pf-line);
+}
+
+/* the `pyflyt-unverified` mark below the title of an environment page */
+.bd-article div.admonition.pyflyt-unverified {
+  border-color: var(--pf-accent-line);
+  border-left-color: var(--pf-accent);
+  max-width: 100%;
+}
+
+.bd-article div.admonition.pyflyt-unverified > .admonition-title {
+  background-color: var(--pf-accent-soft);
+  color: var(--pf-ink);
+  overflow-wrap: anywhere;
+}
+
+.bd-article div.admonition.pyflyt-unverified > .admonition-title::after {
+  color: var(--pf-accent);
+  content: var(--pst-icon-admonition-caution);
+}
+
+/* the status line of an unverified environment in the environment grid */
+.bd-article .sd-card .sd-card-footer.pyflyt-card-unverified {
+  color: var(--pf-accent);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.bd-article img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--pf-radius);
+}
+
+/* the fact table at the top of an environment page */
+.pyflyt-facts table.table th {
+  display: none;
+}
+
+.pyflyt-facts table.table td:first-child {
+  width: 11rem;
+  color: var(--pf-ink-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* landing page */
+.pyflyt-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: var(--pf-space-5);
+  align-items: center;
+  margin: var(--pf-space-4) 0 var(--pf-space-5);
+}
+
+.pyflyt-hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  letter-spacing: -0.03em;
+  margin: 0 0 var(--pf-space-3);
+}
+
+.pyflyt-hero .pyflyt-lead {
+  font-size: 1.2rem;
+  color: var(--pf-ink-muted);
+  margin-bottom: var(--pf-space-4);
+}
+
+.pyflyt-hero .pyflyt-clip {
+  max-width: none;
+  margin: 0;
+}
+
+.pyflyt-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pf-space-2);
+  margin-top: var(--pf-space-3);
+}
+
+.pyflyt-hero-actions a {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--pf-line);
+  color: var(--pf-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pyflyt-hero-actions a:first-child {
+  background: var(--pf-accent);
+  border-color: var(--pf-accent);
+  color: var(--pst-color-background);
+}
+
+.pyflyt-hero-actions a:hover {
+  border-color: var(--pf-accent);
+}
+
+.pyflyt-hero div[class*="highlight-"] {
+  margin: 0;
+}
+
+.pyflyt-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pf-accent);
+  margin: 0 0 var(--pf-space-2);
+}
+
+/* the gallery strip scrolls sideways inside itself */
+.pyflyt-strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(11rem, 13rem);
+  gap: var(--pf-space-3);
+  overflow-x: auto;
+  padding-bottom: var(--pf-space-2);
+  scroll-snap-type: x proximity;
+  margin: var(--pf-space-3) 0 var(--pf-space-4);
+}
+
+.pyflyt-strip a {
+  scroll-snap-align: start;
+  display: block;
+  border: 1px solid var(--pf-line);
+  border-radius: var(--pf-radius);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--pf-ink);
+  background: var(--pf-surface-raised);
+}
+
+.pyflyt-strip a:hover {
+  border-color: var(--pf-accent);
+}
+
+.pyflyt-strip img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.pyflyt-strip span {
+  display: block;
+  padding: var(--pf-space-2) 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+@media (max-width: 800px) {
+  .pyflyt-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--pf-space-4);
+  }
+}
+
+/* the glossary */
+.pyflyt-glossary dl.glossary dt {
+  font-weight: 700;
+  margin-top: var(--pf-space-3);
+}
+
+.pyflyt-glossary dl.glossary dd p:last-child {
+  font-size: 0.85rem;
+  color: var(--pf-ink-muted);
+}
+
+/* ------------------------------------------------------------- 6. Reference */
+
+/* a long signature wraps; it never makes the page scroll sideways */
+.bd-article dl.py dt.sig {
+  font-size: 0.88rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-line);
+  border-left: 3px solid var(--pf-accent);
+  border-radius: 6px;
+  padding: var(--pf-space-2) 0.75rem;
+}
+
+.bd-article dl.py dt.sig dl,
+.bd-article dl.py dt.sig dd {
+  margin-bottom: 0;
+}
+
+.bd-article dl.py > dd {
+  margin-left: var(--pf-space-3);
+}
+
+.bd-article dl.py dl.field-list {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  font-size: 0.92rem;
+}
+
+.bd-article dl.py dl.field-list > dt {
+  color: var(--pf-ink-muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding-top: 0.2rem;
+}
+
+.bd-article dl.py.class,
+.bd-article dl.py.function,
+.bd-article dl.py.data {
+  margin-bottom: var(--pf-space-5);
+}
+
+.bd-article dl.py .viewcode-link {
+  font-size: 0.75rem;
+  color: var(--pf-ink-muted);
+}
+
+@media (max-width: 600px) {
+  .bd-article dl.py dl.field-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bd-article dl.py > dd {
+    margin-left: var(--pf-space-2);
+  }
+}
+
+/* ---------------------------------------------------------------- 7. Motion */
+
+/* diagram (a) and diagram (b) only: data moves along the accent arrows */
+.pyflyt-diagram svg .pf-flow {
+  stroke-dasharray: 6 8;
+  animation: pf-flow 1.6s linear infinite;
+}
+
+.pyflyt-diagram svg .pf-pulse {
+  opacity: 0;
+  animation: pf-pulse 4s linear infinite;
+}
+
+.pyflyt-diagram svg .pf-pulse-2 {
+  animation-delay: 1s;
+}
+
+.pyflyt-diagram svg .pf-pulse-3 {
+  animation-delay: 2s;
+}
+
+.pyflyt-diagram svg .pf-pulse-4 {
+  animation-delay: 3s;
+}
+
+@keyframes pf-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes pf-pulse {
+  0%,
+  25%,
+  100% {
+    opacity: 0;
+  }
+  4%,
+  21% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pyflyt-diagram svg .pf-flow {
+    animation: none;
+    stroke-dasharray: none;
+  }
+
+  .pyflyt-diagram svg .pf-pulse {
+    animation: none;
+    opacity: 0;
+  }
+
+  .bd-article .sd-card {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------- 8. Landing and tabs */
+
+/* the landing page has no sidebars, so it can use a wider column */
+.bd-page-width:has(.pyflyt-hero) .bd-article-container,
+.bd-main .bd-content .bd-article-container:has(.pyflyt-hero) {
+  max-width: 68rem;
+}
+
+.pyflyt-hero div.highlight pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pyflyt-hero .pyflyt-hero-actions p {
+  display: contents;
+}
+
+.bd-article .sd-tab-set > label {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--pf-ink-muted);
+  font-weight: 600;
+  padding: var(--pf-space-2) var(--pf-space-3);
+}
+
+.bd-article .sd-tab-set > input:checked + label {
+  border: 0;
+  border-bottom: 2px solid var(--pf-accent);
+  background: transparent;
+  color: var(--pf-accent);
+}
+
+.bd-article .sd-tab-set > .sd-tab-content {
+  border: 0;
+  border-top: 1px solid var(--pf-line);
+  box-shadow: none;
+  padding: var(--pf-space-3) 0 0;
+  background: transparent;
+}
+
+.bd-article .pyflyt-section-card ul {
+  padding-left: 1.1rem;
+  margin: var(--pf-space-2) 0 0;
+}
+
+.bd-article .pyflyt-section-card li {
+  margin-bottom: var(--pf-space-1);
+}
+
+/* a container that scrolls sideways shows it: a shadow at each edge that has
+   more content, and a scroll bar that stays visible */
+.bd-article .pst-scrollable-table-container,
+.bd-article .pyflyt-table-wrap,
+.bd-article .pyflyt-diagram-svg {
+  --pf-edge: var(--pst-color-background);
+  background:
+    linear-gradient(to right, var(--pf-edge) 30%, transparent) left center / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--pf-edge) 30%, transparent) right center / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / 0.22), transparent) left center / 0.9rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 0.22), transparent) right center / 0.9rem 100% no-repeat scroll;
+}
+
+.bd-article .pyflyt-diagram-svg {
+  --pf-edge: var(--pf-surface-raised);
+}
+
+html[data-theme="dark"] .bd-article .pst-scrollable-table-container,
+html[data-theme="dark"] .bd-article .pyflyt-table-wrap,
+html[data-theme="dark"] .bd-article .pyflyt-diagram-svg {
+  background:
+    linear-gradient(to right, var(--pf-edge) 30%, transparent) left center / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--pf-edge) 30%, transparent) right center / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(255 255 255 / 0.18), transparent) left center / 0.9rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(255 255 255 / 0.18), transparent) right center / 0.9rem 100% no-repeat scroll;
+}
+
+.bd-article .pst-scrollable-table-container::-webkit-scrollbar,
+.bd-article .pyflyt-table-wrap::-webkit-scrollbar,
+.bd-article .pyflyt-diagram-svg::-webkit-scrollbar,
+.pyflyt-strip::-webkit-scrollbar {
+  height: 8px;
+}
+
+.bd-article .pst-scrollable-table-container::-webkit-scrollbar-thumb,
+.bd-article .pyflyt-table-wrap::-webkit-scrollbar-thumb,
+.bd-article .pyflyt-diagram-svg::-webkit-scrollbar-thumb,
+.pyflyt-strip::-webkit-scrollbar-thumb {
+  background: var(--pf-ink-muted);
+  border-radius: 4px;
+}
+
+.bd-article .pst-scrollable-table-container::-webkit-scrollbar-track,
+.bd-article .pyflyt-table-wrap::-webkit-scrollbar-track,
+.bd-article .pyflyt-diagram-svg::-webkit-scrollbar-track,
+.pyflyt-strip::-webkit-scrollbar-track {
+  background: var(--pf-surface);
+}
+
+/* the diagrams are 780 units wide; below 40rem they keep a legible size and
+   scroll sideways, and the caption says so */
+@media (max-width: 720px) {
+  .pyflyt-diagram-caption::before {
+    content: "Scroll sideways to see all of the diagram.";
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--pf-accent);
+    margin-bottom: var(--pf-space-1);
+  }
+
+  .pyflyt-clip .pyflyt-diagram-caption::before {
+    content: none;
+  }
+}
+
+/* docutils gives these wrappers the class "container", which Bootstrap also
+   styles; remove the width and the padding that Bootstrap adds */
+.bd-article div.container.pyflyt-clip,
+.bd-article div.container.pyflyt-diagram,
+.bd-article div.container.pyflyt-table-wrap,
+.bd-article div.container.pyflyt-glossary {
+  width: auto;
+  max-width: none;
+  padding: 0;
+}
+
+.bd-article div.container.pyflyt-clip {
+  max-width: 30rem;
+  margin-left: 0;
+}
+
+.bd-article .pyflyt-hero div.container.pyflyt-clip {
+  max-width: none;
+}
+
+/* --------------------------------------------------------- 9. No overflow */
+
+/* Sphinx keeps the text of inline code on one line ("span.pre"); a long name
+   such as a module path then sticks out of a narrow column. Let it wrap. */
+.bd-article code.literal span.pre {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.bd-article dt.sig span.pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* long module and class names in the two sidebars wrap */
+.bd-sidebar-secondary .nav-link,
+.bd-sidebar-primary .nav-link,
+.bd-sidebar-secondary code.literal span.pre {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+/* the previous and next links at the bottom of a page share the width */
+.prev-next-area a {
+  min-width: 0;
+  max-width: 48%;
+}
+
+.prev-next-area .prev-next-info {
+  min-width: 0;
+}
+
+.prev-next-area p.prev-next-title,
+.prev-next-area p.prev-next-subtitle {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+/* the general index and the module index */
+.bd-article table.indextable,
+.bd-article table.modindextable {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.bd-article table.indextable td,
+.bd-article table.modindextable td {
+  overflow-wrap: anywhere;
+}
+
+.bd-article table.modindextable td:first-child {
+  width: 1.5rem;
+}
+
+.bd-article table.modindextable td:nth-child(2) {
+  width: auto;
+}
+
+/* the theme pulls the section navigation 16 px past its column */
+.bd-sidebar-primary .bd-docs-nav {
+  margin-right: 0;
+}
+
+/* narrow header: on a phone the logo shows its picture only, so that the
+   header buttons stay inside a 390 px screen (measured: with the title text
+   the right sidebar button was 13 px past the edge) */
+@media (max-width: 480px) {
+  .bd-header .navbar-brand .logo__title {
+    display: none;
+  }
+}

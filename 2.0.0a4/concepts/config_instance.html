@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Config, instantiate, Instance" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://taijunjet.com/PyFlyt/2.0.0a4/concepts/config_instance.html" />
+<meta property="og:site_name" content="PyFlyt" />
+<meta property="og:description" content="PyFlyt builds each object from a Config. This page explains that pattern and its rules. Each object that you can set up in PyFlyt is a pair of classes: A Config, with the name&lt;Name&gt;Config. It..." />
+<meta property="og:image" content="https://taijunjet.com/PyFlyt/2.0.0a4/_static/img/pyflyt_cover.jpg" />
+<meta property="og:image:alt" content="PyFlyt" />
+<meta name="description" content="PyFlyt builds each object from a Config. This page explains that pattern and its rules. Each object that you can set up in PyFlyt is a pair of classes: A Config, with the name&lt;Name&gt;Config. It..." />
+
+    <title>Config, instantiate, Instance &#8212; PyFlyt</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d3882196" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=cc4637dc"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'concepts/config_instance';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/PyFlyt/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.0.0a4';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../_static/pyflyt.js?v=9167e7e8"></script>
+    <link rel="canonical" href="https://taijunjet.com/PyFlyt/2.0.0a4/concepts/config_instance.html" />
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Variant families" href="variant_families.html" />
+    <link rel="prev" title="Concepts" href="../concepts.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0a4" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">PyFlyt 2.0.0a4 is a pre-release. The <a href="/PyFlyt/stable/">stable pages</a> describe the newest final release, which can have a different API.</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.svg" class="logo__image only-light" alt="PyFlyt documentation, home"/>
+    <img src="../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="PyFlyt documentation, home"/>
+  
+  
+    <p class="title logo__title">PyFlyt</p>
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Config, instantiate, Instance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="variant_families.html">Variant families</a></li>
+<li class="toctree-l1"><a class="reference internal" href="serialization.html">Serialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="aviary.html">The Aviary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vehicles.html">Vehicles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="components.html">Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="controllers.html">Controllers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wind.html">Wind</a></li>
+<li class="toctree-l1"><a class="reference internal" href="axes.html">Axis conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="env_configs.html">Environment Configs and info models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="domain_randomization.html">Domain randomization</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../concepts.html" class="nav-link">Concepts</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Config, instantiate, Instance</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="config-instantiate-instance">
+<h1>Config, instantiate, Instance<a class="headerlink" href="#config-instantiate-instance" title="Link to this heading">#</a></h1>
+<p>PyFlyt builds each object from a Config. This page explains that pattern and its rules.</p>
+<p>Each object that you can set up in PyFlyt is a pair of classes:</p>
+<ul class="simple">
+<li><p>A <strong>Config</strong>, with the name <code class="docutils literal notranslate"><span class="pre">&lt;Name&gt;Config</span></code>. It is a pydantic model that holds each parameter. It is data only.</p></li>
+<li><p>An <strong>Instance</strong>. It is the live object. Its constructor takes the Config and a context.</p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">instantiate</span></code> method of the Config builds the Instance.</p>
+<p>Most Instance names are the Config name without <code class="docutils literal notranslate"><span class="pre">Config</span></code>: <code class="docutils literal notranslate"><span class="pre">AviaryConfig</span></code> builds an <code class="docutils literal notranslate"><span class="pre">Aviary</span></code>, and <code class="docutils literal notranslate"><span class="pre">MultirotorConfig</span></code> builds a <code class="docutils literal notranslate"><span class="pre">Multirotor</span></code>.
+Some names are different. For example, <code class="docutils literal notranslate"><span class="pre">RotorsConfig</span></code> builds a <code class="docutils literal notranslate"><span class="pre">Motors</span></code> component.
+The <a class="reference internal" href="components.html"><span class="doc std std-doc">components page</span></a> gives the name of each component Instance.</p>
+<div class="pyflyt-diagram pyflyt-diagram-config_tree docutils container">
+<div class="pyflyt-diagram-svg"><svg role="img" aria-labelledby="diagram-config_tree-title" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 428" width="780" height="428"><title id="diagram-config_tree-title">A config tree on the left: AviaryConfig contains a MultirotorConfig, a FixedwingConfig and a GustWindConfig, and each vehicle Config contains component Configs. An arrow labelled instantiate goes from each Config to its Instance on the right, such as Aviary, Multirotor and Motors.</title>
+  <defs><marker id="config_tree-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="pf-head" d="M0 0L10 5L0 10z"/></marker><marker id="config_tree-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="pf-head-accent" d="M0 0L10 5L0 10z"/></marker></defs>
+  <text x="16" y="22" text-anchor="start" class="pf-title">Config tree: frozen data</text>
+  <text x="548" y="22" text-anchor="start" class="pf-title">Instances: live objects</text>
+  <rect class="pf-box-accent" x="16" y="38" width="172" height="30" rx="6"/>
+  <text x="102" y="57.5" text-anchor="middle" class="pf-title pf-code">AviaryConfig</text>
+  <rect class="pf-box-accent" x="548" y="38" width="172" height="30" rx="6"/>
+  <text x="634" y="57.5" text-anchor="middle" class="pf-title pf-code">Aviary</text>
+  <path class="pf-arrow-accent" d="M194 58 L540 58" marker-end="url(#config_tree-a)"/>
+  <text x="396" y="51" text-anchor="middle" class="pf-sub pf-code">instantiate(np_random)</text>
+  <rect class="pf-box" x="38" y="84" width="172" height="30" rx="6"/>
+  <text x="124" y="103.5" text-anchor="middle" class="pf-title pf-code">MultirotorConfig</text>
+  <rect class="pf-box" x="570" y="84" width="172" height="30" rx="6"/>
+  <text x="656" y="103.5" text-anchor="middle" class="pf-title pf-code">Multirotor</text>
+  <path class="pf-arrow-accent" d="M216 104 L562 104" marker-end="url(#config_tree-a)"/>
+  <text x="396" y="97" text-anchor="middle" class="pf-sub pf-code">instantiate(AviaryContext)</text>
+  <rect class="pf-box" x="60" y="130" width="172" height="30" rx="6"/>
+  <text x="146" y="149.5" text-anchor="middle" class="pf-title pf-code">RotorsConfig</text>
+  <rect class="pf-box" x="592" y="130" width="172" height="30" rx="6"/>
+  <text x="678" y="149.5" text-anchor="middle" class="pf-title pf-code">Motors</text>
+  <path class="pf-arrow-accent" d="M238 150 L584 150" marker-end="url(#config_tree-a)"/>
+  <text x="396" y="143" text-anchor="middle" class="pf-sub pf-code">instantiate(DroneContext)</text>
+  <rect class="pf-box" x="60" y="176" width="172" height="30" rx="6"/>
+  <text x="146" y="195.5" text-anchor="middle" class="pf-title pf-code">SignMixerConfig</text>
+  <rect class="pf-box" x="592" y="176" width="172" height="30" rx="6"/>
+  <text x="678" y="195.5" text-anchor="middle" class="pf-title pf-code">Mixer</text>
+  <path class="pf-arrow-accent" d="M238 196 L584 196" marker-end="url(#config_tree-a)"/>
+  <text x="396" y="189" text-anchor="middle" class="pf-sub pf-code">instantiate(DroneContext, rotors)</text>
+  <rect class="pf-box" x="60" y="222" width="172" height="30" rx="6"/>
+  <text x="146" y="241.5" text-anchor="middle" class="pf-title pf-code">QuadXCascadeConfig</text>
+  <rect class="pf-box" x="592" y="222" width="172" height="30" rx="6"/>
+  <text x="678" y="241.5" text-anchor="middle" class="pf-title pf-code">QuadXCascade</text>
+  <path class="pf-arrow-accent" d="M238 242 L584 242" marker-end="url(#config_tree-a)"/>
+  <text x="396" y="235" text-anchor="middle" class="pf-sub pf-code">instantiate(control_period, hover_thrust)</text>
+  <rect class="pf-box" x="38" y="268" width="172" height="30" rx="6"/>
+  <text x="124" y="287.5" text-anchor="middle" class="pf-title pf-code">FixedwingConfig</text>
+  <rect class="pf-box" x="570" y="268" width="172" height="30" rx="6"/>
+  <text x="656" y="287.5" text-anchor="middle" class="pf-title pf-code">Fixedwing</text>
+  <path class="pf-arrow-accent" d="M216 288 L562 288" marker-end="url(#config_tree-a)"/>
+  <text x="396" y="281" text-anchor="middle" class="pf-sub pf-code">instantiate(AviaryContext)</text>
+  <rect class="pf-box" x="60" y="314" width="172" height="30" rx="6"/>
+  <text x="146" y="333.5" text-anchor="middle" class="pf-title pf-code">LiftingSurfacesConfig</text>
+  <rect class="pf-box" x="592" y="314" width="172" height="30" rx="6"/>
+  <text x="678" y="333.5" text-anchor="middle" class="pf-title pf-code">LiftingSurfaces</text>
+  <path class="pf-arrow-accent" d="M238 334 L584 334" marker-end="url(#config_tree-a)"/>
+  <text x="396" y="327" text-anchor="middle" class="pf-sub pf-code">instantiate(DroneContext)</text>
+  <rect class="pf-box" x="38" y="360" width="172" height="30" rx="6"/>
+  <text x="124" y="379.5" text-anchor="middle" class="pf-title pf-code">GustWindConfig</text>
+  <rect class="pf-box" x="570" y="360" width="172" height="30" rx="6"/>
+  <text x="656" y="379.5" text-anchor="middle" class="pf-title pf-code">GustWind</text>
+  <path class="pf-arrow-accent" d="M216 380 L562 380" marker-end="url(#config_tree-a)"/>
+  <text x="396" y="373" text-anchor="middle" class="pf-sub pf-code">instantiate(np_random)</text>
+  <path class="pf-arrow" d="M26 68 L26 99 L38 99"/>
+  <path class="pf-arrow" d="M558 68 L558 99 L570 99"/>
+  <path class="pf-arrow" d="M48 114 L48 145 L60 145"/>
+  <path class="pf-arrow" d="M580 114 L580 145 L592 145"/>
+  <path class="pf-arrow" d="M48 114 L48 191 L60 191"/>
+  <path class="pf-arrow" d="M580 114 L580 191 L592 191"/>
+  <path class="pf-arrow" d="M48 114 L48 237 L60 237"/>
+  <path class="pf-arrow" d="M580 114 L580 237 L592 237"/>
+  <path class="pf-arrow" d="M26 68 L26 283 L38 283"/>
+  <path class="pf-arrow" d="M558 68 L558 283 L570 283"/>
+  <path class="pf-arrow" d="M48 298 L48 329 L60 329"/>
+  <path class="pf-arrow" d="M580 298 L580 329 L592 329"/>
+  <path class="pf-arrow" d="M26 68 L26 375 L38 375"/>
+  <path class="pf-arrow" d="M558 68 L558 375 L570 375"/>
+  <text x="16" y="416" text-anchor="start" class="pf-sub">Serialize, hash, replace and randomize the left side.</text>
+  <text x="548" y="416" text-anchor="start" class="pf-sub">The right side holds the runtime state.</text>
+</svg>
+</div><p class="pyflyt-diagram-caption">The config tree of one simulation and the Instances that it builds.</p>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">AviaryConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles</span><span class="w"> </span><span class="kn">import</span> <span class="n">QUADX_CF2X</span>
+
+<span class="n">config</span> <span class="o">=</span> <span class="n">AviaryConfig</span><span class="p">(</span><span class="n">drones</span><span class="o">=</span><span class="p">[</span><span class="n">QUADX_CF2X</span><span class="p">])</span>  <span class="c1"># a Config: data</span>
+<span class="n">aviary</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">instantiate</span><span class="p">()</span>  <span class="c1"># an Instance: a live simulation</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">aviary</span><span class="o">.</span><span class="n">config</span> <span class="ow">is</span> <span class="n">config</span><span class="p">)</span>  <span class="c1"># True: the Instance keeps its Config</span>
+<span class="n">aviary</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>The Config is the only construction input of its Instance.
+Thus a Config fully identifies the object that it builds.
+<a class="reference internal" href="serialization.html"><span class="doc std std-doc">Serialization</span></a>, the hash and <a class="reference internal" href="domain_randomization.html"><span class="doc std std-doc">domain randomization</span></a> all rely on this rule.
+The snippets of this page run in order as one script.</p>
+<section id="the-config-tree">
+<h2>The config tree<a class="headerlink" href="#the-config-tree" title="Link to this heading">#</a></h2>
+<p>A Config can contain other Configs.
+An <code class="docutils literal notranslate"><span class="pre">AviaryConfig</span></code> contains one Config for each vehicle.
+A vehicle Config contains one Config for each component.
+A component Config contains one Spec for each physical element.</p>
+<p>Thus one config tree describes one full simulation.
+An environment Config adds one more level above the vehicle Config.</p>
+</section>
+<section id="config-and-context">
+<h2>Config and context<a class="headerlink" href="#config-and-context" title="Link to this heading">#</a></h2>
+<p>A Config does not hold runtime state.
+It holds no numpy array, no physics client and no random generator.
+The caller gives these objects to <code class="docutils literal notranslate"><span class="pre">instantiate</span></code> as the context.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">instantiate</span></code> of</p></th>
+<th class="head"><p>Context</p></th>
+<th class="head"><p>Returns</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AviaryConfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">np_random</span></code> (optional)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Aviary</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>A <code class="docutils literal notranslate"><span class="pre">DroneConfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AviaryContext</span></code>: the Aviary, <code class="docutils literal notranslate"><span class="pre">physics_hz</span></code>, <code class="docutils literal notranslate"><span class="pre">np_random</span></code></p></td>
+<td><p>A <code class="docutils literal notranslate"><span class="pre">DroneInstance</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>A <code class="docutils literal notranslate"><span class="pre">ComponentConfig</span></code>, a <code class="docutils literal notranslate"><span class="pre">CameraConfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DroneContext</span></code>: the Aviary, the body id, <code class="docutils literal notranslate"><span class="pre">physics_period</span></code>, <code class="docutils literal notranslate"><span class="pre">np_random</span></code></p></td>
+<td><p>The component, the camera</p></td>
+</tr>
+<tr class="row-odd"><td><p>A <code class="docutils literal notranslate"><span class="pre">WindFieldConfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">np_random</span></code></p></td>
+<td><p>A <code class="docutils literal notranslate"><span class="pre">WindField</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>A <code class="docutils literal notranslate"><span class="pre">FlightControllerConfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">control_period</span></code>, <code class="docutils literal notranslate"><span class="pre">hover_thrust</span></code></p></td>
+<td><p>The flight controller</p></td>
+</tr>
+<tr class="row-odd"><td><p>A <code class="docutils literal notranslate"><span class="pre">ModeControllerConfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">control_period</span></code></p></td>
+<td><p>The mode controller</p></td>
+</tr>
+<tr class="row-even"><td><p>An environment Config</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">render_mode</span></code> (optional)</p></td>
+<td><p>The environment</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>You call <code class="docutils literal notranslate"><span class="pre">instantiate</span></code> on an <code class="docutils literal notranslate"><span class="pre">AviaryConfig</span></code> and on an environment Config.
+The Aviary calls it on each vehicle Config.
+Each vehicle calls it on each component Config.</p>
+</section>
+<section id="a-config-is-frozen-and-strict">
+<h2>A Config is frozen and strict<a class="headerlink" href="#a-config-is-frozen-and-strict" title="Link to this heading">#</a></h2>
+<p>Each Config derives from <code class="docutils literal notranslate"><span class="pre">FrozenModel</span></code>.
+You cannot assign a field after construction.
+A Config also rejects an unknown field. It does not drop the field silently.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pydantic</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">QUADX_CF2X</span><span class="o">.</span><span class="n">control_hz</span> <span class="o">=</span> <span class="mi">60</span>
+<span class="k">except</span> <span class="n">pydantic</span><span class="o">.</span><span class="n">ValidationError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;frozen:&quot;</span><span class="p">,</span> <span class="n">error</span><span class="o">.</span><span class="n">errors</span><span class="p">()[</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;type&quot;</span><span class="p">])</span>  <span class="c1"># frozen_instance</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">AviaryConfig</span><span class="p">(</span><span class="n">drones</span><span class="o">=</span><span class="p">[</span><span class="n">QUADX_CF2X</span><span class="p">],</span> <span class="n">physics_hzz</span><span class="o">=</span><span class="mi">240</span><span class="p">)</span>
+<span class="k">except</span> <span class="n">pydantic</span><span class="o">.</span><span class="n">ValidationError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;unknown field:&quot;</span><span class="p">,</span> <span class="n">error</span><span class="o">.</span><span class="n">errors</span><span class="p">()[</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;type&quot;</span><span class="p">])</span>  <span class="c1"># extra_forbidden</span>
+</pre></div>
+</div>
+<p>A Config cannot change, thus many objects can share one Config safely.
+Each preset is a module constant, and each environment uses a preset as a default.</p>
+<p>A field that holds a sequence stores a tuple, thus you cannot change its elements in place.
+To change one element, give a new sequence to <code class="docutils literal notranslate"><span class="pre">replace</span></code>.</p>
+</section>
+<section id="the-replace-method">
+<h2>The <code class="docutils literal notranslate"><span class="pre">replace</span></code> method<a class="headerlink" href="#the-replace-method" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">replace</span></code> returns a copy of a Config with new values for some fields.
+PyFlyt validates the copy in the same way as a new Config.
+The copy always has the same class as the original.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">slow</span> <span class="o">=</span> <span class="n">QUADX_CF2X</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;control_hz&quot;</span><span class="p">:</span> <span class="mi">60</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">slow</span><span class="o">.</span><span class="n">control_hz</span><span class="p">,</span> <span class="n">QUADX_CF2X</span><span class="o">.</span><span class="n">control_hz</span><span class="p">)</span>  <span class="c1"># 60 120</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">QUADX_CF2X</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;control_hz&quot;</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">})</span>
+<span class="k">except</span> <span class="n">pydantic</span><span class="o">.</span><span class="n">ValidationError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="o">.</span><span class="n">errors</span><span class="p">()[</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;msg&quot;</span><span class="p">])</span>  <span class="c1"># Input should be greater than 0</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">with_pose</span></code> on a vehicle Config is a short form that replaces the spawn pose.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">moved</span> <span class="o">=</span> <span class="n">QUADX_CF2X</span><span class="o">.</span><span class="n">with_pose</span><span class="p">(</span><span class="n">start_pos</span><span class="o">=</span><span class="p">(</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">moved</span><span class="o">.</span><span class="n">start_pos</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>To change a value deep in the config tree, replace the inner Config first.
+Then replace the outer Config.
+A partial dict for an inner Config raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">rotors</span> <span class="o">=</span> <span class="n">QUADX_CF2X</span><span class="o">.</span><span class="n">rotors</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;rotor_drag_coef&quot;</span><span class="p">:</span> <span class="mf">1e-4</span><span class="p">})</span>
+<span class="n">with_rotor_drag</span> <span class="o">=</span> <span class="n">QUADX_CF2X</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;rotors&quot;</span><span class="p">:</span> <span class="n">rotors</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">with_rotor_drag</span><span class="o">.</span><span class="n">rotors</span><span class="o">.</span><span class="n">rotor_drag_coef</span><span class="p">)</span>  <span class="c1"># 0.0001</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">QUADX_CF2X</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;rotors&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;rotor_drag_coef&quot;</span><span class="p">:</span> <span class="mf">1e-4</span><span class="p">}})</span>
+<span class="k">except</span> <span class="ne">TypeError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;TypeError&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Do not use <code class="docutils literal notranslate"><span class="pre">model_copy(update=...)</span></code> from pydantic. It does not validate the new values.</p>
+</section>
+<section id="the-hash">
+<h2>The hash<a class="headerlink" href="#the-hash" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">config.hash</span></code> is a SHA-256 of the canonical <code class="docutils literal notranslate"><span class="pre">model_dump()</span></code> of the Config: PyFlyt sorts the keys and serializes the data to JSON.
+Two Configs with the same content have the same hash.
+The hash is the same in each process and on each platform.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles.presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">quadx_cf2x</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">QUADX_CF2X</span><span class="o">.</span><span class="n">hash</span> <span class="o">==</span> <span class="n">quadx_cf2x</span><span class="p">()</span><span class="o">.</span><span class="n">hash</span><span class="p">)</span>  <span class="c1"># True: same content</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">QUADX_CF2X</span><span class="o">.</span><span class="n">hash</span> <span class="o">==</span> <span class="n">slow</span><span class="o">.</span><span class="n">hash</span><span class="p">)</span>  <span class="c1"># False</span>
+
+<span class="c1"># the hash of the root includes the full config tree</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">AviaryConfig</span><span class="p">(</span><span class="n">drones</span><span class="o">=</span><span class="p">[</span><span class="n">QUADX_CF2X</span><span class="p">])</span><span class="o">.</span><span class="n">hash</span><span class="p">[:</span><span class="mi">16</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>The hash of an <code class="docutils literal notranslate"><span class="pre">AviaryConfig</span></code> or of an environment Config is a good label for a run.
+The hash changes only when the description of the experiment changes.
+The hash does not include the PyFlyt version. A new PyFlyt version can change the physics with the same Config. Record the hash and the PyFlyt version of each run.</p>
+<p>The hash identifies the Config, not the trajectory.
+Two machines with the same Config and the same seed can give trajectories that are not equal bit for bit.</p>
+<p>The golden tests of the repository (<code class="docutils literal notranslate"><span class="pre">tests/golden/</span></code>) measure this difference.
+They run 33 seeded rollouts of 1 to 120 control steps, that is 1 s or less, and compare them with saved trajectories.
+The tolerance of the comparison is <code class="docutils literal notranslate"><span class="pre">rtol=atol=1e-11</span></code>.
+The largest measured difference was <code class="docutils literal notranslate"><span class="pre">9.99e-14</span></code> with GCC 14 on Linux and <code class="docutils literal notranslate"><span class="pre">2.3e-13</span></code> on macOS arm64. The tests do not measure longer flights.</p>
+</section>
+<section id="field-types-and-validation">
+<h2>Field types and validation<a class="headerlink" href="#field-types-and-validation" title="Link to this heading">#</a></h2>
+<p>Each field uses one of the shared types in <code class="docutils literal notranslate"><span class="pre">PyFlyt.base.types</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Type</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">StrictStr</span></code>, <code class="docutils literal notranslate"><span class="pre">StrictBool</span></code>, <code class="docutils literal notranslate"><span class="pre">StrictInt</span></code></p></td>
+<td><p>No conversion. A bool field rejects <code class="docutils literal notranslate"><span class="pre">1</span></code>. An int field rejects <code class="docutils literal notranslate"><span class="pre">0.0</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code>, <code class="docutils literal notranslate"><span class="pre">Vec2</span></code>, <code class="docutils literal notranslate"><span class="pre">Vec3</span></code>, <code class="docutils literal notranslate"><span class="pre">Vec4</span></code></p></td>
+<td><p>A physical quantity, or a tuple of them. A float field accepts an <code class="docutils literal notranslate"><span class="pre">int</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PositiveFloat</span></code>, <code class="docutils literal notranslate"><span class="pre">NonNegativeFloat</span></code>, <code class="docutils literal notranslate"><span class="pre">PositiveInt</span></code>, <code class="docutils literal notranslate"><span class="pre">NonNegativeInt</span></code>, <code class="docutils literal notranslate"><span class="pre">NonNegativeVec3</span></code></p></td>
+<td><p>The same types with a limit on the range.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UnitVec3</span></code></p></td>
+<td><p>A direction. PyFlyt normalizes it during validation.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FrozenSequence</span></code></p></td>
+<td><p>A sequence. The Config stores it as a tuple.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.components</span><span class="w"> </span><span class="kn">import</span> <span class="n">RotorSpec</span>
+
+<span class="n">rotor</span> <span class="o">=</span> <span class="n">RotorSpec</span><span class="p">(</span>
+    <span class="n">link_id</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">thrust_coef</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">,</span>
+    <span class="n">torque_coef</span><span class="o">=</span><span class="mf">1e-11</span><span class="p">,</span>
+    <span class="n">max_rpm</span><span class="o">=</span><span class="mf">1e4</span><span class="p">,</span>
+    <span class="n">thrust_unit</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rotor</span><span class="o">.</span><span class="n">thrust_unit</span><span class="p">)</span>  <span class="c1"># (0.0, 0.0, 1.0)</span>
+</pre></div>
+</div>
+<p>Some rules use more than one field.
+Such a rule is a model validator on the Config.
+The validator runs at construction, before a simulation exists.
+For example, a <code class="docutils literal notranslate"><span class="pre">PIDConfig</span></code> rejects gain tuples of different lengths.
+An environment Config rejects an <code class="docutils literal notranslate"><span class="pre">agent_hz</span></code> that does not divide the <code class="docutils literal notranslate"><span class="pre">control_hz</span></code> of the vehicle.</p>
+<p>Some checks need the simulation, thus they run in <code class="docutils literal notranslate"><span class="pre">instantiate</span></code>.
+A vehicle checks that its <code class="docutils literal notranslate"><span class="pre">control_hz</span></code> divides the <code class="docutils literal notranslate"><span class="pre">physics_hz</span></code> of the Aviary.
+A <code class="docutils literal notranslate"><span class="pre">GeometryMixerConfig</span></code> checks that the rotor layout in the URDF is controllable.</p>
+<p>The same module has the array types <code class="docutils literal notranslate"><span class="pre">FloatArray</span></code>, <code class="docutils literal notranslate"><span class="pre">IntArray</span></code>, <code class="docutils literal notranslate"><span class="pre">BoolArray</span></code> and <code class="docutils literal notranslate"><span class="pre">VectorLike</span></code>.
+They annotate numpy arrays in an Instance and in functions.
+A field does not use them.</p>
+</section>
+<section id="related-pages">
+<h2>Related pages<a class="headerlink" href="#related-pages" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="variant_families.html"><span class="doc std std-doc">Variant families</span></a> explains the fields that accept more than one Config class.</p></li>
+<li><p><a class="reference internal" href="aviary.html"><span class="std std-doc">The Aviary</span></a> explains the root of the config tree.</p></li>
+<li><p>The <a class="reference internal" href="../reference/glossary.html"><span class="doc std std-doc">glossary</span></a> defines each term.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../concepts.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Concepts</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="variant_families.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Variant families</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-config-tree">The config tree</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#config-and-context">Config and context</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-config-is-frozen-and-strict">A Config is frozen and strict</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-replace-method">The <code class="docutils literal notranslate"><span class="pre">replace</span></code> method</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hash">The hash</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#field-types-and-validation">Field types and validation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#related-pages">Related pages</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/jjshoots/PyFlyt/edit/v2/docs_source/concepts/config_instance.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2023, Jet.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

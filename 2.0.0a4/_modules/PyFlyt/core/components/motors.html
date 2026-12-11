@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PyFlyt.core.components.motors &#8212; PyFlyt</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=d3882196" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../../_static/documentation_options.js?v=cc4637dc"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/PyFlyt/core/components/motors';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/PyFlyt/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.0.0a4';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../../_static/pyflyt.js?v=9167e7e8"></script>
+    <link rel="canonical" href="https://taijunjet.com/PyFlyt/2.0.0a4/_modules/PyFlyt/core/components/motors.html" />
+    <link rel="icon" href="../../../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0a4" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">PyFlyt 2.0.0a4 is a pre-release. The <a href="/PyFlyt/stable/">stable pages</a> describe the newest final release, which can have a different API.</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/logo.svg" class="logo__image only-light" alt="PyFlyt documentation, home"/>
+    <img src="../../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="PyFlyt documentation, home"/>
+  
+  
+    <p class="title logo__title">PyFlyt</p>
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">PyFlyt.core.components.motors</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for PyFlyt.core.components.motors</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;An array of brushless-motor-driven propellers at arbitrary drone links.</span>
+
+<span class="sd">Beyond the base first-order-lag thrust model (ported verbatim from PyFlyt 1.0),</span>
+<span class="sd">the array carries four *opt-in* higher-fidelity effects, each off by default so</span>
+<span class="sd">a default rotor array is bit-identical to 1.0:</span>
+
+<span class="sd">- **ground effect** (Cheeseman &amp; Bennett, 1955): thrust augmentation as a rotor</span>
+<span class="sd">  nears the ground, ``T_ige / T_oge = 1 / (1 - (R / 4z)^2)``;</span>
+<span class="sd">- **rotor drag** (Faessler et al., 2018, &quot;Differential Flatness of Quadrotor</span>
+<span class="sd">  Dynamics Subject to Rotor Drag&quot;): a linear in-plane drag force opposing the</span>
+<span class="sd">  rotor hub&#39;s velocity, proportional to rotor speed;</span>
+<span class="sd">- **battery voltage sag**: a shared bus whose terminal voltage droops under</span>
+<span class="sd">  current load and as state-of-charge depletes, scaling every rotor&#39;s effective</span>
+<span class="sd">  maximum RPM;</span>
+<span class="sd">- **rotor faults**: a per-rotor ``RotorFaultSpec`` that, from its onset time on,</span>
+<span class="sd">  scales the rotor&#39;s output or holds its pwm.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Field</span><span class="p">,</span> <span class="n">model_validator</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">FrozenModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base.types</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">FloatArray</span><span class="p">,</span>
+    <span class="n">FrozenSequence</span><span class="p">,</span>
+    <span class="n">NonNegativeFloat</span><span class="p">,</span>
+    <span class="n">PositiveFloat</span><span class="p">,</span>
+    <span class="n">StrictBool</span><span class="p">,</span>
+    <span class="n">StrictInt</span><span class="p">,</span>
+    <span class="n">UnitInterval</span><span class="p">,</span>
+    <span class="n">UnitVec3</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.components.base</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ComponentConfig</span><span class="p">,</span>
+    <span class="n">ComponentInstance</span><span class="p">,</span>
+    <span class="n">DroneContext</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.utils.compile_helpers</span><span class="w"> </span><span class="kn">import</span> <span class="n">jitter</span>
+
+
+<div class="viewcode-block" id="RotorFaultSpec">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.motors.RotorFaultSpec">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RotorFaultSpec</span><span class="p">(</span><span class="n">FrozenModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A scheduled fault of one rotor: from `onset` on, the rotor loses thrust or sticks.</span>
+
+<span class="sd">    The fault is active at a physics step if the simulation time at the start</span>
+<span class="sd">    of that step is at least `onset`. A full loss is `effectiveness=0`; a</span>
+<span class="sd">    partial loss is `0 &lt; effectiveness &lt; 1`; a stuck motor sets `stuck_pwm`.</span>
+<span class="sd">    The mixer and the flight controller do not see the fault.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        onset (NonNegativeFloat): simulation time at which the fault starts, s.</span>
+<span class="sd">        effectiveness (UnitInterval): multiplier on the rotor&#39;s thrust, torque</span>
+<span class="sd">            and rotor drag while the fault is active; 0 is a lost rotor.</span>
+<span class="sd">        stuck_pwm (None | UnitInterval): if set, the pwm the rotor holds while</span>
+<span class="sd">            the fault is active, whatever its command.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">onset</span><span class="p">:</span> <span class="n">NonNegativeFloat</span>
+    <span class="n">effectiveness</span><span class="p">:</span> <span class="n">UnitInterval</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">stuck_pwm</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">UnitInterval</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;after&quot;</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_fault_has_effect</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RotorFaultSpec</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Rejects a fault that changes nothing.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            RotorFaultSpec: the validated spec.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: if ``effectiveness`` is 1 and ``stuck_pwm`` is unset.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">effectiveness</span> <span class="o">==</span> <span class="mf">1.0</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">stuck_pwm</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;`effectiveness` is 1 and `stuck_pwm` is unset: the fault changes &quot;</span>
+                <span class="s2">&quot;nothing; lower `effectiveness` or set `stuck_pwm`.&quot;</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+
+
+<div class="viewcode-block" id="RotorSpec">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.motors.RotorSpec">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RotorSpec</span><span class="p">(</span><span class="n">FrozenModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Physical description of a single motor-driven propeller.</span>
+
+<span class="sd">    The maximum RPM can be computed from a thrust target via</span>
+<span class="sd">    ``max_rpm = sqrt(max_thrust / thrust_coef)``. Counter-rotating rotors</span>
+<span class="sd">    (producing reversed torque) use negative ``torque_coef`` values, following</span>
+<span class="sd">    the right-hand rotation rule around ``thrust_unit``.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        link_id (StrictInt): URDF link ID where this rotor&#39;s forces are applied.</span>
+<span class="sd">        thrust_coef (PositiveFloat): thrust coefficient mapping rpm^2 to thrust.</span>
+<span class="sd">        torque_coef (float): torque coefficient mapping rpm^2 to axial torque;</span>
+<span class="sd">            its sign encodes the rotor&#39;s spin direction.</span>
+<span class="sd">        max_rpm (PositiveFloat): maximum RPM at full throttle.</span>
+<span class="sd">        tau (PositiveFloat): first-order ramp time constant, seconds; must be</span>
+<span class="sd">            nonzero (``tau = physics_period`` is equivalent to instantaneous).</span>
+<span class="sd">        noise_ratio (NonNegativeFloat): ratio of noise fluctuation in throttle.</span>
+<span class="sd">        thrust_unit (UnitVec3): unit vector along which thrust acts, in the</span>
+<span class="sd">            link frame.</span>
+<span class="sd">        radius (None | PositiveFloat): rotor disc radius, meters; required only</span>
+<span class="sd">            when the owning array enables ``ground_effect``.</span>
+<span class="sd">        fault (None | RotorFaultSpec): an optional scheduled fault of this</span>
+<span class="sd">            rotor; ``None`` is a healthy rotor.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">link_id</span><span class="p">:</span> <span class="n">StrictInt</span>
+    <span class="n">thrust_coef</span><span class="p">:</span> <span class="n">PositiveFloat</span>
+    <span class="n">torque_coef</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">max_rpm</span><span class="p">:</span> <span class="n">PositiveFloat</span>
+    <span class="n">tau</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">0.01</span>
+    <span class="n">noise_ratio</span><span class="p">:</span> <span class="n">NonNegativeFloat</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">thrust_unit</span><span class="p">:</span> <span class="n">UnitVec3</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">radius</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">fault</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">RotorFaultSpec</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="BatterySpec">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.motors.BatterySpec">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">BatterySpec</span><span class="p">(</span><span class="n">FrozenModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A shared battery bus whose voltage sags under load and with depletion.</span>
+
+<span class="sd">    The bus terminal-voltage *ratio* (relative to nominal, fully-charged) is</span>
+<span class="sd">    ``v = clip(soc - internal_resistance * load, min_voltage_ratio, 1)``, where</span>
+<span class="sd">    ``load`` is the mean rotor throttle (a normalized current proxy) and ``soc``</span>
+<span class="sd">    is the state of charge. It multiplies every rotor&#39;s effective maximum RPM,</span>
+<span class="sd">    so a heavily-loaded or nearly-empty pack cannot reach full thrust. State of</span>
+<span class="sd">    charge depletes as ``soc -= discharge_rate * load * dt``.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        internal_resistance (NonNegativeFloat): voltage-ratio droop per unit</span>
+<span class="sd">            normalized load (dimensionless); the ``I R`` sag term.</span>
+<span class="sd">        discharge_rate (NonNegativeFloat): state-of-charge lost per unit load</span>
+<span class="sd">            per second; ``0`` models an ideal, non-depleting pack.</span>
+<span class="sd">        min_voltage_ratio (PositiveFloat): floor on the voltage ratio, so a</span>
+<span class="sd">            sagging pack still turns the rotors; must be in ``(0, 1]``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">internal_resistance</span><span class="p">:</span> <span class="n">NonNegativeFloat</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">discharge_rate</span><span class="p">:</span> <span class="n">NonNegativeFloat</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">min_voltage_ratio</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">0.5</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;after&quot;</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_floor</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BatterySpec</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Rejects a voltage-ratio floor above the fully-charged nominal.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            BatterySpec: the validated spec.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: if ``min_voltage_ratio &gt; 1``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">min_voltage_ratio</span> <span class="o">&gt;</span> <span class="mf">1.0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;`min_voltage_ratio` must be in (0, 1], got </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">min_voltage_ratio</span><span class="si">}</span><span class="s2">.&quot;</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+
+
+<div class="viewcode-block" id="RotorsConfig">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.motors.RotorsConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RotorsConfig</span><span class="p">(</span><span class="n">ComponentConfig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Config for an array of motor-driven propellers.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        rotors (FrozenSequence[RotorSpec]): one spec per rotor; order defines the</span>
+<span class="sd">            command (pwm) ordering.</span>
+<span class="sd">        ground_effect (StrictBool): enable Cheeseman-Bennett ground-effect thrust</span>
+<span class="sd">            augmentation; requires every rotor to set ``radius``.</span>
+<span class="sd">        ground_effect_cap (PositiveFloat): upper clamp on the ground-effect</span>
+<span class="sd">            thrust multiplier, guarding the singularity at ``z -&gt; 0``.</span>
+<span class="sd">        rotor_drag_coef (NonNegativeFloat): Faessler linear rotor-drag</span>
+<span class="sd">            coefficient; ``0`` disables the in-plane drag force.</span>
+<span class="sd">        battery (None | BatterySpec): optional shared battery bus modeling</span>
+<span class="sd">            voltage sag; ``None`` is an ideal, stiff supply.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">rotors</span><span class="p">:</span> <span class="n">FrozenSequence</span><span class="p">[</span><span class="n">RotorSpec</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">min_length</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">ground_effect</span><span class="p">:</span> <span class="n">StrictBool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">ground_effect_cap</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">2.0</span>
+    <span class="n">rotor_drag_coef</span><span class="p">:</span> <span class="n">NonNegativeFloat</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">battery</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">BatterySpec</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;after&quot;</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_ground_effect_radii</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RotorsConfig</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Requires a rotor radius on every rotor when ground effect is on.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            RotorsConfig: the validated config.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: if ``ground_effect`` is set but some rotor omits</span>
+<span class="sd">                ``radius``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ground_effect</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">radius</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rotors</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;`ground_effect` requires every rotor to set `radius`, but at &quot;</span>
+                <span class="s2">&quot;least one rotor left it unset.&quot;</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+<div class="viewcode-block" id="RotorsConfig.instantiate">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.motors.RotorsConfig.instantiate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">instantiate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ctx</span><span class="p">:</span> <span class="n">DroneContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motors</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Instantiates the vectorized motor array.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            ctx (DroneContext): runtime handles for the owning drone.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Motors: the live component.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">Motors</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ctx</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="Motors">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.motors.Motors">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Motors</span><span class="p">(</span><span class="n">ComponentInstance</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Simulates an array of brushless motor driven propellers.</span>
+
+<span class="sd">    Each motor ramps its throttle through a first-order ODE with time constant</span>
+<span class="sd">    ``tau``, optionally perturbed by multiplicative noise, then converts RPM to</span>
+<span class="sd">    thrust and torque quadratically.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">RotorsConfig</span><span class="p">,</span> <span class="n">ctx</span><span class="p">:</span> <span class="n">DroneContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Stacks the rotor specs into vectorized arrays.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            config (RotorsConfig): the config describing this motor array.</span>
+<span class="sd">            ctx (DroneContext): runtime handles for the owning drone.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">ctx</span><span class="p">)</span>
+        <span class="n">rotors</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">rotors</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">num_motors</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">rotors</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">motor_ids</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">link_id</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rotors</span><span class="p">]</span>
+
+        <span class="c1"># motor constants, stacked once; trailing axes ease jitted broadcasting</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tau</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">r</span><span class="o">.</span><span class="n">tau</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rotors</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_rpm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">r</span><span class="o">.</span><span class="n">max_rpm</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rotors</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">thrust_coef</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">r</span><span class="o">.</span><span class="n">thrust_coef</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rotors</span><span class="p">])[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">torque_coef</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">r</span><span class="o">.</span><span class="n">torque_coef</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rotors</span><span class="p">])[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">thrust_unit</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">r</span><span class="o">.</span><span class="n">thrust_unit</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rotors</span><span class="p">])[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">noise_ratio</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">r</span><span class="o">.</span><span class="n">noise_ratio</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rotors</span><span class="p">])</span>
+
+        <span class="c1"># opt-in fidelity effects (all no-ops unless enabled in the config)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ground_effect</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">ground_effect</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ground_effect_cap</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">ground_effect_cap</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rotor_drag_coef</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">rotor_drag_coef</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">battery</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">battery</span>
+        <span class="c1"># rotor radius array is only meaningful (and validated present) under</span>
+        <span class="c1"># ground effect; radius**2 is what the Cheeseman-Bennett factor needs</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ground_effect</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">radius_sq</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">r</span><span class="o">.</span><span class="n">radius</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rotors</span><span class="p">])</span> <span class="o">**</span> <span class="mi">2</span>
+        <span class="c1"># unit thrust axis in the flat (num_motors, 3) shape rotor drag needs</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">thrust_axis</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">thrust_unit</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+
+        <span class="c1"># opt-in rotor faults: constants stacked once; a healthy rotor never activates</span>
+        <span class="n">faults</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">fault</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rotors</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">has_faults</span> <span class="o">=</span> <span class="nb">any</span><span class="p">(</span><span class="n">f</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">faults</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fault_onset</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span> <span class="k">if</span> <span class="n">f</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">f</span><span class="o">.</span><span class="n">onset</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">faults</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fault_effectiveness</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+            <span class="p">[</span><span class="mf">1.0</span> <span class="k">if</span> <span class="n">f</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">f</span><span class="o">.</span><span class="n">effectiveness</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">faults</span><span class="p">]</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fault_stuck</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+            <span class="p">[</span><span class="n">f</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">f</span><span class="o">.</span><span class="n">stuck_pwm</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">faults</span><span class="p">]</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fault_stuck_pwm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+            <span class="p">[</span><span class="mf">0.0</span> <span class="k">if</span> <span class="n">f</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">f</span><span class="o">.</span><span class="n">stuck_pwm</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">f</span><span class="o">.</span><span class="n">stuck_pwm</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">faults</span><span class="p">]</span>
+        <span class="p">)</span>
+
+<div class="viewcode-block" id="Motors.reset">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.motors.Motors.reset">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reset</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Reset the motors (and, if present, the battery to full charge).&quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">throttle</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">num_motors</span><span class="p">,))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">state_of_charge</span> <span class="o">=</span> <span class="mf">1.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">voltage_ratio</span> <span class="o">=</span> <span class="mf">1.0</span></div>
+
+
+<div class="viewcode-block" id="Motors.get_states">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.motors.Motors.get_states">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_states</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Gets the current state of the components.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            FloatArray: an (num_motors, ) array for the current throttle level</span>
+<span class="sd">                of each motor.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">throttle</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="Motors.physics_update">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.motors.Motors.physics_update">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">physics_update</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">pwm</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">rotation</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Converts motor PWM values to forces, this motor allows negative thrust.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            pwm (FloatArray): [num_motors, ] array defining the pwm values of</span>
+<span class="sd">                each motor from -1 to 1.</span>
+<span class="sd">            rotation (FloatArray): (num_motors, 3, 3) rotation matrices to</span>
+<span class="sd">                rotate each motor&#39;s thrust axis around, this is readily</span>
+<span class="sd">                obtained from the `gimbals` component.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">pwm</span> <span class="o">&gt;=</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">)</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">pwm</span> <span class="o">&lt;=</span> <span class="mf">1.0</span><span class="p">),</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;`</span><span class="si">{</span><span class="n">pwm</span><span class="si">=}</span><span class="s2"> has values out of bounds of -1.0 and 1.0.`&quot;</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">rotation</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">assert</span> <span class="n">rotation</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">num_motors</span><span class="p">,</span>
+                <span class="mi">3</span><span class="p">,</span>
+                <span class="mi">3</span><span class="p">,</span>
+            <span class="p">),</span> <span class="sa">f</span><span class="s2">&quot;`rotation` should be of shape (num_motors, 3, 3), got </span><span class="si">{</span><span class="n">rotation</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span>
+
+        <span class="c1"># rotor faults: a stuck rotor ignores its command once its fault is</span>
+        <span class="c1"># active, and an active fault scales the rotor&#39;s output below</span>
+        <span class="n">fault_scale</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_faults</span><span class="p">:</span>
+            <span class="n">pwm</span><span class="p">,</span> <span class="n">fault_scale</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fault_pwm_and_scale</span><span class="p">(</span><span class="n">pwm</span><span class="p">)</span>
+
+        <span class="c1"># model the motor using first order ODE, y&#39; = T/tau * (setpoint - y)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">throttle</span> <span class="o">+=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ctx</span><span class="o">.</span><span class="n">physics_period</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">tau</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">pwm</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">throttle</span><span class="p">)</span>
+
+        <span class="c1"># noise in the motor: per-element zero-mean Gaussian, scaled by throttle</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">throttle</span> <span class="o">+=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">ctx</span><span class="o">.</span><span class="n">np_random</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">throttle</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+            <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">throttle</span>
+            <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">noise_ratio</span>
+        <span class="p">)</span>
+
+        <span class="c1"># battery voltage sag scales the effective max rpm the rotors can reach</span>
+        <span class="n">max_rpm</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_rpm</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">battery</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sagged_max_rpm</span><span class="p">()</span>
+
+        <span class="c1"># resolve the (possibly gimbal-vectored) thrust axis in numpy: numba</span>
+        <span class="c1"># cannot do the batched (n, 3, 3) @ (n, 3, 1) matmul, and Boosters</span>
+        <span class="c1"># vector their thrust axis the same way.</span>
+        <span class="k">if</span> <span class="n">rotation</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">thrust_axis</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">thrust_axis</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">thrust_axis</span> <span class="o">=</span> <span class="p">(</span><span class="n">rotation</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">thrust_unit</span><span class="p">)[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+
+        <span class="c1"># compute thrust and torque in jitted manner</span>
+        <span class="p">(</span><span class="n">thrust</span><span class="p">,</span> <span class="n">torque</span><span class="p">)</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_jitted_compute_thrust_torque</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">throttle</span><span class="p">,</span>
+            <span class="n">max_rpm</span><span class="p">,</span>
+            <span class="n">thrust_axis</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">thrust_coef</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">torque_coef</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="c1"># ground effect augments each rotor&#39;s thrust as it nears the ground</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ground_effect</span><span class="p">:</span>
+            <span class="n">thrust</span> <span class="o">=</span> <span class="n">thrust</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ground_effect_factors</span><span class="p">()[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>
+
+        <span class="c1"># an active rotor fault scales that rotor&#39;s thrust and torque</span>
+        <span class="k">if</span> <span class="n">fault_scale</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">thrust</span><span class="p">,</span> <span class="n">torque</span> <span class="o">=</span> <span class="n">thrust</span> <span class="o">*</span> <span class="n">fault_scale</span><span class="p">,</span> <span class="n">torque</span> <span class="o">*</span> <span class="n">fault_scale</span>
+
+        <span class="c1"># apply the forces</span>
+        <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">thr</span><span class="p">,</span> <span class="n">tor</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">motor_ids</span><span class="p">,</span> <span class="n">thrust</span><span class="p">,</span> <span class="n">torque</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">ctx</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">applyExternalForce</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">ctx</span><span class="o">.</span><span class="n">uav_id</span><span class="p">,</span> <span class="n">idx</span><span class="p">,</span> <span class="n">thr</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">ctx</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">LINK_FRAME</span>
+            <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">ctx</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">applyExternalTorque</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">ctx</span><span class="o">.</span><span class="n">uav_id</span><span class="p">,</span> <span class="n">idx</span><span class="p">,</span> <span class="n">tor</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ctx</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">LINK_FRAME</span>
+            <span class="p">)</span>
+
+        <span class="c1"># Faessler linear rotor drag: an in-plane force opposing hub motion</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rotor_drag_coef</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+            <span class="n">drag</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rotor_drag_forces</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">fault_scale</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">drag</span> <span class="o">=</span> <span class="n">drag</span> <span class="o">*</span> <span class="n">fault_scale</span>
+            <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">force</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">motor_ids</span><span class="p">,</span> <span class="n">drag</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">ctx</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">applyExternalForce</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">ctx</span><span class="o">.</span><span class="n">uav_id</span><span class="p">,</span> <span class="n">idx</span><span class="p">,</span> <span class="n">force</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">ctx</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">LINK_FRAME</span>
+                <span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_fault_pwm_and_scale</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pwm</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FloatArray</span><span class="p">,</span> <span class="n">FloatArray</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Applies the active rotor faults to the commanded pwm.</span>
+
+<span class="sd">        A rotor whose fault is active and stuck ignores its command and holds</span>
+<span class="sd">        its stuck pwm; every active fault scales that rotor&#39;s output by its</span>
+<span class="sd">        effectiveness.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            pwm (FloatArray): (num_motors,) commanded pwm values.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            tuple[FloatArray, FloatArray]: the (num_motors,) pwm after stuck</span>
+<span class="sd">                overrides, and the (num_motors, 1) output scale.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">fault_active</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ctx</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">elapsed_time</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fault_onset</span>
+        <span class="n">pwm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">fault_active</span> <span class="o">&amp;</span> <span class="bp">self</span><span class="o">.</span><span class="n">fault_stuck</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">fault_stuck_pwm</span><span class="p">,</span> <span class="n">pwm</span><span class="p">)</span>
+        <span class="n">fault_scale</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">fault_active</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">fault_effectiveness</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">pwm</span><span class="p">,</span> <span class="n">fault_scale</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_sagged_max_rpm</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Effective per-rotor max RPM after battery voltage sag.</span>
+
+<span class="sd">        Advances the state of charge and computes the terminal-voltage ratio</span>
+<span class="sd">        under the current mean-throttle load, then scales the nominal max RPM.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            FloatArray: (num_motors,) effective maximum RPM this step.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">battery</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="n">load</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">throttle</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">voltage_ratio</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">state_of_charge</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">battery</span><span class="o">.</span><span class="n">internal_resistance</span> <span class="o">*</span> <span class="n">load</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">battery</span><span class="o">.</span><span class="n">min_voltage_ratio</span><span class="p">,</span>
+                <span class="mf">1.0</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">state_of_charge</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span>
+            <span class="mf">0.0</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">state_of_charge</span>
+            <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">battery</span><span class="o">.</span><span class="n">discharge_rate</span> <span class="o">*</span> <span class="n">load</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">ctx</span><span class="o">.</span><span class="n">physics_period</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_rpm</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">voltage_ratio</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_ground_effect_factors</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Per-rotor Cheeseman-Bennett thrust multipliers from rotor heights.</span>
+
+<span class="sd">        Reads each rotor link&#39;s world height ``z`` and returns</span>
+<span class="sd">        ``1 / (1 - (R / 4z)^2)`` clamped to ``[1, ground_effect_cap]``; well</span>
+<span class="sd">        above the ground the factor tends to 1 (no effect).</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            FloatArray: (num_motors,) thrust multipliers, all &gt;= 1.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">link_states</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ctx</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">getLinkStates</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ctx</span><span class="o">.</span><span class="n">uav_id</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">motor_ids</span><span class="p">)</span>
+        <span class="n">heights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">state</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">state</span> <span class="ow">in</span> <span class="n">link_states</span><span class="p">])</span>
+        <span class="c1"># ratio (R / 4z)^2; guard z -&gt; 0 by flooring it, the cap handles the rest</span>
+        <span class="n">ratio_sq</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">radius_sq</span> <span class="o">/</span> <span class="p">(</span><span class="mf">4.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">heights</span><span class="p">,</span> <span class="mf">1e-6</span><span class="p">))</span> <span class="o">**</span> <span class="mi">2</span>
+        <span class="n">factors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span>
+            <span class="n">ratio_sq</span> <span class="o">&lt;</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">ratio_sq</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">ground_effect_cap</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">factors</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ground_effect_cap</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_rotor_drag_forces</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Per-rotor Faessler linear rotor-drag forces, in each link&#39;s frame.</span>
+
+<span class="sd">        The drag opposes the in-plane (perpendicular to the thrust axis)</span>
+<span class="sd">        component of the rotor hub&#39;s velocity and scales with rotor speed</span>
+<span class="sd">        (throttle): ``F = -k * throttle * v_in_plane``. Wind is included when the</span>
+<span class="sd">        aviary provides a wind field.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            FloatArray: (num_motors, 3) drag forces in the link frame.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">link_states</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ctx</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">getLinkStates</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">ctx</span><span class="o">.</span><span class="n">uav_id</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">motor_ids</span><span class="p">,</span> <span class="n">computeLinkVelocity</span><span class="o">=</span><span class="kc">True</span>
+        <span class="p">)</span>
+        <span class="n">world_vel</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">state</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">state</span> <span class="ow">in</span> <span class="n">link_states</span><span class="p">])</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ctx</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">wind_field</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">world_pos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">state</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">state</span> <span class="ow">in</span> <span class="n">link_states</span><span class="p">])</span>
+            <span class="n">world_vel</span> <span class="o">=</span> <span class="n">world_vel</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">ctx</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">wind_field</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">ctx</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">elapsed_time</span><span class="p">,</span> <span class="n">world_pos</span>
+            <span class="p">)</span>
+
+        <span class="c1"># rotate each hub velocity into its link frame</span>
+        <span class="n">local_vel</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty_like</span><span class="p">(</span><span class="n">world_vel</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">state</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">link_states</span><span class="p">):</span>
+            <span class="n">rot</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ctx</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">getMatrixFromQuaternion</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+            <span class="n">local_vel</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">rot</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">world_vel</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+
+        <span class="c1"># keep only the component in the rotor plane (drop the thrust-axis part)</span>
+        <span class="n">axial</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">local_vel</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">thrust_axis</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">in_plane</span> <span class="o">=</span> <span class="n">local_vel</span> <span class="o">-</span> <span class="n">axial</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">thrust_axis</span>
+        <span class="k">return</span> <span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">rotor_drag_coef</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">throttle</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">in_plane</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="nd">@jitter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_jitted_compute_thrust_torque</span><span class="p">(</span>
+        <span class="n">throttle</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span>
+        <span class="n">max_rpm</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span>
+        <span class="n">thrust_axis</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span>
+        <span class="n">thrust_coef</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span>
+        <span class="n">torque_coef</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FloatArray</span><span class="p">,</span> <span class="n">FloatArray</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Computes the thrusts and torques for the array of motors.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            throttle (FloatArray): throttle from self</span>
+<span class="sd">            max_rpm (FloatArray): max_rpm from self</span>
+<span class="sd">            thrust_axis (FloatArray): (num_motors, 3) resolved thrust axis, with</span>
+<span class="sd">                any gimbal rotation already applied by the caller</span>
+<span class="sd">            thrust_coef (FloatArray): thrust_coef from self</span>
+<span class="sd">            torque_coef (FloatArray): torque_coef from self</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            tuple[FloatArray, FloatArray]:</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># throttle to rpm</span>
+        <span class="n">rpm</span> <span class="o">=</span> <span class="p">(</span><span class="n">throttle</span> <span class="o">*</span> <span class="n">max_rpm</span><span class="p">)[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>
+
+        <span class="c1"># rpm to thrust and torque</span>
+        <span class="n">rpm_const</span> <span class="o">=</span> <span class="p">(</span><span class="n">rpm</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">rpm</span><span class="p">)</span> <span class="o">*</span> <span class="n">thrust_axis</span>
+        <span class="n">thrust</span> <span class="o">=</span> <span class="n">rpm_const</span> <span class="o">*</span> <span class="n">thrust_coef</span>
+        <span class="n">torque</span> <span class="o">=</span> <span class="n">rpm_const</span> <span class="o">*</span> <span class="n">torque_coef</span>
+
+        <span class="k">return</span> <span class="n">thrust</span><span class="p">,</span> <span class="n">torque</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2023, Jet.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

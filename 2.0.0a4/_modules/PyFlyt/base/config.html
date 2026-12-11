@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PyFlyt.base.config &#8212; PyFlyt</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=d3882196" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=cc4637dc"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/PyFlyt/base/config';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/PyFlyt/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.0.0a4';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/pyflyt.js?v=9167e7e8"></script>
+    <link rel="canonical" href="https://taijunjet.com/PyFlyt/2.0.0a4/_modules/PyFlyt/base/config.html" />
+    <link rel="icon" href="../../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0a4" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">PyFlyt 2.0.0a4 is a pre-release. The <a href="/PyFlyt/stable/">stable pages</a> describe the newest final release, which can have a different API.</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.svg" class="logo__image only-light" alt="PyFlyt documentation, home"/>
+    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="PyFlyt documentation, home"/>
+  
+  
+    <p class="title logo__title">PyFlyt</p>
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">PyFlyt.base.config</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for PyFlyt.base.config</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;The config instance pattern: serializable specs that instantiate live objects.</span>
+
+<span class="sd">Every configurable thing in PyFlyt is expressed as a pair of classes:</span>
+
+<span class="sd">- a **Config** — a pydantic model carrying all parameters, with an</span>
+<span class="sd">  ``instantiate()`` factory method. Configs are pure data: serializable,</span>
+<span class="sd">  hashable, and the *only* input to construction.</span>
+<span class="sd">- an **Instance** — the live object, whose ``__init__`` takes exactly that</span>
+<span class="sd">  config (plus, for simulation objects, a runtime context).</span>
+
+<span class="sd">Polymorphic families (drones, components, wind fields, ...) declare</span>
+<span class="sd">``__variant_family__ = True`` on their base config; every subclass is then</span>
+<span class="sd">automatically registered under a ``variant`` string derived from its class</span>
+<span class="sd">name, enabling round-tripping through ``model_dump()`` / ``resolve()``.</span>
+
+<span class="sd">Example::</span>
+
+<span class="sd">    class ComponentConfig(ClassConfig):</span>
+<span class="sd">        __variant_family__ = True</span>
+<span class="sd">        __registry_module__ = &quot;PyFlyt.core.components._registry&quot;</span>
+
+<span class="sd">    class RotorsConfig(ComponentConfig):  # variant == &quot;rotors&quot;, auto-registered</span>
+<span class="sd">        ...</span>
+
+<span class="sd">    RotorsConfig(...)                                    # build a member directly</span>
+<span class="sd">    ComponentConfig.resolve({&quot;variant&quot;: &quot;rotors&quot;, ...})  # a RotorsConfig, from a dict</span>
+
+<span class="sd">A family root itself is never constructed: ``ComponentConfig(...)`` raises a</span>
+<span class="sd">``TypeError`` that points to the member class and to ``resolve``.</span>
+
+<span class="sd">All config data — :class:`ClassConfig` and the plain per-element models it</span>
+<span class="sd">holds (specs, gains, randomizers) — derives from :class:`FrozenModel`: fields</span>
+<span class="sd">cannot be reassigned after construction and unknown fields are rejected. A</span>
+<span class="sd">modified config is derived with :meth:`FrozenModel.replace`, which re-validates.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Mapping</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">cached_property</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">importlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">import_module</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span><span class="p">,</span> <span class="n">ConfigDict</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Self</span><span class="p">,</span> <span class="n">TypeIs</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base._narrowing</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_tuple</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base.auto_variant</span><span class="w"> </span><span class="kn">import</span> <span class="n">register_auto_variant</span><span class="p">,</span> <span class="n">resolve_variant_class</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base.hashing</span><span class="w"> </span><span class="kn">import</span> <span class="n">hash_basemodel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">StrictStr</span>
+
+
+<div class="viewcode-block" id="FrozenModel">
+<a class="viewcode-back" href="../../../reference/base.html#PyFlyt.base.config.FrozenModel">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FrozenModel</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The shared base of all config data: immutable, and strict about fields.</span>
+
+<span class="sd">    - ``frozen=True``: assigning to a field after construction raises.</span>
+<span class="sd">    - ``extra=&quot;forbid&quot;``: an unknown field raises instead of being dropped, so</span>
+<span class="sd">      a typo in a field name cannot silently fall back to a default.</span>
+<span class="sd">    - ``ser_json_inf_nan=&quot;constants&quot;``: an infinite or NaN float is written to</span>
+<span class="sd">      JSON as ``Infinity``, ``-Infinity`` or ``NaN`` (what Python&#39;s ``json``</span>
+<span class="sd">      writes), so it loads back. Pydantic&#39;s default writes ``null``, which a</span>
+<span class="sd">      float field then rejects. The content hash is over the Python dump and</span>
+<span class="sd">      does not depend on this.</span>
+
+<span class="sd">    Immutability is what makes the cached :attr:`hash` sound. A frozen pydantic</span>
+<span class="sd">    model is only as immutable as its field values, so a sequence-valued field</span>
+<span class="sd">    is declared as :data:`~PyFlyt.base.types.FrozenSequence`, which stores a</span>
+<span class="sd">    tuple; do not declare a ``list`` field. A ``dict`` field (the rules of a</span>
+<span class="sd">    ``Randomizer``) can still be mutated in place. Do not do that; derive a</span>
+<span class="sd">    new config with :meth:`replace`.</span>
+
+<span class="sd">    A model pickles as its class and the fields it was given, and unpickles</span>
+<span class="sd">    through validation (:meth:`__reduce__`). This also covers a parametrized</span>
+<span class="sd">    generic class such as ``Randomizer[MultirotorConfig]``, which ``pickle``</span>
+<span class="sd">    cannot find by its name.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">model_config</span> <span class="o">=</span> <span class="n">ConfigDict</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">extra</span><span class="o">=</span><span class="s2">&quot;forbid&quot;</span><span class="p">,</span> <span class="n">ser_json_inf_nan</span><span class="o">=</span><span class="s2">&quot;constants&quot;</span><span class="p">)</span>
+
+    <span class="nd">@cached_property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">hash</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;A stable SHA-256 content hash identifying this model.</span>
+
+<span class="sd">        Computed once per object. ``cached_property`` stores the digest in the</span>
+<span class="sd">        instance ``__dict__`` directly, which the frozen ``__setattr__`` does</span>
+<span class="sd">        not intercept; pydantic excludes it from fields, equality and dumps.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            str: hex digest.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">hash_basemodel</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+<div class="viewcode-block" id="FrozenModel.replace">
+<a class="viewcode-back" href="../../../reference/base.html#PyFlyt.base.config.FrozenModel.replace">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">replace</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">updates</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Derives a modified copy, validated like a freshly constructed model.</span>
+
+<span class="sd">        This is the one way to change a config. The current field values are</span>
+<span class="sd">        overlaid with ``updates`` and passed through the concrete class&#39;s own</span>
+<span class="sd">        validation, so field constraints, model validators and</span>
+<span class="sd">        ``extra=&quot;forbid&quot;`` all apply. Every untouched field keeps the very</span>
+<span class="sd">        value it had (nested models stay the same objects, so polymorphic</span>
+<span class="sd">        variants keep their concrete class, and a ``UnitVec3`` is not</span>
+<span class="sd">        normalized a second time), so ``cfg.replace({})`` has ``cfg``&#39;s hash;</span>
+<span class="sd">        the result is always ``type(self)``.</span>
+
+<span class="sd">        A nested model field takes a model, not a dict: to change one field of</span>
+<span class="sd">        it, write ``cfg.replace({&quot;x&quot;: cfg.x.replace({...})})``.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            updates (Mapping[str, object]): new values keyed by field name.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Self: a new model of the same concrete class.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            TypeError: if a dict is given for a field that holds a model.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">model_fields</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">updates</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span>
+                <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">FrozenModel</span>
+            <span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;`replace` got a dict for the nested model field `</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">`; a &quot;</span>
+                    <span class="s2">&quot;dict would rebuild it from its class defaults and reset the &quot;</span>
+                    <span class="s2">&quot;fields it does not name. Pass a model instead: &quot;</span>
+                    <span class="sa">f</span><span class="s1">&#39;`cfg.replace(</span><span class="se">{{</span><span class="s1">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">&quot;: cfg.</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">.replace(</span><span class="se">{{</span><span class="s1">...</span><span class="se">}}</span><span class="s1">)</span><span class="se">}}</span><span class="s1">)`.&#39;</span>
+                <span class="p">)</span>
+        <span class="n">current</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_fields_set</span><span class="p">}</span>
+        <span class="n">replaced</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">model_validate</span><span class="p">({</span><span class="o">**</span><span class="n">current</span><span class="p">,</span> <span class="o">**</span><span class="n">updates</span><span class="p">})</span>
+        <span class="c1"># validation may re-run a lossy normalization (`UnitVec3`) on a value</span>
+        <span class="c1"># that is already normalized; keep every untouched field bit-identical</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">updates</span><span class="p">:</span>
+                <span class="n">replaced</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">replaced</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__reduce__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span>
+        <span class="n">Callable</span><span class="p">[[</span><span class="n">ModelClassRef</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]],</span> <span class="n">FrozenModel</span><span class="p">],</span>
+        <span class="nb">tuple</span><span class="p">[</span><span class="n">ModelClassRef</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]],</span>
+    <span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Pickles the model as its class and the fields it was given.</span>
+
+<span class="sd">        Pydantic&#39;s default pickles the class by its qualified name and writes</span>
+<span class="sd">        the instance ``__dict__`` back without validation. A parametrized</span>
+<span class="sd">        generic class (``Randomizer[MultirotorConfig]``) has a name that no</span>
+<span class="sd">        module holds, so that fails. Here the class is stored by reference,</span>
+<span class="sd">        or as its generic origin and type arguments (:class:`ParametrizedClass`),</span>
+<span class="sd">        and :func:`_unpickle` validates the fields with the concrete class, so</span>
+<span class="sd">        an unknown field or a bad value raises. Nested models pickle the same</span>
+<span class="sd">        way. ``copy.copy`` and ``copy.deepcopy`` use pydantic&#39;s own hooks and</span>
+<span class="sd">        do not come here.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            tuple[Callable[[ModelClassRef, dict[str, object]], FrozenModel], tuple[ModelClassRef, dict[str, object]]]:</span>
+<span class="sd">                the function that rebuilds the model, and its arguments: the</span>
+<span class="sd">                class reference and the values of the fields that were set.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">name</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">model_fields</span>
+            <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_fields_set</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="n">_unpickle</span><span class="p">,</span> <span class="p">(</span><span class="n">_class_ref</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)),</span> <span class="n">fields</span><span class="p">)</span>
+
+<div class="viewcode-block" id="FrozenModel.model_copy">
+<a class="viewcode-back" href="../../../reference/base.html#PyFlyt.base.config.FrozenModel.model_copy">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">model_copy</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">update</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">deep</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Copies the model, dropping the cached content hash from the copy.</span>
+
+<span class="sd">        Pydantic copies the instance ``__dict__``, which is where</span>
+<span class="sd">        ``cached_property`` keeps :attr:`hash`, and ``update=`` writes fields</span>
+<span class="sd">        without validation and regardless of ``frozen``. Without this override</span>
+<span class="sd">        such a copy would report the original&#39;s hash. Prefer :meth:`replace`,</span>
+<span class="sd">        which validates; this exists only so that :attr:`hash` cannot be stale.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            update (None | Mapping[str, object]): field values to change on the</span>
+<span class="sd">                copy, unvalidated.</span>
+<span class="sd">            deep (bool): whether to deep-copy.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Self: the copied model.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">copied</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">model_copy</span><span class="p">(</span><span class="n">update</span><span class="o">=</span><span class="n">update</span><span class="p">,</span> <span class="n">deep</span><span class="o">=</span><span class="n">deep</span><span class="p">)</span>
+        <span class="n">copied</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;hash&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">copied</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ParametrizedClass">
+<a class="viewcode-back" href="../../../reference/base.html#PyFlyt.base.config.ParametrizedClass">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ParametrizedClass</span><span class="p">(</span><span class="n">FrozenModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A parametrized generic model class, as data that ``pickle`` can store.</span>
+
+<span class="sd">    Pydantic names a class such as ``Randomizer[MultirotorConfig]`` by its</span>
+<span class="sd">    parameters, and no module holds that name, so ``pickle`` cannot find it.</span>
+<span class="sd">    This records the generic origin and the type arguments instead;</span>
+<span class="sd">    :func:`_class_from_ref` subscripts the origin again, and pydantic returns</span>
+<span class="sd">    its cached class for the same arguments. It is a pickle record, not a</span>
+<span class="sd">    config: it has no ``hash`` use and no JSON form.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        origin (type[BaseModel]): the unparametrized generic class.</span>
+<span class="sd">        args (tuple[object, ...]): the type arguments; a parametrized model</span>
+<span class="sd">            class among them is itself a ``ParametrizedClass``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">origin</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">BaseModel</span><span class="p">]</span>
+    <span class="n">args</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></div>
+
+
+
+<span class="n">ModelClassRef</span> <span class="o">=</span> <span class="nb">type</span><span class="p">[</span><span class="n">BaseModel</span><span class="p">]</span> <span class="o">|</span> <span class="n">ParametrizedClass</span>
+<span class="sd">&quot;&quot;&quot;A model class as ``pickle`` can store it: the class, or its parametrization.&quot;&quot;&quot;</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_class_ref</span><span class="p">(</span><span class="bp">cls</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">BaseModel</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">ModelClassRef</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Describes a model class so that ``pickle`` can store it.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        cls (type[BaseModel]): the concrete model class.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        ModelClassRef: ``cls`` itself, or its origin and type arguments if it</span>
+<span class="sd">            is a parametrized generic class.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">metadata</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">__pydantic_generic_metadata__</span>
+    <span class="n">origin</span> <span class="o">=</span> <span class="n">metadata</span><span class="p">[</span><span class="s2">&quot;origin&quot;</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">origin</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">cls</span>
+    <span class="n">args</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">_arg_ref</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span> <span class="k">for</span> <span class="n">arg</span> <span class="ow">in</span> <span class="n">metadata</span><span class="p">[</span><span class="s2">&quot;args&quot;</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">ParametrizedClass</span><span class="p">(</span><span class="n">origin</span><span class="o">=</span><span class="n">origin</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="n">args</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_arg_ref</span><span class="p">(</span><span class="n">arg</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Describes one type argument so that ``pickle`` can store it.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        arg (object): a type argument of a parametrized generic class.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        object: the class reference of a model class, else ``arg`` itself.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">_is_model_class</span><span class="p">(</span><span class="n">arg</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">_class_ref</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">arg</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_is_model_class</span><span class="p">(</span><span class="n">arg</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TypeIs</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="n">BaseModel</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Checks for a pydantic model class.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        arg (object): the value to check.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        TypeIs[type[BaseModel]]: whether ``arg`` is a model class.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">arg</span><span class="p">,</span> <span class="nb">type</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">issubclass</span><span class="p">(</span><span class="n">arg</span><span class="p">,</span> <span class="n">BaseModel</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_class_from_ref</span><span class="p">(</span><span class="n">ref</span><span class="p">:</span> <span class="n">ModelClassRef</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">type</span><span class="p">[</span><span class="n">BaseModel</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Finds the model class that :func:`_class_ref` described.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        ref (ModelClassRef): the stored class reference.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        type[BaseModel]: the model class.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        TypeError: if subscripting the origin does not give a model class.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ref</span><span class="p">,</span> <span class="n">ParametrizedClass</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">ref</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span>
+        <span class="n">_class_from_ref</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">arg</span><span class="p">,</span> <span class="n">ParametrizedClass</span><span class="p">)</span> <span class="k">else</span> <span class="n">arg</span>
+        <span class="k">for</span> <span class="n">arg</span> <span class="ow">in</span> <span class="n">ref</span><span class="o">.</span><span class="n">args</span>
+    <span class="p">)</span>
+    <span class="c1"># pydantic types the arguments as classes, but an `Annotated` alias such as</span>
+    <span class="c1"># `AnyVariant(...)` is a valid argument too</span>
+    <span class="bp">cls</span> <span class="o">=</span> <span class="n">ref</span><span class="o">.</span><span class="n">origin</span><span class="o">.</span><span class="n">__class_getitem__</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>  <span class="c1"># pyright: ignore[reportArgumentType]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="nb">type</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">ref</span><span class="o">.</span><span class="n">origin</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}{</span><span class="nb">list</span><span class="p">(</span><span class="n">args</span><span class="p">)</span><span class="si">}</span><span class="s2"> is not a model class.&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="bp">cls</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_agrees</span><span class="p">(</span><span class="n">stored</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">validated</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Checks that a stored field value is its validated value up to rounding.</span>
+
+<span class="sd">    Validation can change the last bits of a float that it computes again: a</span>
+<span class="sd">    :data:`~PyFlyt.base.types.UnitVec3` is divided by its norm on each pass.</span>
+<span class="sd">    A value agrees when it has the same type and shape as the validated one</span>
+<span class="sd">    and each float is within a relative ``1e-12`` of it.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        stored (object): the value from the pickle.</span>
+<span class="sd">        validated (object): the value that validation made from it.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        bool: whether ``stored`` can be kept in place of ``validated``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">stored</span> <span class="ow">is</span> <span class="n">validated</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">stored</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">type</span><span class="p">(</span><span class="n">validated</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">stored</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">validated</span><span class="p">,</span> <span class="nb">float</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">stored</span><span class="p">,</span> <span class="n">validated</span><span class="p">,</span> <span class="n">rel_tol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">,</span> <span class="n">abs_tol</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">is_tuple</span><span class="p">(</span><span class="n">stored</span><span class="p">)</span> <span class="ow">and</span> <span class="n">is_tuple</span><span class="p">(</span><span class="n">validated</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">stored</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">validated</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span>
+            <span class="n">_agrees</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">stored</span><span class="p">,</span> <span class="n">validated</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">stored</span> <span class="o">==</span> <span class="n">validated</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_unpickle</span><span class="p">(</span><span class="n">ref</span><span class="p">:</span> <span class="n">ModelClassRef</span><span class="p">,</span> <span class="n">fields</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">FrozenModel</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Rebuilds a pickled model through validation.</span>
+
+<span class="sd">    The fields go through the concrete class&#39;s ``model_validate``, so</span>
+<span class="sd">    ``extra=&quot;forbid&quot;``, strict types, field constraints and model validators</span>
+<span class="sd">    all apply: an unknown field or a bad value raises. A field then keeps its</span>
+<span class="sd">    pickled value where that agrees with the validated value up to float</span>
+<span class="sd">    rounding (:func:`_agrees`), as :meth:`FrozenModel.replace` keeps an</span>
+<span class="sd">    untouched field, so the model and its hash are bit-identical to the</span>
+<span class="sd">    pickled one; anything else keeps the validated value.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        ref (ModelClassRef): the stored class reference.</span>
+<span class="sd">        fields (dict[str, object]): the values of the fields that were set.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        FrozenModel: the rebuilt model, of the pickled class.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        TypeError: if the class reference is not a ``FrozenModel`` class.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="bp">cls</span> <span class="o">=</span> <span class="n">_class_from_ref</span><span class="p">(</span><span class="n">ref</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">issubclass</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">FrozenModel</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> is not a FrozenModel.&quot;</span><span class="p">)</span>
+    <span class="n">restored</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">fields</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">fields</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">_agrees</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">restored</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">name</span><span class="p">]):</span>
+            <span class="n">restored</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+    <span class="k">return</span> <span class="n">restored</span>
+
+
+<span class="n">_FAMILY_ROOTS</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="n">ClassConfig</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="sd">&quot;&quot;&quot;Every variant family root defined so far, in definition order.&quot;&quot;&quot;</span>
+
+
+<div class="viewcode-block" id="ClassConfig">
+<a class="viewcode-back" href="../../../reference/base.html#PyFlyt.base.config.ClassConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ClassConfig</span><span class="p">(</span><span class="n">FrozenModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A base config that returns a live object upon instantiation.</span>
+
+<span class="sd">    Subclasses may declare, in their class body:</span>
+
+<span class="sd">    - ``__variant_family__ = True`` — makes this class the root of a new</span>
+<span class="sd">      polymorphic family: it receives a fresh ``__registry__``, a ``variant``</span>
+<span class="sd">      field, and ``resolve()`` dispatch on ``variant``. The root itself</span>
+<span class="sd">      cannot be constructed.</span>
+<span class="sd">    - ``__registry_module__ = &quot;pkg.mod&quot;`` — dotted path of an import-trigger</span>
+<span class="sd">      module, lazily imported to populate the registry on a lookup miss.</span>
+<span class="sd">    - ``__variant_abstract__ = True`` — skips auto-registration for an</span>
+<span class="sd">      intermediate base class that should never be constructed by variant.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">__variant_root__</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="n">ClassConfig</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">__registry__</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">[</span><span class="n">ClassConfig</span><span class="p">]]]</span>
+    <span class="n">__registry_module__</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__init_subclass__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Wires up variant-family machinery for every config subclass.</span>
+
+<span class="sd">        Class keyword arguments (pydantic&#39;s inline ``ConfigDict`` overrides)</span>
+<span class="sd">        are deliberately not accepted: the model config of all config data is</span>
+<span class="sd">        fixed by :class:`FrozenModel`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">__init_subclass__</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;__variant_family__&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
+            <span class="c1"># this class roots a new family: fresh registry + a `variant` field</span>
+            <span class="bp">cls</span><span class="o">.</span><span class="n">__registry__</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="bp">cls</span><span class="o">.</span><span class="n">__variant_root__</span> <span class="o">=</span> <span class="bp">cls</span>
+            <span class="bp">cls</span><span class="o">.</span><span class="vm">__annotations__</span><span class="p">[</span><span class="s2">&quot;variant&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">StrictStr</span>
+            <span class="bp">cls</span><span class="o">.</span><span class="n">variant</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>  <span class="c1"># pyright: ignore[reportAttributeAccessIssue]</span>
+            <span class="n">_FAMILY_ROOTS</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="bp">cls</span><span class="o">.</span><span class="n">__variant_root__</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+            <span class="s2">&quot;__variant_abstract__&quot;</span><span class="p">,</span> <span class="kc">False</span>
+        <span class="p">):</span>
+            <span class="n">register_auto_variant</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="bp">cls</span><span class="o">.</span><span class="n">__registry__</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">**</span><span class="n">data</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Refuses to construct a variant family root.</span>
+
+<span class="sd">        A root holds only the fields its members share, so constructing it</span>
+<span class="sd">        cannot describe a real object. The keyword-only signature mirrors</span>
+<span class="sd">        pydantic&#39;s own ``BaseModel.__init__(**data)``, which receives the</span>
+<span class="sd">        same arguments.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            **data (object): the constructor&#39;s keyword arguments, unvalidated.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Self: a new, not yet validated, instance of a non-root class.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            TypeError: if ``cls`` is a variant family root.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">cls</span><span class="o">.</span><span class="n">__variant_root__</span> <span class="ow">is</span> <span class="bp">cls</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> is a variant family root and cannot be &quot;</span>
+                <span class="s2">&quot;constructed. Construct a member class (e.g. &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">__registry__</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span><span class="w"> </span><span class="bp">cls</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">(...)), or &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;load a dict that has a `variant` key with </span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.resolve(data).&quot;</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+
+<div class="viewcode-block" id="ClassConfig.resolve">
+<a class="viewcode-back" href="../../../reference/base.html#PyFlyt.base.config.ClassConfig.resolve">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">resolve</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Deserializes a dict polymorphically via the family registry.</span>
+
+<span class="sd">        This is the correct way to load a serialized config when only the</span>
+<span class="sd">        family root is known: ``model_validate`` on the root validates</span>
+<span class="sd">        against the root&#39;s own fields and raises on the member&#39;s fields.</span>
+<span class="sd">        Called on a family member, it also checks that the variant is that</span>
+<span class="sd">        member or one of its subclasses. Called on :class:`ClassConfig`</span>
+<span class="sd">        itself, it finds the family whose registry holds the variant, so a</span>
+<span class="sd">        config of any family loads without naming its root.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            data (Mapping[str, object]): a ``model_dump()``-shaped mapping</span>
+<span class="sd">                containing a ``variant`` key.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Self: a validated instance of the concrete config subclass.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            TypeError: if this class is not part of a variant family, or the</span>
+<span class="sd">                variant is registered to a class that is not a ``cls``.</span>
+<span class="sd">            ValueError: if no family registers the variant.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">variant</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;variant&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">))</span>
+        <span class="n">family</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">ClassConfig</span><span class="p">]</span> <span class="o">=</span> <span class="n">_owning_root</span><span class="p">(</span><span class="n">variant</span><span class="p">)</span> <span class="k">if</span> <span class="bp">cls</span> <span class="ow">is</span> <span class="n">ClassConfig</span> <span class="k">else</span> <span class="bp">cls</span>
+        <span class="k">if</span> <span class="n">family</span><span class="o">.</span><span class="n">__variant_root__</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> is not part of a variant family.&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">resolve_variant_class</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">variant</span><span class="p">,</span> <span class="n">family</span><span class="o">=</span><span class="n">family</span><span class="p">)</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">data</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ClassConfig.instantiate">
+<a class="viewcode-back" href="../../../reference/base.html#PyFlyt.base.config.ClassConfig.instantiate">[docs]</a>
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">instantiate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Instantiates the live object this config describes.</span>
+
+<span class="sd">        Domain base configs narrow this signature (e.g. components take a</span>
+<span class="sd">        ``DroneContext``) and its return type. The kernel cannot know a</span>
+<span class="sd">        domain&#39;s runtime arguments or its live class, so this is the one</span>
+<span class="sd">        deliberately gradual signature: ``(*args: Any, **kwargs: Any) -&gt; Any``</span>
+<span class="sd">        is what lets a type checker accept every narrower override. Do not</span>
+<span class="sd">        copy it into a concrete class.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            *args (Any): domain-specific runtime arguments.</span>
+<span class="sd">            **kwargs (Any): domain-specific runtime arguments.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Any: the instantiated object.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span></div>
+</div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_owning_root</span><span class="p">(</span><span class="n">variant</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">type</span><span class="p">[</span><span class="n">ClassConfig</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Finds the one variant family root whose registry holds ``variant``.</span>
+
+<span class="sd">    On a miss, imports every root&#39;s ``__registry_module__`` and retries once.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        variant (str): the variant discriminator.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        type[ClassConfig]: the family root that registers ``variant``.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: if no family, or more than one, registers ``variant``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">owners</span> <span class="o">=</span> <span class="p">[</span><span class="n">root</span> <span class="k">for</span> <span class="n">root</span> <span class="ow">in</span> <span class="n">_FAMILY_ROOTS</span> <span class="k">if</span> <span class="n">variant</span> <span class="ow">in</span> <span class="n">root</span><span class="o">.</span><span class="n">__registry__</span><span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">owners</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">root</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">_FAMILY_ROOTS</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">root</span><span class="o">.</span><span class="n">__registry_module__</span><span class="p">:</span>
+                <span class="n">import_module</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">__registry_module__</span><span class="p">)</span>
+        <span class="n">owners</span> <span class="o">=</span> <span class="p">[</span><span class="n">root</span> <span class="k">for</span> <span class="n">root</span> <span class="ow">in</span> <span class="n">_FAMILY_ROOTS</span> <span class="k">if</span> <span class="n">variant</span> <span class="ow">in</span> <span class="n">root</span><span class="o">.</span><span class="n">__registry__</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">owners</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="vm">__name__</span> <span class="k">for</span> <span class="n">root</span> <span class="ow">in</span> <span class="n">owners</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">&quot;no family&quot;</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;Cannot tell which config family the variant &#39;</span><span class="si">{</span><span class="n">variant</span><span class="si">}</span><span class="s2">&#39; belongs &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;to (</span><span class="si">{</span><span class="n">found</span><span class="si">}</span><span class="s2"> registers it). Load it with the family root&#39;s &quot;</span>
+            <span class="s2">&quot;`resolve`, or parametrize the generic that holds it (e.g. &quot;</span>
+            <span class="s2">&quot;`Randomizer[MultirotorConfig]`).&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">owners</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="ClassInstance">
+<a class="viewcode-back" href="../../../reference/base.html#PyFlyt.base.config.ClassInstance">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ClassInstance</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A live object constructed from a :class:`ClassConfig`.</span>
+
+<span class="sd">    A subclass&#39;s ``__init__`` takes its config (narrowed to its own config</span>
+<span class="sd">    class) plus its runtime context as explicit parameters, and calls</span>
+<span class="sd">    ``super().__init__(config)``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">ClassConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initializes the instance from its config.</span>
+
+<span class="sd">        The base stores nothing: a subclass keeps its config as a narrowed</span>
+<span class="sd">        ``self.config: XConfig = config``.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            config (ClassConfig): the config describing this instance.</span>
+<span class="sd">        &quot;&quot;&quot;</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2023, Jet.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

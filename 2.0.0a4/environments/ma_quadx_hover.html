@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="MAQuadXHoverEnv" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://taijunjet.com/PyFlyt/2.0.0a4/environments/ma_quadx_hover.html" />
+<meta property="og:site_name" content="PyFlyt" />
+<meta property="og:description" content="Each agent holds a quadrotor at the point where the quadrotor started. A scripted policy in MAQuadXHoverEnv with 4 agents.,, Item, Value,,, API, PettingZoo parallel, 1 agent for each entry of start..." />
+<meta property="og:image" content="https://taijunjet.com/PyFlyt/2.0.0a4/_static/img/pyflyt_cover.jpg" />
+<meta property="og:image:alt" content="PyFlyt" />
+<meta name="description" content="Each agent holds a quadrotor at the point where the quadrotor started. A scripted policy in MAQuadXHoverEnv with 4 agents.,, Item, Value,,, API, PettingZoo parallel, 1 agent for each entry of start..." />
+
+    <title>MAQuadXHoverEnv &#8212; PyFlyt</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d3882196" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=cc4637dc"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'environments/ma_quadx_hover';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/PyFlyt/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.0.0a4';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../_static/pyflyt.js?v=9167e7e8"></script>
+    <link rel="canonical" href="https://taijunjet.com/PyFlyt/2.0.0a4/environments/ma_quadx_hover.html" />
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="MAFixedwingDogfightEnv" href="ma_fixedwing_dogfight.html" />
+    <link rel="prev" title="PyFlyt/Airship-Station-Keeping-v0" href="airship_station_keeping.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0a4" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">PyFlyt 2.0.0a4 is a pre-release. The <a href="/PyFlyt/stable/">stable pages</a> describe the newest final release, which can have a different API.</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.svg" class="logo__image only-light" alt="PyFlyt documentation, home"/>
+    <img src="../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="PyFlyt documentation, home"/>
+  
+  
+    <p class="title logo__title">PyFlyt</p>
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="quadx_hover.html">PyFlyt/QuadX-Hover-v5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quadx_waypoints.html">PyFlyt/QuadX-Waypoints-v5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quadx_gates.html">PyFlyt/QuadX-Gates-v4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quadx_pole_balance.html">PyFlyt/QuadX-Pole-Balance-v5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quadx_pole_waypoints.html">PyFlyt/QuadX-Pole-Waypoints-v5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quadx_ball_in_cup.html">PyFlyt/QuadX-Ball-In-Cup-v5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fixedwing_waypoints.html">PyFlyt/Fixedwing-Waypoints-v5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rocket_landing.html">PyFlyt/Rocket-Landing-v5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quadx_obstacle_avoidance.html">PyFlyt/QuadX-Obstacle-Avoidance-v0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quadx_platform_landing.html">PyFlyt/QuadX-Platform-Landing-v0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multirotor_waypoints.html">PyFlyt/Multirotor-Waypoints-v0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multirotor_rotor_fault.html">PyFlyt/Multirotor-Rotor-Fault-v0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fixedwing_thermal_soaring.html">PyFlyt/Fixedwing-Thermal-Soaring-v0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quadplane_transition.html">PyFlyt/Quadplane-Transition-v0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rocket_landing_wind.html">PyFlyt/Rocket-Landing-Wind-v0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="airship_station_keeping.html">PyFlyt/Airship-Station-Keeping-v0</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">MAQuadXHoverEnv</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ma_fixedwing_dogfight.html">MAFixedwingDogfightEnv</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ma_quadx_formation.html">MAQuadXFormationEnv</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ma_quadx_pursuit_evasion.html">MAQuadXPursuitEvasionEnv</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ma_quadx_slung_load.html">MAQuadXSlungLoadEnv</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ma_relay_scout.html">MARelayScoutEnv</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../environments.html" class="nav-link">Environments</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">MAQuadXHoverEnv</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="maquadxhoverenv">
+<h1>MAQuadXHoverEnv<a class="headerlink" href="#maquadxhoverenv" title="Link to this heading">#</a></h1>
+<p>Each agent holds a quadrotor at the point where the quadrotor started.</p>
+<div class="pyflyt-clip docutils container">
+<video class="pyflyt-clip-video" data-autoplay loop muted playsinline preload="none" poster="../_static/clips/ma_quadx_hover.jpg" aria-label="Four quadrotors that stay near four points 1 m above the floor." width="480" height="360"><source src="../_static/clips/ma_quadx_hover.mp4" type="video/mp4"></video><p class="pyflyt-diagram-caption">A scripted policy in <code class="docutils literal notranslate"><span class="pre">MAQuadXHoverEnv</span></code> with 4 agents.</p>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>API</p></td>
+<td><p>PettingZoo parallel, 1 agent for each entry of <code class="docutils literal notranslate"><span class="pre">start_pos</span></code> (default 4)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Environment class</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.pettingzoo_envs.MAQuadXHoverEnv</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Config class</p></td>
+<td><p><a class="reference internal" href="#maquadxhoverenvconfig"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">PyFlyt.pettingzoo_envs.MAQuadXHoverEnvConfig</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Default vehicle</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">QUADX_CF2X</span></code>, a quadrotor. Each multirotor preset works: set <code class="docutils literal notranslate"><span class="pre">vehicle_pool</span></code>, for example <code class="docutils literal notranslate"><span class="pre">vehicle_pool=(HEX_X,)</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="quick-start">
+<h2>Quick start<a class="headerlink" href="#quick-start" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.pettingzoo_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">MAQuadXHoverEnv</span><span class="p">,</span> <span class="n">MAQuadXHoverEnvConfig</span>
+
+<span class="n">config</span> <span class="o">=</span> <span class="n">MAQuadXHoverEnvConfig</span><span class="p">(</span><span class="n">sparse_reward</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">env</span> <span class="o">=</span> <span class="n">MAQuadXHoverEnv</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+<span class="n">env</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>The <a class="reference internal" href="../environments.html#rules-for-each-environment"><span class="std std-ref">rules for each environment</span></a> give the arguments, the render modes and the reset.</p>
+</section>
+<section id="observation-space">
+<h2>Observation space<a class="headerlink" href="#observation-space" title="Link to this heading">#</a></h2>
+<p class="pyflyt-table-caption">Observation space of each agent (4 agents) with the default config.</p>
+<div class="pyflyt-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-space-table table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Space</p></th>
+<th class="head"><p>Shape</p></th>
+<th class="head"><p>Dtype</p></th>
+<th class="head"><p>Low</p></th>
+<th class="head"><p>High</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Space</span> <code class="docutils literal notranslate"><span class="pre">Box</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Shape</span> <code class="docutils literal notranslate"><span class="pre">(24,)</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Dtype</span> <code class="docutils literal notranslate"><span class="pre">float64</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Low</span> <code class="docutils literal notranslate"><span class="pre">-inf</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">High</span> <code class="docutils literal notranslate"><span class="pre">inf</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The observation of an agent is one vector with these parts, in this order:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Part</p></th>
+<th class="head"><p>Size</p></th>
+<th class="head"><p>Content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Attitude</p></td>
+<td><p>13, or 12 if <code class="docutils literal notranslate"><span class="pre">angle_representation=&quot;euler&quot;</span></code></p></td>
+<td><p>The <a class="reference internal" href="../reference/flight_modes.html#state"><span class="std std-ref">vehicle state</span></a>: angular velocity, orientation, linear velocity, position. The orientation is a quaternion, or 3 Euler angles if <code class="docutils literal notranslate"><span class="pre">angle_representation=&quot;euler&quot;</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Auxiliary state</p></td>
+<td><p>1 for each rotor, 4 for a quadrotor</p></td>
+<td><p>The throttle of each rotor</p></td>
+</tr>
+<tr class="row-even"><td><p>Previous action</p></td>
+<td><p>4, or 1 for each rotor in flight mode <code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>The action of the agent in the previous agent step</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hover point</p></td>
+<td><p>3</p></td>
+<td><p>The start position of the agent, in the ground frame, in m</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="action-space">
+<h2>Action space<a class="headerlink" href="#action-space" title="Link to this heading">#</a></h2>
+<p class="pyflyt-table-caption">Action space of each agent (4 agents) with the default config.</p>
+<div class="pyflyt-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-space-table table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Space</p></th>
+<th class="head"><p>Shape</p></th>
+<th class="head"><p>Dtype</p></th>
+<th class="head"><p>Low</p></th>
+<th class="head"><p>High</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Space</span> <code class="docutils literal notranslate"><span class="pre">Box</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Shape</span> <code class="docutils literal notranslate"><span class="pre">(4,)</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Dtype</span> <code class="docutils literal notranslate"><span class="pre">float64</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Low</span> <code class="docutils literal notranslate"><span class="pre">-pi,</span> <span class="pre">-pi,</span> <span class="pre">-pi,</span> <span class="pre">0</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">High</span> <code class="docutils literal notranslate"><span class="pre">pi,</span> <span class="pre">pi,</span> <span class="pre">pi,</span> <span class="pre">0.8</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The action is the setpoint of the flight mode that <code class="docutils literal notranslate"><span class="pre">flight_mode</span></code> selects.
+The <a class="reference internal" href="../reference/flight_modes.html"><span class="doc std std-doc">flight modes page</span></a> gives the meaning of each flight mode.</p>
+<p class="pyflyt-table-caption">Action of each flight mode, with the default Config: <code class="docutils literal notranslate"><span class="pre">flight_dome_size=10.0</span></code>, <code class="docutils literal notranslate"><span class="pre">max_setpoint_velocity=pi</span></code>, 4 rotors. The environment does not clip an action.</p>
+<div class="pyflyt-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-flight-modes-table table">
+<thead>
+<tr class="row-odd"><th class="head"><p>flight_mode</p></th>
+<th class="head"><p>Action</p></th>
+<th class="head"><p>Low</p></th>
+<th class="head"><p>High</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">flight_mode</span> <code class="docutils literal notranslate"><span class="pre">0</span></code> (default)</p></td>
+<td><p><span class="pyflyt-cell-label">Action</span> <code class="docutils literal notranslate"><span class="pre">vp,</span> <span class="pre">vq,</span> <span class="pre">vr,</span> <span class="pre">T</span></code>: 3 angular rates in rad/s, then a thrust command</p></td>
+<td><p><span class="pyflyt-cell-label">Low</span> <code class="docutils literal notranslate"><span class="pre">-pi,</span> <span class="pre">-pi,</span> <span class="pre">-pi,</span> <span class="pre">0</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">High</span> <code class="docutils literal notranslate"><span class="pre">pi,</span> <span class="pre">pi,</span> <span class="pre">pi,</span> <span class="pre">0.8</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">flight_mode</span> <code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Action</span> The pwm of each rotor, a fraction of <code class="docutils literal notranslate"><span class="pre">max_rpm</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Low</span> <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">for</span> <span class="pre">each</span> <span class="pre">rotor</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">High</span> <code class="docutils literal notranslate"><span class="pre">0.8</span> <span class="pre">for</span> <span class="pre">each</span> <span class="pre">rotor</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">flight_mode</span> <code class="docutils literal notranslate"><span class="pre">7</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Action</span> <code class="docutils literal notranslate"><span class="pre">x,</span> <span class="pre">y,</span> <span class="pre">r,</span> <span class="pre">z</span></code>: 2 positions in m, then an angle in rad, then a height in m</p></td>
+<td><p><span class="pyflyt-cell-label">Low</span> <code class="docutils literal notranslate"><span class="pre">-10,</span> <span class="pre">-10,</span> <span class="pre">-pi,</span> <span class="pre">0</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">High</span> <code class="docutils literal notranslate"><span class="pre">10,</span> <span class="pre">10,</span> <span class="pre">pi,</span> <span class="pre">10</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="reward">
+<h2>Reward<a class="headerlink" href="#reward" title="Link to this heading">#</a></h2>
+<p>The reward of each agent starts at <code class="docutils literal notranslate"><span class="pre">0</span></code> in each agent step.
+After each control step, the environment adds the terms below for each agent.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">sparse_reward=False</span></code>, the environment adds:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">+1.0</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-</span></code> the distance to the hover point of the agent, in m</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-0.1</span> <span class="pre">*</span></code> the norm of the roll angle and the pitch angle, in rad</p></li>
+</ul>
+</section>
+<section id="termination-and-truncation">
+<h2>Termination and truncation<a class="headerlink" href="#termination-and-truncation" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Event</p></th>
+<th class="head"><p>Effect</p></th>
+<th class="head"><p>Key of <code class="docutils literal notranslate"><span class="pre">info</span></code> that becomes <code class="docutils literal notranslate"><span class="pre">True</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>The quadrotor of the agent touches a body.</p></td>
+<td><p>Termination and failure of that agent. Its reward for the agent step is <code class="docutils literal notranslate"><span class="pre">-100</span></code>.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">collision</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>The quadrotor of the agent is more than <code class="docutils literal notranslate"><span class="pre">flight_dome_size</span></code> from the origin.</p></td>
+<td><p>Termination and failure of that agent. Its reward for the agent step is <code class="docutils literal notranslate"><span class="pre">-100</span></code>.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">out_of_bounds</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>The count of agent steps is equal to <code class="docutils literal notranslate"><span class="pre">max_duration_seconds</span> <span class="pre">*</span> <span class="pre">agent_hz</span></code>.</p></td>
+<td><p>Truncation of each agent.</p></td>
+<td><p>No key of <code class="docutils literal notranslate"><span class="pre">info</span></code> changes.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="info-keys">
+<h2>Info keys<a class="headerlink" href="#info-keys" title="Link to this heading">#</a></h2>
+<p class="pyflyt-table-caption">Keys of <code class="docutils literal notranslate"><span class="pre">info</span></code> of each agent, from the info model <a class="reference internal" href="../reference/env_base.html#PyFlyt.env_base.env_payloads.AircraftEnvInfo" title="PyFlyt.env_base.env_payloads.AircraftEnvInfo"><code class="docutils literal notranslate"><span class="pre">AircraftEnvInfo</span></code></a>.</p>
+<div class="pyflyt-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-info-table table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Value after reset</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Key</span> <code class="docutils literal notranslate"><span class="pre">out_</span><wbr><span class="pre">of_</span><wbr><span class="pre">bounds</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Type</span> <code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Value after reset</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The vehicle left the allowed flying area.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Key</span> <code class="docutils literal notranslate"><span class="pre">env_complete</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Type</span> <code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Value after reset</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The task was completed. This environment never sets it.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Key</span> <code class="docutils literal notranslate"><span class="pre">collision</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Type</span> <code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Value after reset</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The vehicle, or something attached to it, collided.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="config">
+<h2>Config<a class="headerlink" href="#config" title="Link to this heading">#</a></h2>
+<p>Each field of <code class="docutils literal notranslate"><span class="pre">MAQuadXHoverEnvConfig</span></code> has a default.</p>
+<section class="pyflyt-config-section" id="maquadxhoverenvconfig">
+<h3><code class="docutils literal notranslate"><span class="pre">MAQuadXHoverEnvConfig</span></code><a class="headerlink" href="#maquadxhoverenvconfig" title="Link to this heading">#</a></h3>
+<p>Config of the multi-agent QuadX hover task.</p>
+<p class="pyflyt-table-caption">With the default Config, the agent acts at <code class="docutils literal notranslate"><span class="pre">agent_hz=40</span></code> and the vehicle at <code class="docutils literal notranslate"><span class="pre">control_hz=120</span></code>. Thus one agent step contains 3 control steps (<code class="docutils literal notranslate"><span class="pre">env_step_ratio</span></code>).</p>
+<div class="pyflyt-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table pyflyt-config-MAQuadXHoverEnvConfig table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field and type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">max_</span><wbr><span class="pre">duration_</span><wbr><span class="pre">seconds</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">30.0</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Maximum simulation time of the environment.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">angle_</span><wbr><span class="pre">representation</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">‘euler’ | ‘quaternion’</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'quaternion'</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Can be “euler” or “quaternion”.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">sparse_</span><wbr><span class="pre">reward</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">bool</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Whether to use sparse rewards or not.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">start_pos</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[<wbr>tuple[<wbr>float, float, float], …]</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">((-1.0,</span> <span class="pre">-1.0,</span> <span class="pre">1.0),</span> <span class="pre">(1.0,</span> <span class="pre">-1.0,</span> <span class="pre">1.0),</span> <span class="pre">(-1.0,</span> <span class="pre">1.0,</span> <span class="pre">1.0),</span> <span class="pre">(1.0,</span> <span class="pre">1.0,</span> <span class="pre">1.0))</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Spawn position of every agent; its length is the number of agents.<span class="pyflyt-constraint">Constraint: min length 1</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">start_orn</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[<wbr>tuple[<wbr>float, float, float], …]</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">((0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0),</span> <span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0),</span> <span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0),</span> <span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0))</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Spawn orientation of every agent, in Euler angles (radians); one per entry of <code class="docutils literal notranslate"><span class="pre">start_pos</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">vehicle_pool</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">tuple[<wbr>Multirotor<wbr>Config | Randomizer[<wbr>Multirotor<wbr>Config], …]</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(</span><wbr><span class="pre">QUADX_</span><wbr><span class="pre">CF2X,)</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The vehicles the agents fly; defaults to the Crazyflie quad-X (<code class="docutils literal notranslate"><span class="pre">QUADX_CF2X</span></code>) alone. Any multirotor works: the auxiliary state and a flight mode -1 action have one value per rotor. Every entry must have the same rotor count and the same action bounds.<span class="pyflyt-constraint">Constraint: min length 1</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">agent_hz</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">40</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Looprate of the agent to environment interaction.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">flight_</span><wbr><span class="pre">dome_</span><wbr><span class="pre">size</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">10.0</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Radius of the flight dome, m: a sphere centred on the origin. An agent farther than this from the origin is out (<code class="docutils literal notranslate"><span class="pre">out_</span><wbr><span class="pre">of_</span><wbr><span class="pre">bounds</span></code>) and its episode ends as a failure. A flight mode that commands a position needs it finite: it bounds that action (x and y in [-size, size], the height in [0, size]).<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">flight_mode</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">int</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The flight mode of every vehicle.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">max_</span><wbr><span class="pre">setpoint_</span><wbr><span class="pre">velocity</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">pi</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The bound of a linear-velocity action, m/s; the action is in [-<code class="docutils literal notranslate"><span class="pre">max_</span><wbr><span class="pre">setpoint_</span><wbr><span class="pre">velocity</span></code>, <code class="docutils literal notranslate"><span class="pre">max_</span><wbr><span class="pre">setpoint_</span><wbr><span class="pre">velocity</span></code>].<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">world_scale</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">float</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Size factor of the ground plane only: at 1.0 a flat floor 200 m x 200 m centred on the origin, top face at z = 0. It scales nothing else (vehicles, distances, gravity).<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">camera</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">CameraConfig</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">Camera</span><wbr><span class="pre">Config()</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The onboard camera of the agents that carry one. Its <code class="docutils literal notranslate"><span class="pre">fps</span></code> must be left unset: the env captures one image per agent step.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">wind</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | Wind<wbr>Field<wbr>Config</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The wind field of every episode; <code class="docutils literal notranslate"><span class="pre">None</span></code> is still air.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">wind_</span><wbr><span class="pre">randomizer</span></code><span class="pyflyt-field-sep">: </span><span class="pyflyt-field-type">None | Randomizer[<wbr>Wind<wbr>Field<wbr>Config]</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> When set, a new wind is sampled from it on every reset (one wind for the whole fleet), from the env’s generator. Set at most one of <code class="docutils literal notranslate"><span class="pre">wind</span></code> and <code class="docutils literal notranslate"><span class="pre">wind_</span><wbr><span class="pre">randomizer</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="notes">
+<h2>Notes<a class="headerlink" href="#notes" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>The agent names are <code class="docutils literal notranslate"><span class="pre">uav_0</span></code>, <code class="docutils literal notranslate"><span class="pre">uav_1</span></code>, and so on.</p></li>
+<li><p>The number of agents is the number of entries of <code class="docutils literal notranslate"><span class="pre">start_pos</span></code>. Give one entry of <code class="docutils literal notranslate"><span class="pre">start_orn</span></code> for each entry of <code class="docutils literal notranslate"><span class="pre">start_pos</span></code>.</p></li>
+<li><p>The auxiliary state comes before the previous action. The Gymnasium environments use the opposite order.</p></li>
+<li><p>An agent leaves <code class="docutils literal notranslate"><span class="pre">env.agents</span></code> after its termination or its truncation. The episode ends when the list is empty.</p></li>
+<li><p>If the Config has a Randomizer, each agent gets a different sample of the vehicle.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="airship_station_keeping.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">PyFlyt/Airship-Station-Keeping-v0</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="ma_fixedwing_dogfight.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">MAFixedwingDogfightEnv</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-start">Quick start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#observation-space">Observation space</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#action-space">Action space</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reward">Reward</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#termination-and-truncation">Termination and truncation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#info-keys">Info keys</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#config">Config</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#maquadxhoverenvconfig"><code class="docutils literal notranslate"><span class="pre">MAQuadXHoverEnvConfig</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#notes">Notes</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/jjshoots/PyFlyt/edit/v2/docs_source/environments/ma_quadx_hover.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2023, Jet.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
