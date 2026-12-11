@@ -48,7 +48,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=944fa962"></script>
+    <script src="../_static/documentation_options.js?v=a3b72308"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -73,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a1" />
+  <meta name="docsearch:version" content="2.0.0a2" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -739,6 +739,10 @@ envs stay strict. A declared key is still validated.</p>
 after every simulation step, <a class="reference internal" href="#PyFlyt.pz_envs.ma_base_env.MAPyFlytBaseEnv.compute_term_trunc_reward_by_id" title="PyFlyt.pz_envs.ma_base_env.MAPyFlytBaseEnv.compute_term_trunc_reward_by_id"><code class="xref py py-meth docutils literal notranslate"><span class="pre">compute_term_trunc_reward_by_id()</span></code></a> and
 <a class="reference internal" href="#PyFlyt.pz_envs.ma_base_env.MAPyFlytBaseEnv.compute_observation_by_id" title="PyFlyt.pz_envs.ma_base_env.MAPyFlytBaseEnv.compute_observation_by_id"><code class="xref py py-meth docutils literal notranslate"><span class="pre">compute_observation_by_id()</span></code></a> for every live agent, then
 <a class="reference internal" href="#PyFlyt.pz_envs.ma_base_env.MAPyFlytBaseEnv.post_step" title="PyFlyt.pz_envs.ma_base_env.MAPyFlytBaseEnv.post_step"><code class="xref py py-meth docutils literal notranslate"><span class="pre">post_step()</span></code></a>.</p>
+<p>The hooks that return config (<a class="reference internal" href="#PyFlyt.pz_envs.ma_base_env.MAPyFlytBaseEnv.spawn_poses" title="PyFlyt.pz_envs.ma_base_env.MAPyFlytBaseEnv.spawn_poses"><code class="xref py py-meth docutils literal notranslate"><span class="pre">spawn_poses()</span></code></a> to
+<a class="reference internal" href="#PyFlyt.pz_envs.ma_base_env.MAPyFlytBaseEnv.sample_wind_config" title="PyFlyt.pz_envs.ma_base_env.MAPyFlytBaseEnv.sample_wind_config"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sample_wind_config()</span></code></a>) only return their value: they write no task
+attribute and no info field. A task sets its episode state in
+<a class="reference internal" href="#PyFlyt.pz_envs.ma_base_env.MAPyFlytBaseEnv.reset_task" title="PyFlyt.pz_envs.ma_base_env.MAPyFlytBaseEnv.reset_task"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reset_task()</span></code></a>.</p>
 <p>Per-agent results are held as arrays indexed by agent id and as one info
 model per agent; they become dicts keyed by agent name only in the return
 of <code class="docutils literal notranslate"><span class="pre">reset</span></code> and <code class="docutils literal notranslate"><span class="pre">step</span></code>.</p>
@@ -3322,7 +3326,7 @@ flight dome; the combat rewards (hits, a team win) stay as they are.</p>
 <span class="sig-name descname"><span class="pre">spawn_poses</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.dtype.html#numpy.dtype" title="(in NumPy v2.5)"><span class="pre">dtype</span></a><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.dtype.html#numpy.dtype" title="(in NumPy v2.5)"><span class="pre">dtype</span></a><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/PyFlyt/pz_envs/fixedwing_envs/ma_fixedwing_dogfight_env.html#MAFixedwingDogfightEnv.spawn_poses"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.pz_envs.fixedwing_envs.ma_fixedwing_dogfight_env.MAFixedwingDogfightEnv.spawn_poses" title="Link to this definition">#</a></dt>
 <dd><p>Samples where every aircraft spawns this episode.</p>
 <p>The aircraft start equally spaced on a circle, pointing outwards and
-flying forwards at 20 m/s.</p>
+flying forwards at 20 m/s (set by <a class="reference internal" href="#PyFlyt.pz_envs.fixedwing_envs.ma_fixedwing_dogfight_env.MAFixedwingDogfightEnv.configure_drone" title="PyFlyt.pz_envs.fixedwing_envs.ma_fixedwing_dogfight_env.MAFixedwingDogfightEnv.configure_drone"><code class="xref py py-meth docutils literal notranslate"><span class="pre">configure_drone()</span></code></a>).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p><dl class="simple">

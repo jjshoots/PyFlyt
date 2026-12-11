@@ -32,6 +32,12 @@ The API of `PyFlyt.gym_envs`. The build generates this page from the code.
 .. automodule:: PyFlyt.gym_envs.quadx_envs.quadx_hover_env
 ```
 
+## PyFlyt.gym_envs.quadx_envs.quadx_waypoints_base_env
+
+```{eval-rst}
+.. automodule:: PyFlyt.gym_envs.quadx_envs.quadx_waypoints_base_env
+```
+
 ## PyFlyt.gym_envs.quadx_envs.quadx_waypoints_env
 
 ```{eval-rst}
@@ -126,12 +132,6 @@ The API of `PyFlyt.gym_envs`. The build generates this page from the code.
 
 ```{eval-rst}
 .. automodule:: PyFlyt.gym_envs.rocket_envs.rocket_landing_env
-```
-
-## PyFlyt.gym_envs.rocket_envs.rocket_landing_wind_env
-
-```{eval-rst}
-.. automodule:: PyFlyt.gym_envs.rocket_envs.rocket_landing_wind_env
 ```
 
 ## PyFlyt.gym_envs.airship_envs.airship_base_env

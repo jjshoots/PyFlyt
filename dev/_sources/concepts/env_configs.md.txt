@@ -137,7 +137,8 @@ env.close()
 ```
 
 A task Config can set a default for one of the 2 fields.
-For example, `RocketLandingWindEnvConfig` sets a `wind_randomizer`.
+For example, `FixedwingThermalSoaringEnvConfig` sets a `wind_randomizer`.
+A Gymnasium id can also give a default Config: `PyFlyt/Rocket-Landing-Wind-v0` is the rocket landing environment with a `wind_randomizer`.
 The [wind page](wind) explains the wind fields.
 
 ## The live simulation: `env.aviary`

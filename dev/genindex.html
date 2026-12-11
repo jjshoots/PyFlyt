@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=944fa962"></script>
+    <script src="_static/documentation_options.js?v=a3b72308"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -62,7 +62,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a1" />
+  <meta name="docsearch:version" content="2.0.0a2" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -813,7 +813,7 @@
 </li>
         <li><a href="reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_pole_waypoints_env.QuadXPoleWaypointsEnv.compute_state">(PyFlyt.gym_envs.quadx_envs.quadx_pole_waypoints_env.QuadXPoleWaypointsEnv method)</a>
 </li>
-        <li><a href="reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_waypoints_env.QuadXWaypointsTaskEnv.compute_state">(PyFlyt.gym_envs.quadx_envs.quadx_waypoints_env.QuadXWaypointsTaskEnv method)</a>
+        <li><a href="reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_waypoints_base_env.QuadXWaypointsTaskEnv.compute_state">(PyFlyt.gym_envs.quadx_envs.quadx_waypoints_base_env.QuadXWaypointsTaskEnv method)</a>
 </li>
         <li><a href="reference/gym_envs.html#PyFlyt.gym_envs.rocket_envs.rocket_landing_env.RocketLandingEnv.compute_state">(PyFlyt.gym_envs.rocket_envs.rocket_landing_env.RocketLandingEnv method)</a>
 </li>
@@ -1247,8 +1247,6 @@
 </li>
         <li><a href="reference/gym_envs.html#PyFlyt.gym_envs.rocket_envs.rocket_landing_env.RocketLandingEnvConfig.instantiate">(PyFlyt.gym_envs.rocket_envs.rocket_landing_env.RocketLandingEnvConfig method)</a>
 </li>
-        <li><a href="reference/gym_envs.html#PyFlyt.gym_envs.rocket_envs.rocket_landing_wind_env.RocketLandingWindEnvConfig.instantiate">(PyFlyt.gym_envs.rocket_envs.rocket_landing_wind_env.RocketLandingWindEnvConfig method)</a>
-</li>
         <li><a href="reference/gym_envs.html#PyFlyt.gym_envs.utils.moving_platform_handler.MovingPlatformHandlerConfig.instantiate">(PyFlyt.gym_envs.utils.moving_platform_handler.MovingPlatformHandlerConfig method)</a>
 </li>
         <li><a href="reference/gym_envs.html#PyFlyt.gym_envs.utils.tether_handler.TetherHandlerConfig.instantiate">(PyFlyt.gym_envs.utils.tether_handler.TetherHandlerConfig method)</a>
@@ -1478,13 +1476,13 @@
 </li>
         <li><a href="reference/gym_envs.html#module-PyFlyt.gym_envs.quadx_envs.quadx_pole_waypoints_env">PyFlyt.gym_envs.quadx_envs.quadx_pole_waypoints_env</a>
 </li>
+        <li><a href="reference/gym_envs.html#module-PyFlyt.gym_envs.quadx_envs.quadx_waypoints_base_env">PyFlyt.gym_envs.quadx_envs.quadx_waypoints_base_env</a>
+</li>
         <li><a href="reference/gym_envs.html#module-PyFlyt.gym_envs.quadx_envs.quadx_waypoints_env">PyFlyt.gym_envs.quadx_envs.quadx_waypoints_env</a>
 </li>
         <li><a href="reference/gym_envs.html#module-PyFlyt.gym_envs.rocket_envs.rocket_base_env">PyFlyt.gym_envs.rocket_envs.rocket_base_env</a>
 </li>
         <li><a href="reference/gym_envs.html#module-PyFlyt.gym_envs.rocket_envs.rocket_landing_env">PyFlyt.gym_envs.rocket_envs.rocket_landing_env</a>
-</li>
-        <li><a href="reference/gym_envs.html#module-PyFlyt.gym_envs.rocket_envs.rocket_landing_wind_env">PyFlyt.gym_envs.rocket_envs.rocket_landing_wind_env</a>
 </li>
         <li><a href="reference/gym_envs.html#module-PyFlyt.gym_envs.utils.flatten_waypoint_env">PyFlyt.gym_envs.utils.flatten_waypoint_env</a>
 </li>
@@ -1519,9 +1517,9 @@
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.multirotor_waypoints_env.MORPHOLOGY_FRAMES">MORPHOLOGY_FRAMES (in module PyFlyt.gym_envs.quadx_envs.multirotor_waypoints_env)</a>
+      <li><a href="reference/vehicles.html#PyFlyt.core.vehicles.presets.MORPHOLOGY_FRAMES">MORPHOLOGY_FRAMES (in module PyFlyt.core.vehicles.presets)</a>
 </li>
-      <li><a href="reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.multirotor_waypoints_env.morphology_frames">morphology_frames() (in module PyFlyt.gym_envs.quadx_envs.multirotor_waypoints_env)</a>
+      <li><a href="reference/vehicles.html#PyFlyt.core.vehicles.presets.morphology_frames">morphology_frames() (in module PyFlyt.core.vehicles.presets)</a>
 </li>
       <li><a href="reference/components.html#PyFlyt.core.components.motors.Motors">Motors (class in PyFlyt.core.components.motors)</a>
 </li>
@@ -2087,6 +2085,13 @@
 </li>
       </ul></li>
       <li>
+    PyFlyt.gym_envs.quadx_envs.quadx_waypoints_base_env
+
+      <ul>
+        <li><a href="reference/gym_envs.html#module-PyFlyt.gym_envs.quadx_envs.quadx_waypoints_base_env">module</a>
+</li>
+      </ul></li>
+      <li>
     PyFlyt.gym_envs.quadx_envs.quadx_waypoints_env
 
       <ul>
@@ -2105,13 +2110,6 @@
 
       <ul>
         <li><a href="reference/gym_envs.html#module-PyFlyt.gym_envs.rocket_envs.rocket_landing_env">module</a>
-</li>
-      </ul></li>
-      <li>
-    PyFlyt.gym_envs.rocket_envs.rocket_landing_wind_env
-
-      <ul>
-        <li><a href="reference/gym_envs.html#module-PyFlyt.gym_envs.rocket_envs.rocket_landing_wind_env">module</a>
 </li>
       </ul></li>
       <li>
@@ -2297,7 +2295,7 @@
 </li>
       <li><a href="reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_waypoints_env.QuadXWaypointsEnvConfig">QuadXWaypointsEnvConfig (class in PyFlyt.gym_envs.quadx_envs.quadx_waypoints_env)</a>
 </li>
-      <li><a href="reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_waypoints_env.QuadXWaypointsTaskEnv">QuadXWaypointsTaskEnv (class in PyFlyt.gym_envs.quadx_envs.quadx_waypoints_env)</a>
+      <li><a href="reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_waypoints_base_env.QuadXWaypointsTaskEnv">QuadXWaypointsTaskEnv (class in PyFlyt.gym_envs.quadx_envs.quadx_waypoints_base_env)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -2384,11 +2382,15 @@
 </li>
         <li><a href="reference/gym_envs.html#PyFlyt.gym_envs.quadplane_envs.quadplane_transition_env.QuadplaneTransitionEnv.reset_task">(PyFlyt.gym_envs.quadplane_envs.quadplane_transition_env.QuadplaneTransitionEnv method)</a>
 </li>
+        <li><a href="reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.multirotor_rotor_fault_env.MultirotorRotorFaultEnv.reset_task">(PyFlyt.gym_envs.quadx_envs.multirotor_rotor_fault_env.MultirotorRotorFaultEnv method)</a>
+</li>
         <li><a href="reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.multirotor_waypoints_env.MultirotorWaypointsEnv.reset_task">(PyFlyt.gym_envs.quadx_envs.multirotor_waypoints_env.MultirotorWaypointsEnv method)</a>
 </li>
         <li><a href="reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_ball_in_cup_env.QuadXBallInCupEnv.reset_task">(PyFlyt.gym_envs.quadx_envs.quadx_ball_in_cup_env.QuadXBallInCupEnv method)</a>
 </li>
         <li><a href="reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_gates_env.QuadXGatesEnv.reset_task">(PyFlyt.gym_envs.quadx_envs.quadx_gates_env.QuadXGatesEnv method)</a>
+</li>
+        <li><a href="reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_obstacle_avoidance_env.QuadXObstacleAvoidanceEnv.reset_task">(PyFlyt.gym_envs.quadx_envs.quadx_obstacle_avoidance_env.QuadXObstacleAvoidanceEnv method)</a>
 </li>
         <li><a href="reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_platform_landing_env.QuadXPlatformLandingEnv.reset_task">(PyFlyt.gym_envs.quadx_envs.quadx_platform_landing_env.QuadXPlatformLandingEnv method)</a>
 </li>
@@ -2396,7 +2398,7 @@
 </li>
         <li><a href="reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_pole_waypoints_env.QuadXPoleWaypointsEnv.reset_task">(PyFlyt.gym_envs.quadx_envs.quadx_pole_waypoints_env.QuadXPoleWaypointsEnv method)</a>
 </li>
-        <li><a href="reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_waypoints_env.QuadXWaypointsTaskEnv.reset_task">(PyFlyt.gym_envs.quadx_envs.quadx_waypoints_env.QuadXWaypointsTaskEnv method)</a>
+        <li><a href="reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_waypoints_base_env.QuadXWaypointsTaskEnv.reset_task">(PyFlyt.gym_envs.quadx_envs.quadx_waypoints_base_env.QuadXWaypointsTaskEnv method)</a>
 </li>
         <li><a href="reference/gym_envs.html#PyFlyt.gym_envs.rocket_envs.rocket_landing_env.RocketLandingEnv.reset_task">(PyFlyt.gym_envs.rocket_envs.rocket_landing_env.RocketLandingEnv method)</a>
 </li>
@@ -2450,10 +2452,6 @@
       <li><a href="reference/gym_envs.html#PyFlyt.gym_envs.rocket_envs.rocket_landing_env.RocketLandingEnv">RocketLandingEnv (class in PyFlyt.gym_envs.rocket_envs.rocket_landing_env)</a>
 </li>
       <li><a href="reference/gym_envs.html#PyFlyt.gym_envs.rocket_envs.rocket_landing_env.RocketLandingEnvConfig">RocketLandingEnvConfig (class in PyFlyt.gym_envs.rocket_envs.rocket_landing_env)</a>
-</li>
-      <li><a href="reference/gym_envs.html#PyFlyt.gym_envs.rocket_envs.rocket_landing_wind_env.RocketLandingWindEnv">RocketLandingWindEnv (class in PyFlyt.gym_envs.rocket_envs.rocket_landing_wind_env)</a>
-</li>
-      <li><a href="reference/gym_envs.html#PyFlyt.gym_envs.rocket_envs.rocket_landing_wind_env.RocketLandingWindEnvConfig">RocketLandingWindEnvConfig (class in PyFlyt.gym_envs.rocket_envs.rocket_landing_wind_env)</a>
 </li>
       <li><a href="reference/gym_envs.html#PyFlyt.gym_envs.rocket_envs.rocket_base_env.RocketResetOptions">RocketResetOptions (class in PyFlyt.gym_envs.rocket_envs.rocket_base_env)</a>
 </li>

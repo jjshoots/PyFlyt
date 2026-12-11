@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=944fa962"></script>
+    <script src="../../../../_static/documentation_options.js?v=a3b72308"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -62,7 +62,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a1" />
+  <meta name="docsearch:version" content="2.0.0a2" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -724,7 +724,7 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">observation_space</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">combined_space</span>
 
-        <span class="c1"># per-episode fault schedule, set in `sample_drone_config`</span>
+        <span class="c1"># per-episode fault schedule, set in `reset_task`</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">fault_onsets</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">num_rotors</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span>
 
 <div class="viewcode-block" id="MultirotorRotorFaultEnv.sample_drone_config">
@@ -745,14 +745,29 @@
                 <span class="sa">f</span><span class="s2">&quot;The rotor fault task needs a `MultirotorConfig`, got &quot;</span>
                 <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">vehicle</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.&quot;</span>
             <span class="p">)</span>
-        <span class="n">vehicle</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">faults</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">vehicle</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">np_random</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">faults</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">vehicle</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">np_random</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="MultirotorRotorFaultEnv.reset_task">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.multirotor_rotor_fault_env.MultirotorRotorFaultEnv.reset_task">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reset_task</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Reads the fault schedule of this episode from the spawned vehicle.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            TypeError: if the spawned vehicle is not a multirotor.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">vehicle</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">drones</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">vehicle</span><span class="p">,</span> <span class="n">MultirotorConfig</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;The rotor fault task needs a `MultirotorConfig`, got &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">vehicle</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.&quot;</span>
+            <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">fault_onsets</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
             <span class="p">[</span>
                 <span class="n">np</span><span class="o">.</span><span class="n">inf</span> <span class="k">if</span> <span class="n">rotor</span><span class="o">.</span><span class="n">fault</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">rotor</span><span class="o">.</span><span class="n">fault</span><span class="o">.</span><span class="n">onset</span>
                 <span class="k">for</span> <span class="n">rotor</span> <span class="ow">in</span> <span class="n">vehicle</span><span class="o">.</span><span class="n">rotors</span><span class="o">.</span><span class="n">rotors</span>
             <span class="p">]</span>
-        <span class="p">)</span>
-        <span class="k">return</span> <span class="n">vehicle</span></div>
+        <span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="MultirotorRotorFaultEnv.compute_state">

@@ -48,7 +48,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=944fa962"></script>
+    <script src="../_static/documentation_options.js?v=a3b72308"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -73,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a1" />
+  <meta name="docsearch:version" content="2.0.0a2" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -658,6 +658,15 @@ To make a different vehicle, call <code class="docutils literal notranslate"><sp
 <span class="nb">print</span><span class="p">(</span><span class="n">quadx_cf2x</span><span class="p">()</span> <span class="o">==</span> <span class="n">QUADX_CF2X</span><span class="p">)</span>  <span class="c1"># True</span>
 <span class="n">slow</span> <span class="o">=</span> <span class="n">QUADX_CF2X</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;control_hz&quot;</span><span class="p">:</span> <span class="mi">60</span><span class="p">})</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">slow</span><span class="o">.</span><span class="n">control_hz</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">HEX_X</span><span class="o">.</span><span class="n">rotors</span><span class="o">.</span><span class="n">rotors</span><span class="p">))</span>  <span class="c1"># 60 6</span>
+</pre></div>
+</div>
+<p>The presets module also supplies one vehicle pool, <code class="docutils literal notranslate"><span class="pre">MORPHOLOGY_FRAMES</span></code>, with the builder <code class="docutils literal notranslate"><span class="pre">morphology_frames()</span></code>.
+A vehicle pool is a tuple of vehicle Configs or Randomizers, for the <code class="docutils literal notranslate"><span class="pre">vehicle_pool</span></code> field of an environment Config.
+<code class="docutils literal notranslate"><span class="pre">MORPHOLOGY_FRAMES</span></code> holds 5 randomized multirotors with 4 to 8 rotors.
+It is the default <code class="docutils literal notranslate"><span class="pre">vehicle_pool</span></code> of <code class="docutils literal notranslate"><span class="pre">PyFlyt/Multirotor-Waypoints-v0</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles</span><span class="w"> </span><span class="kn">import</span> <span class="n">MORPHOLOGY_FRAMES</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">MORPHOLOGY_FRAMES</span><span class="p">))</span>  <span class="c1"># 5</span>
 </pre></div>
 </div>
 <p>The <a class="reference internal" href="flight_modes.html"><span class="std std-doc">flight modes page</span></a> gives the setpoint of each built-in flight mode.</p>

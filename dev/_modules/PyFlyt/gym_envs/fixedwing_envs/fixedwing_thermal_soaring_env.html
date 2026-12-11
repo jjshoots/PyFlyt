@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=944fa962"></script>
+    <script src="../../../../_static/documentation_options.js?v=a3b72308"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -62,7 +62,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a1" />
+  <meta name="docsearch:version" content="2.0.0a2" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -549,7 +549,7 @@
 <span class="sd">&quot;&quot;&quot;Gravitational acceleration in m/s^2, as the simulation sets it.&quot;&quot;&quot;</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_default_thermals</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Randomizer</span><span class="p">[</span><span class="n">AnyWindFieldConfig</span><span class="p">]:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_default_wind_randomizer</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Randomizer</span><span class="p">[</span><span class="n">AnyWindFieldConfig</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Three thermals, re-placed and re-sized every episode.</span>
 
 <span class="sd">    Centres uniform in a 400 m x 400 m square about the origin, radius</span>
@@ -624,7 +624,7 @@
     <span class="n">start_pos</span><span class="p">:</span> <span class="n">Vec3</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">)</span>
     <span class="n">flight_dome_size</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">600.0</span>
     <span class="n">max_duration_seconds</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">120.0</span>
-    <span class="n">wind_randomizer</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">Randomizer</span><span class="p">[</span><span class="n">AnyWindFieldConfig</span><span class="p">]</span> <span class="o">=</span> <span class="n">_default_thermals</span><span class="p">()</span>
+    <span class="n">wind_randomizer</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">Randomizer</span><span class="p">[</span><span class="n">AnyWindFieldConfig</span><span class="p">]</span> <span class="o">=</span> <span class="n">_default_wind_randomizer</span><span class="p">()</span>
     <span class="n">floor_height</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">1.0</span>
     <span class="n">updraft_probe_offset</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">5.0</span>
 

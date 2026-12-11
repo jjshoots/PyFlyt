@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=944fa962"></script>
+    <script src="../../../../_static/documentation_options.js?v=a3b72308"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -62,7 +62,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a1" />
+  <meta name="docsearch:version" content="2.0.0a2" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -875,22 +875,18 @@
 <div class="viewcode-block" id="QuadXObstacleAvoidanceEnv.scene_obstacles">
 <a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_obstacle_avoidance_env.QuadXObstacleAvoidanceEnv.scene_obstacles">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">scene_obstacles</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">ObstacleSpec</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Samples the goal and the pillars of the new episode.</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Samples the pillars of the new episode.</span>
 
-<span class="sd">        The draws, in a fixed order: the goal&#39;s lateral offset, the cells of</span>
-<span class="sd">        the pillars (without replacement), then the jitter of each pillar.</span>
+<span class="sd">        The draws, in a fixed order: the cells of the pillars (without</span>
+<span class="sd">        replacement), then the jitter of each pillar. The goal is drawn later,</span>
+<span class="sd">        in :meth:`reset_task`.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            tuple[ObstacleSpec, ...]: one cylinder per pillar, floor to</span>
 <span class="sd">                ceiling.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">cfg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span>
-        <span class="n">sx</span><span class="p">,</span> <span class="n">sy</span><span class="p">,</span> <span class="n">sz</span> <span class="o">=</span> <span class="n">cfg</span><span class="o">.</span><span class="n">start_pos</span>
-        <span class="n">y_offset</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">np_random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="n">cfg</span><span class="o">.</span><span class="n">goal_lateral_range</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">goal_lateral_range</span><span class="p">)</span>
-        <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">goal</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">sx</span> <span class="o">+</span> <span class="n">cfg</span><span class="o">.</span><span class="n">goal_distance</span><span class="p">,</span> <span class="n">sy</span> <span class="o">+</span> <span class="n">y_offset</span><span class="p">,</span> <span class="n">sz</span><span class="p">])</span>
-
+        <span class="n">sx</span><span class="p">,</span> <span class="n">sy</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">cfg</span><span class="o">.</span><span class="n">start_pos</span>
         <span class="k">if</span> <span class="n">cfg</span><span class="o">.</span><span class="n">num_obstacles</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">return</span> <span class="p">()</span>
 
@@ -920,6 +916,18 @@
             <span class="p">)</span>
             <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="p">(</span><span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">cells</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">jitter</span><span class="p">)</span>
         <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="QuadXObstacleAvoidanceEnv.reset_task">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_obstacle_avoidance_env.QuadXObstacleAvoidanceEnv.reset_task">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reset_task</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Samples the goal of the new episode: a lateral offset ahead of the start.&quot;&quot;&quot;</span>
+        <span class="n">cfg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span>
+        <span class="n">sx</span><span class="p">,</span> <span class="n">sy</span><span class="p">,</span> <span class="n">sz</span> <span class="o">=</span> <span class="n">cfg</span><span class="o">.</span><span class="n">start_pos</span>
+        <span class="n">y_offset</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">np_random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="n">cfg</span><span class="o">.</span><span class="n">goal_lateral_range</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">goal_lateral_range</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">goal</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">sx</span> <span class="o">+</span> <span class="n">cfg</span><span class="o">.</span><span class="n">goal_distance</span><span class="p">,</span> <span class="n">sy</span> <span class="o">+</span> <span class="n">y_offset</span><span class="p">,</span> <span class="n">sz</span><span class="p">])</span></div>
 
 
 <div class="viewcode-block" id="QuadXObstacleAvoidanceEnv.end_reset">

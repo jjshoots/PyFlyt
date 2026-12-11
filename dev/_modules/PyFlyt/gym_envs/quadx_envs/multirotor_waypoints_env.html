@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=944fa962"></script>
+    <script src="../../../../_static/documentation_options.js?v=a3b72308"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -62,7 +62,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a1" />
+  <meta name="docsearch:version" content="2.0.0a2" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -525,7 +525,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Field</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">Randomizer</span><span class="p">,</span> <span class="n">ScaledConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">Randomizer</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base.types</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">FrozenSequence</span><span class="p">,</span>
     <span class="n">NonNegativeInt</span><span class="p">,</span>
@@ -534,46 +534,17 @@
     <span class="n">StrictInt</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultirotorConfig</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles.presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">COAX_X8</span><span class="p">,</span> <span class="n">HEX_X</span><span class="p">,</span> <span class="n">OCT_X</span><span class="p">,</span> <span class="n">QUADX_CF2X</span><span class="p">,</span> <span class="n">Y6</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles.presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">MORPHOLOGY_FRAMES</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs.env_config</span><span class="w"> </span><span class="kn">import</span> <span class="n">RenderMode</span><span class="p">,</span> <span class="n">checked_env_config</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs.env_payloads</span><span class="w"> </span><span class="kn">import</span> <span class="n">ResetOptions</span><span class="p">,</span> <span class="n">parse_reset_options</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs.quadx_envs.quadx_base_env</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXEnvConfig</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs.quadx_envs.quadx_waypoints_env</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXWaypointsTaskEnv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs.quadx_envs.quadx_waypoints_base_env</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">QuadXWaypointsTaskEnv</span><span class="p">,</span>
+<span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs.utils.waypoint_handler</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">WaypointEnvInfo</span><span class="p">,</span>
     <span class="n">WaypointHandlerConfig</span><span class="p">,</span>
 <span class="p">)</span>
-
-
-<div class="viewcode-block" id="morphology_frames">
-<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.multirotor_waypoints_env.morphology_frames">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">morphology_frames</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Randomizer</span><span class="p">[</span><span class="n">MultirotorConfig</span><span class="p">],</span> <span class="o">...</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds the default pool of vehicles: five multirotor presets, one rule set.</span>
-
-<span class="sd">    Each preset is randomized by the same rules: the thrust coefficient of</span>
-<span class="sd">    each rotor (x0.9 to x1.1), the motor time constant of each rotor (x0.8 to</span>
-<span class="sd">    x1.2) and the rotational drag (x0.5 to x1.5).</span>
-
-<span class="sd">    Returns:</span>
-<span class="sd">        tuple[Randomizer[MultirotorConfig], ...]: in this order, which fixes</span>
-<span class="sd">            `frame_index`: `QUADX_CF2X`, `HEX_X`, `OCT_X`, `COAX_X8`, `Y6`.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span>
-        <span class="n">Randomizer</span><span class="p">[</span><span class="n">MultirotorConfig</span><span class="p">](</span>
-            <span class="n">base</span><span class="o">=</span><span class="n">frame</span><span class="p">,</span>
-            <span class="n">rules</span><span class="o">=</span><span class="p">{</span>
-                <span class="s2">&quot;rotors.rotors.*.thrust_coef&quot;</span><span class="p">:</span> <span class="n">ScaledConfig</span><span class="p">(</span><span class="n">low</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="mf">1.1</span><span class="p">),</span>
-                <span class="s2">&quot;rotors.rotors.*.tau&quot;</span><span class="p">:</span> <span class="n">ScaledConfig</span><span class="p">(</span><span class="n">low</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="mf">1.2</span><span class="p">),</span>
-                <span class="s2">&quot;rotational_drag_coef&quot;</span><span class="p">:</span> <span class="n">ScaledConfig</span><span class="p">(</span><span class="n">low</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="mf">1.5</span><span class="p">),</span>
-            <span class="p">},</span>
-        <span class="p">)</span>
-        <span class="k">for</span> <span class="n">frame</span> <span class="ow">in</span> <span class="p">(</span><span class="n">QUADX_CF2X</span><span class="p">,</span> <span class="n">HEX_X</span><span class="p">,</span> <span class="n">OCT_X</span><span class="p">,</span> <span class="n">COAX_X8</span><span class="p">,</span> <span class="n">Y6</span><span class="p">)</span>
-    <span class="p">)</span></div>
-
-
-
-<span class="n">MORPHOLOGY_FRAMES</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Randomizer</span><span class="p">[</span><span class="n">MultirotorConfig</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">morphology_frames</span><span class="p">()</span>
-<span class="sd">&quot;&quot;&quot;The default `vehicle_pool` of :class:`MultirotorWaypointsEnvConfig`.&quot;&quot;&quot;</span>
 
 
 <div class="viewcode-block" id="MultirotorWaypointsEnvInfo">

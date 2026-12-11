@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=944fa962"></script>
+    <script src="../../../_static/documentation_options.js?v=a3b72308"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -62,7 +62,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a1" />
+  <meta name="docsearch:version" content="2.0.0a2" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -665,6 +665,11 @@
 <span class="sd">    after every simulation step, :meth:`compute_term_trunc_reward_by_id` and</span>
 <span class="sd">    :meth:`compute_observation_by_id` for every live agent, then</span>
 <span class="sd">    :meth:`post_step`.</span>
+
+<span class="sd">    The hooks that return config (:meth:`spawn_poses` to</span>
+<span class="sd">    :meth:`sample_wind_config`) only return their value: they write no task</span>
+<span class="sd">    attribute and no info field. A task sets its episode state in</span>
+<span class="sd">    :meth:`reset_task`.</span>
 
 <span class="sd">    Per-agent results are held as arrays indexed by agent id and as one info</span>
 <span class="sd">    model per agent; they become dicts keyed by agent name only in the return</span>

@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PyFlyt.gym_envs.rocket_envs.rocket_landing_wind_env &#8212; PyFlyt</title>
+    <title>PyFlyt.gym_envs.quadx_envs.quadx_waypoints_base_env &#8212; PyFlyt</title>
   
   
   
@@ -39,13 +39,13 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=944fa962"></script>
+    <script src="../../../../_static/documentation_options.js?v=a3b72308"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../../_static/copybutton.js?v=fd10adb8"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/PyFlyt/gym_envs/rocket_envs/rocket_landing_wind_env';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/PyFlyt/gym_envs/quadx_envs/quadx_waypoints_base_env';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/PyFlyt/switcher.json';
@@ -55,14 +55,14 @@
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script defer="defer" src="../../../../_static/pyflyt.js?v=9167e7e8"></script>
-    <link rel="canonical" href="https://taijunjet.com/PyFlyt/dev/_modules/PyFlyt/gym_envs/rocket_envs/rocket_landing_wind_env.html" />
+    <link rel="canonical" href="https://taijunjet.com/PyFlyt/dev/_modules/PyFlyt/gym_envs/quadx_envs/quadx_waypoints_base_env.html" />
     <link rel="icon" href="../../../../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a1" />
+  <meta name="docsearch:version" content="2.0.0a2" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -492,7 +492,7 @@
     
     <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">PyFlyt.gym_envs.rocket_envs.rocket_landing_wind_env</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">PyFlyt.gym_envs.quadx_envs.quadx_waypoints_base_env</span></li>
   </ul>
 </nav>
 </div>
@@ -509,98 +509,101 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <h1>Source code for PyFlyt.gym_envs.rocket_envs.rocket_landing_wind_env</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Rocket landing in a wind that the env draws again for each episode.&quot;&quot;&quot;</span>
+  <h1>Source code for PyFlyt.gym_envs.quadx_envs.quadx_waypoints_base_env</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;The task base of the QuadX waypoints envs.</span>
+
+<span class="sd">``QuadXWaypointsEnv`` and ``MultirotorWaypointsEnv`` fly the same waypoint</span>
+<span class="sd">task with different configs. The shared part lives here, in a module that is</span>
+<span class="sd">not a task env, so that neither task env depends on the other.</span>
+<span class="sd">&quot;&quot;&quot;</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base.randomize</span><span class="w"> </span><span class="kn">import</span> <span class="n">Randomizer</span><span class="p">,</span> <span class="n">UniformConfig</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.simulation</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnyWindFieldConfig</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.wind.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">PowerLawWindConfig</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs.env_config</span><span class="w"> </span><span class="kn">import</span> <span class="n">RenderMode</span><span class="p">,</span> <span class="n">checked_env_config</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs.rocket_envs.rocket_landing_env</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">RocketLandingEnv</span><span class="p">,</span>
-    <span class="n">RocketLandingEnvConfig</span><span class="p">,</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs.env_config</span><span class="w"> </span><span class="kn">import</span> <span class="n">RenderMode</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs.quadx_envs.quadx_base_env</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">QuadXBaseEnv</span><span class="p">,</span>
+    <span class="n">QuadXConfigT</span><span class="p">,</span>
+    <span class="n">QuadXInfoT</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs.utils.waypoint_handler</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">WaypointContext</span><span class="p">,</span>
+    <span class="n">WaypointHandlerConfig</span><span class="p">,</span>
+    <span class="n">WaypointObs</span><span class="p">,</span>
 <span class="p">)</span>
 
 
-<div class="viewcode-block" id="RocketLandingWindEnvConfig">
-<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.rocket_envs.rocket_landing_wind_env.RocketLandingWindEnvConfig">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">RocketLandingWindEnvConfig</span><span class="p">(</span><span class="n">RocketLandingEnvConfig</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Config of the Rocket landing task in wind.</span>
+<div class="viewcode-block" id="QuadXWaypointsTaskEnv">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_waypoints_base_env.QuadXWaypointsTaskEnv">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">QuadXWaypointsTaskEnv</span><span class="p">(</span><span class="n">QuadXBaseEnv</span><span class="p">[</span><span class="n">WaypointObs</span><span class="p">,</span> <span class="n">QuadXConfigT</span><span class="p">,</span> <span class="n">QuadXInfoT</span><span class="p">]):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The task base of the QuadX waypoints envs, for any multirotor.</span>
 
-<span class="sd">    The task and its defaults are those of `RocketLandingEnvConfig`, except</span>
-<span class="sd">    `wind_randomizer`: every episode flies in a new power-law shear wind.</span>
-
-<span class="sd">    Attributes:</span>
-<span class="sd">        wind_randomizer (None | Randomizer[AnyWindFieldConfig]): the</span>
-<span class="sd">            distribution of the wind of each episode. The default is a</span>
-<span class="sd">            power-law shear (reference height 10 m, exponent 1/7) whose</span>
-<span class="sd">            x and y velocity at 10 m are each uniform in [-3, 3] m/s. That</span>
-<span class="sd">            is at most 4.24 m/s at 10 m and at most 7.3 m/s at 450 m.</span>
-<span class="sd">            ``None`` with `wind` unset is still air.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-
-    <span class="n">wind_randomizer</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">Randomizer</span><span class="p">[</span><span class="n">AnyWindFieldConfig</span><span class="p">]</span> <span class="o">=</span> <span class="n">Randomizer</span><span class="p">[</span>
-        <span class="n">AnyWindFieldConfig</span>
-    <span class="p">](</span>
-        <span class="n">base</span><span class="o">=</span><span class="n">PowerLawWindConfig</span><span class="p">(</span>
-            <span class="n">reference_velocity</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
-            <span class="n">reference_height</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span>
-            <span class="n">exponent</span><span class="o">=</span><span class="mf">1.0</span> <span class="o">/</span> <span class="mf">7.0</span><span class="p">,</span>
-        <span class="p">),</span>
-        <span class="n">rules</span><span class="o">=</span><span class="p">{</span>
-            <span class="s2">&quot;reference_velocity.0&quot;</span><span class="p">:</span> <span class="n">UniformConfig</span><span class="p">(</span><span class="n">low</span><span class="o">=-</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="mf">3.0</span><span class="p">),</span>
-            <span class="s2">&quot;reference_velocity.1&quot;</span><span class="p">:</span> <span class="n">UniformConfig</span><span class="p">(</span><span class="n">low</span><span class="o">=-</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="mf">3.0</span><span class="p">),</span>
-        <span class="p">},</span>
-    <span class="p">)</span>
-
-<div class="viewcode-block" id="RocketLandingWindEnvConfig.instantiate">
-<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.rocket_envs.rocket_landing_wind_env.RocketLandingWindEnvConfig.instantiate">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">instantiate</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span> <span class="n">render_mode</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">RenderMode</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RocketLandingWindEnv</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Instantiates the env.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            render_mode (None | RenderMode): how to render, or ``None`` to</span>
-<span class="sd">                not render.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            RocketLandingWindEnv: the env.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="n">RocketLandingWindEnv</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">render_mode</span><span class="p">)</span></div>
-</div>
-
-
-
-<div class="viewcode-block" id="RocketLandingWindEnv">
-<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.rocket_envs.rocket_landing_wind_env.RocketLandingWindEnv">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">RocketLandingWindEnv</span><span class="p">(</span><span class="n">RocketLandingEnv</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Rocket landing in wind: `RocketLandingEnv` with a new wind each episode.</span>
-
-<span class="sd">    Observation, action, reward, termination, info and reset options are those</span>
-<span class="sd">    of `RocketLandingEnv`. The wind is not observed. The wind of the current</span>
-<span class="sd">    episode is `env.aviary.config.wind`.</span>
+<span class="sd">    It builds the waypoints, samples them on reset and observes them.</span>
+<span class="sd">    ``QuadXWaypointsEnv`` and ``MultirotorWaypointsEnv`` subclass it; each</span>
+<span class="sd">    keeps its own config, info model and reward.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="n">config</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">RocketLandingWindEnvConfig</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">render_mode</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">RenderMode</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">config</span><span class="p">:</span> <span class="n">QuadXConfigT</span><span class="p">,</span>
+        <span class="n">render_mode</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">RenderMode</span><span class="p">,</span>
+        <span class="n">info_type</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">QuadXInfoT</span><span class="p">],</span>
+        <span class="n">waypoints</span><span class="p">:</span> <span class="n">WaypointHandlerConfig</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Builds the env from its config.</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Builds the QuadX env and its waypoints.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            config (None | RocketLandingWindEnvConfig): the config describing</span>
-<span class="sd">                this env; ``None`` is the default config.</span>
+<span class="sd">            config (QuadXConfigT): the config describing this env.</span>
 <span class="sd">            render_mode (None | RenderMode): how to render, or ``None`` to</span>
 <span class="sd">                not render.</span>
+<span class="sd">            info_type (type[QuadXInfoT]): the info model this env reports.</span>
+<span class="sd">            waypoints (WaypointHandlerConfig): the waypoints to reach.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
-            <span class="n">config</span><span class="o">=</span><span class="n">checked_env_config</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">RocketLandingWindEnvConfig</span><span class="p">),</span>
-            <span class="n">render_mode</span><span class="o">=</span><span class="n">render_mode</span><span class="p">,</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span> <span class="n">render_mode</span><span class="o">=</span><span class="n">render_mode</span><span class="p">,</span> <span class="n">info_type</span><span class="o">=</span><span class="n">info_type</span><span class="p">)</span>
+
+        <span class="c1"># define waypoints</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">waypoints</span> <span class="o">=</span> <span class="n">waypoints</span><span class="o">.</span><span class="n">instantiate</span><span class="p">(</span>
+            <span class="n">WaypointContext</span><span class="p">(</span>
+                <span class="n">flight_dome_size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">flight_dome_size</span><span class="p">,</span>
+                <span class="n">enable_render</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">render_mode</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">observation_space</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">waypoints</span><span class="o">.</span><span class="n">observation_space</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">combined_space</span><span class="p">)</span>
+
+<div class="viewcode-block" id="QuadXWaypointsTaskEnv.reset_task">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_waypoints_base_env.QuadXWaypointsTaskEnv.reset_task">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reset_task</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Samples the waypoints of the new episode.&quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">waypoints</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">np_random</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="QuadXWaypointsTaskEnv.compute_state">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_waypoints_base_env.QuadXWaypointsTaskEnv.compute_state">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_state</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Computes the state of the current timestep.</span>
+
+<span class="sd">        This returns the observation as well as the distances to target.</span>
+<span class="sd">        - &quot;attitude&quot; (Box)</span>
+<span class="sd">        ----- ang_vel (vector of 3 values)</span>
+<span class="sd">        ----- ang_pos (vector of 3/4 values)</span>
+<span class="sd">        ----- lin_vel (vector of 3 values)</span>
+<span class="sd">        ----- lin_pos (vector of 3 values)</span>
+<span class="sd">        ----- previous_action (vector of 4 values)</span>
+<span class="sd">        ----- auxiliary information (vector of `auxiliary_dim` values)</span>
+<span class="sd">        - &quot;target_deltas&quot; (Sequence)</span>
+<span class="sd">        ----- list of body_frame distances to target (vector of 3/4 values)</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">ang_vel</span><span class="p">,</span> <span class="n">ang_pos</span><span class="p">,</span> <span class="n">lin_vel</span><span class="p">,</span> <span class="n">lin_pos</span><span class="p">,</span> <span class="n">quaternion</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_attitude</span><span class="p">()</span>
+        <span class="n">aux_state</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_auxiliary</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">state</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">waypoints</span><span class="o">.</span><span class="n">observation</span><span class="p">(</span>
+            <span class="n">attitude</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">attitude_observation</span><span class="p">(</span>
+                <span class="n">ang_vel</span><span class="p">,</span> <span class="n">ang_pos</span><span class="p">,</span> <span class="n">lin_vel</span><span class="p">,</span> <span class="n">lin_pos</span><span class="p">,</span> <span class="n">quaternion</span><span class="p">,</span> <span class="n">aux_state</span>
+            <span class="p">),</span>
+            <span class="n">ang_pos</span><span class="o">=</span><span class="n">ang_pos</span><span class="p">,</span>
+            <span class="n">lin_pos</span><span class="o">=</span><span class="n">lin_pos</span><span class="p">,</span>
+            <span class="n">quaternion</span><span class="o">=</span><span class="n">quaternion</span><span class="p">,</span>
         <span class="p">)</span></div>
+</div>
 
 </pre></div>
 

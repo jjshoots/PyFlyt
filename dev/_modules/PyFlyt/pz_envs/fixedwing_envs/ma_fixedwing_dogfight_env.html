@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=944fa962"></script>
+    <script src="../../../../_static/documentation_options.js?v=a3b72308"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -62,7 +62,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a1" />
+  <meta name="docsearch:version" content="2.0.0a2" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -783,7 +783,6 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">nohit_color</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.025</span><span class="p">])</span>
 
         <span class="c1"># per-episode state, created in `reset_task`</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">start_velocity</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">num_agents</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">drone_ids</span><span class="p">:</span> <span class="n">IntArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">num_agents</span><span class="p">,),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">observations</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">FloatArray</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">reset_combat_state</span><span class="p">()</span>
@@ -809,7 +808,7 @@
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Samples where every aircraft spawns this episode.</span>
 
 <span class="sd">        The aircraft start equally spaced on a circle, pointing outwards and</span>
-<span class="sd">        flying forwards at 20 m/s.</span>
+<span class="sd">        flying forwards at 20 m/s (set by :meth:`configure_drone`).</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            tuple[FloatArray, FloatArray]: the (num_agents, 3) positions and</span>
@@ -842,10 +841,6 @@
         <span class="n">start_orn</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">num_agents</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
         <span class="n">start_orn</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">start_radian</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">np_random</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">num_agents</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">8.0</span>
 
-        <span class="c1"># define custom forward velocity</span>
-        <span class="n">_</span><span class="p">,</span> <span class="n">forward_vecs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_rotation_forward</span><span class="p">(</span><span class="n">start_orn</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">start_velocity</span> <span class="o">=</span> <span class="n">forward_vecs</span> <span class="o">*</span> <span class="mf">20.0</span>
-
         <span class="k">return</span> <span class="n">start_pos</span><span class="p">,</span> <span class="n">start_orn</span></div>
 
 
@@ -861,9 +856,10 @@
 <span class="sd">        Returns:</span>
 <span class="sd">            DroneConfig: the vehicle config with its starting velocity set.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="n">vehicle</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
-            <span class="p">{</span><span class="s2">&quot;starting_velocity&quot;</span><span class="p">:</span> <span class="n">as_vec3</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">start_velocity</span><span class="p">[</span><span class="n">agent_id</span><span class="p">])}</span>
-        <span class="p">)</span></div>
+        <span class="n">_</span><span class="p">,</span> <span class="n">forward_vecs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_rotation_forward</span><span class="p">(</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">vehicle</span><span class="o">.</span><span class="n">start_orn_euler</span><span class="p">])</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">vehicle</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;starting_velocity&quot;</span><span class="p">:</span> <span class="n">as_vec3</span><span class="p">(</span><span class="n">forward_vecs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="mf">20.0</span><span class="p">)})</span></div>
 
 
 <div class="viewcode-block" id="MAFixedwingDogfightEnv.reset_combat_state">

@@ -48,7 +48,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=944fa962"></script>
+    <script src="_static/documentation_options.js?v=a3b72308"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -73,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a1" />
+  <meta name="docsearch:version" content="2.0.0a2" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -531,7 +531,8 @@ It breaks the 1.0 API throughout and ships no compatibility layer.
 <code class="docutils literal notranslate"><span class="pre">MIGRATION.md</span></code> maps every 1.0 name to its replacement.</p>
 <p>The first alpha, <code class="docutils literal notranslate"><span class="pre">2.0.0a1</span></code>, was published on 2026-12-11 and contains everything in this section.
 Install it with <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pyflyt&gt;=2.0.0a1&quot;</span></code>.
-Later alphas add to this section.</p>
+Later alphas add to this section.
+The second alpha, <code class="docutils literal notranslate"><span class="pre">2.0.0a2</span></code>, was published on 2026-12-11. An entry that names <code class="docutils literal notranslate"><span class="pre">2.0.0a1</span></code> describes a change since that alpha.</p>
 <section id="added">
 <h3>Added<a class="headerlink" href="#added" title="Link to this heading">#</a></h3>
 <ul class="simple">
@@ -630,6 +631,11 @@ Later alphas add to this section.</p>
 <li><p>Every config and spec a user edits is exported from its package (<code class="docutils literal notranslate"><span class="pre">PyFlyt.core.components</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.vehicles</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.wind</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt.pz_envs</span></code>), each with <code class="docutils literal notranslate"><span class="pre">__all__</span></code>.</p></li>
 <li><p>A variant family root can no longer be constructed (<code class="docutils literal notranslate"><span class="pre">ComponentConfig(variant=...)</span></code> validated twice); build the member class, or load a dict with <code class="docutils literal notranslate"><span class="pre">Root.resolve(data)</span></code>, which is typed as the root.</p></li>
 <li><p>Packaging: SPDX <code class="docutils literal notranslate"><span class="pre">license</span> <span class="pre">=</span> <span class="pre">&quot;MIT&quot;</span></code> with <code class="docutils literal notranslate"><span class="pre">license-files</span></code>; the setuptools build requirement is bounded; <code class="docutils literal notranslate"><span class="pre">wheel</span></code> is no longer a build requirement.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/Rocket-Landing-Wind-v0</span></code> makes the plain <code class="docutils literal notranslate"><span class="pre">RocketLandingEnv</span></code>. Its registration gives a default <code class="docutils literal notranslate"><span class="pre">RocketLandingEnvConfig</span></code> that sets the <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code> (<code class="docutils literal notranslate"><span class="pre">gymnasium.spec(id).kwargs[&quot;config&quot;]</span></code>); a <code class="docutils literal notranslate"><span class="pre">config=</span></code> given to <code class="docutils literal notranslate"><span class="pre">gymnasium.make</span></code> replaces it. The wind, the spaces, the config hash and seeded episodes are unchanged.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/QuadX-Obstacle-Avoidance-v0</span></code> draws the goal in <code class="docutils literal notranslate"><span class="pre">reset_task</span></code>, after the pillars. The goal has the same distribution, but a seeded episode places a different goal than in <code class="docutils literal notranslate"><span class="pre">2.0.0a1</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MORPHOLOGY_FRAMES</span></code> and its builder <code class="docutils literal notranslate"><span class="pre">morphology_frames()</span></code> moved to <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.vehicles.presets</span></code>, and <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.vehicles</span></code> exports the constant; <code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs</span></code> still exports it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">QuadXWaypointsTaskEnv</span></code>, the shared base of the QuadX and multirotor waypoints envs, moved to <code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs.quadx_envs.quadx_waypoints_base_env</span></code>.</p></li>
+<li><p>The env hooks that return config (<code class="docutils literal notranslate"><span class="pre">spawn_pose</span></code>, <code class="docutils literal notranslate"><span class="pre">draw_pool_index</span></code>, <code class="docutils literal notranslate"><span class="pre">sample_drone_config</span></code>, <code class="docutils literal notranslate"><span class="pre">sample_wind_config</span></code>, <code class="docutils literal notranslate"><span class="pre">scene_obstacles</span></code>; PettingZoo <code class="docutils literal notranslate"><span class="pre">spawn_poses</span></code>, <code class="docutils literal notranslate"><span class="pre">sample_drone_config</span></code>, <code class="docutils literal notranslate"><span class="pre">configure_drone</span></code>, <code class="docutils literal notranslate"><span class="pre">sample_wind_config</span></code>) write no task state; a task sets its episode state in <code class="docutils literal notranslate"><span class="pre">reset_task</span></code>.</p></li>
 </ul>
 </section>
 <section id="removed">
@@ -645,6 +651,7 @@ Later alphas add to this section.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">AviaryInitException</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.core.CameraRecorder</span></code> and <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.abstractions.Obstacle</span></code>.</p></li>
 <li><p>The upper bound <code class="docutils literal notranslate"><span class="pre">numpy</span> <span class="pre">&lt;</span> <span class="pre">2.0</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RocketLandingWindEnv</span></code> and <code class="docutils literal notranslate"><span class="pre">RocketLandingWindEnvConfig</span></code> (added in <code class="docutils literal notranslate"><span class="pre">2.0.0a1</span></code>): make <code class="docutils literal notranslate"><span class="pre">PyFlyt/Rocket-Landing-Wind-v0</span></code>, or give a <code class="docutils literal notranslate"><span class="pre">RocketLandingEnvConfig</span></code> a <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code>.</p></li>
 </ul>
 </section>
 <section id="fixed">

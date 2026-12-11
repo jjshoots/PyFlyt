@@ -48,7 +48,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=944fa962"></script>
+    <script src="../_static/documentation_options.js?v=a3b72308"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -73,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a1" />
+  <meta name="docsearch:version" content="2.0.0a2" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -588,10 +588,10 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/Rocket-Landing-Wind-v0</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Environment class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs.RocketLandingWindEnv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs.RocketLandingEnv</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Config class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs.RocketLandingWindEnvConfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs.RocketLandingEnvConfig</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Default vehicle</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ROCKET_DEFAULT</span></code></p></td>
@@ -604,10 +604,11 @@
 </div>
 <section id="quick-start">
 <h2>Quick start<a class="headerlink" href="#quick-start" title="Link to this heading">#</a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">RocketLandingWindEnv</span><span class="p">,</span> <span class="n">RocketLandingWindEnvConfig</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gymnasium</span>
 
-<span class="n">config</span> <span class="o">=</span> <span class="n">RocketLandingWindEnvConfig</span><span class="p">()</span>
-<span class="n">env</span> <span class="o">=</span> <span class="n">RocketLandingWindEnv</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span>
+
+<span class="n">env</span> <span class="o">=</span> <span class="n">gymnasium</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">&quot;PyFlyt/Rocket-Landing-Wind-v0&quot;</span><span class="p">)</span>
 <span class="n">observation</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 
 <span class="n">termination</span><span class="p">,</span> <span class="n">truncation</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span>
@@ -617,13 +618,14 @@
 <span class="n">env</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">config</span></code> argument is optional.
-If you do not give it, the environment uses the default Config.
+<p>This id makes the environment of <a class="reference internal" href="rocket_landing.html"><span class="doc std std-doc">PyFlyt/Rocket-Landing-v5</span></a>.
+The registration of the id gives a default Config that sets <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code>.
+<code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs</span></code> registers the id. No other environment class or Config class is necessary.
 Give <code class="docutils literal notranslate"><span class="pre">render_mode=&quot;rgb_array&quot;</span></code> to get frames from <code class="docutils literal notranslate"><span class="pre">env.render()</span></code>.</p>
 </section>
 <section id="config">
 <h2>Config<a class="headerlink" href="#config" title="Link to this heading">#</a></h2>
-<p class="pyflyt-table-caption">Fields from <a class="reference internal" href="../reference/gym_envs.html#PyFlyt.gym_envs.rocket_envs.rocket_landing_env.RocketLandingEnvConfig" title="PyFlyt.gym_envs.rocket_envs.rocket_landing_env.RocketLandingEnvConfig"><code class="docutils literal notranslate"><span class="pre">RocketLandingEnvConfig</span></code></a></p>
+<p class="pyflyt-table-caption">Fields of <a class="reference internal" href="../reference/gym_envs.html#PyFlyt.gym_envs.rocket_envs.rocket_landing_env.RocketLandingEnvConfig" title="PyFlyt.gym_envs.rocket_envs.rocket_landing_env.RocketLandingEnvConfig"><code class="docutils literal notranslate"><span class="pre">RocketLandingEnvConfig</span></code></a></p>
 <div class="pyflyt-table-wrap docutils container">
 <div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
 <thead>
@@ -732,15 +734,27 @@ Give <code class="docutils literal notranslate"><span class="pre">render_mode=&q
 <td><p><span class="pyflyt-cell-label">Description</span> The wind field of every episode; <code class="docutils literal notranslate"><span class="pre">None</span></code> is still air.</p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code><span class="pyflyt-field-type">None | Randomizer[AnyWindFieldConfig]</span></p></td>
-<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">Randomizer(PowerLawWindConfig(reference_velocity=(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)),</span> <span class="pre">2</span> <span class="pre">rules)</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Description</span> The distribution of the wind of each episode. The default is a power-law shear (reference height 10 m, exponent 1/7) whose x and y velocity at 10 m are each uniform in [-3, 3] m/s. That is at most 4.24 m/s at 10 m and at most 7.3 m/s at 450 m. <code class="docutils literal notranslate"><span class="pre">None</span></code> with <code class="docutils literal notranslate"><span class="pre">wind</span></code> unset is still air.</p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> When set, a new wind is sampled from it on every reset, from the env’s generator. Set at most one of <code class="docutils literal notranslate"><span class="pre">wind</span></code> and <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code>.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<p>The task and the fields are the same as in <a class="reference internal" href="rocket_landing.html"><span class="doc std std-doc">PyFlyt/Rocket-Landing-v5</span></a>.
-Only the default of <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code> is different.</p>
+<p>The table gives the defaults of the class.
+The default Config of this id is different only in <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code>.
+<code class="docutils literal notranslate"><span class="pre">gymnasium.spec(&quot;PyFlyt/Rocket-Landing-Wind-v0&quot;).kwargs[&quot;config&quot;]</span></code> is the default Config of this id.</p>
+<p>If you give <code class="docutils literal notranslate"><span class="pre">config=</span></code> to <code class="docutils literal notranslate"><span class="pre">gymnasium.make</span></code>, your Config replaces the default Config of the id.
+To keep the wind, call <code class="docutils literal notranslate"><span class="pre">replace</span></code> on the default Config of the id:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">RocketLandingEnvConfig</span>
+
+<span class="n">default</span> <span class="o">=</span> <span class="n">gymnasium</span><span class="o">.</span><span class="n">spec</span><span class="p">(</span><span class="s2">&quot;PyFlyt/Rocket-Landing-Wind-v0&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;config&quot;</span><span class="p">]</span>
+<span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">default</span><span class="p">,</span> <span class="n">RocketLandingEnvConfig</span><span class="p">)</span>
+<span class="n">sparse</span> <span class="o">=</span> <span class="n">default</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;sparse_reward&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
+<span class="n">env</span> <span class="o">=</span> <span class="n">gymnasium</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">&quot;PyFlyt/Rocket-Landing-Wind-v0&quot;</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">sparse</span><span class="p">)</span>
+<span class="n">env</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</pre></div>
+</div>
 </section>
 <section id="wind">
 <h2>Wind<a class="headerlink" href="#wind" title="Link to this heading">#</a></h2>
@@ -752,8 +766,8 @@ Thus the speed at 10 m is 4.24 m/s maximum.
 At 450 m, the speed is 1.72 times the speed at 10 m: 7.3 m/s maximum.</p>
 <p>The environment samples the wind field at each <code class="docutils literal notranslate"><span class="pre">reset</span></code>, from the generator of the environment.
 The same seed gives the same wind field.
-<code class="docutils literal notranslate"><span class="pre">env.aviary.config.wind</span></code> is the wind field of the current episode.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">env</span> <span class="o">=</span> <span class="n">RocketLandingWindEnv</span><span class="p">(</span><span class="n">RocketLandingWindEnvConfig</span><span class="p">())</span>
+<code class="docutils literal notranslate"><span class="pre">env.unwrapped.aviary.config.wind</span></code> is the wind field of the current episode.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">env</span> <span class="o">=</span> <span class="n">default</span><span class="o">.</span><span class="n">instantiate</span><span class="p">()</span>
 <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">wind</span><span class="p">)</span>
 <span class="n">env</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
@@ -768,11 +782,13 @@ The same seed gives the same wind field.
     <span class="n">base</span><span class="o">=</span><span class="n">GustWindConfig</span><span class="p">(</span><span class="n">intensity</span><span class="o">=</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)),</span>
     <span class="n">rules</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;mean_velocity.0&quot;</span><span class="p">:</span> <span class="n">UniformConfig</span><span class="p">(</span><span class="n">low</span><span class="o">=-</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="mf">3.0</span><span class="p">)},</span>
 <span class="p">)</span>
-<span class="n">config</span> <span class="o">=</span> <span class="n">RocketLandingWindEnvConfig</span><span class="p">(</span><span class="n">wind_randomizer</span><span class="o">=</span><span class="n">gusts</span><span class="p">)</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">default</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;wind_randomizer&quot;</span><span class="p">:</span> <span class="n">gusts</span><span class="p">})</span>
 </pre></div>
 </div>
-<p>To fly in still air, set <code class="docutils literal notranslate"><span class="pre">wind_randomizer=None</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">config</span> <span class="o">=</span> <span class="n">RocketLandingWindEnvConfig</span><span class="p">(</span><span class="n">wind_randomizer</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<p>To fly in still air, set <code class="docutils literal notranslate"><span class="pre">wind_randomizer=None</span></code>.
+That Config is the same as the default Config of <code class="docutils literal notranslate"><span class="pre">PyFlyt/Rocket-Landing-v5</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">config</span> <span class="o">=</span> <span class="n">default</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;wind_randomizer&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">config</span> <span class="o">==</span> <span class="n">RocketLandingEnvConfig</span><span class="p">())</span>  <span class="c1"># True</span>
 </pre></div>
 </div>
 <p>To fly in one wind field for each episode, set <code class="docutils literal notranslate"><span class="pre">wind</span></code> and <code class="docutils literal notranslate"><span class="pre">wind_randomizer=None</span></code>.
@@ -1053,7 +1069,7 @@ The environment reads them from the control step before the contact.</p>
 <li><p>The Config rejects a <code class="docutils literal notranslate"><span class="pre">start_pos</span></code> that is above <code class="docutils literal notranslate"><span class="pre">ceiling</span></code>.</p></li>
 <li><p>The pad is a fixed body at the origin.</p></li>
 <li><p>A <code class="docutils literal notranslate"><span class="pre">reset</span></code> makes a new simulation and runs 10 control steps before the first observation.</p></li>
-<li><p>The observation space and the action space are the same as in <code class="docutils literal notranslate"><span class="pre">PyFlyt/Rocket-Landing-v5</span></code>. A policy for that environment runs in this environment with no change.</p></li>
+<li><p>The environment class, the observation space and the action space are the same as in <code class="docutils literal notranslate"><span class="pre">PyFlyt/Rocket-Landing-v5</span></code>. A policy for that environment runs in this environment with no change.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">reset(options=...)</span></code> accepts the keys of <code class="docutils literal notranslate"><span class="pre">RocketResetOptions</span></code>. An unknown key raises an error.</p></li>
 </ul>
 <div class="pst-scrollable-table-container"><table class="table">
