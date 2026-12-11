@@ -598,7 +598,7 @@ The <a class="reference internal" href="components.html"><span class="doc std st
   <rect class="pf-box" x="592" y="222" width="172" height="30" rx="6"/>
   <text x="678" y="241.5" text-anchor="middle" class="pf-title pf-code">QuadXCascade</text>
   <path class="pf-arrow-accent" d="M238 242 L584 242" marker-end="url(#config_tree-a)"/>
-  <text x="396" y="235" text-anchor="middle" class="pf-sub pf-code">instantiate(control_period)</text>
+  <text x="396" y="235" text-anchor="middle" class="pf-sub pf-code">instantiate(control_period, hover_thrust)</text>
   <rect class="pf-box" x="38" y="268" width="172" height="30" rx="6"/>
   <text x="124" y="287.5" text-anchor="middle" class="pf-title pf-code">FixedwingConfig</text>
   <rect class="pf-box" x="570" y="268" width="172" height="30" rx="6"/>
@@ -687,11 +687,15 @@ The caller gives these objects to <code class="docutils literal notranslate"><sp
 <td><p><code class="docutils literal notranslate"><span class="pre">np_random</span></code></p></td>
 <td><p>A <code class="docutils literal notranslate"><span class="pre">WindField</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>A <code class="docutils literal notranslate"><span class="pre">FlightControllerConfig</span></code>, a <code class="docutils literal notranslate"><span class="pre">ModeControllerConfig</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">control_period</span></code></p></td>
-<td><p>The controller</p></td>
+<tr class="row-even"><td><p>A <code class="docutils literal notranslate"><span class="pre">FlightControllerConfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">control_period</span></code>, <code class="docutils literal notranslate"><span class="pre">hover_thrust</span></code></p></td>
+<td><p>The flight controller</p></td>
 </tr>
-<tr class="row-odd"><td><p>An environment Config</p></td>
+<tr class="row-odd"><td><p>A <code class="docutils literal notranslate"><span class="pre">ModeControllerConfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">control_period</span></code></p></td>
+<td><p>The mode controller</p></td>
+</tr>
+<tr class="row-even"><td><p>An environment Config</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">render_mode</span></code> (optional)</p></td>
 <td><p>The environment</p></td>
 </tr>

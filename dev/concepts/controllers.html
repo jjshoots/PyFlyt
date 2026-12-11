@@ -667,6 +667,10 @@ It has one <code class="docutils literal notranslate"><span class="pre">PIDConfi
 </tbody>
 </table>
 </div>
+<p>In flight modes 1 to 7, the cascade adds the hover thrust to the output of <code class="docutils literal notranslate"><span class="pre">z_vel</span></code>.
+The hover thrust is the thrust command that holds the weight of the vehicle when the vehicle is level.
+The vehicle calculates it when the Aviary builds the vehicle, and gives it to <code class="docutils literal notranslate"><span class="pre">instantiate</span></code> with the control period.
+Thus the integral term of <code class="docutils literal notranslate"><span class="pre">z_vel</span></code> corrects only the remaining error.</p>
 <p>A <code class="docutils literal notranslate"><span class="pre">PIDConfig</span></code> has 4 tuples of the same length.</p>
 <div class="pyflyt-table-wrap docutils container">
 <div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">

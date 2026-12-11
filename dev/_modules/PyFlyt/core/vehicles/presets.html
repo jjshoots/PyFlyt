@@ -522,7 +522,8 @@
 <span class="sd">:data:`ACROWING`, :data:`ROCKET_DEFAULT`) are chosen field for field to</span>
 <span class="sd">bit-match the corresponding 1.0 drone as it was loaded from its YAML: same</span>
 <span class="sd">URDF, same motor/aero constants, same mixing tables, and the same cascaded PID</span>
-<span class="sd">gains.</span>
+<span class="sd">gains. The cascade adds a hover-thrust feedforward to its height loops, which</span>
+<span class="sd">1.0 lacked, so a multirotor flown in modes 1 to 7 does not fly the 1.0 path.</span>
 <span class="sd">&quot;&quot;&quot;</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -768,7 +769,10 @@
 <div class="viewcode-block" id="y6">
 <a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.presets.y6">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">y6</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">MultirotorConfig</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds the Y6: 3 arms (one forward), each a counter-rotating rotor pair.</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds the Y6: 3 arms, each a counter-rotating coaxial rotor pair.</span>
+
+<span class="sd">    The arms are at 90, 210 and 330 degrees counterclockwise from the body</span>
+<span class="sd">    ``+x`` (nose) axis: one arm points along ``+y``, and no arm points forward.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        MultirotorConfig: the preset.</span>
@@ -787,7 +791,7 @@
 <span class="sd">&quot;&quot;&quot;Coaxial X8 — 4 quad-X arms, each a counter-rotating coaxial rotor pair.&quot;&quot;&quot;</span>
 
 <span class="n">Y6</span><span class="p">:</span> <span class="n">MultirotorConfig</span> <span class="o">=</span> <span class="n">y6</span><span class="p">()</span>
-<span class="sd">&quot;&quot;&quot;Y6 tricopter — 3 arms (one forward), each a counter-rotating coaxial pair.&quot;&quot;&quot;</span>
+<span class="sd">&quot;&quot;&quot;Y6 tricopter — 3 arms at 90, 210 and 330 degrees from the nose, each a counter-rotating coaxial pair.&quot;&quot;&quot;</span>
 
 
 <div class="viewcode-block" id="morphology_frames">

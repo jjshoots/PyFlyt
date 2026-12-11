@@ -552,7 +552,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.components.motors</span><span class="w"> </span><span class="kn">import</span> <span class="n">Motors</span><span class="p">,</span> <span class="n">RotorsConfig</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">AviaryContext</span><span class="p">,</span> <span class="n">DroneConfig</span><span class="p">,</span> <span class="n">DroneInstance</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles.controllers.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnyFlightControllerConfig</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles.multirotor</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnyMixerConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles.multirotor</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnyMixerConfig</span><span class="p">,</span> <span class="n">hover_thrust</span>
 
 
 <div class="viewcode-block" id="QuadplaneConfig">
@@ -649,8 +649,12 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">mixer</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">hover_mixer</span><span class="o">.</span><span class="n">instantiate</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">drone_ctx</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">lift_rotors</span><span class="o">.</span><span class="n">rotors</span>
         <span class="p">)</span>
+        <span class="c1"># the lift rotors hold up the whole airframe in hover</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">controller</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="n">config</span><span class="o">.</span><span class="n">hover_controller</span><span class="o">.</span><span class="n">instantiate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">control_period</span><span class="p">)</span>
+            <span class="n">config</span><span class="o">.</span><span class="n">hover_controller</span><span class="o">.</span><span class="n">instantiate</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">control_period</span><span class="p">,</span>
+                <span class="n">hover_thrust</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mixer</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">lift_motors</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">weight</span><span class="p">()),</span>
+            <span class="p">)</span>
             <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">hover_controller</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
             <span class="k">else</span> <span class="kc">None</span>
         <span class="p">)</span>

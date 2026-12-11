@@ -1755,8 +1755,14 @@ body axes for a link fixed without rotation to the base.</p>
 <span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFlyt/core/components/boring_bodies.html#BoringBodies"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.components.boring_bodies.BoringBodies" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#PyFlyt.core.components.base.ComponentInstance" title="PyFlyt.core.components.base.ComponentInstance"><code class="xref py py-class docutils literal notranslate"><span class="pre">ComponentInstance</span></code></a></p>
 <p>Vectorized implementation of a series of plain bodies feeling drag.</p>
-<p>Each body feels a quadratic drag force opposing its local velocity, scaled
-by <code class="docutils literal notranslate"><span class="pre">0.5</span> <span class="pre">*</span> <span class="pre">rho</span> <span class="pre">*</span> <span class="pre">drag_coef</span> <span class="pre">*</span> <span class="pre">normal_area</span></code> per axis.</p>
+<p>Each body feels a quadratic drag force opposing its velocity relative to
+the wind, scaled by <code class="docutils literal notranslate"><span class="pre">0.5</span> <span class="pre">*</span> <span class="pre">rho</span> <span class="pre">*</span> <span class="pre">drag_coef</span> <span class="pre">*</span> <span class="pre">normal_area</span></code> per axis. The
+velocity is not taken in each link’s own frame: <a class="reference internal" href="#PyFlyt.core.components.boring_bodies.BoringBodies.state_update" title="PyFlyt.core.components.boring_bodies.BoringBodies.state_update"><code class="xref py py-meth docutils literal notranslate"><span class="pre">state_update()</span></code></a>
+rotates it with the rotation the vehicle passes in, which every bundled
+vehicle sets to the rotation of its base. <a class="reference internal" href="#PyFlyt.core.components.boring_bodies.BoringBodies.physics_update" title="PyFlyt.core.components.boring_bodies.BoringBodies.physics_update"><code class="xref py py-meth docutils literal notranslate"><span class="pre">physics_update()</span></code></a> then
+applies the force along the link’s own axes (<code class="docutils literal notranslate"><span class="pre">LINK_FRAME</span></code>). The two
+frames agree for a link fixed to the base without rotation, as in every
+preset.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFlyt.core.components.boring_bodies.BoringBodies.reset">
 <span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/PyFlyt/core/components/boring_bodies.html#BoringBodies.reset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.components.boring_bodies.BoringBodies.reset" title="Link to this definition">#</a></dt>
@@ -1789,11 +1795,15 @@ instead returns an empty array.</p>
 </dl>
 
 <span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/PyFlyt/core/components/boring_bodies.html#BoringBodies.state_update"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.components.boring_bodies.BoringBodies.state_update" title="Link to this definition">#</a></dt>
-<dd><p>Updates the local velocities of the boring bodies.</p>
+<dd><p>Updates the velocities of the boring bodies, in the given frame.</p>
+<p>Each body’s world velocity, less the wind, is rotated by
+<code class="docutils literal notranslate"><span class="pre">rotation_matrix</span></code>; the link’s own orientation is not read.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>rotation_matrix</strong> (<a class="reference internal" href="base.html#PyFlyt.base.types.FloatArray" title="PyFlyt.base.types.FloatArray"><em>FloatArray</em></a>) – (3, 3) OR (num_bodies, 3, 3) rotation
-matrix expressing world velocities in the local frame.</p>
+<dd class="field-odd"><p><strong>rotation_matrix</strong> (<a class="reference internal" href="base.html#PyFlyt.base.types.FloatArray" title="PyFlyt.base.types.FloatArray"><em>FloatArray</em></a>) – (3, 3) rotation matrix expressing
+world vectors in the frame of the base (the vehicle’s body
+frame; what every bundled vehicle passes), OR a
+(num_bodies, 3, 3) array of one such matrix per body.</p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – if <code class="docutils literal notranslate"><span class="pre">rotation_matrix</span></code> is not (3, 3) or
@@ -1805,7 +1815,7 @@ matrix expressing world velocities in the local frame.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFlyt.core.components.boring_bodies.BoringBodies.physics_update">
 <span class="sig-name descname"><span class="pre">physics_update</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/PyFlyt/core/components/boring_bodies.html#BoringBodies.physics_update"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.components.boring_bodies.BoringBodies.physics_update" title="Link to this definition">#</a></dt>
-<dd><p>Applies drag forces depending on the bodies’ local velocities.</p>
+<dd><p>Applies drag forces from the rotated velocities, along each link’s axes.</p>
 </dd></dl>
 
 </dd></dl>

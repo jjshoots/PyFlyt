@@ -931,7 +931,7 @@ The reward of an agent step is the sum of the terms below.</p>
 </tr>
 <tr class="row-even"><td><p><span class="pyflyt-cell-label">Key</span> <code class="docutils literal notranslate"><span class="pre">distance_to_goal</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Type</span> <code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
-<td><p><span class="pyflyt-cell-label">Value after reset</span> <code class="docutils literal notranslate"><span class="pre">1.7252494129925562</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Value after reset</span> <code class="docutils literal notranslate"><span class="pre">1.728380011682131</span></code></p></td>
 <td><p><span class="pyflyt-cell-label">Description</span> Distance from the payload to the goal after the step, m.</p></td>
 </tr>
 </tbody>
@@ -957,7 +957,7 @@ The value of <code class="docutils literal notranslate"><span class="pre">distan
 <section id="verification">
 <h2>Verification<a class="headerlink" href="#verification" title="Link to this heading">#</a></h2>
 <p>This environment is unverified.
-A scripted policy completes the task in 100 of 100 episodes (seeds 1000 to 1099), in 2.15 s to 2.85 s.
+A scripted policy completes the task in 100 of 100 episodes (seeds 1000 to 1099), in 2.10 s to 2.65 s.
 A random policy completes the task in 1 of the same 100 episodes.
 To verify it, train parameter-shared PPO for 5000000 agent steps with the default Config and 3 seeds.
 Evaluate each seed over 100 episodes.

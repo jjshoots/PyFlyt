@@ -577,7 +577,7 @@ The simulator is in the package <code class="docutils literal notranslate"><span
 </div>
 </li>
 <li><p>Run the file.</p></li>
-<li><p>Make sure that the output is a position near <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">0,</span> <span class="pre">1)</span></code>. A height of 0.9 m is usual.</p></li>
+<li><p>Make sure that the output is a position near <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">0,</span> <span class="pre">1)</span></code>.</p></li>
 </ol>
 <p>The code does 4 things:</p>
 <ul class="simple">
@@ -605,10 +605,10 @@ Thus the quadrotor stayed in its position in the first part.</p>
 </div>
 </li>
 <li><p>Run the file.</p></li>
-<li><p>Make sure that the second output is a position near <code class="docutils literal notranslate"><span class="pre">(1.1,</span> <span class="pre">0.0,</span> <span class="pre">1.9)</span></code>.</p></li>
+<li><p>Make sure that the second output is a position near <code class="docutils literal notranslate"><span class="pre">(1.1,</span> <span class="pre">0.0,</span> <span class="pre">2.0)</span></code>.</p></li>
 </ol>
-<p>After 4 s, the vehicle is still below and past the setpoint. It settles at <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">0,</span> <span class="pre">2)</span></code> in 10 s to 20 s.
-The <a class="reference internal" href="../reference/flight_modes.html"><span class="doc std std-doc">flight modes page</span></a> explains why.</p>
+<p>After 4 s, the vehicle is at the setpoint height, but it is past the setpoint in x. It stops at <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">0,</span> <span class="pre">2)</span></code> in approximately 10 s.
+The <a class="reference internal" href="../reference/flight_modes.html"><span class="doc std std-doc">flight modes page</span></a> tells how the vehicle holds a height.</p>
 <p>The vehicle keeps a setpoint until you give a new setpoint.</p>
 </section>
 <section id="read-the-state">

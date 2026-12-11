@@ -33,6 +33,11 @@ Each loop gives its output to the next loop as a setpoint:
 | `z_pos` | Height | Vertical velocity | 1 |
 | `z_vel` | Vertical velocity | Thrust | 1 |
 
+In flight modes 1 to 7, the cascade adds the hover thrust to the output of `z_vel`.
+The hover thrust is the thrust command that holds the weight of the vehicle when the vehicle is level.
+The vehicle calculates it when the Aviary builds the vehicle, and gives it to `instantiate` with the control period.
+Thus the integral term of `z_vel` corrects only the remaining error.
+
 A `PIDConfig` has 4 tuples of the same length.
 
 ```{pyflyt-config} PyFlyt.core.vehicles.controllers.PIDConfig

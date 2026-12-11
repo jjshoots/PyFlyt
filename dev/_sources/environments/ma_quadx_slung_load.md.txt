@@ -120,7 +120,7 @@ The value of `distance_to_goal` is the distance from the payload to the goal, in
 ## Verification
 
 This environment is unverified.
-A scripted policy completes the task in 100 of 100 episodes (seeds 1000 to 1099), in 2.15 s to 2.85 s.
+A scripted policy completes the task in 100 of 100 episodes (seeds 1000 to 1099), in 2.10 s to 2.65 s.
 A random policy completes the task in 1 of the same 100 episodes.
 To verify it, train parameter-shared PPO for 5000000 agent steps with the default Config and 3 seeds.
 Evaluate each seed over 100 episodes.

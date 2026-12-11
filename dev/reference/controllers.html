@@ -563,7 +563,9 @@
 vehicle’s built-in flight modes: which modes exist, the setpoint preset applied
 on a mode change, and the cascade that turns a setpoint into a normalized
 command vector each control step. Controllers are configs like everything
-else — gains are data.</p>
+else — gains are data. The vehicle hands its controller one runtime value
+besides the control period: the hover thrust, the collective command that
+holds the vehicle’s weight at level hover, read from the simulated body.</p>
 <p>A <em>mode controller</em> (<a class="reference internal" href="#PyFlyt.core.vehicles.controllers.base.ModeControllerConfig" title="PyFlyt.core.vehicles.controllers.base.ModeControllerConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">ModeControllerConfig</span></code></a>) adds a custom flight mode
 on top of any vehicle. It is bound to a new mode id and cascades into one of
 the vehicle’s built-in modes: each control step its output becomes the setpoint
@@ -659,13 +661,19 @@ space. Every bound is finite.</p>
 
 <dl>
 <dd><em class="sig-param"><span class="n"><span class="pre">control_period</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">hover_thrust</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>,</dd>
 </dl>
 
 <span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#PyFlyt.core.vehicles.controllers.base.FlightController" title="PyFlyt.core.vehicles.controllers.base.FlightController"><span class="pre">FlightController</span></a></span></span><a class="reference internal" href="../_modules/PyFlyt/core/vehicles/controllers/base.html#FlightControllerConfig.instantiate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.vehicles.controllers.base.FlightControllerConfig.instantiate" title="Link to this definition">#</a></dt>
 <dd><p>Instantiates the live controller.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>control_period</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – seconds per control step.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>control_period</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – seconds per control step.</p></li>
+<li><p><strong>hover_thrust</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – the collective thrust command, on the pwm
+scale, that holds the vehicle’s weight at level hover; the
+vehicle computes it from the simulated body and its rotors.</p></li>
+</ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>the live controller.</p>
@@ -685,6 +693,7 @@ space. Every bound is finite.</p>
 <dl>
 <dd><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#PyFlyt.core.vehicles.controllers.base.FlightControllerConfig" title="PyFlyt.core.vehicles.controllers.base.FlightControllerConfig"><span class="pre">FlightControllerConfig</span></a></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">control_period</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">hover_thrust</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>,</dd>
 </dl>
 
 <span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFlyt/core/vehicles/controllers/base.html#FlightController"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.vehicles.controllers.base.FlightController" title="Link to this definition">#</a></dt>
@@ -1006,7 +1015,7 @@ once per control step ahead of the base mode it cascades into.</p>
 <section id="module-PyFlyt.core.vehicles.controllers.quadx_cascade">
 <span id="pyflyt-core-vehicles-controllers-quadx-cascade"></span><span id="pyflytcorevehiclescontrollersquadx_cascade"></span><h2>PyFlyt.core.vehicles.controllers.quadx_cascade<a class="headerlink" href="#module-PyFlyt.core.vehicles.controllers.quadx_cascade" title="Link to this heading">#</a></h2>
 <p>The QuadX cascaded PID flight controller, ported from PyFlyt 1.0.</p>
-<p>This is a verbatim port of the flight-control cascade that lived inside 1.0’s
+<p>This is a port of the flight-control cascade that lived inside 1.0’s
 <code class="docutils literal notranslate"><span class="pre">QuadX.set_mode</span></code> / <code class="docutils literal notranslate"><span class="pre">QuadX.update_control</span></code>, re-expressed as a
 <a class="reference internal" href="#PyFlyt.core.vehicles.controllers.base.FlightController" title="PyFlyt.core.vehicles.controllers.base.FlightController"><code class="xref py py-class docutils literal notranslate"><span class="pre">FlightController</span></code></a>. All gains are
 config data (<a class="reference internal" href="#PyFlyt.core.vehicles.controllers.pid.PIDConfig" title="PyFlyt.core.vehicles.controllers.pid.PIDConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">PIDConfig</span></code></a>); the
@@ -1032,6 +1041,12 @@ fraction of its <code class="docutils literal notranslate"><span class="pre">max
 <p>Mode <code class="docutils literal notranslate"><span class="pre">-1</span></code> (raw per-rotor pwm) is a drone-level convention handled entirely by
 the <a class="reference internal" href="vehicles.html#PyFlyt.core.vehicles.multirotor.Multirotor" title="PyFlyt.core.vehicles.multirotor.Multirotor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Multirotor</span></code></a>; it never reaches this
 controller, which is why <a class="reference internal" href="#PyFlyt.core.vehicles.controllers.quadx_cascade.QuadXCascadeConfig.valid_modes" title="PyFlyt.core.vehicles.controllers.quadx_cascade.QuadXCascadeConfig.valid_modes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">QuadXCascadeConfig.valid_modes()</span></code></a> excludes it.</p>
+<p>One change from 1.0: in modes 1 to 7 the thrust command is the hover thrust
+(the collective command that holds the vehicle’s weight at level hover, which
+the vehicle computes from the simulated body) plus the output of the z loops.
+The z-velocity integrator thus carries only the residual (tilt, drag, battery
+sag, model error), and a vehicle commanded to hold a height does not first
+sag below it while the integrator winds up.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="PyFlyt.core.vehicles.controllers.quadx_cascade.QuadXCascadeConfig">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.core.vehicles.controllers.quadx_cascade.</span></span><span class="sig-name descname"><span class="pre">QuadXCascadeConfig</span></span><a class="reference internal" href="../_modules/PyFlyt/core/vehicles/controllers/quadx_cascade.html#QuadXCascadeConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.vehicles.controllers.quadx_cascade.QuadXCascadeConfig" title="Link to this definition">#</a></dt>
@@ -1106,13 +1121,19 @@ loops (<code class="docutils literal notranslate"><span class="pre">z_pos</span>
 
 <dl>
 <dd><em class="sig-param"><span class="n"><span class="pre">control_period</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">hover_thrust</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>,</dd>
 </dl>
 
 <span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#PyFlyt.core.vehicles.controllers.quadx_cascade.QuadXCascade" title="PyFlyt.core.vehicles.controllers.quadx_cascade.QuadXCascade"><span class="pre">QuadXCascade</span></a></span></span><a class="reference internal" href="../_modules/PyFlyt/core/vehicles/controllers/quadx_cascade.html#QuadXCascadeConfig.instantiate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.vehicles.controllers.quadx_cascade.QuadXCascadeConfig.instantiate" title="Link to this definition">#</a></dt>
 <dd><p>Instantiates the live QuadX cascade controller.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>control_period</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – seconds per control step.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>control_period</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – seconds per control step.</p></li>
+<li><p><strong>hover_thrust</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – the collective thrust command, on the pwm
+scale, that holds the vehicle’s weight at level hover; the
+feedforward of the height loops.</p></li>
+</ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>the live controller.</p>
@@ -1132,14 +1153,22 @@ loops (<code class="docutils literal notranslate"><span class="pre">z_pos</span>
 <dl>
 <dd><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#PyFlyt.core.vehicles.controllers.quadx_cascade.QuadXCascadeConfig" title="PyFlyt.core.vehicles.controllers.quadx_cascade.QuadXCascadeConfig"><span class="pre">QuadXCascadeConfig</span></a></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">control_period</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">hover_thrust</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>,</dd>
 </dl>
 
 <span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFlyt/core/vehicles/controllers/quadx_cascade.html#QuadXCascade"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.vehicles.controllers.quadx_cascade.QuadXCascade" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#PyFlyt.core.vehicles.controllers.base.FlightController" title="PyFlyt.core.vehicles.controllers.base.FlightController"><code class="xref py py-class docutils literal notranslate"><span class="pre">FlightController</span></code></a></p>
 <p>The live QuadX cascaded PID controller implementing modes 0..7.</p>
-<p>The cascade mirrors 1.0 exactly: on a mode change, only the PID loops that
-mode uses are (re)instantiated and reset; each control step runs the setpoint
-down through those loops to a <code class="docutils literal notranslate"><span class="pre">[roll,</span> <span class="pre">pitch,</span> <span class="pre">yaw,</span> <span class="pre">thrust]</span></code> command.</p>
+<p>The cascade mirrors 1.0: on a mode change, only the PID loops that mode
+uses are (re)instantiated and reset; each control step runs the setpoint
+down through those loops to a <code class="docutils literal notranslate"><span class="pre">[roll,</span> <span class="pre">pitch,</span> <span class="pre">yaw,</span> <span class="pre">thrust]</span></code> command. In
+modes 1 to 7 the thrust adds <code class="docutils literal notranslate"><span class="pre">hover_thrust</span></code>, which 1.0 did not.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>hover_thrust</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – the collective thrust command, on the pwm scale,
+that holds the vehicle’s weight at level hover.</p>
+</dd>
+</dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFlyt.core.vehicles.controllers.quadx_cascade.QuadXCascade.default_setpoint">
 <span class="sig-name descname"><span class="pre">default_setpoint</span></span><span class="sig-paren">(</span>
@@ -1197,9 +1226,10 @@ mirroring 1.0’s <code class="docutils literal notranslate"><span class="pre">s
 
 <span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.dtype.html#numpy.dtype" title="(in NumPy v2.5)"><span class="pre">dtype</span></a><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/PyFlyt/core/vehicles/controllers/quadx_cascade.html#QuadXCascade.step"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.vehicles.controllers.quadx_cascade.QuadXCascade.step" title="Link to this definition">#</a></dt>
 <dd><p>Runs one control step, cascading the setpoint down to a command.</p>
-<p>Verbatim port of 1.0 <code class="docutils literal notranslate"><span class="pre">QuadX.update_control</span></code>’s cascade, up to (but not
-including) the motor-map mixing: the returned 4-vector is exactly 1.0’s
-<code class="docutils literal notranslate"><span class="pre">cmd</span></code> that fed <code class="docutils literal notranslate"><span class="pre">np.matmul(self.motor_map,</span> <span class="pre">cmd)</span></code>. Mixing and pwm
+<p>Port of 1.0 <code class="docutils literal notranslate"><span class="pre">QuadX.update_control</span></code>’s cascade, up to (but not
+including) the motor-map mixing: the returned 4-vector is 1.0’s <code class="docutils literal notranslate"><span class="pre">cmd</span></code>
+that fed <code class="docutils literal notranslate"><span class="pre">np.matmul(self.motor_map,</span> <span class="pre">cmd)</span></code>, except that in modes 1 to
+7 its thrust adds the hover-thrust feedforward. Mixing and pwm
 saturation now live in the owning
 <a class="reference internal" href="vehicles.html#PyFlyt.core.vehicles.multirotor.Multirotor" title="PyFlyt.core.vehicles.multirotor.Multirotor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Multirotor</span></code></a>.</p>
 <dl class="field-list simple">

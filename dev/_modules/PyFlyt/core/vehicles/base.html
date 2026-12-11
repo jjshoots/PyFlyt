@@ -920,6 +920,25 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">rgbaImg</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">depthImg</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">segImg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">capture_image</span><span class="p">()</span></div>
 
 
+<div class="viewcode-block" id="DroneInstance.weight">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.base.DroneInstance.weight">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">weight</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The weight of the vehicle: its whole-body mass times gravity.</span>
+
+<span class="sd">        Both are read from the simulation: the mass of the base and every link</span>
+<span class="sd">        of the loaded body, and the downward gravity the aviary set.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            float: the weight, N; zero if gravity does not point down.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">mass</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">getDynamicsInfo</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Id</span><span class="p">,</span> <span class="n">link</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">getNumJoints</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Id</span><span class="p">))</span>
+        <span class="p">)</span>
+        <span class="n">gravity</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">getPhysicsEngineParameters</span><span class="p">()[</span><span class="s2">&quot;gravityAccelerationZ&quot;</span><span class="p">]</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">mass</span> <span class="o">*</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="n">gravity</span><span class="p">))</span></div>
+
+
     <span class="c1"># ------------------------------------------------------------------ #</span>
     <span class="c1"># modes and mode controllers</span>
     <span class="c1"># ------------------------------------------------------------------ #</span>

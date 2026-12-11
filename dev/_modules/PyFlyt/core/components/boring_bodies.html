@@ -590,8 +590,14 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">BoringBodies</span><span class="p">(</span><span class="n">ComponentInstance</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Vectorized implementation of a series of plain bodies feeling drag.</span>
 
-<span class="sd">    Each body feels a quadratic drag force opposing its local velocity, scaled</span>
-<span class="sd">    by ``0.5 * rho * drag_coef * normal_area`` per axis.</span>
+<span class="sd">    Each body feels a quadratic drag force opposing its velocity relative to</span>
+<span class="sd">    the wind, scaled by ``0.5 * rho * drag_coef * normal_area`` per axis. The</span>
+<span class="sd">    velocity is not taken in each link&#39;s own frame: :meth:`state_update`</span>
+<span class="sd">    rotates it with the rotation the vehicle passes in, which every bundled</span>
+<span class="sd">    vehicle sets to the rotation of its base. :meth:`physics_update` then</span>
+<span class="sd">    applies the force along the link&#39;s own axes (``LINK_FRAME``). The two</span>
+<span class="sd">    frames agree for a link fixed to the base without rotation, as in every</span>
+<span class="sd">    preset.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">BoringBodiesConfig</span><span class="p">,</span> <span class="n">ctx</span><span class="p">:</span> <span class="n">DroneContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -639,11 +645,16 @@
 <div class="viewcode-block" id="BoringBodies.state_update">
 <a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.boring_bodies.BoringBodies.state_update">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">state_update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rotation_matrix</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Updates the local velocities of the boring bodies.</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Updates the velocities of the boring bodies, in the given frame.</span>
+
+<span class="sd">        Each body&#39;s world velocity, less the wind, is rotated by</span>
+<span class="sd">        ``rotation_matrix``; the link&#39;s own orientation is not read.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            rotation_matrix (FloatArray): (3, 3) OR (num_bodies, 3, 3) rotation</span>
-<span class="sd">                matrix expressing world velocities in the local frame.</span>
+<span class="sd">            rotation_matrix (FloatArray): (3, 3) rotation matrix expressing</span>
+<span class="sd">                world vectors in the frame of the base (the vehicle&#39;s body</span>
+<span class="sd">                frame; what every bundled vehicle passes), OR a</span>
+<span class="sd">                (num_bodies, 3, 3) array of one such matrix per body.</span>
 
 <span class="sd">        Raises:</span>
 <span class="sd">            ValueError: if ``rotation_matrix`` is not (3, 3) or</span>
@@ -684,7 +695,7 @@
 <div class="viewcode-block" id="BoringBodies.physics_update">
 <a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.boring_bodies.BoringBodies.physics_update">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">physics_update</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Applies drag forces depending on the bodies&#39; local velocities.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Applies drag forces from the rotated velocities, along each link&#39;s axes.&quot;&quot;&quot;</span>
         <span class="n">forces</span> <span class="o">=</span> <span class="p">(</span>
             <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">local_body_velocities</span><span class="p">)</span>
             <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">drag_consts</span>

@@ -527,6 +527,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">abstractmethod</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
@@ -787,6 +788,48 @@
     <span class="n">AnyMixerConfig</span> <span class="o">=</span> <span class="n">AnyVariant</span><span class="p">(</span><span class="n">MixerConfig</span><span class="p">)</span>
 
 
+<div class="viewcode-block" id="hover_thrust">
+<a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.multirotor.hover_thrust">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">hover_thrust</span><span class="p">(</span><span class="n">mixer</span><span class="p">:</span> <span class="n">Mixer</span><span class="p">,</span> <span class="n">motors</span><span class="p">:</span> <span class="n">Motors</span><span class="p">,</span> <span class="n">weight</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The collective thrust command that holds ``weight`` at level hover.</span>
+
+<span class="sd">    A collective command ``T`` with zero roll, pitch and yaw mixes to the pwm</span>
+<span class="sd">    ``c_i * T`` on rotor ``i``, where ``c_i`` is the thrust column of the</span>
+<span class="sd">    mixing matrix. The rotor then thrusts ``k_i * (c_i * T * max_rpm_i)^2``</span>
+<span class="sd">    along its ``thrust_unit``, so the vertical thrust of the level vehicle is</span>
+<span class="sd">    ``T^2 * sum_i k_i * (c_i * max_rpm_i)^2 * sign(c_i) * u_i``, with ``u_i``</span>
+<span class="sd">    the vertical part of the thrust unit. Setting it equal to ``weight``</span>
+<span class="sd">    gives ``T``. The rotor constants are those of the live ``motors``, so a</span>
+<span class="sd">    randomized vehicle gets the value of its own sampled rotors.</span>
+
+<span class="sd">    It leaves out tilt, battery sag, ground effect, rotor faults, rotor drag,</span>
+<span class="sd">    and the pwm saturation of the mixer; the height loops correct for them.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        mixer (Mixer): the live mixer of the rotors.</span>
+<span class="sd">        motors (Motors): the live rotors.</span>
+<span class="sd">        weight (float): the weight to hold up, N.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        float: the collective thrust command, on the pwm scale; ``0.0`` if a</span>
+<span class="sd">            collective command gives no upward thrust.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">column</span> <span class="o">=</span> <span class="n">mixer</span><span class="o">.</span><span class="n">matrix</span><span class="p">[:,</span> <span class="mi">3</span><span class="p">]</span>
+    <span class="n">vertical</span> <span class="o">=</span> <span class="n">motors</span><span class="o">.</span><span class="n">thrust_unit</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="n">lift</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span>
+            <span class="n">motors</span><span class="o">.</span><span class="n">thrust_coef</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span>
+            <span class="o">*</span> <span class="p">(</span><span class="n">column</span> <span class="o">*</span> <span class="n">motors</span><span class="o">.</span><span class="n">max_rpm</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+            <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">column</span><span class="p">)</span>
+            <span class="o">*</span> <span class="n">vertical</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">lift</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+    <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">weight</span> <span class="o">/</span> <span class="n">lift</span><span class="p">)</span></div>
+
+
+
 <div class="viewcode-block" id="MultirotorConfig">
 <a class="viewcode-back" href="../../../../reference/vehicles.html#PyFlyt.core.vehicles.multirotor.MultirotorConfig">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MultirotorConfig</span><span class="p">(</span><span class="n">DroneConfig</span><span class="p">):</span>
@@ -879,7 +922,10 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">motors</span><span class="p">:</span> <span class="n">Motors</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">rotors</span><span class="o">.</span><span class="n">instantiate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">drone_ctx</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">mixer</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">mixer</span><span class="o">.</span><span class="n">instantiate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">drone_ctx</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">rotors</span><span class="o">.</span><span class="n">rotors</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">controller</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="n">config</span><span class="o">.</span><span class="n">controller</span><span class="o">.</span><span class="n">instantiate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">control_period</span><span class="p">)</span>
+            <span class="n">config</span><span class="o">.</span><span class="n">controller</span><span class="o">.</span><span class="n">instantiate</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">control_period</span><span class="p">,</span>
+                <span class="n">hover_thrust</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mixer</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">motors</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">weight</span><span class="p">()),</span>
+            <span class="p">)</span>
             <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">controller</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
             <span class="k">else</span> <span class="kc">None</span>
         <span class="p">)</span>

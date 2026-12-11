@@ -516,7 +516,9 @@
 <span class="sd">vehicle&#39;s built-in flight modes: which modes exist, the setpoint preset applied</span>
 <span class="sd">on a mode change, and the cascade that turns a setpoint into a normalized</span>
 <span class="sd">command vector each control step. Controllers are configs like everything</span>
-<span class="sd">else — gains are data.</span>
+<span class="sd">else — gains are data. The vehicle hands its controller one runtime value</span>
+<span class="sd">besides the control period: the hover thrust, the collective command that</span>
+<span class="sd">holds the vehicle&#39;s weight at level hover, read from the simulated body.</span>
 
 <span class="sd">A *mode controller* (:class:`ModeControllerConfig`) adds a custom flight mode</span>
 <span class="sd">on top of any vehicle. It is bound to a new mode id and cascades into one of</span>
@@ -623,11 +625,16 @@
 <div class="viewcode-block" id="FlightControllerConfig.instantiate">
 <a class="viewcode-back" href="../../../../../reference/controllers.html#PyFlyt.core.vehicles.controllers.base.FlightControllerConfig.instantiate">[docs]</a>
     <span class="nd">@abstractmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">instantiate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">control_period</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FlightController</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">instantiate</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">control_period</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">hover_thrust</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FlightController</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Instantiates the live controller.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            control_period (float): seconds per control step.</span>
+<span class="sd">            hover_thrust (float): the collective thrust command, on the pwm</span>
+<span class="sd">                scale, that holds the vehicle&#39;s weight at level hover; the</span>
+<span class="sd">                vehicle computes it from the simulated body and its rotors.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            FlightController: the live controller.</span>
@@ -652,16 +659,21 @@
 <span class="sd">    reaches the controller.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">FlightControllerConfig</span><span class="p">,</span> <span class="n">control_period</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Stores the config and control period.</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">FlightControllerConfig</span><span class="p">,</span> <span class="n">control_period</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">hover_thrust</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Stores the config, the control period and the hover thrust.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            config (FlightControllerConfig): the config describing this</span>
 <span class="sd">                controller.</span>
 <span class="sd">            control_period (float): seconds per control step.</span>
+<span class="sd">            hover_thrust (float): the collective thrust command, on the pwm</span>
+<span class="sd">                scale, that holds the vehicle&#39;s weight at level hover.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">config</span> <span class="o">=</span> <span class="n">config</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">control_period</span> <span class="o">=</span> <span class="n">control_period</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">hover_thrust</span> <span class="o">=</span> <span class="n">hover_thrust</span>
 
 <div class="viewcode-block" id="FlightController.default_setpoint">
 <a class="viewcode-back" href="../../../../../reference/controllers.html#PyFlyt.core.vehicles.controllers.base.FlightController.default_setpoint">[docs]</a>

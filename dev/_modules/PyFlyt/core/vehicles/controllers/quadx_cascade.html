@@ -512,7 +512,7 @@
   <h1>Source code for PyFlyt.core.vehicles.controllers.quadx_cascade</h1><div class="highlight"><pre>
 <span></span><span class="sd">&quot;&quot;&quot;The QuadX cascaded PID flight controller, ported from PyFlyt 1.0.</span>
 
-<span class="sd">This is a verbatim port of the flight-control cascade that lived inside 1.0&#39;s</span>
+<span class="sd">This is a port of the flight-control cascade that lived inside 1.0&#39;s</span>
 <span class="sd">``QuadX.set_mode`` / ``QuadX.update_control``, re-expressed as a</span>
 <span class="sd">:class:`~PyFlyt.core.vehicles.controllers.base.FlightController`. All gains are</span>
 <span class="sd">config data (:class:`~PyFlyt.core.vehicles.controllers.pid.PIDConfig`); the</span>
@@ -540,6 +540,13 @@
 <span class="sd">Mode ``-1`` (raw per-rotor pwm) is a drone-level convention handled entirely by</span>
 <span class="sd">the :class:`~PyFlyt.core.vehicles.multirotor.Multirotor`; it never reaches this</span>
 <span class="sd">controller, which is why :meth:`QuadXCascadeConfig.valid_modes` excludes it.</span>
+
+<span class="sd">One change from 1.0: in modes 1 to 7 the thrust command is the hover thrust</span>
+<span class="sd">(the collective command that holds the vehicle&#39;s weight at level hover, which</span>
+<span class="sd">the vehicle computes from the simulated body) plus the output of the z loops.</span>
+<span class="sd">The z-velocity integrator thus carries only the residual (tilt, drag, battery</span>
+<span class="sd">sag, model error), and a vehicle commanded to hold a height does not first</span>
+<span class="sd">sag below it while the integrator winds up.</span>
 <span class="sd">&quot;&quot;&quot;</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -603,16 +610,19 @@
 
 <div class="viewcode-block" id="QuadXCascadeConfig.instantiate">
 <a class="viewcode-back" href="../../../../../reference/controllers.html#PyFlyt.core.vehicles.controllers.quadx_cascade.QuadXCascadeConfig.instantiate">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">instantiate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">control_period</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuadXCascade</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">instantiate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">control_period</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">hover_thrust</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuadXCascade</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Instantiates the live QuadX cascade controller.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            control_period (float): seconds per control step.</span>
+<span class="sd">            hover_thrust (float): the collective thrust command, on the pwm</span>
+<span class="sd">                scale, that holds the vehicle&#39;s weight at level hover; the</span>
+<span class="sd">                feedforward of the height loops.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            QuadXCascade: the live controller.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="n">QuadXCascade</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">control_period</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">QuadXCascade</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">control_period</span><span class="p">,</span> <span class="n">hover_thrust</span><span class="p">)</span></div>
 </div>
 
 
@@ -622,19 +632,28 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">QuadXCascade</span><span class="p">(</span><span class="n">FlightController</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;The live QuadX cascaded PID controller implementing modes 0..7.</span>
 
-<span class="sd">    The cascade mirrors 1.0 exactly: on a mode change, only the PID loops that</span>
-<span class="sd">    mode uses are (re)instantiated and reset; each control step runs the setpoint</span>
-<span class="sd">    down through those loops to a ``[roll, pitch, yaw, thrust]`` command.</span>
+<span class="sd">    The cascade mirrors 1.0: on a mode change, only the PID loops that mode</span>
+<span class="sd">    uses are (re)instantiated and reset; each control step runs the setpoint</span>
+<span class="sd">    down through those loops to a ``[roll, pitch, yaw, thrust]`` command. In</span>
+<span class="sd">    modes 1 to 7 the thrust adds ``hover_thrust``, which 1.0 did not.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        hover_thrust (float): the collective thrust command, on the pwm scale,</span>
+<span class="sd">            that holds the vehicle&#39;s weight at level hover.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">QuadXCascadeConfig</span><span class="p">,</span> <span class="n">control_period</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">QuadXCascadeConfig</span><span class="p">,</span> <span class="n">control_period</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">hover_thrust</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Prepares empty PID slots; loops are built per-mode in :meth:`reset`.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            config (QuadXCascadeConfig): the config describing this controller.</span>
 <span class="sd">            control_period (float): seconds per control step.</span>
+<span class="sd">            hover_thrust (float): the collective thrust command, on the pwm</span>
+<span class="sd">                scale, that holds the vehicle&#39;s weight at level hover.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">control_period</span><span class="p">)</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">control_period</span><span class="p">,</span> <span class="n">hover_thrust</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">:</span> <span class="n">QuadXCascadeConfig</span> <span class="o">=</span> <span class="n">config</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">PIDs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">PID</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">z_PIDs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">PID</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
@@ -726,9 +745,10 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mode</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">setpoint</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Runs one control step, cascading the setpoint down to a command.</span>
 
-<span class="sd">        Verbatim port of 1.0 ``QuadX.update_control``&#39;s cascade, up to (but not</span>
-<span class="sd">        including) the motor-map mixing: the returned 4-vector is exactly 1.0&#39;s</span>
-<span class="sd">        ``cmd`` that fed ``np.matmul(self.motor_map, cmd)``. Mixing and pwm</span>
+<span class="sd">        Port of 1.0 ``QuadX.update_control``&#39;s cascade, up to (but not</span>
+<span class="sd">        including) the motor-map mixing: the returned 4-vector is 1.0&#39;s ``cmd``</span>
+<span class="sd">        that fed ``np.matmul(self.motor_map, cmd)``, except that in modes 1 to</span>
+<span class="sd">        7 its thrust adds the hover-thrust feedforward. Mixing and pwm</span>
 <span class="sd">        saturation now live in the owning</span>
 <span class="sd">        :class:`~PyFlyt.core.vehicles.multirotor.Multirotor`.</span>
 
@@ -780,16 +800,17 @@
             <span class="n">a_output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">PIDs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">a_output</span><span class="p">)</span>
             <span class="n">a_output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">PIDs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">a_output</span><span class="p">)</span>
 
-        <span class="c1"># height controllers</span>
+        <span class="c1"># height controllers; the closed loops add the hover-thrust feedforward,</span>
+        <span class="c1"># so the z-velocity integrator carries only the residual</span>
         <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">z_output</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">z_output</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
         <span class="k">elif</span> <span class="n">mode</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]:</span>
             <span class="n">z_output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">z_PIDs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span> <span class="n">z_output</span><span class="p">)</span>
-            <span class="n">z_output</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">z_output</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="n">z_output</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">hover_thrust</span> <span class="o">+</span> <span class="n">z_output</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">mode</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">]:</span>
             <span class="n">z_output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">z_PIDs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="mi">3</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span> <span class="n">z_output</span><span class="p">)</span>
             <span class="n">z_output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">z_PIDs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span> <span class="n">z_output</span><span class="p">)</span>
-            <span class="n">z_output</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">z_output</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="n">z_output</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">hover_thrust</span> <span class="o">+</span> <span class="n">z_output</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 
         <span class="c1"># the 4-vector command (1.0&#39;s `cmd`); mixing happens in the Multirotor</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">*</span><span class="n">a_output</span><span class="p">,</span> <span class="o">*</span><span class="n">z_output</span><span class="p">])</span></div>

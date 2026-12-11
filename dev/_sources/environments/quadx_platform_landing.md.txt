@@ -143,7 +143,7 @@ The environment reads the relative speed of a touchdown from the control step be
 ## Verification
 
 This environment is unverified.
-A scripted policy completes the landing in 100 of 100 episodes with the default Config, in 79 to 278 agent steps.
+A scripted policy completes the landing in 100 of 100 episodes with the default Config, in 101 to 321 agent steps.
 The scripted policy reads the platform state from the environment. It is not a trained policy.
 A policy that samples random actions completes 0 of 100 episodes.
 To verify it, train PPO for 5,000,000 agent steps with the default Config and 3 seeds.
