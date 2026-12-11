@@ -1,7 +1,7 @@
 # Run your first environment
 
 In this tutorial, you run an episode of a Gymnasium environment and then change its Config.
-The environments are in the package `PyFlyt.gym_envs`.
+The environments are in the package `PyFlyt.gymnasium_envs`.
 
 ## Run an episode
 
@@ -11,7 +11,7 @@ The environments are in the package `PyFlyt.gym_envs`.
    ```python
    import gymnasium
 
-   import PyFlyt.gym_envs  # noqa: F401, the import registers the environments
+   import PyFlyt.gymnasium_envs  # noqa: F401, the import registers the environments
 
    env = gymnasium.make("PyFlyt/QuadX-Hover-v5")
    observation, info = env.reset(seed=0)
@@ -28,7 +28,7 @@ The environments are in the package `PyFlyt.gym_envs`.
 3. Run the file.
 4. Make sure that the output is a dict with the keys `out_of_bounds`, `env_complete` and `collision`.
 
-The import of `PyFlyt.gym_envs` registers each environment with [Gymnasium](https://gymnasium.farama.org/).
+The import of `PyFlyt.gymnasium_envs` registers each environment with [Gymnasium](https://gymnasium.farama.org/).
 The random policy does not hold the quadrotor in the air.
 Thus the episode ends with a termination, and one key of `info` is `True`.
 
@@ -40,7 +40,7 @@ Each parameter of the task is a field of the Config.
 1. Add this code to the end of the file.
 
    ```python
-   from PyFlyt.gym_envs import QuadXHoverEnvConfig
+   from PyFlyt.gymnasium_envs import QuadXHoverEnvConfig
 
    config = QuadXHoverEnvConfig(sparse_reward=True, flight_dome_size=5.0, agent_hz=30)
    env = gymnasium.make("PyFlyt/QuadX-Hover-v5", config=config)

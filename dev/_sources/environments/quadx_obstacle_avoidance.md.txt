@@ -15,15 +15,15 @@ A scripted policy in `PyFlyt/QuadX-Obstacle-Avoidance-v0`.
 | --- | --- |
 | API | Gymnasium, 1 agent |
 | Gymnasium id | `PyFlyt/QuadX-Obstacle-Avoidance-v0` |
-| Environment class | `PyFlyt.gym_envs.QuadXObstacleAvoidanceEnv` |
-| Config class | `PyFlyt.gym_envs.QuadXObstacleAvoidanceEnvConfig` |
+| Environment class | `PyFlyt.gymnasium_envs.QuadXObstacleAvoidanceEnv` |
+| Config class | `PyFlyt.gymnasium_envs.QuadXObstacleAvoidanceEnvConfig` |
 | Default vehicle | `QUADX_CF2X`, a quadrotor. Each multirotor preset works: set `vehicle_pool`, for example `vehicle_pool=(HEX_X,)`. |
 | Status | Unverified |
 
 ## Quick start
 
 ```python
-from PyFlyt.gym_envs import QuadXObstacleAvoidanceEnv, QuadXObstacleAvoidanceEnvConfig
+from PyFlyt.gymnasium_envs import QuadXObstacleAvoidanceEnv, QuadXObstacleAvoidanceEnvConfig
 
 config = QuadXObstacleAvoidanceEnvConfig(num_obstacles=8)
 env = QuadXObstacleAvoidanceEnv(config)
@@ -39,12 +39,12 @@ The [rules for each environment](../environments.md#rules-for-each-environment) 
 
 ## Config
 
-```{pyflyt-config} PyFlyt.gym_envs.QuadXObstacleAvoidanceEnvConfig
+```{pyflyt-config} PyFlyt.gymnasium_envs.QuadXObstacleAvoidanceEnvConfig
 ```
 
 ## Observation space
 
-```{pyflyt-space} PyFlyt.gym_envs.QuadXObstacleAvoidanceEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.QuadXObstacleAvoidanceEnv
 :kind: observation
 ```
 
@@ -72,7 +72,7 @@ The camera has a gimbal: it stays level when the vehicle rolls or pitches, and i
 
 ## Action space
 
-```{pyflyt-space} PyFlyt.gym_envs.QuadXObstacleAvoidanceEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.QuadXObstacleAvoidanceEnv
 :kind: action
 ```
 
@@ -116,7 +116,7 @@ After each control step, the environment adds the terms below.
 
 ## Info keys
 
-```{pyflyt-info} PyFlyt.gym_envs.QuadXObstacleAvoidanceEnv
+```{pyflyt-info} PyFlyt.gymnasium_envs.QuadXObstacleAvoidanceEnv
 ```
 
 ## Notes

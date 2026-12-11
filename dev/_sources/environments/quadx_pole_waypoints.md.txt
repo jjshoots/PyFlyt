@@ -11,8 +11,8 @@ A scripted policy in `PyFlyt/QuadX-Pole-Waypoints-v5`.
 | Item | Value |
 | --- | --- |
 | API | Gymnasium, 1 agent |
-| Environment class | `PyFlyt.gym_envs.QuadXPoleWaypointsEnv` |
-| Config class | `PyFlyt.gym_envs.QuadXPoleWaypointsEnvConfig` |
+| Environment class | `PyFlyt.gymnasium_envs.QuadXPoleWaypointsEnv` |
+| Config class | `PyFlyt.gymnasium_envs.QuadXPoleWaypointsEnvConfig` |
 | Default vehicle | `QUADX_CF2X`, a quadrotor. Each multirotor preset works: set `vehicle_pool`, for example `vehicle_pool=(HEX_X,)`. |
 
 ## Quick start
@@ -20,7 +20,7 @@ A scripted policy in `PyFlyt/QuadX-Pole-Waypoints-v5`.
 ```python
 import gymnasium
 
-from PyFlyt.gym_envs import QuadXPoleWaypointsEnvConfig
+from PyFlyt.gymnasium_envs import QuadXPoleWaypointsEnvConfig
 
 config = QuadXPoleWaypointsEnvConfig(sparse_reward=False)
 env = gymnasium.make("PyFlyt/QuadX-Pole-Waypoints-v5", config=config)
@@ -31,18 +31,18 @@ The [rules for each environment](../environments.md#rules-for-each-environment) 
 
 ## Config
 
-```{pyflyt-config} PyFlyt.gym_envs.QuadXPoleWaypointsEnvConfig
+```{pyflyt-config} PyFlyt.gymnasium_envs.QuadXPoleWaypointsEnvConfig
 ```
 
 The `waypoints` field is a `WaypointHandlerConfig`.
 This environment changes the default of `min_height` to `1.3`.
 
-```{pyflyt-config} PyFlyt.gym_envs.WaypointHandlerConfig
+```{pyflyt-config} PyFlyt.env_base.WaypointHandlerConfig
 ```
 
 ## Observation space
 
-```{pyflyt-space} PyFlyt.gym_envs.QuadXPoleWaypointsEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.QuadXPoleWaypointsEnv
 :kind: observation
 ```
 
@@ -71,7 +71,7 @@ The bounds of `target_deltas` are `-2 * flight_dome_size` and `2 * flight_dome_s
 
 ## Action space
 
-```{pyflyt-space} PyFlyt.gym_envs.QuadXPoleWaypointsEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.QuadXPoleWaypointsEnv
 :kind: action
 ```
 
@@ -122,7 +122,7 @@ If the top is below the bottom, the lean is `1.0`.
 
 ## Info keys
 
-```{pyflyt-info} PyFlyt.gym_envs.QuadXPoleWaypointsEnv
+```{pyflyt-info} PyFlyt.gymnasium_envs.QuadXPoleWaypointsEnv
 ```
 
 `num_targets_reached` is the count of waypoints that the vehicle reached in the episode.
@@ -137,7 +137,7 @@ If the top is below the bottom, the lean is `1.0`.
 - The observation does not have a fixed size. For a fixed size, wrap the environment in `FlattenWaypointEnv`.
 
 ```python
-from PyFlyt.gym_envs import FlattenWaypointEnv
+from PyFlyt.gymnasium_envs import FlattenWaypointEnv
 
 env = FlattenWaypointEnv(gymnasium.make("PyFlyt/QuadX-Pole-Waypoints-v5"), context_length=2)
 observation, info = env.reset(seed=0)

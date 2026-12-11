@@ -7,6 +7,7 @@ A new environment is 2 classes above a base class of a vehicle type: an environm
 The base classes supply `reset`, `step`, the render functions and the simulation.
 You supply the observation and the reward.
 [Environment Configs](../concepts/env_configs) explains the design.
+Import the base classes from `PyFlyt.gymnasium_envs`. Import the shared parts, for example `AircraftEnvInfo` and `RenderMode`, from `PyFlyt.env_base`.
 
 ## Hooks of the base classes
 
@@ -59,8 +60,8 @@ import numpy as np
 from gymnasium import spaces
 
 from PyFlyt.base.types import FloatArray, PositiveFloat, StrictBool
-from PyFlyt.gym_envs import AircraftEnvInfo, RenderMode
-from PyFlyt.gym_envs.quadx_envs.quadx_base_env import QuadXBaseEnv, QuadXEnvConfig
+from PyFlyt.env_base import AircraftEnvInfo, RenderMode
+from PyFlyt.gymnasium_envs.quadx_envs.quadx_base_env import QuadXBaseEnv, QuadXEnvConfig
 
 
 class AltitudeEnvInfo(AircraftEnvInfo):

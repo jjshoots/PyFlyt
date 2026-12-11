@@ -15,19 +15,16 @@ The stock flight controller in `PyFlyt/Multirotor-Rotor-Fault-v0`.
 | --- | --- |
 | API | Gymnasium, 1 agent |
 | Gymnasium id | `PyFlyt/Multirotor-Rotor-Fault-v0` |
-| Environment class | `PyFlyt.gym_envs.MultirotorRotorFaultEnv` |
-| Config class | `PyFlyt.gym_envs.MultirotorRotorFaultEnvConfig` |
+| Environment class | `PyFlyt.gymnasium_envs.MultirotorRotorFaultEnv` |
+| Config class | `PyFlyt.gymnasium_envs.MultirotorRotorFaultEnvConfig` |
 | Default vehicle | `HEX_X` |
 | Status | Unverified |
 
 ## Quick start
 
 ```python
-from PyFlyt.gym_envs import (
-    MultirotorRotorFaultEnv,
-    MultirotorRotorFaultEnvConfig,
-    RotorFaultSampler,
-)
+from PyFlyt.env_base import RotorFaultSampler
+from PyFlyt.gymnasium_envs import MultirotorRotorFaultEnv, MultirotorRotorFaultEnvConfig
 
 config = MultirotorRotorFaultEnvConfig(
     faults=RotorFaultSampler(num_faults=1, onset_range=(1.0, 3.0))
@@ -42,7 +39,7 @@ The [rules for each environment](../environments.md#rules-for-each-environment) 
 
 ## Config
 
-```{pyflyt-config} PyFlyt.gym_envs.MultirotorRotorFaultEnvConfig
+```{pyflyt-config} PyFlyt.gymnasium_envs.MultirotorRotorFaultEnvConfig
 ```
 
 The `faults` field is a `RotorFaultSampler`.
@@ -50,7 +47,7 @@ At each `reset`, `RotorFaultSampler` selects `num_faults` different rotors.
 It gives each selected rotor one rotor fault.
 The onset and the effectiveness of each rotor fault are uniform in their ranges.
 
-```{pyflyt-config} PyFlyt.gym_envs.RotorFaultSampler
+```{pyflyt-config} PyFlyt.env_base.RotorFaultSampler
 ```
 
 A rotor fault is a `RotorFaultSpec` on one rotor of the vehicle.
@@ -67,7 +64,8 @@ To fly a fixed schedule, set `num_faults=0` and put the rotor fault on the vehic
 ```python
 from PyFlyt.core.components import RotorFaultSpec
 from PyFlyt.core.vehicles.presets import HEX_X
-from PyFlyt.gym_envs import MultirotorRotorFaultEnvConfig, RotorFaultSampler
+from PyFlyt.env_base import RotorFaultSampler
+from PyFlyt.gymnasium_envs import MultirotorRotorFaultEnvConfig
 
 specs = list(HEX_X.rotors.rotors)
 specs[2] = specs[2].replace({"fault": RotorFaultSpec(onset=2.0, stuck_pwm=0.3)})
@@ -79,11 +77,11 @@ config = MultirotorRotorFaultEnvConfig(
 
 ## Observation space
 
-```{pyflyt-space} PyFlyt.gym_envs.MultirotorRotorFaultEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.MultirotorRotorFaultEnv
 :kind: observation
 ```
 
-```{pyflyt-space} PyFlyt.gym_envs.MultirotorRotorFaultEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.MultirotorRotorFaultEnv
 :kind: observation
 :config: {"observe_faults": false}
 ```
@@ -107,7 +105,7 @@ It can lead the physical fault by less than 1 physics step.
 
 ## Action space
 
-```{pyflyt-space} PyFlyt.gym_envs.MultirotorRotorFaultEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.MultirotorRotorFaultEnv
 :kind: action
 ```
 
@@ -148,7 +146,7 @@ If `sparse_reward=True`, the environment adds no term.
 
 ## Info keys
 
-```{pyflyt-info} PyFlyt.gym_envs.MultirotorRotorFaultEnv
+```{pyflyt-info} PyFlyt.gymnasium_envs.MultirotorRotorFaultEnv
 ```
 
 This environment does not set `env_complete`.

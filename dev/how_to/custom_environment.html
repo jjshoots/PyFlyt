@@ -558,7 +558,8 @@ The task: climb to a target height and stay there.</p>
 <p>A new environment is 2 classes above a base class of a vehicle type: an environment Config and an environment.
 The base classes supply <code class="docutils literal notranslate"><span class="pre">reset</span></code>, <code class="docutils literal notranslate"><span class="pre">step</span></code>, the render functions and the simulation.
 You supply the observation and the reward.
-<a class="reference internal" href="../concepts/env_configs.html"><span class="doc std std-doc">Environment Configs</span></a> explains the design.</p>
+<a class="reference internal" href="../concepts/env_configs.html"><span class="doc std std-doc">Environment Configs</span></a> explains the design.
+Import the base classes from <code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs</span></code>. Import the shared parts, for example <code class="docutils literal notranslate"><span class="pre">AircraftEnvInfo</span></code> and <code class="docutils literal notranslate"><span class="pre">RenderMode</span></code>, from <code class="docutils literal notranslate"><span class="pre">PyFlyt.env_base</span></code>.</p>
 <section id="hooks-of-the-base-classes">
 <h2>Hooks of the base classes<a class="headerlink" href="#hooks-of-the-base-classes" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">PyFlytBaseEnv</span></code> is the base of each Gymnasium environment.
@@ -668,8 +669,8 @@ Each field becomes a key of the info.</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">gymnasium</span><span class="w"> </span><span class="kn">import</span> <span class="n">spaces</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">PositiveFloat</span><span class="p">,</span> <span class="n">StrictBool</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">AircraftEnvInfo</span><span class="p">,</span> <span class="n">RenderMode</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs.quadx_envs.quadx_base_env</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXBaseEnv</span><span class="p">,</span> <span class="n">QuadXEnvConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.env_base</span><span class="w"> </span><span class="kn">import</span> <span class="n">AircraftEnvInfo</span><span class="p">,</span> <span class="n">RenderMode</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs.quadx_envs.quadx_base_env</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXBaseEnv</span><span class="p">,</span> <span class="n">QuadXEnvConfig</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">AltitudeEnvInfo</span><span class="p">(</span><span class="n">AircraftEnvInfo</span><span class="p">):</span>

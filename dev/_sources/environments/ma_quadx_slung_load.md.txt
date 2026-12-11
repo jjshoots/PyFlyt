@@ -15,15 +15,15 @@ A scripted policy in `MAQuadXSlungLoadEnv` with 2 agents.
 | --- | --- |
 | API | PettingZoo parallel, 1 agent for each entry of `start_pos` (default 2) |
 | PettingZoo name | `ma_quadx_slung_load_v0` |
-| Environment class | `PyFlyt.pz_envs.MAQuadXSlungLoadEnv` |
-| Config class | `PyFlyt.pz_envs.MAQuadXSlungLoadEnvConfig` |
+| Environment class | `PyFlyt.pettingzoo_envs.MAQuadXSlungLoadEnv` |
+| Config class | `PyFlyt.pettingzoo_envs.MAQuadXSlungLoadEnvConfig` |
 | Default vehicle | `QUADX_CF2X`, a quadrotor. Each multirotor preset works: set `vehicle_pool`, for example `vehicle_pool=(HEX_X,)`. |
 | Status | Unverified |
 
 ## Quick start
 
 ```python
-from PyFlyt.pz_envs import MAQuadXSlungLoadEnv, MAQuadXSlungLoadEnvConfig
+from PyFlyt.pettingzoo_envs import MAQuadXSlungLoadEnv, MAQuadXSlungLoadEnvConfig
 
 config = MAQuadXSlungLoadEnvConfig(payload_mass=0.01)
 env = MAQuadXSlungLoadEnv(config)
@@ -34,7 +34,7 @@ The [rules for each environment](../environments.md#rules-for-each-environment) 
 
 ## Config
 
-```{pyflyt-config} PyFlyt.pz_envs.MAQuadXSlungLoadEnvConfig
+```{pyflyt-config} PyFlyt.pettingzoo_envs.MAQuadXSlungLoadEnvConfig
 ```
 
 The `tether` field is a `TetherHandlerConfig`.
@@ -42,11 +42,11 @@ It sets the length, the mass and the two attachment points of each rope.
 
 ## Observation space
 
-```{pyflyt-space} PyFlyt.pz_envs.MAQuadXSlungLoadEnv
+```{pyflyt-space} PyFlyt.pettingzoo_envs.MAQuadXSlungLoadEnv
 :kind: observation
 ```
 
-```{pyflyt-space} PyFlyt.pz_envs.MAQuadXSlungLoadEnv
+```{pyflyt-space} PyFlyt.pettingzoo_envs.MAQuadXSlungLoadEnv
 :kind: observation
 :config: {"angle_representation": "quaternion"}
 ```
@@ -70,7 +70,7 @@ The other vehicles of agent `i` come in the order `i + 1`, `i + 2`, and so on, m
 
 ## Action space
 
-```{pyflyt-space} PyFlyt.pz_envs.MAQuadXSlungLoadEnv
+```{pyflyt-space} PyFlyt.pettingzoo_envs.MAQuadXSlungLoadEnv
 :kind: action
 ```
 
@@ -100,7 +100,7 @@ The reward of an agent step is the sum of the terms below.
 
 ## Info keys
 
-```{pyflyt-info} PyFlyt.pz_envs.MAQuadXSlungLoadEnv
+```{pyflyt-info} PyFlyt.pettingzoo_envs.MAQuadXSlungLoadEnv
 ```
 
 Each agent has the same values.

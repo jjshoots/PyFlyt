@@ -10,10 +10,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://taijunjet.com/PyFlyt/dev/environments/fixedwing_waypoints.html" />
 <meta property="og:site_name" content="PyFlyt" />
-<meta property="og:description" content="The agent flies a plane through a list of waypoints, in order. A scripted policy in PyFlyt/Fixedwing-Waypoints-v5.,, Item, Value,,, API, Gymnasium, 1 agent,, Environment class, PyFlyt.gym_envs.Fixe..." />
+<meta property="og:description" content="The agent flies a plane through a list of waypoints, in order. A scripted policy in PyFlyt/Fixedwing-Waypoints-v5.,, Item, Value,,, API, Gymnasium, 1 agent,, Environment class, PyFlyt.gymnasium_env..." />
 <meta property="og:image" content="https://taijunjet.com/PyFlyt/dev/_static/img/pyflyt_cover.jpg" />
 <meta property="og:image:alt" content="PyFlyt" />
-<meta name="description" content="The agent flies a plane through a list of waypoints, in order. A scripted policy in PyFlyt/Fixedwing-Waypoints-v5.,, Item, Value,,, API, Gymnasium, 1 agent,, Environment class, PyFlyt.gym_envs.Fixe..." />
+<meta name="description" content="The agent flies a plane through a list of waypoints, in order. A scripted policy in PyFlyt/Fixedwing-Waypoints-v5.,, Item, Value,,, API, Gymnasium, 1 agent,, Environment class, PyFlyt.gymnasium_env..." />
 
     <title>PyFlyt/Fixedwing-Waypoints-v5 &#8212; PyFlyt</title>
   
@@ -580,10 +580,10 @@
 <td><p>Gymnasium, 1 agent</p></td>
 </tr>
 <tr class="row-odd"><td><p>Environment class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs.FixedwingWaypointsEnv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs.FixedwingWaypointsEnv</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Config class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs.FixedwingWaypointsEnvConfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs.FixedwingWaypointsEnvConfig</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Default vehicle</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">FIXEDWING_DEFAULT</span></code></p></td>
@@ -595,7 +595,7 @@
 <h2>Quick start<a class="headerlink" href="#quick-start" title="Link to this heading">#</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gymnasium</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">FixedwingWaypointsEnvConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">FixedwingWaypointsEnvConfig</span>
 
 <span class="n">config</span> <span class="o">=</span> <span class="n">FixedwingWaypointsEnvConfig</span><span class="p">(</span><span class="n">sparse_reward</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">env</span> <span class="o">=</span> <span class="n">gymnasium</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">&quot;PyFlyt/Fixedwing-Waypoints-v5&quot;</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span>
@@ -866,7 +866,7 @@ The plane reaches a waypoint when the distance to the waypoint is less than <cod
 </section>
 <section id="info-keys">
 <h2>Info keys<a class="headerlink" href="#info-keys" title="Link to this heading">#</a></h2>
-<p class="pyflyt-table-caption">Keys of <code class="docutils literal notranslate"><span class="pre">info</span></code>, from the info model <a class="reference internal" href="../reference/gym_envs.html#PyFlyt.gym_envs.utils.waypoint_handler.WaypointEnvInfo" title="PyFlyt.gym_envs.utils.waypoint_handler.WaypointEnvInfo"><code class="docutils literal notranslate"><span class="pre">WaypointEnvInfo</span></code></a>.</p>
+<p class="pyflyt-table-caption">Keys of <code class="docutils literal notranslate"><span class="pre">info</span></code>, from the info model <a class="reference internal" href="../reference/env_base.html#PyFlyt.env_base.utils.waypoint_handler.WaypointEnvInfo" title="PyFlyt.env_base.utils.waypoint_handler.WaypointEnvInfo"><code class="docutils literal notranslate"><span class="pre">WaypointEnvInfo</span></code></a>.</p>
 <div class="pyflyt-table-wrap docutils container">
 <div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-info-table table">
 <thead>
@@ -913,7 +913,7 @@ It counts the waypoints that the plane reached in the episode.</p>
 <li><p>The plane starts at <code class="docutils literal notranslate"><span class="pre">start_pos</span></code>, 10 m above the floor. Its start velocity is 20 m/s forward.</p></li>
 <li><p>The Config rejects <code class="docutils literal notranslate"><span class="pre">waypoints.use_yaw_targets=True</span></code>. This environment does not observe yaw targets.</p></li>
 <li><p>The default <code class="docutils literal notranslate"><span class="pre">waypoints</span></code> field sets <code class="docutils literal notranslate"><span class="pre">goal_reach_distance=2.0</span></code> and <code class="docutils literal notranslate"><span class="pre">min_height=0.5</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">FlattenWaypointEnv</span></code> in <code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs</span></code> changes the observation into one vector of fixed size.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FlattenWaypointEnv</span></code> in <code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs</span></code> changes the observation into one vector of fixed size.</p></li>
 </ul>
 </section>
 </section>

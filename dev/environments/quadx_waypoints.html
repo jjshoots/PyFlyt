@@ -10,10 +10,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://taijunjet.com/PyFlyt/dev/environments/quadx_waypoints.html" />
 <meta property="og:site_name" content="PyFlyt" />
-<meta property="og:description" content="The agent flies a quadrotor to a list of waypoints, in order. A scripted policy in PyFlyt/QuadX-Waypoints-v5.,, Item, Value,,, API, Gymnasium, 1 agent,, Environment class, PyFlyt.gym_envs.QuadXWayp..." />
+<meta property="og:description" content="The agent flies a quadrotor to a list of waypoints, in order. A scripted policy in PyFlyt/QuadX-Waypoints-v5.,, Item, Value,,, API, Gymnasium, 1 agent,, Environment class, PyFlyt.gymnasium_envs.Qua..." />
 <meta property="og:image" content="https://taijunjet.com/PyFlyt/dev/_static/img/pyflyt_cover.jpg" />
 <meta property="og:image:alt" content="PyFlyt" />
-<meta name="description" content="The agent flies a quadrotor to a list of waypoints, in order. A scripted policy in PyFlyt/QuadX-Waypoints-v5.,, Item, Value,,, API, Gymnasium, 1 agent,, Environment class, PyFlyt.gym_envs.QuadXWayp..." />
+<meta name="description" content="The agent flies a quadrotor to a list of waypoints, in order. A scripted policy in PyFlyt/QuadX-Waypoints-v5.,, Item, Value,,, API, Gymnasium, 1 agent,, Environment class, PyFlyt.gymnasium_envs.Qua..." />
 
     <title>PyFlyt/QuadX-Waypoints-v5 &#8212; PyFlyt</title>
   
@@ -580,10 +580,10 @@
 <td><p>Gymnasium, 1 agent</p></td>
 </tr>
 <tr class="row-odd"><td><p>Environment class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs.QuadXWaypointsEnv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs.QuadXWaypointsEnv</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Config class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs.QuadXWaypointsEnvConfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs.QuadXWaypointsEnvConfig</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Default vehicle</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">QUADX_CF2X</span></code>, a quadrotor. Each multirotor preset works: set <code class="docutils literal notranslate"><span class="pre">vehicle_pool</span></code>, for example <code class="docutils literal notranslate"><span class="pre">vehicle_pool=(HEX_X,)</span></code>.</p></td>
@@ -595,7 +595,7 @@
 <h2>Quick start<a class="headerlink" href="#quick-start" title="Link to this heading">#</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gymnasium</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXWaypointsEnvConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXWaypointsEnvConfig</span>
 
 <span class="n">config</span> <span class="o">=</span> <span class="n">QuadXWaypointsEnvConfig</span><span class="p">(</span><span class="n">sparse_reward</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">env</span> <span class="o">=</span> <span class="n">gymnasium</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">&quot;PyFlyt/QuadX-Waypoints-v5&quot;</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span>
@@ -944,7 +944,7 @@ If <code class="docutils literal notranslate"><span class="pre">use_yaw_targets=
 </section>
 <section id="info-keys">
 <h2>Info keys<a class="headerlink" href="#info-keys" title="Link to this heading">#</a></h2>
-<p class="pyflyt-table-caption">Keys of <code class="docutils literal notranslate"><span class="pre">info</span></code>, from the info model <a class="reference internal" href="../reference/gym_envs.html#PyFlyt.gym_envs.utils.waypoint_handler.WaypointEnvInfo" title="PyFlyt.gym_envs.utils.waypoint_handler.WaypointEnvInfo"><code class="docutils literal notranslate"><span class="pre">WaypointEnvInfo</span></code></a>.</p>
+<p class="pyflyt-table-caption">Keys of <code class="docutils literal notranslate"><span class="pre">info</span></code>, from the info model <a class="reference internal" href="../reference/env_base.html#PyFlyt.env_base.utils.waypoint_handler.WaypointEnvInfo" title="PyFlyt.env_base.utils.waypoint_handler.WaypointEnvInfo"><code class="docutils literal notranslate"><span class="pre">WaypointEnvInfo</span></code></a>.</p>
 <div class="pyflyt-table-wrap docutils container">
 <div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-info-table table">
 <thead>
@@ -990,7 +990,7 @@ If <code class="docutils literal notranslate"><span class="pre">use_yaw_targets=
 <li><p><code class="docutils literal notranslate"><span class="pre">progress</span></code> is <code class="docutils literal notranslate"><span class="pre">0</span></code> in the first control step after a <code class="docutils literal notranslate"><span class="pre">reset</span></code>.</p></li>
 <li><p>The observation does not have a fixed size. For a fixed size, wrap the environment in <code class="docutils literal notranslate"><span class="pre">FlattenWaypointEnv</span></code>.</p></li>
 </ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">FlattenWaypointEnv</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">FlattenWaypointEnv</span>
 
 <span class="n">env</span> <span class="o">=</span> <span class="n">FlattenWaypointEnv</span><span class="p">(</span><span class="n">gymnasium</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">&quot;PyFlyt/QuadX-Waypoints-v5&quot;</span><span class="p">),</span> <span class="n">context_length</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 <span class="n">observation</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
@@ -1001,7 +1001,7 @@ If <code class="docutils literal notranslate"><span class="pre">use_yaw_targets=
 <p><code class="docutils literal notranslate"><span class="pre">FlattenWaypointEnv</span></code> joins <code class="docutils literal notranslate"><span class="pre">attitude</span></code> and the next <code class="docutils literal notranslate"><span class="pre">context_length</span></code> rows of <code class="docutils literal notranslate"><span class="pre">target_deltas</span></code>.
 If fewer waypoints remain, the wrapper fills the other rows with zeros.</p>
 <p>This snippet sets the number of waypoints and adds yaw targets:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">WaypointHandlerConfig</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.env_base</span><span class="w"> </span><span class="kn">import</span> <span class="n">WaypointHandlerConfig</span>
 
 <span class="n">config</span> <span class="o">=</span> <span class="n">QuadXWaypointsEnvConfig</span><span class="p">(</span>
     <span class="n">waypoints</span><span class="o">=</span><span class="n">WaypointHandlerConfig</span><span class="p">(</span><span class="n">num_targets</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">use_yaw_targets</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>

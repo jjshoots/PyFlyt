@@ -18,15 +18,15 @@ A scripted policy in `PyFlyt/Multirotor-Waypoints-v0`.
 | --- | --- |
 | API | Gymnasium, 1 agent |
 | Gymnasium id | `PyFlyt/Multirotor-Waypoints-v0` |
-| Environment class | `PyFlyt.gym_envs.MultirotorWaypointsEnv` |
-| Config class | `PyFlyt.gym_envs.MultirotorWaypointsEnvConfig` |
+| Environment class | `PyFlyt.gymnasium_envs.MultirotorWaypointsEnv` |
+| Config class | `PyFlyt.gymnasium_envs.MultirotorWaypointsEnvConfig` |
 | Default vehicle | `QUADX_CF2X`, `HEX_X`, `OCT_X`, `COAX_X8`, `Y6` |
 | Status | Unverified |
 
 ## Quick start
 
 ```python
-from PyFlyt.gym_envs import MultirotorWaypointsEnv, MultirotorWaypointsEnvConfig
+from PyFlyt.gymnasium_envs import MultirotorWaypointsEnv, MultirotorWaypointsEnvConfig
 
 config = MultirotorWaypointsEnvConfig()
 env = MultirotorWaypointsEnv(config)
@@ -37,7 +37,7 @@ The [rules for each environment](../environments.md#rules-for-each-environment) 
 
 ## Config
 
-```{pyflyt-config} PyFlyt.gym_envs.MultirotorWaypointsEnvConfig
+```{pyflyt-config} PyFlyt.gymnasium_envs.MultirotorWaypointsEnvConfig
 ```
 
 Each entry of the default `vehicle_pool` is a `Randomizer` of a `MultirotorConfig`.
@@ -59,13 +59,13 @@ Each vehicle of the pool must keep its default spawn pose.
 
 ## Observation space
 
-```{pyflyt-space} PyFlyt.gym_envs.MultirotorWaypointsEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.MultirotorWaypointsEnv
 :kind: observation
 ```
 
 With `angle_representation="euler"`, the orientation has 3 Euler angles in place of the 4 values of the quaternion: 1 value less.
 
-```{pyflyt-space} PyFlyt.gym_envs.MultirotorWaypointsEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.MultirotorWaypointsEnv
 :kind: observation
 :config: {"waypoints": {"use_yaw_targets": true}}
 ```
@@ -97,7 +97,7 @@ The bounds of `target_deltas` are `-2 * flight_dome_size` and `2 * flight_dome_s
 
 ## Action space
 
-```{pyflyt-space} PyFlyt.gym_envs.MultirotorWaypointsEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.MultirotorWaypointsEnv
 :kind: action
 ```
 
@@ -145,7 +145,7 @@ If `use_yaw_targets=True`, the yaw error must also be less than `goal_reach_angl
 
 ## Info keys
 
-```{pyflyt-info} PyFlyt.gym_envs.MultirotorWaypointsEnv
+```{pyflyt-info} PyFlyt.gymnasium_envs.MultirotorWaypointsEnv
 ```
 
 `num_targets_reached` is the count of waypoints that the vehicle reached in the episode.
@@ -174,7 +174,7 @@ for frame_index in range(len(config.vehicle_pool)):
 The observation does not have a fixed size. For a fixed size, wrap the environment in `FlattenWaypointEnv`.
 
 ```python
-from PyFlyt.gym_envs import FlattenWaypointEnv
+from PyFlyt.gymnasium_envs import FlattenWaypointEnv
 
 env = FlattenWaypointEnv(MultirotorWaypointsEnv(config), context_length=2)
 observation, info = env.reset(seed=0)

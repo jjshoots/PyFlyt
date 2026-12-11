@@ -15,8 +15,8 @@ A scripted policy in `PyFlyt/Rocket-Landing-Wind-v0`.
 | --- | --- |
 | API | Gymnasium, 1 agent |
 | Gymnasium id | `PyFlyt/Rocket-Landing-Wind-v0` |
-| Environment class | `PyFlyt.gym_envs.RocketLandingEnv` |
-| Config class | `PyFlyt.gym_envs.RocketLandingEnvConfig` |
+| Environment class | `PyFlyt.gymnasium_envs.RocketLandingEnv` |
+| Config class | `PyFlyt.gymnasium_envs.RocketLandingEnvConfig` |
 | Default vehicle | `ROCKET_DEFAULT` |
 | Status | Unverified |
 
@@ -25,7 +25,7 @@ A scripted policy in `PyFlyt/Rocket-Landing-Wind-v0`.
 ```python
 import gymnasium
 
-import PyFlyt.gym_envs
+import PyFlyt.gymnasium_envs
 
 env = gymnasium.make("PyFlyt/Rocket-Landing-Wind-v0")
 env.close()
@@ -33,12 +33,12 @@ env.close()
 
 This id makes the environment of [PyFlyt/Rocket-Landing-v5](rocket_landing).
 The id has a default Config that sets `wind_randomizer`.
-`PyFlyt.gym_envs` registers the id. No other environment class or Config class is necessary.
+`PyFlyt.gymnasium_envs` registers the id. No other environment class or Config class is necessary.
 The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
 
-```{pyflyt-config} PyFlyt.gym_envs.RocketLandingEnvConfig
+```{pyflyt-config} PyFlyt.gymnasium_envs.RocketLandingEnvConfig
 ```
 
 The table gives the defaults of the class.
@@ -50,7 +50,7 @@ If you give a Config to `gymnasium.make`, your Config replaces the default Confi
 To keep the wind, call `replace` on the default Config of the id:
 
 ```python
-from PyFlyt.gym_envs import RocketLandingEnvConfig
+from PyFlyt.gymnasium_envs import RocketLandingEnvConfig
 
 probe = gymnasium.make("PyFlyt/Rocket-Landing-Wind-v0")
 default = probe.unwrapped.config
@@ -108,7 +108,7 @@ The Config rejects a `wind` together with a `wind_randomizer`.
 
 ## Observation space
 
-```{pyflyt-space} PyFlyt.gym_envs.RocketLandingEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.RocketLandingEnv
 :kind: observation
 ```
 
@@ -131,7 +131,7 @@ The observation does not contain the wind.
 
 ## Action space
 
-```{pyflyt-space} PyFlyt.gym_envs.RocketLandingEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.RocketLandingEnv
 :kind: action
 ```
 
@@ -193,7 +193,7 @@ The environment reads them from the control step before the contact.
 
 ## Info keys
 
-```{pyflyt-info} PyFlyt.gym_envs.RocketLandingEnv
+```{pyflyt-info} PyFlyt.gymnasium_envs.RocketLandingEnv
 ```
 
 ## Notes

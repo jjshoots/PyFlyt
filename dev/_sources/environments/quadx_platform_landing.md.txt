@@ -15,15 +15,15 @@ A scripted policy in `PyFlyt/QuadX-Platform-Landing-v0`.
 | --- | --- |
 | API | Gymnasium, 1 agent |
 | Gymnasium id | `PyFlyt/QuadX-Platform-Landing-v0` |
-| Environment class | `PyFlyt.gym_envs.QuadXPlatformLandingEnv` |
-| Config class | `PyFlyt.gym_envs.QuadXPlatformLandingEnvConfig` |
+| Environment class | `PyFlyt.gymnasium_envs.QuadXPlatformLandingEnv` |
+| Config class | `PyFlyt.gymnasium_envs.QuadXPlatformLandingEnvConfig` |
 | Default vehicle | `QUADX_CF2X`, a quadrotor. Each multirotor preset works: set `vehicle_pool`, for example `vehicle_pool=(HEX_X,)`. |
 | Status | Unverified |
 
 ## Quick start
 
 ```python
-from PyFlyt.gym_envs import QuadXPlatformLandingEnv, QuadXPlatformLandingEnvConfig
+from PyFlyt.gymnasium_envs import QuadXPlatformLandingEnv, QuadXPlatformLandingEnvConfig
 
 config = QuadXPlatformLandingEnvConfig()
 env = QuadXPlatformLandingEnv(config)
@@ -34,17 +34,17 @@ The [rules for each environment](../environments.md#rules-for-each-environment) 
 
 ## Config
 
-```{pyflyt-config} PyFlyt.gym_envs.QuadXPlatformLandingEnvConfig
+```{pyflyt-config} PyFlyt.gymnasium_envs.QuadXPlatformLandingEnvConfig
 ```
 
 The `platform` field holds the platform and its motion:
 
-```{pyflyt-config} PyFlyt.gym_envs.MovingPlatformHandlerConfig
+```{pyflyt-config} PyFlyt.env_base.MovingPlatformHandlerConfig
 ```
 
 ## Observation space
 
-```{pyflyt-space} PyFlyt.gym_envs.QuadXPlatformLandingEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.QuadXPlatformLandingEnv
 :kind: observation
 ```
 
@@ -69,7 +69,7 @@ Only the last 4 values have bounds: `-1` to `1` for the normal, `0` to `1` for t
 
 ## Action space
 
-```{pyflyt-space} PyFlyt.gym_envs.QuadXPlatformLandingEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.QuadXPlatformLandingEnv
 :kind: action
 ```
 
@@ -124,7 +124,7 @@ The environment reads the relative speed of a touchdown from the control step be
 
 ## Info keys
 
-```{pyflyt-info} PyFlyt.gym_envs.QuadXPlatformLandingEnv
+```{pyflyt-info} PyFlyt.gymnasium_envs.QuadXPlatformLandingEnv
 ```
 
 `platform_contact` is `True` while the vehicle touches the platform.

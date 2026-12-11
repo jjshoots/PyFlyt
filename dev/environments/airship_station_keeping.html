@@ -588,10 +588,10 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/Airship-Station-Keeping-v0</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Environment class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs.AirshipStationKeepingEnv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs.AirshipStationKeepingEnv</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Config class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs.AirshipStationKeepingEnvConfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs.AirshipStationKeepingEnvConfig</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Default vehicle</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">AIRSHIP_DEFAULT</span></code></p></td>
@@ -605,7 +605,7 @@
 <section id="quick-start">
 <h2>Quick start<a class="headerlink" href="#quick-start" title="Link to this heading">#</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.wind</span><span class="w"> </span><span class="kn">import</span> <span class="n">GustWindConfig</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">AirshipStationKeepingEnv</span><span class="p">,</span> <span class="n">AirshipStationKeepingEnvConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">AirshipStationKeepingEnv</span><span class="p">,</span> <span class="n">AirshipStationKeepingEnvConfig</span>
 
 <span class="n">wind</span> <span class="o">=</span> <span class="n">GustWindConfig</span><span class="p">(</span><span class="n">mean_velocity</span><span class="o">=</span><span class="p">(</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="n">intensity</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">))</span>
 <span class="n">config</span> <span class="o">=</span> <span class="n">AirshipStationKeepingEnvConfig</span><span class="p">(</span><span class="n">wind</span><span class="o">=</span><span class="n">wind</span><span class="p">)</span>
@@ -880,7 +880,7 @@ After each control step, the environment adds the terms below.</p>
 </section>
 <section id="info-keys">
 <h2>Info keys<a class="headerlink" href="#info-keys" title="Link to this heading">#</a></h2>
-<p class="pyflyt-table-caption">Keys of <code class="docutils literal notranslate"><span class="pre">info</span></code>, from the info model <a class="reference internal" href="../reference/gym_envs.html#PyFlyt.gym_envs.airship_envs.airship_station_keeping_env.AirshipStationKeepingEnvInfo" title="PyFlyt.gym_envs.airship_envs.airship_station_keeping_env.AirshipStationKeepingEnvInfo"><code class="docutils literal notranslate"><span class="pre">AirshipStationKeepingEnvInfo</span></code></a>.</p>
+<p class="pyflyt-table-caption">Keys of <code class="docutils literal notranslate"><span class="pre">info</span></code>, from the info model <a class="reference internal" href="../reference/gymnasium_envs.html#PyFlyt.gymnasium_envs.airship_envs.airship_station_keeping_env.AirshipStationKeepingEnvInfo" title="PyFlyt.gymnasium_envs.airship_envs.airship_station_keeping_env.AirshipStationKeepingEnvInfo"><code class="docutils literal notranslate"><span class="pre">AirshipStationKeepingEnvInfo</span></code></a>.</p>
 <div class="pyflyt-table-wrap docutils container">
 <div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-info-table table">
 <thead>

@@ -11,8 +11,8 @@ A scripted policy in `PyFlyt/QuadX-Pole-Balance-v5`.
 | Item | Value |
 | --- | --- |
 | API | Gymnasium, 1 agent |
-| Environment class | `PyFlyt.gym_envs.QuadXPoleBalanceEnv` |
-| Config class | `PyFlyt.gym_envs.QuadXPoleBalanceEnvConfig` |
+| Environment class | `PyFlyt.gymnasium_envs.QuadXPoleBalanceEnv` |
+| Config class | `PyFlyt.gymnasium_envs.QuadXPoleBalanceEnvConfig` |
 | Default vehicle | `QUADX_CF2X`, a quadrotor. Each multirotor preset works: set `vehicle_pool`, for example `vehicle_pool=(HEX_X,)`. |
 
 ## Quick start
@@ -20,7 +20,7 @@ A scripted policy in `PyFlyt/QuadX-Pole-Balance-v5`.
 ```python
 import gymnasium
 
-from PyFlyt.gym_envs import QuadXPoleBalanceEnvConfig
+from PyFlyt.gymnasium_envs import QuadXPoleBalanceEnvConfig
 
 config = QuadXPoleBalanceEnvConfig(sparse_reward=False)
 env = gymnasium.make("PyFlyt/QuadX-Pole-Balance-v5", config=config)
@@ -31,12 +31,12 @@ The [rules for each environment](../environments.md#rules-for-each-environment) 
 
 ## Config
 
-```{pyflyt-config} PyFlyt.gym_envs.QuadXPoleBalanceEnvConfig
+```{pyflyt-config} PyFlyt.gymnasium_envs.QuadXPoleBalanceEnvConfig
 ```
 
 ## Observation space
 
-```{pyflyt-space} PyFlyt.gym_envs.QuadXPoleBalanceEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.QuadXPoleBalanceEnv
 :kind: observation
 ```
 
@@ -59,7 +59,7 @@ The observation is one vector with these parts, in this order:
 
 ## Action space
 
-```{pyflyt-space} PyFlyt.gym_envs.QuadXPoleBalanceEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.QuadXPoleBalanceEnv
 :kind: action
 ```
 
@@ -107,7 +107,7 @@ If the top is below the bottom, the lean is `1.0`.
 
 ## Info keys
 
-```{pyflyt-info} PyFlyt.gym_envs.QuadXPoleBalanceEnv
+```{pyflyt-info} PyFlyt.gymnasium_envs.QuadXPoleBalanceEnv
 ```
 
 This environment does not set `env_complete`.

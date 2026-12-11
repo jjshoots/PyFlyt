@@ -15,15 +15,15 @@ The quadplane vehicle of this environment, in a hover. A scripted flight in the 
 | --- | --- |
 | API | Gymnasium, 1 agent |
 | Gymnasium id | `PyFlyt/Quadplane-Transition-v0` |
-| Environment class | `PyFlyt.gym_envs.QuadplaneTransitionEnv` |
-| Config class | `PyFlyt.gym_envs.QuadplaneTransitionEnvConfig` |
+| Environment class | `PyFlyt.gymnasium_envs.QuadplaneTransitionEnv` |
+| Config class | `PyFlyt.gymnasium_envs.QuadplaneTransitionEnvConfig` |
 | Default vehicle | `QUADPLANE_DEFAULT` |
 | Status | Unverified |
 
 ## Quick start
 
 ```python
-from PyFlyt.gym_envs import QuadplaneTransitionEnv, QuadplaneTransitionEnvConfig
+from PyFlyt.gymnasium_envs import QuadplaneTransitionEnv, QuadplaneTransitionEnvConfig
 
 config = QuadplaneTransitionEnvConfig(sparse_reward=False)
 env = QuadplaneTransitionEnv(config)
@@ -35,17 +35,17 @@ The [rules for each environment](../environments.md#rules-for-each-environment) 
 
 ## Config
 
-```{pyflyt-config} PyFlyt.gym_envs.QuadplaneTransitionEnvConfig
+```{pyflyt-config} PyFlyt.gymnasium_envs.QuadplaneTransitionEnvConfig
 ```
 
 The `waypoints` field is a `WaypointHandlerConfig`:
 
-```{pyflyt-config} PyFlyt.gym_envs.WaypointHandlerConfig
+```{pyflyt-config} PyFlyt.env_base.WaypointHandlerConfig
 ```
 
 ## Observation space
 
-```{pyflyt-space} PyFlyt.gym_envs.QuadplaneTransitionEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.QuadplaneTransitionEnv
 :kind: observation
 ```
 
@@ -70,7 +70,7 @@ If the vehicle reached each waypoint, the array has 0 rows. Then the vehicle mus
 
 ## Action space
 
-```{pyflyt-space} PyFlyt.gym_envs.QuadplaneTransitionEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.QuadplaneTransitionEnv
 :kind: action
 ```
 
@@ -122,7 +122,7 @@ After the last waypoint, a soft contact with the pad sets the reward of the cont
 
 ## Info keys
 
-```{pyflyt-info} PyFlyt.gym_envs.QuadplaneTransitionEnv
+```{pyflyt-info} PyFlyt.gymnasium_envs.QuadplaneTransitionEnv
 ```
 
 The key `num_targets_reached` is an integer. It counts the waypoints that the vehicle reached in the episode.
@@ -140,7 +140,7 @@ The key `transitioned` is `True` if the vehicle was in wing-borne flight one tim
 - The default `world_scale` is 2. The floor then covers the dome of 150 m.
 - The Config rejects `waypoints.use_yaw_targets=True`. This environment does not observe yaw targets.
 - A contact with a waypoint marker has no effect. The markers exist only when the environment renders.
-- `FlattenWaypointEnv` in `PyFlyt.gym_envs` changes the observation into one vector of fixed size.
+- `FlattenWaypointEnv` in `PyFlyt.gymnasium_envs` changes the observation into one vector of fixed size.
 
 ## Verification
 

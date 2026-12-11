@@ -588,10 +588,10 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/Rocket-Landing-Wind-v0</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Environment class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs.RocketLandingEnv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs.RocketLandingEnv</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Config class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs.RocketLandingEnvConfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs.RocketLandingEnvConfig</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Default vehicle</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ROCKET_DEFAULT</span></code></p></td>
@@ -606,7 +606,7 @@
 <h2>Quick start<a class="headerlink" href="#quick-start" title="Link to this heading">#</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gymnasium</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span>
 
 <span class="n">env</span> <span class="o">=</span> <span class="n">gymnasium</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">&quot;PyFlyt/Rocket-Landing-Wind-v0&quot;</span><span class="p">)</span>
 <span class="n">env</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
@@ -614,7 +614,7 @@
 </div>
 <p>This id makes the environment of <a class="reference internal" href="rocket_landing.html"><span class="doc std std-doc">PyFlyt/Rocket-Landing-v5</span></a>.
 The id has a default Config that sets <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code>.
-<code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs</span></code> registers the id. No other environment class or Config class is necessary.
+<code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs</span></code> registers the id. No other environment class or Config class is necessary.
 The <a class="reference internal" href="../environments.html#rules-for-each-environment"><span class="std std-ref">rules for each environment</span></a> give the arguments, the render modes and the reset.</p>
 </section>
 <section id="config">
@@ -698,7 +698,7 @@ If you give no <code class="docutils literal notranslate"><span class="pre">conf
 <code class="docutils literal notranslate"><span class="pre">env.unwrapped.config</span></code> is the Config of an environment.</p>
 <p>If you give a Config to <code class="docutils literal notranslate"><span class="pre">gymnasium.make</span></code>, your Config replaces the default Config of the id.
 To keep the wind, call <code class="docutils literal notranslate"><span class="pre">replace</span></code> on the default Config of the id:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">RocketLandingEnvConfig</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">RocketLandingEnvConfig</span>
 
 <span class="n">probe</span> <span class="o">=</span> <span class="n">gymnasium</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">&quot;PyFlyt/Rocket-Landing-Wind-v0&quot;</span><span class="p">)</span>
 <span class="n">default</span> <span class="o">=</span> <span class="n">probe</span><span class="o">.</span><span class="n">unwrapped</span><span class="o">.</span><span class="n">config</span>
@@ -962,7 +962,7 @@ The environment reads them from the control step before the contact.</p>
 </section>
 <section id="info-keys">
 <h2>Info keys<a class="headerlink" href="#info-keys" title="Link to this heading">#</a></h2>
-<p class="pyflyt-table-caption">Keys of <code class="docutils literal notranslate"><span class="pre">info</span></code>, from the info model <a class="reference internal" href="../reference/gym_envs.html#PyFlyt.gym_envs.rocket_envs.rocket_base_env.RocketEnvInfo" title="PyFlyt.gym_envs.rocket_envs.rocket_base_env.RocketEnvInfo"><code class="docutils literal notranslate"><span class="pre">RocketEnvInfo</span></code></a>.</p>
+<p class="pyflyt-table-caption">Keys of <code class="docutils literal notranslate"><span class="pre">info</span></code>, from the info model <a class="reference internal" href="../reference/gymnasium_envs.html#PyFlyt.gymnasium_envs.rocket_envs.rocket_base_env.RocketEnvInfo" title="PyFlyt.gymnasium_envs.rocket_envs.rocket_base_env.RocketEnvInfo"><code class="docutils literal notranslate"><span class="pre">RocketEnvInfo</span></code></a>.</p>
 <div class="pyflyt-table-wrap docutils container">
 <div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-info-table table">
 <thead>

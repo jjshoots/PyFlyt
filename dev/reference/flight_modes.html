@@ -490,8 +490,9 @@
 <li class="toctree-l1"><a class="reference internal" href="vehicles.html">Vehicles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="controllers.html">Controllers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="wind.html">Wind</a></li>
-<li class="toctree-l1"><a class="reference internal" href="gym_envs.html">Gymnasium environments</a></li>
-<li class="toctree-l1"><a class="reference internal" href="pz_envs.html">PettingZoo environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="env_base.html">Shared environment parts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gymnasium_envs.html">Gymnasium environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pettingzoo_envs.html">PettingZoo environments</a></li>
 <li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
 </ul>
 </div>
@@ -626,7 +627,7 @@ The hover thrust does not include the tilt, the battery, the ground effect, a ro
 <section id="action-bounds-of-the-quadx-environments">
 <h3>Action bounds of the QuadX environments<a class="headerlink" href="#action-bounds-of-the-quadx-environments" title="Link to this heading">#</a></h3>
 <p>In a QuadX environment, the action is the setpoint of the flight mode.
-<code class="docutils literal notranslate"><span class="pre">QUADX_SETPOINT_KINDS</span></code> in <code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs.quadx_envs.quadx_base_env</span></code> gives the kind of each value.
+<code class="docutils literal notranslate"><span class="pre">QUADX_SETPOINT_KINDS</span></code> in <code class="docutils literal notranslate"><span class="pre">PyFlyt.env_base.action_bounds</span></code> gives the kind of each value.
 <code class="docutils literal notranslate"><span class="pre">quadx_action_bounds</span></code> changes each kind into a finite bound.
 The Gymnasium and the PettingZoo QuadX environments use the same table.</p>
 <div class="pst-scrollable-table-container"><table class="table">

@@ -10,10 +10,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://taijunjet.com/PyFlyt/dev/how_to/multi_agent.html" />
 <meta property="og:site_name" content="PyFlyt" />
-<meta property="og:description" content="This guide shows how to run and change the PettingZoo environments of PyFlyt. The environments are in PyFlyt.pz_envs. They use the PettingZoo parallel API. All live agents act in each agent step. T..." />
+<meta property="og:description" content="This guide shows how to run and change the PettingZoo environments of PyFlyt. The environments are in PyFlyt.pettingzoo_envs. They use the PettingZoo parallel API. All live agents act in each agent..." />
 <meta property="og:image" content="https://taijunjet.com/PyFlyt/dev/_static/img/pyflyt_cover.jpg" />
 <meta property="og:image:alt" content="PyFlyt" />
-<meta name="description" content="This guide shows how to run and change the PettingZoo environments of PyFlyt. The environments are in PyFlyt.pz_envs. They use the PettingZoo parallel API. All live agents act in each agent step. T..." />
+<meta name="description" content="This guide shows how to run and change the PettingZoo environments of PyFlyt. The environments are in PyFlyt.pettingzoo_envs. They use the PettingZoo parallel API. All live agents act in each agent..." />
 
     <title>Run a multi-agent environment &#8212; PyFlyt</title>
   
@@ -554,7 +554,7 @@
   <section class="tex2jax_ignore mathjax_ignore" id="run-a-multi-agent-environment">
 <h1>Run a multi-agent environment<a class="headerlink" href="#run-a-multi-agent-environment" title="Link to this heading">#</a></h1>
 <p>This guide shows how to run and change the PettingZoo environments of PyFlyt.
-The environments are in <code class="docutils literal notranslate"><span class="pre">PyFlyt.pz_envs</span></code>.</p>
+The environments are in <code class="docutils literal notranslate"><span class="pre">PyFlyt.pettingzoo_envs</span></code>.</p>
 <p>They use the PettingZoo <a class="reference external" href="https://pettingzoo.farama.org/api/parallel/">parallel API</a>.
 All live agents act in each agent step.
 The observations, the rewards and the flags are dicts with the agent name as the key.</p>
@@ -614,7 +614,7 @@ The observations, the rewards and the flags are dicts with the agent name as the
 </ol>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.pz_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">MAQuadXHoverEnv</span><span class="p">,</span> <span class="n">MAQuadXHoverEnvConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.pettingzoo_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">MAQuadXHoverEnv</span><span class="p">,</span> <span class="n">MAQuadXHoverEnvConfig</span>
 
 <span class="n">env</span> <span class="o">=</span> <span class="n">MAQuadXHoverEnv</span><span class="p">(</span><span class="n">MAQuadXHoverEnvConfig</span><span class="p">(),</span> <span class="n">render_mode</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 <span class="n">observations</span><span class="p">,</span> <span class="n">infos</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
@@ -652,7 +652,7 @@ Give one entry in <code class="docutils literal notranslate"><span class="pre">s
 </div>
 <p>In the dogfight environment, there are 2 teams of <code class="docutils literal notranslate"><span class="pre">team_size</span></code> vehicles.
 The environment samples the spawn poses on each <code class="docutils literal notranslate"><span class="pre">reset</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.pz_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">MAFixedwingDogfightEnvConfig</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.pettingzoo_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">MAFixedwingDogfightEnvConfig</span>
 
 <span class="n">env</span> <span class="o">=</span> <span class="n">MAFixedwingDogfightEnvConfig</span><span class="p">(</span><span class="n">team_size</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">flatten_observation</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">instantiate</span><span class="p">()</span>
 <span class="n">observations</span><span class="p">,</span> <span class="n">infos</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
@@ -738,7 +738,7 @@ Implement these hooks in your environment class:</p>
 <p>On a failure of an agent, call <code class="docutils literal notranslate"><span class="pre">self.mark_failure(agent_id)</span></code>. The base then sets the reward of that agent to <code class="docutils literal notranslate"><span class="pre">failure_penalty</span></code> at the end of the agent step.
 These hooks are optional: <code class="docutils literal notranslate"><span class="pre">configure_drone</span></code>, <code class="docutils literal notranslate"><span class="pre">uses_camera</span></code>, <code class="docutils literal notranslate"><span class="pre">post_spawn</span></code>, <code class="docutils literal notranslate"><span class="pre">reset_task</span></code>, <code class="docutils literal notranslate"><span class="pre">update_states</span></code>, <code class="docutils literal notranslate"><span class="pre">actions_to_setpoints</span></code> and <code class="docutils literal notranslate"><span class="pre">post_step</span></code>.
 <code class="docutils literal notranslate"><span class="pre">MAQuadXHoverEnv</span></code> is the smallest complete example.
-The <a class="reference internal" href="../reference/pz_envs.html"><span class="doc std std-doc">PettingZoo reference</span></a> describes each hook.</p>
+The <a class="reference internal" href="../reference/pettingzoo_envs.html"><span class="doc std std-doc">PettingZoo reference</span></a> describes each hook.</p>
 </section>
 </section>
 

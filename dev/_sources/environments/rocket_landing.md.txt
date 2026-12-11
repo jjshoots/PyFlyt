@@ -11,8 +11,8 @@ A scripted policy in `PyFlyt/Rocket-Landing-v5`.
 | Item | Value |
 | --- | --- |
 | API | Gymnasium, 1 agent |
-| Environment class | `PyFlyt.gym_envs.RocketLandingEnv` |
-| Config class | `PyFlyt.gym_envs.RocketLandingEnvConfig` |
+| Environment class | `PyFlyt.gymnasium_envs.RocketLandingEnv` |
+| Config class | `PyFlyt.gymnasium_envs.RocketLandingEnvConfig` |
 | Default vehicle | `ROCKET_DEFAULT` |
 
 ## Quick start
@@ -20,7 +20,7 @@ A scripted policy in `PyFlyt/Rocket-Landing-v5`.
 ```python
 import gymnasium
 
-from PyFlyt.gym_envs import RocketLandingEnvConfig
+from PyFlyt.gymnasium_envs import RocketLandingEnvConfig
 
 config = RocketLandingEnvConfig(sparse_reward=False)
 env = gymnasium.make("PyFlyt/Rocket-Landing-v5", config=config)
@@ -31,12 +31,12 @@ The [rules for each environment](../environments.md#rules-for-each-environment) 
 
 ## Config
 
-```{pyflyt-config} PyFlyt.gym_envs.RocketLandingEnvConfig
+```{pyflyt-config} PyFlyt.gymnasium_envs.RocketLandingEnvConfig
 ```
 
 ## Observation space
 
-```{pyflyt-space} PyFlyt.gym_envs.RocketLandingEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.RocketLandingEnv
 :kind: observation
 ```
 
@@ -58,7 +58,7 @@ Only the last value has bounds: `0` to `1`.
 
 ## Action space
 
-```{pyflyt-space} PyFlyt.gym_envs.RocketLandingEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.RocketLandingEnv
 :kind: action
 ```
 
@@ -120,7 +120,7 @@ The environment reads them from the control step before the contact.
 
 ## Info keys
 
-```{pyflyt-info} PyFlyt.gym_envs.RocketLandingEnv
+```{pyflyt-info} PyFlyt.gymnasium_envs.RocketLandingEnv
 ```
 
 ## Notes

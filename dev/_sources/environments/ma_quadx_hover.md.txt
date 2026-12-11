@@ -11,14 +11,14 @@ A scripted policy in `MAQuadXHoverEnv` with 4 agents.
 | Item | Value |
 | --- | --- |
 | API | PettingZoo parallel, 1 agent for each entry of `start_pos` (default 4) |
-| Environment class | `PyFlyt.pz_envs.MAQuadXHoverEnv` |
-| Config class | `PyFlyt.pz_envs.MAQuadXHoverEnvConfig` |
+| Environment class | `PyFlyt.pettingzoo_envs.MAQuadXHoverEnv` |
+| Config class | `PyFlyt.pettingzoo_envs.MAQuadXHoverEnvConfig` |
 | Default vehicle | `QUADX_CF2X`, a quadrotor. Each multirotor preset works: set `vehicle_pool`, for example `vehicle_pool=(HEX_X,)`. |
 
 ## Quick start
 
 ```python
-from PyFlyt.pz_envs import MAQuadXHoverEnv, MAQuadXHoverEnvConfig
+from PyFlyt.pettingzoo_envs import MAQuadXHoverEnv, MAQuadXHoverEnvConfig
 
 config = MAQuadXHoverEnvConfig(sparse_reward=False)
 env = MAQuadXHoverEnv(config)
@@ -29,12 +29,12 @@ The [rules for each environment](../environments.md#rules-for-each-environment) 
 
 ## Config
 
-```{pyflyt-config} PyFlyt.pz_envs.MAQuadXHoverEnvConfig
+```{pyflyt-config} PyFlyt.pettingzoo_envs.MAQuadXHoverEnvConfig
 ```
 
 ## Observation space
 
-```{pyflyt-space} PyFlyt.pz_envs.MAQuadXHoverEnv
+```{pyflyt-space} PyFlyt.pettingzoo_envs.MAQuadXHoverEnv
 :kind: observation
 ```
 
@@ -54,7 +54,7 @@ The observation of an agent is one vector with these parts, in this order:
 
 ## Action space
 
-```{pyflyt-space} PyFlyt.pz_envs.MAQuadXHoverEnv
+```{pyflyt-space} PyFlyt.pettingzoo_envs.MAQuadXHoverEnv
 :kind: action
 ```
 
@@ -89,7 +89,7 @@ If `sparse_reward=False`, the environment adds:
 
 ## Info keys
 
-```{pyflyt-info} PyFlyt.pz_envs.MAQuadXHoverEnv
+```{pyflyt-info} PyFlyt.pettingzoo_envs.MAQuadXHoverEnv
 ```
 
 This environment does not set `env_complete`.

@@ -10,10 +10,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://taijunjet.com/PyFlyt/dev/tutorials/first_environment.html" />
 <meta property="og:site_name" content="PyFlyt" />
-<meta property="og:description" content="In this tutorial, you run an episode of a Gymnasium environment and then change its Config. The environments are in the package PyFlyt.gym_envs. Run an episode: Make a new file with the name first_..." />
+<meta property="og:description" content="In this tutorial, you run an episode of a Gymnasium environment and then change its Config. The environments are in the package PyFlyt.gymnasium_envs. Run an episode: Make a new file with the name ..." />
 <meta property="og:image" content="https://taijunjet.com/PyFlyt/dev/_static/img/pyflyt_cover.jpg" />
 <meta property="og:image:alt" content="PyFlyt" />
-<meta name="description" content="In this tutorial, you run an episode of a Gymnasium environment and then change its Config. The environments are in the package PyFlyt.gym_envs. Run an episode: Make a new file with the name first_..." />
+<meta name="description" content="In this tutorial, you run an episode of a Gymnasium environment and then change its Config. The environments are in the package PyFlyt.gymnasium_envs. Run an episode: Make a new file with the name ..." />
 
     <title>Run your first environment &#8212; PyFlyt</title>
   
@@ -548,7 +548,7 @@
   <section class="tex2jax_ignore mathjax_ignore" id="run-your-first-environment">
 <h1>Run your first environment<a class="headerlink" href="#run-your-first-environment" title="Link to this heading">#</a></h1>
 <p>In this tutorial, you run an episode of a Gymnasium environment and then change its Config.
-The environments are in the package <code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs</span></code>.</p>
+The environments are in the package <code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs</span></code>.</p>
 <section id="run-an-episode">
 <h2>Run an episode<a class="headerlink" href="#run-an-episode" title="Link to this heading">#</a></h2>
 <ol class="arabic">
@@ -556,7 +556,7 @@ The environments are in the package <code class="docutils literal notranslate"><
 <li><p>Add this code.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gymnasium</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span>  <span class="c1"># noqa: F401, the import registers the environments</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span>  <span class="c1"># noqa: F401, the import registers the environments</span>
 
 <span class="n">env</span> <span class="o">=</span> <span class="n">gymnasium</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">&quot;PyFlyt/QuadX-Hover-v5&quot;</span><span class="p">)</span>
 <span class="n">observation</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
@@ -574,7 +574,7 @@ The environments are in the package <code class="docutils literal notranslate"><
 <li><p>Run the file.</p></li>
 <li><p>Make sure that the output is a dict with the keys <code class="docutils literal notranslate"><span class="pre">out_of_bounds</span></code>, <code class="docutils literal notranslate"><span class="pre">env_complete</span></code> and <code class="docutils literal notranslate"><span class="pre">collision</span></code>.</p></li>
 </ol>
-<p>The import of <code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs</span></code> registers each environment with <a class="reference external" href="https://gymnasium.farama.org/">Gymnasium</a>.
+<p>The import of <code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs</span></code> registers each environment with <a class="reference external" href="https://gymnasium.farama.org/">Gymnasium</a>.
 The random policy does not hold the quadrotor in the air.
 Thus the episode ends with a termination, and one key of <code class="docutils literal notranslate"><span class="pre">info</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
 </section>
@@ -584,7 +584,7 @@ Thus the episode ends with a termination, and one key of <code class="docutils l
 Each parameter of the task is a field of the Config.</p>
 <ol class="arabic">
 <li><p>Add this code to the end of the file.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXHoverEnvConfig</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXHoverEnvConfig</span>
 
 <span class="n">config</span> <span class="o">=</span> <span class="n">QuadXHoverEnvConfig</span><span class="p">(</span><span class="n">sparse_reward</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">flight_dome_size</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">agent_hz</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
 <span class="n">env</span> <span class="o">=</span> <span class="n">gymnasium</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">&quot;PyFlyt/QuadX-Hover-v5&quot;</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span>

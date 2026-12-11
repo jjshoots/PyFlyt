@@ -588,10 +588,10 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">ma_quadx_pursuit_evasion_v0</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Environment class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.pz_envs.MAQuadXPursuitEvasionEnv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.pettingzoo_envs.MAQuadXPursuitEvasionEnv</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Config class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.pz_envs.MAQuadXPursuitEvasionEnvConfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.pettingzoo_envs.MAQuadXPursuitEvasionEnvConfig</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Default vehicle</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">QUADX_CF2X</span></code>, a quadrotor. Each multirotor preset works: set <code class="docutils literal notranslate"><span class="pre">vehicle_pool</span></code>, for example <code class="docutils literal notranslate"><span class="pre">vehicle_pool=(HEX_X,)</span></code>.</p></td>
@@ -604,7 +604,7 @@
 </div>
 <section id="quick-start">
 <h2>Quick start<a class="headerlink" href="#quick-start" title="Link to this heading">#</a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.pz_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">MAQuadXPursuitEvasionEnv</span><span class="p">,</span> <span class="n">MAQuadXPursuitEvasionEnvConfig</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.pettingzoo_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">MAQuadXPursuitEvasionEnv</span><span class="p">,</span> <span class="n">MAQuadXPursuitEvasionEnvConfig</span>
 
 <span class="n">config</span> <span class="o">=</span> <span class="n">MAQuadXPursuitEvasionEnvConfig</span><span class="p">(</span><span class="n">num_pursuers</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 <span class="n">env</span> <span class="o">=</span> <span class="n">MAQuadXPursuitEvasionEnv</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
@@ -915,7 +915,7 @@ The environment computes the reward one time in each agent step, after the contr
 </section>
 <section id="info-keys">
 <h2>Info keys<a class="headerlink" href="#info-keys" title="Link to this heading">#</a></h2>
-<p class="pyflyt-table-caption">Keys of <code class="docutils literal notranslate"><span class="pre">info</span></code> of one agent, from the info model <a class="reference internal" href="../reference/pz_envs.html#PyFlyt.pz_envs.quadx_envs.ma_quadx_pursuit_evasion_env.PursuitEvasionEnvInfo" title="PyFlyt.pz_envs.quadx_envs.ma_quadx_pursuit_evasion_env.PursuitEvasionEnvInfo"><code class="docutils literal notranslate"><span class="pre">PursuitEvasionEnvInfo</span></code></a>.</p>
+<p class="pyflyt-table-caption">Keys of <code class="docutils literal notranslate"><span class="pre">info</span></code> of one agent, from the info model <a class="reference internal" href="../reference/pettingzoo_envs.html#PyFlyt.pettingzoo_envs.quadx_envs.ma_quadx_pursuit_evasion_env.PursuitEvasionEnvInfo" title="PyFlyt.pettingzoo_envs.quadx_envs.ma_quadx_pursuit_evasion_env.PursuitEvasionEnvInfo"><code class="docutils literal notranslate"><span class="pre">PursuitEvasionEnvInfo</span></code></a>.</p>
 <div class="pyflyt-table-wrap docutils container">
 <div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-info-table table">
 <thead>

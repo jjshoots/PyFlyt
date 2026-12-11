@@ -565,7 +565,8 @@ For example, a <code class="docutils literal notranslate"><span class="pre">Quad
 The environment takes the Config and a render mode, and no other argument.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gymnasium</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXWaypointsEnvConfig</span><span class="p">,</span> <span class="n">WaypointHandlerConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.env_base</span><span class="w"> </span><span class="kn">import</span> <span class="n">WaypointHandlerConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXWaypointsEnvConfig</span>
 
 <span class="n">config</span> <span class="o">=</span> <span class="n">QuadXWaypointsEnvConfig</span><span class="p">(</span>
     <span class="n">sparse_reward</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
@@ -577,7 +578,7 @@ The environment takes the Config and a render mode, and no other argument.</p>
 <span class="n">env_a</span> <span class="o">=</span> <span class="n">gymnasium</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">&quot;PyFlyt/QuadX-Waypoints-v5&quot;</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span>
 <span class="n">env_b</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">instantiate</span><span class="p">(</span><span class="n">render_mode</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXWaypointsEnv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXWaypointsEnv</span>
 
 <span class="n">env_c</span> <span class="o">=</span> <span class="n">QuadXWaypointsEnv</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">render_mode</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 
@@ -634,7 +635,7 @@ This is the same division as Config and context in the simulation.</p>
   <text x="390" y="368" text-anchor="middle" class="pf-sub pf-code">env.aviary: vehicles, wind field, PyBullet client</text>
   <text x="16" y="404" text-anchor="start" class="pf-sub">Each layer overrides hooks of the layer below. No layer copies the reset or step skeleton.</text>
 </svg>
-</div><p class="pyflyt-diagram-caption">The layers of the environments. The Gymnasium bases and the PettingZoo bases have the same three layers, and each layer has its own Config class. The two APIs share <code class="docutils literal notranslate"><span class="pre">BaseEnvConfig</span></code> and the Aviary.</p>
+</div><p class="pyflyt-diagram-caption">The layers of the environments. The Gymnasium bases and the PettingZoo bases have the same three layers, and each layer has its own Config class. The two APIs share <code class="docutils literal notranslate"><span class="pre">BaseEnvConfig</span></code> and the Aviary. <code class="docutils literal notranslate"><span class="pre">BaseEnvConfig</span></code> is in <code class="docutils literal notranslate"><span class="pre">PyFlyt.env_base</span></code>.</p>
 </div>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -782,7 +783,7 @@ An environment Config does not accept a vehicle with a pose that is not the defa
 An environment Config also does not accept a <code class="docutils literal notranslate"><span class="pre">flight_mode</span></code> that a vehicle of the pool does not have.
 The entries of a pool must give the same spaces. A QuadX pool can mix rotor counts: the auxiliary state has zeros for the missing rotors.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles</span><span class="w"> </span><span class="kn">import</span> <span class="n">QUADX_CF2X</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXHoverEnvConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXHoverEnvConfig</span>
 
 <span class="n">heavy</span> <span class="o">=</span> <span class="n">QUADX_CF2X</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;rotational_drag_coef&quot;</span><span class="p">:</span> <span class="mf">5e-4</span><span class="p">})</span>
 <span class="n">env</span> <span class="o">=</span> <span class="n">QuadXHoverEnvConfig</span><span class="p">(</span><span class="n">vehicle_pool</span><span class="o">=</span><span class="p">(</span><span class="n">heavy</span><span class="p">,))</span><span class="o">.</span><span class="n">instantiate</span><span class="p">()</span>
@@ -889,7 +890,7 @@ Thus each environment has a fixed set of info keys, and each key is always prese
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">AircraftEnvInfo</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.env_base</span><span class="w"> </span><span class="kn">import</span> <span class="n">AircraftEnvInfo</span>
 
 <span class="n">env</span> <span class="o">=</span> <span class="n">QuadXHoverEnvConfig</span><span class="p">()</span><span class="o">.</span><span class="n">instantiate</span><span class="p">()</span>
 <span class="n">_</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
@@ -940,7 +941,9 @@ The rocket environments take options. Some other environments also take options.
 <h2>Hooks<a class="headerlink" href="#hooks" title="Link to this heading">#</a></h2>
 <p>Two base classes own the structure of <code class="docutils literal notranslate"><span class="pre">reset</span></code> and <code class="docutils literal notranslate"><span class="pre">step</span></code>.
 <code class="docutils literal notranslate"><span class="pre">PyFlytBaseEnv</span></code> is the base class for Gymnasium.
-<code class="docutils literal notranslate"><span class="pre">MAPyFlytBaseEnv</span></code> is the base class for PettingZoo.</p>
+<code class="docutils literal notranslate"><span class="pre">MAPyFlytBaseEnv</span></code> is the base class for PettingZoo.
+<code class="docutils literal notranslate"><span class="pre">PyFlyt.env_base</span></code> holds the parts that the two APIs share: the root Configs, the info models, the reset options, the action bounds and the task handlers.
+<code class="docutils literal notranslate"><span class="pre">PyFlyt.env_base</span></code> imports neither Gymnasium nor PettingZoo.</p>
 <p>A subclass changes the behavior through hook methods:</p>
 <ul class="simple">
 <li><p>A base class for one vehicle class adds its action space and its termination rules.</p></li>

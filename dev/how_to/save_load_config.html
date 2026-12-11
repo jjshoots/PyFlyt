@@ -636,7 +636,7 @@ The import registers the class in its variant family.</p>
 <h2>Save an environment Config<a class="headerlink" href="#save-an-environment-config" title="Link to this heading">#</a></h2>
 <p>An environment Config uses the same methods.
 The JSON text includes the vehicle and the Randomizer.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXHoverEnvConfig</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXHoverEnvConfig</span>
 
 <span class="n">env_config</span> <span class="o">=</span> <span class="n">QuadXHoverEnvConfig</span><span class="p">(</span><span class="n">sparse_reward</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">text</span> <span class="o">=</span> <span class="n">env_config</span><span class="o">.</span><span class="n">model_dump_json</span><span class="p">()</span>
@@ -649,7 +649,7 @@ The JSON text includes the vehicle and the Randomizer.</p>
 PyFlyt and the Python <code class="docutils literal notranslate"><span class="pre">json</span></code> module read <code class="docutils literal notranslate"><span class="pre">Infinity</span></code>. A strict JSON parser in a different language can refuse it.
 <code class="docutils literal notranslate"><span class="pre">QuadXGatesEnvConfig</span></code> is the only environment Config of PyFlyt with an infinite default: <code class="docutils literal notranslate"><span class="pre">flight_dome_size</span></code>.</p>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXGatesEnvConfig</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXGatesEnvConfig</span>
 
 <span class="n">gates</span> <span class="o">=</span> <span class="n">QuadXGatesEnvConfig</span><span class="p">()</span>
 <span class="n">text</span> <span class="o">=</span> <span class="n">gates</span><span class="o">.</span><span class="n">model_dump_json</span><span class="p">()</span>

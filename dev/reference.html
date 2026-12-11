@@ -490,8 +490,9 @@
 <li class="toctree-l1"><a class="reference internal" href="reference/vehicles.html">Vehicles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="reference/controllers.html">Controllers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="reference/wind.html">Wind</a></li>
-<li class="toctree-l1"><a class="reference internal" href="reference/gym_envs.html">Gymnasium environments</a></li>
-<li class="toctree-l1"><a class="reference internal" href="reference/pz_envs.html">PettingZoo environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference/env_base.html">Shared environment parts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference/gymnasium_envs.html">Gymnasium environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference/pettingzoo_envs.html">PettingZoo environments</a></li>
 <li class="toctree-l1"><a class="reference internal" href="reference/glossary.html">Glossary</a></li>
 </ul>
 </div>
@@ -635,12 +636,16 @@ The constructor of a Config class accepts those fields as keyword arguments.</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.core.wind</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">WindFieldConfig</span></code> and the wind fields</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="reference/gym_envs.html"><span class="doc std std-doc">Gymnasium environments</span></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs</span></code></p></td>
-<td><p>Environment Configs, info models, base classes, each environment</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/env_base.html"><span class="doc std std-doc">Shared environment parts</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.env_base</span></code></p></td>
+<td><p>Root environment Configs, info models, reset options, action bounds, task handlers</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="reference/pz_envs.html"><span class="doc std std-doc">PettingZoo environments</span></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.pz_envs</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/gymnasium_envs.html"><span class="doc std std-doc">Gymnasium environments</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs</span></code></p></td>
+<td><p>Base classes, registration, each environment</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/pettingzoo_envs.html"><span class="doc std std-doc">PettingZoo environments</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.pettingzoo_envs</span></code></p></td>
 <td><p>The multi-agent base classes and environments</p></td>
 </tr>
 </tbody>

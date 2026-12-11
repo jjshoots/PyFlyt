@@ -608,7 +608,7 @@ Thus a full config tree loads again into the correct classes.</p>
 <h2>Environment Configs<a class="headerlink" href="#environment-configs" title="Link to this heading">#</a></h2>
 <p>An environment Config serializes in the same way.
 The dump includes the vehicle and the Randomizer.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXHoverEnvConfig</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXHoverEnvConfig</span>
 
 <span class="n">env_config</span> <span class="o">=</span> <span class="n">QuadXHoverEnvConfig</span><span class="p">(</span><span class="n">sparse_reward</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">loaded_env_config</span> <span class="o">=</span> <span class="n">QuadXHoverEnvConfig</span><span class="o">.</span><span class="n">model_validate_json</span><span class="p">(</span><span class="n">env_config</span><span class="o">.</span><span class="n">model_dump_json</span><span class="p">())</span>
@@ -647,7 +647,7 @@ For example, <code class="docutils literal notranslate"><span class="pre">gymnas
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">gymnasium</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXHoverEnvConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXHoverEnvConfig</span>
 
 <span class="n">hover</span> <span class="o">=</span> <span class="n">QuadXHoverEnvConfig</span><span class="p">(</span><span class="n">sparse_reward</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">pickle</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">pickle</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">hover</span><span class="p">))</span><span class="o">.</span><span class="n">hash</span> <span class="o">==</span> <span class="n">hover</span><span class="o">.</span><span class="n">hash</span><span class="p">)</span>  <span class="c1"># True</span>
@@ -655,8 +655,8 @@ For example, <code class="docutils literal notranslate"><span class="pre">gymnas
 </pre></div>
 </div>
 <p>Give <code class="docutils literal notranslate"><span class="pre">make</span></code> to <code class="docutils literal notranslate"><span class="pre">AsyncVectorEnv</span></code> one time for each environment.
-If the id is not in the registry of the new process, write the id as <code class="docutils literal notranslate"><span class="pre">&quot;PyFlyt.gym_envs:PyFlyt/QuadX-Hover-v5&quot;</span></code>.
-Then <code class="docutils literal notranslate"><span class="pre">gymnasium.make</span></code> imports <code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs</span></code> first.</p>
+If the id is not in the registry of the new process, write the id as <code class="docutils literal notranslate"><span class="pre">&quot;PyFlyt.gymnasium_envs:PyFlyt/QuadX-Hover-v5&quot;</span></code>.
+Then <code class="docutils literal notranslate"><span class="pre">gymnasium.make</span></code> imports <code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs</span></code> first.</p>
 </section>
 <section id="what-pyflyt-does-not-serialize">
 <h2>What PyFlyt does not serialize<a class="headerlink" href="#what-pyflyt-does-not-serialize" title="Link to this heading">#</a></h2>

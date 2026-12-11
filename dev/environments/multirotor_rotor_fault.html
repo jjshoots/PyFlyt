@@ -588,10 +588,10 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt/Multirotor-Rotor-Fault-v0</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Environment class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs.MultirotorRotorFaultEnv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs.MultirotorRotorFaultEnv</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Config class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs.MultirotorRotorFaultEnvConfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs.MultirotorRotorFaultEnvConfig</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Default vehicle</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">HEX_X</span></code></p></td>
@@ -604,11 +604,8 @@
 </div>
 <section id="quick-start">
 <h2>Quick start<a class="headerlink" href="#quick-start" title="Link to this heading">#</a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">MultirotorRotorFaultEnv</span><span class="p">,</span>
-    <span class="n">MultirotorRotorFaultEnvConfig</span><span class="p">,</span>
-    <span class="n">RotorFaultSampler</span><span class="p">,</span>
-<span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.env_base</span><span class="w"> </span><span class="kn">import</span> <span class="n">RotorFaultSampler</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultirotorRotorFaultEnv</span><span class="p">,</span> <span class="n">MultirotorRotorFaultEnvConfig</span>
 
 <span class="n">config</span> <span class="o">=</span> <span class="n">MultirotorRotorFaultEnvConfig</span><span class="p">(</span>
     <span class="n">faults</span><span class="o">=</span><span class="n">RotorFaultSampler</span><span class="p">(</span><span class="n">num_faults</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">onset_range</span><span class="o">=</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">))</span>
@@ -757,7 +754,8 @@ These are the three kinds of rotor fault:</p>
 <p>To fly a fixed schedule, set <code class="docutils literal notranslate"><span class="pre">num_faults=0</span></code> and put the rotor fault on the vehicle in <code class="docutils literal notranslate"><span class="pre">vehicle_pool</span></code>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.components</span><span class="w"> </span><span class="kn">import</span> <span class="n">RotorFaultSpec</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles.presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">HEX_X</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultirotorRotorFaultEnvConfig</span><span class="p">,</span> <span class="n">RotorFaultSampler</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.env_base</span><span class="w"> </span><span class="kn">import</span> <span class="n">RotorFaultSampler</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultirotorRotorFaultEnvConfig</span>
 
 <span class="n">specs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">HEX_X</span><span class="o">.</span><span class="n">rotors</span><span class="o">.</span><span class="n">rotors</span><span class="p">)</span>
 <span class="n">specs</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">specs</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;fault&quot;</span><span class="p">:</span> <span class="n">RotorFaultSpec</span><span class="p">(</span><span class="n">onset</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">stuck_pwm</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)})</span>
@@ -956,7 +954,7 @@ After each control step, the environment adds the terms below.</p>
 </section>
 <section id="info-keys">
 <h2>Info keys<a class="headerlink" href="#info-keys" title="Link to this heading">#</a></h2>
-<p class="pyflyt-table-caption">Keys of <code class="docutils literal notranslate"><span class="pre">info</span></code>, from the info model <a class="reference internal" href="../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.multirotor_rotor_fault_env.RotorFaultEnvInfo" title="PyFlyt.gym_envs.quadx_envs.multirotor_rotor_fault_env.RotorFaultEnvInfo"><code class="docutils literal notranslate"><span class="pre">RotorFaultEnvInfo</span></code></a>.</p>
+<p class="pyflyt-table-caption">Keys of <code class="docutils literal notranslate"><span class="pre">info</span></code>, from the info model <a class="reference internal" href="../reference/gymnasium_envs.html#PyFlyt.gymnasium_envs.quadx_envs.multirotor_rotor_fault_env.RotorFaultEnvInfo" title="PyFlyt.gymnasium_envs.quadx_envs.multirotor_rotor_fault_env.RotorFaultEnvInfo"><code class="docutils literal notranslate"><span class="pre">RotorFaultEnvInfo</span></code></a>.</p>
 <div class="pyflyt-table-wrap docutils container">
 <div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-info-table table">
 <thead>

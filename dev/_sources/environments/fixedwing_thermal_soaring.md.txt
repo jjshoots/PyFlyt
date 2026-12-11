@@ -18,15 +18,15 @@ A scripted turn in `PyFlyt/Fixedwing-Thermal-Soaring-v0`.
 | --- | --- |
 | API | Gymnasium, 1 agent |
 | Gymnasium id | `PyFlyt/Fixedwing-Thermal-Soaring-v0` |
-| Environment class | `PyFlyt.gym_envs.FixedwingThermalSoaringEnv` |
-| Config class | `PyFlyt.gym_envs.FixedwingThermalSoaringEnvConfig` |
+| Environment class | `PyFlyt.gymnasium_envs.FixedwingThermalSoaringEnv` |
+| Config class | `PyFlyt.gymnasium_envs.FixedwingThermalSoaringEnvConfig` |
 | Default vehicle | `GLIDER` |
 | Status | Unverified |
 
 ## Quick start
 
 ```python
-from PyFlyt.gym_envs import FixedwingThermalSoaringEnv, FixedwingThermalSoaringEnvConfig
+from PyFlyt.gymnasium_envs import FixedwingThermalSoaringEnv, FixedwingThermalSoaringEnvConfig
 
 config = FixedwingThermalSoaringEnvConfig(updraft_probe_offset=5.0)
 env = FixedwingThermalSoaringEnv(config)
@@ -38,7 +38,7 @@ The [rules for each environment](../environments.md#rules-for-each-environment) 
 
 ## Config
 
-```{pyflyt-config} PyFlyt.gym_envs.FixedwingThermalSoaringEnvConfig
+```{pyflyt-config} PyFlyt.gymnasium_envs.FixedwingThermalSoaringEnvConfig
 ```
 
 The thermals are the wind field of the episode. Their Config is a `ThermalWindConfig`:
@@ -59,7 +59,7 @@ To use the same thermals in each episode, set `wind` to a `ThermalWindConfig` an
 
 ## Observation space
 
-```{pyflyt-space} PyFlyt.gym_envs.FixedwingThermalSoaringEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.FixedwingThermalSoaringEnv
 :kind: observation
 ```
 
@@ -83,7 +83,7 @@ The probes are horizontal. They turn with the heading of the glider, but not wit
 
 ## Action space
 
-```{pyflyt-space} PyFlyt.gym_envs.FixedwingThermalSoaringEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.FixedwingThermalSoaringEnv
 :kind: action
 ```
 
@@ -114,7 +114,7 @@ This environment has no sparse reward mode.
 
 ## Info keys
 
-```{pyflyt-info} PyFlyt.gym_envs.FixedwingThermalSoaringEnv
+```{pyflyt-info} PyFlyt.gymnasium_envs.FixedwingThermalSoaringEnv
 ```
 
 The key `ground_strike` becomes `True` when the altitude is less than `floor_height`.

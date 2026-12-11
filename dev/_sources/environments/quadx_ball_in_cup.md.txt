@@ -11,8 +11,8 @@ A scripted policy in `PyFlyt/QuadX-Ball-In-Cup-v5`.
 | Item | Value |
 | --- | --- |
 | API | Gymnasium, 1 agent |
-| Environment class | `PyFlyt.gym_envs.QuadXBallInCupEnv` |
-| Config class | `PyFlyt.gym_envs.QuadXBallInCupEnvConfig` |
+| Environment class | `PyFlyt.gymnasium_envs.QuadXBallInCupEnv` |
+| Config class | `PyFlyt.gymnasium_envs.QuadXBallInCupEnvConfig` |
 | Default vehicle | `QUADX_CF2X`, a quadrotor. Each multirotor preset works: set `vehicle_pool`, for example `vehicle_pool=(HEX_X,)`. |
 
 ## Quick start
@@ -20,7 +20,7 @@ A scripted policy in `PyFlyt/QuadX-Ball-In-Cup-v5`.
 ```python
 import gymnasium
 
-from PyFlyt.gym_envs import QuadXBallInCupEnvConfig
+from PyFlyt.gymnasium_envs import QuadXBallInCupEnvConfig
 
 config = QuadXBallInCupEnvConfig(sparse_reward=False)
 env = gymnasium.make("PyFlyt/QuadX-Ball-In-Cup-v5", config=config)
@@ -31,12 +31,12 @@ The [rules for each environment](../environments.md#rules-for-each-environment) 
 
 ## Config
 
-```{pyflyt-config} PyFlyt.gym_envs.QuadXBallInCupEnvConfig
+```{pyflyt-config} PyFlyt.gymnasium_envs.QuadXBallInCupEnvConfig
 ```
 
 ## Observation space
 
-```{pyflyt-space} PyFlyt.gym_envs.QuadXBallInCupEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.QuadXBallInCupEnv
 :kind: observation
 ```
 
@@ -57,7 +57,7 @@ The observation is one vector with these parts, in this order:
 
 ## Action space
 
-```{pyflyt-space} PyFlyt.gym_envs.QuadXBallInCupEnv
+```{pyflyt-space} PyFlyt.gymnasium_envs.QuadXBallInCupEnv
 :kind: action
 ```
 
@@ -112,7 +112,7 @@ If the ball touches the vehicle, the environment examines these cases in this or
 
 ## Info keys
 
-```{pyflyt-info} PyFlyt.gym_envs.QuadXBallInCupEnv
+```{pyflyt-info} PyFlyt.gymnasium_envs.QuadXBallInCupEnv
 ```
 
 ## Notes

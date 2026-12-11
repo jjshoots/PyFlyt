@@ -643,7 +643,7 @@ Each other code block is a 2.0 snippet that runs as written.</p>
 </tr>
 <tr class="row-even"><td><p>17</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">PyFlyt</span></code> gives the subpackages</p></td>
-<td><p>The root package gives <code class="docutils literal notranslate"><span class="pre">__version__</span></code> only. Import <code class="docutils literal notranslate"><span class="pre">PyFlyt.core</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt.pz_envs</span></code>.</p></td>
+<td><p>The root package gives <code class="docutils literal notranslate"><span class="pre">__version__</span></code> only. Import <code class="docutils literal notranslate"><span class="pre">PyFlyt.core</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt.pettingzoo_envs</span></code>.</p></td>
 </tr>
 </tbody>
 </table>
@@ -733,8 +733,9 @@ The integers of the flight modes and the layout of the <code class="docutils lit
 </table>
 </div>
 </section>
-<section id="gymnasium-environments-pyflyt-gym-envs">
-<span id="gymnasium-environments-pyflytgym_envs"></span><h3>Gymnasium environments (<code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs</span></code>)<a class="headerlink" href="#gymnasium-environments-pyflyt-gym-envs" title="Link to this heading">#</a></h3>
+<section id="gymnasium-environments-pyflyt-gymnasium-envs">
+<span id="gymnasium-environments-pyflytgymnasium_envs"></span><h3>Gymnasium environments (<code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs</span></code>)<a class="headerlink" href="#gymnasium-environments-pyflyt-gymnasium-envs" title="Link to this heading">#</a></h3>
+<p>The package <code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs</span></code> is now <code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs</span></code>. The table in “Package names”, below, gives each new import path.</p>
 <p>The behaviour of each environment changed, thus each id has a new version.
 PyFlyt 2.0 does not register the old ids.
 <code class="docutils literal notranslate"><span class="pre">CHANGELOG.md</span></code> gives the changes behind each new version.</p>
@@ -849,8 +850,9 @@ Some rewards, success limits and <code class="docutils literal notranslate"><spa
 If an agent step ends in a failure, its reward is exactly the failure penalty: <code class="docutils literal notranslate"><span class="pre">-100</span></code>, or <code class="docutils literal notranslate"><span class="pre">-1000</span></code> in the dogfight.
 <code class="docutils literal notranslate"><span class="pre">FlattenWaypointEnv(env,</span> <span class="pre">context_length)</span></code> and the rocket reset options <code class="docutils literal notranslate"><span class="pre">randomize_drop</span></code> and <code class="docutils literal notranslate"><span class="pre">accelerate_drop</span></code> also did not change.</p>
 </section>
-<section id="pettingzoo-environments-pyflyt-pz-envs">
-<span id="pettingzoo-environments-pyflytpz_envs"></span><h3>PettingZoo environments (<code class="docutils literal notranslate"><span class="pre">PyFlyt.pz_envs</span></code>)<a class="headerlink" href="#pettingzoo-environments-pyflyt-pz-envs" title="Link to this heading">#</a></h3>
+<section id="pettingzoo-environments-pyflyt-pettingzoo-envs">
+<span id="pettingzoo-environments-pyflytpettingzoo_envs"></span><h3>PettingZoo environments (<code class="docutils literal notranslate"><span class="pre">PyFlyt.pettingzoo_envs</span></code>)<a class="headerlink" href="#pettingzoo-environments-pyflyt-pettingzoo-envs" title="Link to this heading">#</a></h3>
+<p>The package <code class="docutils literal notranslate"><span class="pre">PyFlyt.pz_envs</span></code> is now <code class="docutils literal notranslate"><span class="pre">PyFlyt.pettingzoo_envs</span></code>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">env.aviary</span></code>, the agent names (for example <code class="docutils literal notranslate"><span class="pre">uav_0</span></code>) and the parallel API did not change.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -879,6 +881,65 @@ If an agent step ends in a failure, its reward is exactly the failure penalty: <
 <tr class="row-even"><td><p>53</p></td>
 <td><p>One <code class="docutils literal notranslate"><span class="pre">info</span></code> for each agent. A key appears when its event occurs.</p></td>
 <td><p>A fixed set of keys for each environment (<code class="docutils literal notranslate"><span class="pre">DogfightEnvInfo</span></code>, <code class="docutils literal notranslate"><span class="pre">AircraftEnvInfo</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="package-names">
+<h3>Package names<a class="headerlink" href="#package-names" title="Link to this heading">#</a></h3>
+<p>The environment packages have new names.
+A new package, <code class="docutils literal notranslate"><span class="pre">PyFlyt.env_base</span></code>, holds the parts that the Gymnasium and the PettingZoo environments share.
+<code class="docutils literal notranslate"><span class="pre">PyFlyt.env_base</span></code> imports neither Gymnasium nor PettingZoo.
+These rows apply to PyFlyt 1.0 and to the alphas <code class="docutils literal notranslate"><span class="pre">2.0.0a1</span></code> to <code class="docutils literal notranslate"><span class="pre">2.0.0a3</span></code>.
+There are no aliases for the old paths.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>#</p></th>
+<th class="head"><p>Old import path</p></th>
+<th class="head"><p>2.0 import path</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>54</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs</span></code> (the package, the environments and their Configs)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>55</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.pz_envs</span></code> (the package, the environments and their Configs)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.pettingzoo_envs</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>56</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs.env_config</span></code> (<code class="docutils literal notranslate"><span class="pre">BaseEnvConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">EnvConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">RenderMode</span></code>, <code class="docutils literal notranslate"><span class="pre">AngleRepresentation</span></code>, <code class="docutils literal notranslate"><span class="pre">FAILURE_PENALTY</span></code>, <code class="docutils literal notranslate"><span class="pre">checked_env_config</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.env_base.env_config</span></code>. The package <code class="docutils literal notranslate"><span class="pre">PyFlyt.env_base</span></code> exports each of these names.</p></td>
+</tr>
+<tr class="row-odd"><td><p>57</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs.env_payloads</span></code> (<code class="docutils literal notranslate"><span class="pre">EnvInfo</span></code>, <code class="docutils literal notranslate"><span class="pre">AircraftEnvInfo</span></code>, <code class="docutils literal notranslate"><span class="pre">ResetOptions</span></code>, <code class="docutils literal notranslate"><span class="pre">parse_reset_options</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.env_base.env_payloads</span></code>. The package <code class="docutils literal notranslate"><span class="pre">PyFlyt.env_base</span></code> exports each of these names.</p></td>
+</tr>
+<tr class="row-even"><td><p>58</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs.utils.waypoint_handler</span></code>, <code class="docutils literal notranslate"><span class="pre">moving_platform_handler</span></code>, <code class="docutils literal notranslate"><span class="pre">tether_handler</span></code>, <code class="docutils literal notranslate"><span class="pre">rotor_fault_sampler</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.env_base.utils.&lt;module&gt;</span></code>. The package <code class="docutils literal notranslate"><span class="pre">PyFlyt.env_base</span></code> exports <code class="docutils literal notranslate"><span class="pre">WaypointHandlerConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">WaypointEnvInfo</span></code>, <code class="docutils literal notranslate"><span class="pre">MovingPlatformHandlerConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">PlatformOscillationSpec</span></code>, <code class="docutils literal notranslate"><span class="pre">TetherHandlerConfig</span></code> and <code class="docutils literal notranslate"><span class="pre">RotorFaultSampler</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>59</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">PyFlyt.gym_envs</span> <span class="pre">import</span> <span class="pre">WaypointHandlerConfig</span></code> and the other names of rows 56 to 58 (alphas only)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">PyFlyt.env_base</span> <span class="pre">import</span> <span class="pre">WaypointHandlerConfig</span></code>. <code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs</span></code> does not export these names.</p></td>
+</tr>
+<tr class="row-even"><td><p>60</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">QUADX_SETPOINT_KINDS</span></code>, <code class="docutils literal notranslate"><span class="pre">quadx_action_bounds</span></code> in <code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs.quadx_envs.quadx_base_env</span></code>, and <code class="docutils literal notranslate"><span class="pre">airship_action_bounds</span></code> in <code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs.airship_envs.airship_base_env</span></code> (alphas only)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.env_base.action_bounds</span></code>. <code class="docutils literal notranslate"><span class="pre">PyFlyt.env_base</span></code> exports each of these names.</p></td>
+</tr>
+<tr class="row-odd"><td><p>61</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WaypointHandler.observation_space(attitude_space)</span></code> (alphas only)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">waypoint_observation_space(attitude_space,</span> <span class="pre">waypoints)</span></code> in <code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs.utils.waypoint_space</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>62</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs.utils.pole_handler</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs.utils.flatten_waypoint_env</span></code>, <code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs.base_env</span></code></p></td>
+<td><p>The same module in <code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>63</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">quadx_action_space</span></code> in <code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs.quadx_envs.quadx_base_env</span></code>, in a PettingZoo environment (alphas only)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">quadx_action_space</span></code> in <code class="docutils literal notranslate"><span class="pre">PyFlyt.pettingzoo_envs.quadx_envs.ma_quadx_base_env</span></code>. The Gymnasium function stays in <code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs.quadx_envs.quadx_base_env</span></code>.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1291,7 +1352,8 @@ A multirotor of each layout is a <code class="docutils literal notranslate"><spa
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gymnasium</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXWaypointsEnvConfig</span><span class="p">,</span> <span class="n">WaypointHandlerConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.env_base</span><span class="w"> </span><span class="kn">import</span> <span class="n">WaypointHandlerConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXWaypointsEnvConfig</span>
 
 <span class="n">config</span> <span class="o">=</span> <span class="n">QuadXWaypointsEnvConfig</span><span class="p">(</span>
     <span class="n">sparse_reward</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
@@ -1359,7 +1421,7 @@ To drop the rocket from the spawn pose with no velocity, give <code class="docut
 <span class="n">observations</span><span class="p">,</span> <span class="n">infos</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
 </pre></div>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.pz_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">MAFixedwingDogfightEnv</span><span class="p">,</span> <span class="n">MAFixedwingDogfightEnvConfig</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.pettingzoo_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">MAFixedwingDogfightEnv</span><span class="p">,</span> <span class="n">MAFixedwingDogfightEnvConfig</span>
 
 <span class="n">config</span> <span class="o">=</span> <span class="n">MAFixedwingDogfightEnvConfig</span><span class="p">(</span><span class="n">team_size</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">flatten_observation</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">env</span> <span class="o">=</span> <span class="n">MAFixedwingDogfightEnv</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">render_mode</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
@@ -1374,7 +1436,7 @@ To drop the rocket from the spawn pose with no velocity, give <code class="docut
 <span class="n">env</span> <span class="o">=</span> <span class="n">MAQuadXHoverEnvV2</span><span class="p">(</span><span class="n">start_pos</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]]),</span> <span class="n">start_orn</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)))</span>
 </pre></div>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.pz_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">MAQuadXHoverEnv</span><span class="p">,</span> <span class="n">MAQuadXHoverEnvConfig</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.pettingzoo_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">MAQuadXHoverEnv</span><span class="p">,</span> <span class="n">MAQuadXHoverEnvConfig</span>
 
 <span class="n">config</span> <span class="o">=</span> <span class="n">MAQuadXHoverEnvConfig</span><span class="p">(</span>
     <span class="n">start_pos</span><span class="o">=</span><span class="p">[(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)],</span>
@@ -1469,8 +1531,9 @@ To drop the rocket from the spawn pose with no velocity, give <code class="docut
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tables-of-replacements">Tables of replacements</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#simulation-pyflyt-core">Simulation (<code class="docutils literal notranslate"><span class="pre">PyFlyt.core</span></code>)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vehicles-and-components">Vehicles and components</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gymnasium-environments-pyflyt-gym-envs">Gymnasium environments (<code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs</span></code>)</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pettingzoo-environments-pyflyt-pz-envs">PettingZoo environments (<code class="docutils literal notranslate"><span class="pre">PyFlyt.pz_envs</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gymnasium-environments-pyflyt-gymnasium-envs">Gymnasium environments (<code class="docutils literal notranslate"><span class="pre">PyFlyt.gymnasium_envs</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pettingzoo-environments-pyflyt-pettingzoo-envs">PettingZoo environments (<code class="docutils literal notranslate"><span class="pre">PyFlyt.pettingzoo_envs</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#package-names">Package names</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples-pyflyt-1-0-and-pyflyt-2-0">Examples: PyFlyt 1.0 and PyFlyt 2.0</a><ul class="pst-show_toc_level nav section-nav flex-column">

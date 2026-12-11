@@ -681,7 +681,7 @@ Select limits that stay in the range of the field.</p>
 <p>An entry of the <code class="docutils literal notranslate"><span class="pre">vehicle_pool</span></code> field of an environment Config can be a Randomizer.
 The environment then samples a new vehicle from it on each <code class="docutils literal notranslate"><span class="pre">reset</span></code>.
 The environment uses its own random generator for the sample.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXHoverEnvConfig</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXHoverEnvConfig</span>
 
 <span class="n">env</span> <span class="o">=</span> <span class="n">QuadXHoverEnvConfig</span><span class="p">(</span><span class="n">vehicle_pool</span><span class="o">=</span><span class="p">(</span><span class="n">randomizer</span><span class="p">,))</span><span class="o">.</span><span class="n">instantiate</span><span class="p">()</span>
 

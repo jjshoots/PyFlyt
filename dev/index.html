@@ -527,7 +527,7 @@ PyFlyt 2.0 is an alpha: the API can change between alphas.
 <label aria-controls="sd-tab-item-0-content" class="sd-tab-label" for="sd-tab-item-0">
 Gymnasium environment</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gymnasium</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span>  <span class="c1"># noqa: F401, registers the environments</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span>  <span class="c1"># noqa: F401, registers the environments</span>
 
 <span class="n">env</span> <span class="o">=</span> <span class="n">gymnasium</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">&quot;PyFlyt/QuadX-Hover-v5&quot;</span><span class="p">)</span>
 <span class="n">observation</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
@@ -542,7 +542,7 @@ Gymnasium environment</label><div class="sd-tab-content docutils" id="sd-tab-ite
 <input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-1-content" class="sd-tab-label" for="sd-tab-item-1">
 Change the task</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXHoverEnvConfig</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gymnasium_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXHoverEnvConfig</span>
 
 <span class="c1"># the Config of the environment: each field is one parameter of the task</span>
 <span class="n">config</span> <span class="o">=</span> <span class="n">QuadXHoverEnvConfig</span><span class="p">(</span><span class="n">sparse_reward</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">max_duration_seconds</span><span class="o">=</span><span class="mf">20.0</span><span class="p">)</span>

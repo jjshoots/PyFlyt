@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PyFlyt.env_base.env_config &#8212; PyFlyt</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=2b2f4902" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=07cfa711"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/PyFlyt/env_base/env_config';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/PyFlyt/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/pyflyt.js?v=9167e7e8"></script>
+    <link rel="canonical" href="https://taijunjet.com/PyFlyt/dev/_modules/PyFlyt/env_base/env_config.html" />
+    <link rel="icon" href="../../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0a3" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">These pages describe the development version of PyFlyt 2.0. The <a href="/PyFlyt/stable/">stable pages</a> describe PyFlyt 1.0, which has a different API. If you use PyFlyt 2.0, stay on these pages.</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.svg" class="logo__image only-light" alt="PyFlyt documentation, home"/>
+    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="PyFlyt documentation, home"/>
+  
+  
+    <p class="title logo__title">PyFlyt</p>
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">PyFlyt.env_base.env_config</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for PyFlyt.env_base.env_config</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;The root config shared by every PyFlyt environment.</span>
+
+<span class="sd">An env config is the only construction input of its env, exactly like every</span>
+<span class="sd">other config in PyFlyt. It holds what describes the task: the vehicle, the</span>
+<span class="sd">rates, the episode length, the observation layout. What belongs to one run of</span>
+<span class="sd">the program and not to the task (the render mode) is a runtime argument of</span>
+<span class="sd">``instantiate``, the same split as config versus context elsewhere.</span>
+
+<span class="sd">This module imports neither Gymnasium nor PettingZoo, so both env layers can</span>
+<span class="sd">build on it.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Generic</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">TypeVar</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Field</span><span class="p">,</span> <span class="n">model_validator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Self</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClassConfig</span><span class="p">,</span> <span class="n">Randomizer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">FrozenSequence</span><span class="p">,</span> <span class="n">PositiveFloat</span><span class="p">,</span> <span class="n">PositiveInt</span><span class="p">,</span> <span class="n">Vec3</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.simulation</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnyWindFieldConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">CameraConfig</span><span class="p">,</span>
+    <span class="n">DroneConfig</span><span class="p">,</span>
+    <span class="n">ModeControllerConfig</span><span class="p">,</span>
+    <span class="n">SetpointBounds</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">RenderMode</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;human&quot;</span><span class="p">,</span> <span class="s2">&quot;rgb_array&quot;</span><span class="p">]</span>
+<span class="sd">&quot;&quot;&quot;How an env renders: a GUI window, or frames returned by ``render()``.&quot;&quot;&quot;</span>
+
+<span class="n">AngleRepresentation</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;euler&quot;</span><span class="p">,</span> <span class="s2">&quot;quaternion&quot;</span><span class="p">]</span>
+<span class="sd">&quot;&quot;&quot;How the vehicle&#39;s orientation appears in the observation.&quot;&quot;&quot;</span>
+
+<span class="n">FAILURE_PENALTY</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">100.0</span>
+<span class="sd">&quot;&quot;&quot;The reward of a step that ends in a failure (a crash, out of bounds), in</span>
+<span class="sd">every env that does not set its own; see `failure_penalty` on the env bases.&quot;&quot;&quot;</span>
+
+<span class="n">DroneT</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">&quot;DroneT&quot;</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="n">DroneConfig</span><span class="p">,</span> <span class="n">covariant</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">EnvConfigT</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">&quot;EnvConfigT&quot;</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="s2">&quot;BaseEnvConfig[DroneConfig]&quot;</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="checked_env_config">
+<a class="viewcode-back" href="../../../reference/env_base.html#PyFlyt.env_base.env_config.checked_env_config">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">checked_env_config</span><span class="p">(</span><span class="n">config</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">expected</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">EnvConfigT</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">EnvConfigT</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Returns the config an env was given, its default, or a clear error.</span>
+
+<span class="sd">    Every env calls this on its ``config`` argument before reading it, so a</span>
+<span class="sd">    dict, or the config of another env, fails at construction with a message</span>
+<span class="sd">    instead of an unrelated error later (or the wrong task, silently).</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        config (object): the ``config`` argument the env received.</span>
+<span class="sd">        expected (type[EnvConfigT]): the env&#39;s own config class.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        EnvConfigT: ``config``, or the default ``expected`` when ``config``</span>
+<span class="sd">            is ``None``.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        TypeError: if ``config`` is neither ``None`` nor an ``expected``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">config</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">expected</span><span class="o">.</span><span class="n">model_validate</span><span class="p">({})</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">expected</span><span class="p">):</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">expected</span><span class="o">.</span><span class="vm">__name__</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;`config` must be a </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">config</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">. Build one &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;with `</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">(...)`, derive one with `</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">().replace(</span><span class="se">{{</span><span class="s2">...</span><span class="se">}}</span><span class="s2">)`, &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;or load a dict with `</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.model_validate(data)`.&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">config</span></div>
+
+
+
+<div class="viewcode-block" id="check_flight_mode_supported">
+<a class="viewcode-back" href="../../../reference/env_base.html#PyFlyt.env_base.env_config.check_flight_mode_supported">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">check_flight_mode_supported</span><span class="p">(</span>
+    <span class="n">vehicles</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">DroneConfig</span><span class="p">],</span> <span class="n">flight_mode</span><span class="p">:</span> <span class="nb">int</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Rejects a `flight_mode` that a vehicle of the env&#39;s pool does not implement.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        vehicles (Sequence[DroneConfig]): the vehicles of the env&#39;s</span>
+<span class="sd">            `vehicle_pool`, in pool order (see `pool_vehicles`).</span>
+<span class="sd">        flight_mode (int): the env&#39;s `flight_mode`.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: if `flight_mode` is not a flight mode of every vehicle.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">vehicle</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">vehicles</span><span class="p">):</span>
+        <span class="n">modes</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">vehicle</span><span class="o">.</span><span class="n">flight_modes</span><span class="p">())</span>
+        <span class="k">if</span> <span class="n">flight_mode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">modes</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;`flight_mode` (</span><span class="si">{</span><span class="n">flight_mode</span><span class="si">}</span><span class="s2">) must be one of the flight modes &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;of `vehicle_pool[</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">]` (</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">vehicle</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">modes</span><span class="si">}</span><span class="s2">).&quot;</span>
+            <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="check_pool_agrees">
+<a class="viewcode-back" href="../../../reference/env_base.html#PyFlyt.env_base.env_config.check_pool_agrees">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">check_pool_agrees</span><span class="p">(</span><span class="n">what</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">object</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Rejects a vehicle pool whose entries give the env different sizes.</span>
+
+<span class="sd">    The spaces of an env do not change from one episode to the next, so every</span>
+<span class="sd">    vehicle of the pool must give the same value for what sizes them.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        what (str): what the values are, for the error message (for example</span>
+<span class="sd">            ``&quot;rotor count&quot;``).</span>
+<span class="sd">        values (Sequence[object]): the value of each entry of `vehicle_pool`,</span>
+<span class="sd">            in pool order.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: if two values differ.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">value</span> <span class="o">!=</span> <span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">values</span><span class="p">[</span><span class="mi">1</span><span class="p">:]):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;Every entry of `vehicle_pool` must have the same </span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2">: the &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;spaces of the env are fixed. Found </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">values</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span>
+        <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="custom_mode_bounds">
+<a class="viewcode-back" href="../../../reference/env_base.html#PyFlyt.env_base.env_config.custom_mode_bounds">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">custom_mode_bounds</span><span class="p">(</span>
+    <span class="n">flight_mode</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">mode_controllers</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">ModeControllerConfig</span><span class="p">],</span>
+    <span class="n">family</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SetpointBounds</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The bounds that the mode controller of a custom flight mode declares.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        flight_mode (int): the custom flight mode.</span>
+<span class="sd">        mode_controllers (Sequence[ModeControllerConfig]): the custom modes of</span>
+<span class="sd">            the vehicle.</span>
+<span class="sd">        family (str): the vehicle family of the env, for the error message</span>
+<span class="sd">            (for example ``&quot;QuadX&quot;``).</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        SetpointBounds: the bounds of the mode controller&#39;s setpoint.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: if no mode controller declares bounds for `flight_mode`.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">for</span> <span class="n">controller</span> <span class="ow">in</span> <span class="n">mode_controllers</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">controller</span><span class="o">.</span><span class="n">mode</span> <span class="o">!=</span> <span class="n">flight_mode</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">bounds</span> <span class="o">=</span> <span class="n">controller</span><span class="o">.</span><span class="n">setpoint_bounds</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">bounds</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;`flight_mode` (</span><span class="si">{</span><span class="n">flight_mode</span><span class="si">}</span><span class="s2">) is the custom mode of &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">controller</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">, which declares no action bounds. &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;Override `setpoint_bounds()` on </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">controller</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;to return a `SetpointBounds` with a finite `low` and `high`.&quot;</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">bounds</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">&quot;`flight_mode` (</span><span class="si">{</span><span class="n">flight_mode</span><span class="si">}</span><span class="s2">) is neither a built-in </span><span class="si">{</span><span class="n">family</span><span class="si">}</span><span class="s2"> flight &quot;</span>
+        <span class="sa">f</span><span class="s2">&quot;mode nor a mode of the vehicle&#39;s `mode_controllers`.&quot;</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="BaseEnvConfig">
+<a class="viewcode-back" href="../../../reference/env_base.html#PyFlyt.env_base.env_config.BaseEnvConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">BaseEnvConfig</span><span class="p">(</span><span class="n">ClassConfig</span><span class="p">,</span> <span class="n">Generic</span><span class="p">[</span><span class="n">DroneT</span><span class="p">]):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;What every PyFlyt env is built from, however many vehicles it flies.</span>
+
+<span class="sd">    The Gymnasium envs build on :class:`EnvConfig`, which adds the spawn pose</span>
+<span class="sd">    of the one vehicle; the PettingZoo envs build on their own subclass, which</span>
+<span class="sd">    describes a fleet.</span>
+
+<span class="sd">    The vehicle comes from `vehicle_pool`. Each entry is a vehicle config,</span>
+<span class="sd">    or a :class:`~PyFlyt.base.Randomizer` over one. On every reset the env</span>
+<span class="sd">    takes one entry: a pool of one entry makes no random draw, a larger pool</span>
+<span class="sd">    draws one index uniformly from the env&#39;s generator. A `Randomizer` entry</span>
+<span class="sd">    is then sampled. A family subclass declares the field again with its own</span>
+<span class="sd">    vehicle class and its default pool.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        vehicle_pool (FrozenSequence[DroneT | Randomizer[DroneT]]): the</span>
+<span class="sd">            vehicles to fly, at least one. Write one vehicle as a one-entry</span>
+<span class="sd">            tuple, ``(HEX_X,)``. Repeat an entry to weight it. Every entry</span>
+<span class="sd">            must share one `control_hz` and keep its default pose.</span>
+<span class="sd">        max_duration_seconds (PositiveFloat): simulated time after which an</span>
+<span class="sd">            episode is truncated.</span>
+<span class="sd">        angle_representation (AngleRepresentation): whether the observation</span>
+<span class="sd">            carries the orientation as Euler angles (3 values) or as a</span>
+<span class="sd">            quaternion (4 values).</span>
+<span class="sd">        agent_hz (PositiveInt): rate of the agent to environment interaction;</span>
+<span class="sd">            must roundly divide the vehicle&#39;s `control_hz`.</span>
+<span class="sd">        world_scale (PositiveFloat): size factor of the ground plane only:</span>
+<span class="sd">            at 1.0 a flat floor 200 m x 200 m centred on the origin, top face</span>
+<span class="sd">            at z = 0. It scales nothing else (vehicles, distances, gravity).</span>
+<span class="sd">        camera (CameraConfig): the onboard camera, mounted when the env</span>
+<span class="sd">            renders or when the task observes images. Its `fps` must be left</span>
+<span class="sd">            unset: the env captures one image per agent step.</span>
+<span class="sd">        wind (None | AnyWindFieldConfig): the wind field of every episode;</span>
+<span class="sd">            ``None`` is still air.</span>
+<span class="sd">        wind_randomizer (None | Randomizer[AnyWindFieldConfig]): when set, a</span>
+<span class="sd">            new wind is sampled from it on every reset, from the env&#39;s</span>
+<span class="sd">            generator. Set at most one of `wind` and `wind_randomizer`.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">vehicle_pool</span><span class="p">:</span> <span class="n">FrozenSequence</span><span class="p">[</span><span class="n">DroneT</span> <span class="o">|</span> <span class="n">Randomizer</span><span class="p">[</span><span class="n">DroneT</span><span class="p">]]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">min_length</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">max_duration_seconds</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">10.0</span>
+    <span class="n">angle_representation</span><span class="p">:</span> <span class="n">AngleRepresentation</span> <span class="o">=</span> <span class="s2">&quot;quaternion&quot;</span>
+    <span class="n">agent_hz</span><span class="p">:</span> <span class="n">PositiveInt</span> <span class="o">=</span> <span class="mi">30</span>
+    <span class="n">world_scale</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="n">camera</span><span class="p">:</span> <span class="n">CameraConfig</span> <span class="o">=</span> <span class="n">CameraConfig</span><span class="p">()</span>
+    <span class="n">wind</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">AnyWindFieldConfig</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">wind_randomizer</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">Randomizer</span><span class="p">[</span><span class="n">AnyWindFieldConfig</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;after&quot;</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_single_wind_source</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Rejects a fixed wind beside a wind randomizer: only one can apply.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Self: the validated config.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">wind</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">wind_randomizer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;Set `wind` (one wind for every episode) or `wind_randomizer` &quot;</span>
+                <span class="s2">&quot;(a new wind each episode), not both.&quot;</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;after&quot;</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_pool_shares_control_hz</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Rejects a pool whose vehicles run at different control rates.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Self: the validated config.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">rates</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">vehicle</span><span class="o">.</span><span class="n">control_hz</span> <span class="k">for</span> <span class="n">vehicle</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">pool_vehicles</span><span class="p">})</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">rates</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;Every entry of `vehicle_pool` must share one `control_hz`, &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;found </span><span class="si">{</span><span class="n">rates</span><span class="si">}</span><span class="s2">.&quot;</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;after&quot;</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_agent_hz_divides_control_hz</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Rejects an agent rate that the vehicle&#39;s control rate cannot serve.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Self: the validated config.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">control_hz</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">vehicle</span><span class="o">.</span><span class="n">control_hz</span>
+        <span class="k">if</span> <span class="n">control_hz</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">agent_hz</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">ratio</span> <span class="o">=</span> <span class="n">control_hz</span> <span class="o">//</span> <span class="bp">self</span><span class="o">.</span><span class="n">agent_hz</span>
+            <span class="n">lowest</span> <span class="o">=</span> <span class="n">control_hz</span> <span class="o">//</span> <span class="p">(</span><span class="n">ratio</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="n">highest</span> <span class="o">=</span> <span class="n">control_hz</span> <span class="o">//</span> <span class="n">ratio</span> <span class="k">if</span> <span class="n">ratio</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">control_hz</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;`agent_hz` (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">agent_hz</span><span class="si">}</span><span class="s2">) must roundly divide the &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;vehicle&#39;s `control_hz` (</span><span class="si">{</span><span class="n">control_hz</span><span class="si">}</span><span class="s2">), try </span><span class="si">{</span><span class="n">lowest</span><span class="si">}</span><span class="s2"> or &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">highest</span><span class="si">}</span><span class="s2">.&quot;</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;after&quot;</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_vehicle_pose_unset</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Rejects a spawn pose on a vehicle of the pool, which the env overrides.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Self: the validated config.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">vehicle</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pool_vehicles</span><span class="p">):</span>
+            <span class="n">fields</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">vehicle</span><span class="p">)</span><span class="o">.</span><span class="n">model_fields</span>
+            <span class="k">for</span> <span class="n">pose</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;start_pos&quot;</span><span class="p">,</span> <span class="s2">&quot;start_orn_euler&quot;</span><span class="p">):</span>
+                <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">vehicle</span><span class="p">,</span> <span class="n">pose</span><span class="p">)</span> <span class="o">!=</span> <span class="n">fields</span><span class="p">[</span><span class="n">pose</span><span class="p">]</span><span class="o">.</span><span class="n">default</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">&quot;The `</span><span class="si">{</span><span class="n">pose</span><span class="si">}</span><span class="s2">` of `vehicle_pool[</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">]` must be left &quot;</span>
+                        <span class="s2">&quot;at its default: the env sets the spawn pose of every &quot;</span>
+                        <span class="s2">&quot;vehicle. Set the env config&#39;s `start_pos` / &quot;</span>
+                        <span class="s2">&quot;`start_orn` instead, where the env has them.&quot;</span>
+                    <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;after&quot;</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_camera_fps_unset</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Rejects a camera capture rate, which the env derives from `agent_hz`.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Self: the validated config.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">fps</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;`camera.fps` (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">fps</span><span class="si">}</span><span class="s2">) must be left unset: the env &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;captures one image per agent step (`agent_hz`).&quot;</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">pool_vehicles</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">DroneT</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The vehicle of each entry of `vehicle_pool`, before any sampling.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            tuple[DroneT, ...]: in pool order, an entry itself, or the `base`</span>
+<span class="sd">                of a `Randomizer` entry.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span>
+            <span class="n">entry</span><span class="o">.</span><span class="n">base</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">entry</span><span class="p">,</span> <span class="n">Randomizer</span><span class="p">)</span> <span class="k">else</span> <span class="n">entry</span>
+            <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">vehicle_pool</span>
+        <span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">vehicle</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DroneT</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The vehicle that fixes the rates and the spaces: the first of the pool.</span>
+
+<span class="sd">        Every entry shares its `control_hz` (`_check_pool_shares_control_hz`),</span>
+<span class="sd">        and each family checks that the entries agree on what sizes its</span>
+<span class="sd">        spaces.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            DroneT: the first of `pool_vehicles`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">pool_vehicles</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+<div class="viewcode-block" id="BaseEnvConfig.draw_pool_index">
+<a class="viewcode-back" href="../../../reference/env_base.html#PyFlyt.env_base.env_config.BaseEnvConfig.draw_pool_index">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">draw_pool_index</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">np_random</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Draws the index of the `vehicle_pool` entry of one vehicle.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            np_random (np.random.Generator): the env&#39;s generator.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            int: 0, with no draw, for a pool of one entry; else a uniform</span>
+<span class="sd">                draw from the indices of the pool.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vehicle_pool</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">0</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">np_random</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vehicle_pool</span><span class="p">)))</span></div>
+
+
+<div class="viewcode-block" id="BaseEnvConfig.sample_pool_entry">
+<a class="viewcode-back" href="../../../reference/env_base.html#PyFlyt.env_base.env_config.BaseEnvConfig.sample_pool_entry">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sample_pool_entry</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">np_random</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DroneT</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The vehicle of one entry of `vehicle_pool`, sampled if it randomizes.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            index (int): the index of the entry.</span>
+<span class="sd">            np_random (np.random.Generator): the env&#39;s generator; a vehicle</span>
+<span class="sd">                entry draws nothing from it.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            DroneT: the entry itself, or a sample of a `Randomizer` entry.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">entry</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">vehicle_pool</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">entry</span><span class="p">,</span> <span class="n">Randomizer</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">entry</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">np_random</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">entry</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">env_step_ratio</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Number of simulation (control) steps per agent step.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            int: the vehicle&#39;s `control_hz` over `agent_hz`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">vehicle</span><span class="o">.</span><span class="n">control_hz</span> <span class="o">//</span> <span class="bp">self</span><span class="o">.</span><span class="n">agent_hz</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">max_steps</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Number of agent steps in an episode; the last of them truncates it.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            int: `agent_hz` times `max_duration_seconds`, rounded down.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">agent_hz</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_duration_seconds</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">attitude_dim</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Size of the attitude part of the observation.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            int: 12 for Euler angles, 13 for a quaternion.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="mi">13</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">angle_representation</span> <span class="o">==</span> <span class="s2">&quot;quaternion&quot;</span> <span class="k">else</span> <span class="mi">12</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">onboard_camera</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CameraConfig</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The camera to mount on the vehicle, capturing once per agent step.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            CameraConfig: `camera` with its `fps` set to `agent_hz`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;fps&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">agent_hz</span><span class="p">})</span></div>
+
+
+
+<div class="viewcode-block" id="EnvConfig">
+<a class="viewcode-back" href="../../../reference/env_base.html#PyFlyt.env_base.env_config.EnvConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">EnvConfig</span><span class="p">(</span><span class="n">BaseEnvConfig</span><span class="p">[</span><span class="n">DroneT</span><span class="p">],</span> <span class="n">Generic</span><span class="p">[</span><span class="n">DroneT</span><span class="p">]):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;What every single-vehicle PyFlyt env is built from, whatever the task.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        vehicle_pool (FrozenSequence[DroneT | Randomizer[DroneT]]): the</span>
+<span class="sd">            vehicles to fly, at least one; each reset flies one entry.</span>
+<span class="sd">        max_duration_seconds (PositiveFloat): simulated time after which an</span>
+<span class="sd">            episode is truncated.</span>
+<span class="sd">        angle_representation (AngleRepresentation): whether the observation</span>
+<span class="sd">            carries the orientation as Euler angles (3 values) or as a</span>
+<span class="sd">            quaternion (4 values).</span>
+<span class="sd">        agent_hz (PositiveInt): rate of the agent to environment interaction;</span>
+<span class="sd">            must roundly divide the vehicle&#39;s `control_hz`.</span>
+<span class="sd">        world_scale (PositiveFloat): size factor of the ground plane only:</span>
+<span class="sd">            at 1.0 a flat floor 200 m x 200 m centred on the origin, top face</span>
+<span class="sd">            at z = 0. It scales nothing else (vehicles, distances, gravity).</span>
+<span class="sd">        camera (CameraConfig): the onboard camera, mounted when the env</span>
+<span class="sd">            renders or when the task observes images. Its `fps` must be left</span>
+<span class="sd">            unset: the env captures one image per agent step.</span>
+<span class="sd">        wind (None | AnyWindFieldConfig): the wind field of every episode;</span>
+<span class="sd">            ``None`` is still air.</span>
+<span class="sd">        wind_randomizer (None | Randomizer[AnyWindFieldConfig]): when set, a</span>
+<span class="sd">            new wind is sampled from it on every reset, from the env&#39;s</span>
+<span class="sd">            generator. Set at most one of `wind` and `wind_randomizer`.</span>
+<span class="sd">        start_pos (Vec3): spawn position of the vehicle.</span>
+<span class="sd">        start_orn (Vec3): spawn orientation of the vehicle, in Euler angles</span>
+<span class="sd">            (radians).</span>
+<span class="sd">        render_resolution (tuple[PositiveInt, PositiveInt]): [height, width]</span>
+<span class="sd">            of the frames returned by ``render()``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">start_pos</span><span class="p">:</span> <span class="n">Vec3</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">start_orn</span><span class="p">:</span> <span class="n">Vec3</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">render_resolution</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">PositiveInt</span><span class="p">,</span> <span class="n">PositiveInt</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">480</span><span class="p">,</span> <span class="mi">480</span><span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2023, Jet.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

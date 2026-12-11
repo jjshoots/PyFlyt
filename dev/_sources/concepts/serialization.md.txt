@@ -49,7 +49,7 @@ An environment Config serializes in the same way.
 The dump includes the vehicle and the Randomizer.
 
 ```python
-from PyFlyt.gym_envs import QuadXHoverEnvConfig
+from PyFlyt.gymnasium_envs import QuadXHoverEnvConfig
 
 env_config = QuadXHoverEnvConfig(sparse_reward=True)
 loaded_env_config = QuadXHoverEnvConfig.model_validate_json(env_config.model_dump_json())
@@ -91,7 +91,7 @@ import pickle
 
 import gymnasium
 
-from PyFlyt.gym_envs import QuadXHoverEnvConfig
+from PyFlyt.gymnasium_envs import QuadXHoverEnvConfig
 
 hover = QuadXHoverEnvConfig(sparse_reward=True)
 print(pickle.loads(pickle.dumps(hover)).hash == hover.hash)  # True
@@ -99,8 +99,8 @@ make = functools.partial(gymnasium.make, "PyFlyt/QuadX-Hover-v5", config=hover)
 ```
 
 Give `make` to `AsyncVectorEnv` one time for each environment.
-If the id is not in the registry of the new process, write the id as `"PyFlyt.gym_envs:PyFlyt/QuadX-Hover-v5"`.
-Then `gymnasium.make` imports `PyFlyt.gym_envs` first.
+If the id is not in the registry of the new process, write the id as `"PyFlyt.gymnasium_envs:PyFlyt/QuadX-Hover-v5"`.
+Then `gymnasium.make` imports `PyFlyt.gymnasium_envs` first.
 
 ## What PyFlyt does not serialize
 

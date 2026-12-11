@@ -63,7 +63,7 @@ environments/ma_relay_scout
 
 ## Gymnasium environments
 
-`import PyFlyt.gym_envs` registers these ids with [Gymnasium](https://gymnasium.farama.org/).
+`import PyFlyt.gymnasium_envs` registers these ids with [Gymnasium](https://gymnasium.farama.org/).
 
 ::::{grid} 1 2 3 3
 :gutter: 3
@@ -228,10 +228,10 @@ Hold an airship near a fixed point in a gusty wind.
 ## PettingZoo environments
 
 The multi-agent environments use the parallel API of [PettingZoo](https://pettingzoo.farama.org/).
-They have no registry id. Make them from their class in `PyFlyt.pz_envs`.
+They have no registry id. Make them from their class in `PyFlyt.pettingzoo_envs`.
 
 ```python
-from PyFlyt.pz_envs import MAQuadXHoverEnv, MAQuadXHoverEnvConfig
+from PyFlyt.pettingzoo_envs import MAQuadXHoverEnv, MAQuadXHoverEnvConfig
 
 env = MAQuadXHoverEnv(MAQuadXHoverEnvConfig(sparse_reward=True))
 observations, infos = env.reset(seed=0)
