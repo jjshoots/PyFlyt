@@ -9,6 +9,7 @@ import numpy as np
 from pydantic import Field, model_validator
 from typing_extensions import Self
 
+from PyFlyt.base import Randomizer
 from PyFlyt.base.types import (
     FloatArray,
     FrozenSequence,
@@ -22,6 +23,7 @@ from PyFlyt.core.vehicles.presets import QUADX_CF2X
 from PyFlyt.gym_envs.env_config import (
     AngleRepresentation,
     check_flight_mode_supported,
+    check_pool_agrees,
 )
 from PyFlyt.gym_envs.env_payloads import AircraftEnvInfo
 from PyFlyt.gym_envs.quadx_envs.quadx_base_env import (
@@ -39,10 +41,11 @@ class MAQuadXFleetEnvConfig(MAEnvConfig[MultirotorConfig]):
     task with fixed spawn poses on :class:`MAQuadXEnvConfig`.
 
     Attributes:
-        drone_config (MultirotorConfig): the vehicle every agent flies;
-            defaults to the CrazyFlie quad-X (`QUADX_CF2X`). Any multirotor
-            works: the auxiliary state and a flight mode -1 action have one
-            value per rotor.
+        vehicle_pool (FrozenSequence[MultirotorConfig | Randomizer[MultirotorConfig]]):
+            the vehicles the agents fly; defaults to the CrazyFlie quad-X
+            (`QUADX_CF2X`) alone. Any multirotor works: the auxiliary state
+            and a flight mode -1 action have one value per rotor. Every entry
+            must have the same rotor count and the same action bounds.
         flight_mode (StrictInt): the flight mode of all UAVs.
         flight_dome_size (PositiveFloat): radius of the allowable flying area
             around the origin, m. A flight mode that commands a position
@@ -56,7 +59,9 @@ class MAQuadXFleetEnvConfig(MAEnvConfig[MultirotorConfig]):
             interaction.
     """
 
-    drone_config: MultirotorConfig = QUADX_CF2X
+    vehicle_pool: FrozenSequence[MultirotorConfig | Randomizer[MultirotorConfig]] = (
+        Field(default=(QUADX_CF2X,), min_length=1, validate_default=True)
+    )
     flight_mode: StrictInt = 0
     flight_dome_size: PositiveFloat = 10.0
     max_setpoint_velocity: PositiveFloat = math.pi
@@ -65,12 +70,12 @@ class MAQuadXFleetEnvConfig(MAEnvConfig[MultirotorConfig]):
 
     @model_validator(mode="after")
     def _check_flight_mode_supported(self) -> Self:
-        """Rejects a `flight_mode` that the vehicle does not implement.
+        """Rejects a `flight_mode` that a vehicle of the pool does not implement.
 
         Returns:
             Self: the validated config.
         """
-        check_flight_mode_supported(self.vehicle, self.flight_mode)
+        check_flight_mode_supported(self.pool_vehicles, self.flight_mode)
         return self
 
     @model_validator(mode="after")
@@ -83,9 +88,29 @@ class MAQuadXFleetEnvConfig(MAEnvConfig[MultirotorConfig]):
         _ = self.action_bounds
         return self
 
-    @property
-    def action_bounds(self) -> SetpointBounds:
-        """The bounds of the action of the configured flight mode.
+    @model_validator(mode="after")
+    def _check_pool_sizes_agree(self) -> Self:
+        """Rejects a pool whose vehicles differ in rotor count or action bounds.
+
+        Every agent has the same spaces, whichever entry it flies.
+
+        Returns:
+            Self: the validated config.
+        """
+        check_pool_agrees(
+            f"rotor count and action bounds in `flight_mode` {self.flight_mode}",
+            [
+                (len(v.rotors.rotors), self.vehicle_action_bounds(v))
+                for v in self.pool_vehicles
+            ],
+        )
+        return self
+
+    def vehicle_action_bounds(self, vehicle: MultirotorConfig) -> SetpointBounds:
+        """The bounds of the action of the configured flight mode, for one vehicle.
+
+        Args:
+            vehicle (MultirotorConfig): a vehicle of the pool.
 
         Returns:
             SetpointBounds: see
@@ -95,9 +120,21 @@ class MAQuadXFleetEnvConfig(MAEnvConfig[MultirotorConfig]):
             self.flight_mode,
             self.flight_dome_size,
             self.max_setpoint_velocity,
-            self.vehicle.mode_controllers,
-            self.num_rotors,
+            vehicle.mode_controllers,
+            len(vehicle.rotors.rotors),
         )
+
+    @property
+    def action_bounds(self) -> SetpointBounds:
+        """The bounds of the action of the configured flight mode.
+
+        Every entry of the pool has the same bounds (`_check_pool_sizes_agree`).
+
+        Returns:
+            SetpointBounds: see
+                :func:`~PyFlyt.gym_envs.quadx_envs.quadx_base_env.quadx_action_bounds`.
+        """
+        return self.vehicle_action_bounds(self.vehicle)
 
     @property
     def num_rotors(self) -> int:
@@ -112,9 +149,6 @@ class MAQuadXFleetEnvConfig(MAEnvConfig[MultirotorConfig]):
     def auxiliary_dim(self) -> int:
         """Size of the auxiliary state in the observation.
 
-        A task that flies several frames overrides this to the largest rotor
-        count and zero-pads the smaller frames in `compute_auxiliary`.
-
         Returns:
             int: one throttle per rotor of the vehicle, `num_rotors`.
         """
@@ -125,10 +159,11 @@ class MAQuadXEnvConfig(MAQuadXFleetEnvConfig):
     """What every multi-agent QuadX env with fixed spawn poses is built from.
 
     Attributes:
-        drone_config (MultirotorConfig): the vehicle every agent flies;
-            defaults to the CrazyFlie quad-X (`QUADX_CF2X`). Any multirotor
-            works: the auxiliary state and a flight mode -1 action have one
-            value per rotor.
+        vehicle_pool (FrozenSequence[MultirotorConfig | Randomizer[MultirotorConfig]]):
+            the vehicles the agents fly; defaults to the CrazyFlie quad-X
+            (`QUADX_CF2X`) alone. Any multirotor works: the auxiliary state
+            and a flight mode -1 action have one value per rotor. Every entry
+            must have the same rotor count and the same action bounds.
         start_pos (FrozenSequence[Vec3]): spawn position of every agent; its length is
             the number of agents.
         start_orn (FrozenSequence[Vec3]): spawn orientation of every agent, in Euler

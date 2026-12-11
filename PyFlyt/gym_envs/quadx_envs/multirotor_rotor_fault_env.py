@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import numpy as np
 from gymnasium import spaces
-from pydantic import model_validator
+from pydantic import Field, model_validator
 from typing_extensions import Self
 
+from PyFlyt.base import Randomizer
 from PyFlyt.base.types import (
     FloatArray,
+    FrozenSequence,
     NonNegativeInt,
     PositiveFloat,
     PositiveInt,
@@ -17,7 +19,11 @@ from PyFlyt.base.types import (
 )
 from PyFlyt.core.vehicles import MultirotorConfig
 from PyFlyt.core.vehicles.presets import HEX_X
-from PyFlyt.gym_envs.env_config import RenderMode, checked_env_config
+from PyFlyt.gym_envs.env_config import (
+    RenderMode,
+    check_pool_agrees,
+    checked_env_config,
+)
 from PyFlyt.gym_envs.env_payloads import AircraftEnvInfo
 from PyFlyt.gym_envs.quadx_envs.quadx_base_env import QuadXBaseEnv, QuadXEnvConfig
 from PyFlyt.gym_envs.utils.rotor_fault_sampler import RotorFaultSampler
@@ -44,8 +50,10 @@ class MultirotorRotorFaultEnvConfig(QuadXEnvConfig):
     """Config of the multirotor rotor fault task.
 
     Attributes:
-        drone_config (MultirotorConfig): the vehicle; any multirotor works.
-            Defaults to the hexarotor `HEX_X`.
+        vehicle_pool (FrozenSequence[MultirotorConfig | Randomizer[MultirotorConfig]]):
+            the vehicles, one per episode; any multirotor works, and every
+            entry must have the same rotor count. Defaults to the hexarotor
+            `HEX_X` alone.
         flight_mode (StrictInt): the flight mode of the UAV; -1 (the default)
             commands the pwm of each rotor.
         sparse_reward (StrictBool): whether to use sparse rewards or not.
@@ -58,13 +66,29 @@ class MultirotorRotorFaultEnvConfig(QuadXEnvConfig):
             the observation.
     """
 
-    drone_config: MultirotorConfig = HEX_X
+    vehicle_pool: FrozenSequence[MultirotorConfig | Randomizer[MultirotorConfig]] = (
+        Field(default=(HEX_X,), min_length=1, validate_default=True)
+    )
     flight_mode: StrictInt = -1
     sparse_reward: StrictBool = False
     flight_dome_size: PositiveFloat = 3.0
     agent_hz: PositiveInt = 40
     faults: RotorFaultSampler = RotorFaultSampler()
     observe_faults: StrictBool = True
+
+    @model_validator(mode="after")
+    def _check_pool_rotor_counts_agree(self) -> Self:
+        """Rejects a pool of vehicles with different rotor counts.
+
+        The fault flags of the observation have one value per rotor.
+
+        Returns:
+            Self: the validated config.
+        """
+        check_pool_agrees(
+            "rotor count", [len(v.rotors.rotors) for v in self.pool_vehicles]
+        )
+        return self
 
     @model_validator(mode="after")
     def _check_fault_count_below_rotor_count(self) -> Self:
@@ -109,17 +133,19 @@ class MultirotorRotorFaultEnvConfig(QuadXEnvConfig):
             Self: the validated config.
 
         Raises:
-            ValueError: if `faults.num_faults` is above 0 and a rotor of the
-                vehicle has a fault.
+            ValueError: if `faults.num_faults` is above 0 and a rotor of a
+                vehicle of the pool has a fault.
         """
-        if self.faults.num_faults > 0 and any(
-            rotor.fault is not None for rotor in self.vehicle.rotors.rotors
-        ):
-            raise ValueError(
-                f"`faults.num_faults` ({self.faults.num_faults}) would overwrite "
-                f"the fixed rotor faults of `drone_config`; set "
-                f"`faults.num_faults=0` to fly the fixed schedule on `drone_config`."
-            )
+        if self.faults.num_faults == 0:
+            return self
+        for index, vehicle in enumerate(self.pool_vehicles):
+            if any(rotor.fault is not None for rotor in vehicle.rotors.rotors):
+                raise ValueError(
+                    f"`faults.num_faults` ({self.faults.num_faults}) would "
+                    f"overwrite the fixed rotor faults of `vehicle_pool[{index}]`; "
+                    f"set `faults.num_faults=0` to fly the fixed schedule of the "
+                    f"pool."
+                )
         return self
 
     def instantiate(

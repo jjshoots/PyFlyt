@@ -7,14 +7,15 @@ from typing import TypeVar
 
 import numpy as np
 from gymnasium import spaces
-from pydantic import model_validator
+from pydantic import Field, model_validator
 from typing_extensions import Self
 
-from PyFlyt.base.types import FloatArray, PositiveFloat, Vec3
+from PyFlyt.base import Randomizer
+from PyFlyt.base.types import FloatArray, FrozenSequence, PositiveFloat, Vec3
 from PyFlyt.core.vehicles import QuadplaneConfig, SetpointBounds
 from PyFlyt.core.vehicles.presets import QUADPLANE_DEFAULT
 from PyFlyt.gym_envs.base_env import ObsT, PyFlytBaseEnv
-from PyFlyt.gym_envs.env_config import EnvConfig, RenderMode
+from PyFlyt.gym_envs.env_config import EnvConfig, RenderMode, check_pool_agrees
 from PyFlyt.gym_envs.env_payloads import AircraftEnvInfo
 
 
@@ -22,13 +23,17 @@ class QuadplaneEnvConfig(EnvConfig[QuadplaneConfig]):
     """What every Quadplane env is built from.
 
     Attributes:
-        drone_config (QuadplaneConfig): the vehicle to fly; defaults to the
-            quadplane VTOL (`QUADPLANE_DEFAULT`).
+        vehicle_pool (FrozenSequence[QuadplaneConfig | Randomizer[QuadplaneConfig]]):
+            the vehicles to fly, one per episode; defaults to the quadplane
+            VTOL (`QUADPLANE_DEFAULT`) alone. Every entry must have the same
+            actuator counts and the same cruise thrust axis.
         flight_dome_size (PositiveFloat): radius of the allowable flying area
             around the origin, m.
     """
 
-    drone_config: QuadplaneConfig = QUADPLANE_DEFAULT
+    vehicle_pool: FrozenSequence[QuadplaneConfig | Randomizer[QuadplaneConfig]] = Field(
+        default=(QUADPLANE_DEFAULT,), min_length=1, validate_default=True
+    )
     flight_dome_size: PositiveFloat = math.inf
 
     @model_validator(mode="after")
@@ -41,14 +46,36 @@ class QuadplaneEnvConfig(EnvConfig[QuadplaneConfig]):
         Returns:
             Self: the validated config.
         """
-        name = "randomizer.base" if self.randomizer is not None else "drone_config"
-        units = {rotor.thrust_unit for rotor in self.vehicle.cruise_rotors.rotors}
-        if len(units) > 1:
-            raise ValueError(
-                f"Every rotor of `{name}.cruise_rotors` must have the same "
-                f"`thrust_unit`: the env reads one forward axis from them. Got "
-                f"{sorted(units)}."
-            )
+        for index, vehicle in enumerate(self.pool_vehicles):
+            units = {rotor.thrust_unit for rotor in vehicle.cruise_rotors.rotors}
+            if len(units) > 1:
+                raise ValueError(
+                    f"Every rotor of `vehicle_pool[{index}].cruise_rotors` must "
+                    f"have the same `thrust_unit`: the env reads one forward "
+                    f"axis from them. Got {sorted(units)}."
+                )
+        return self
+
+    @model_validator(mode="after")
+    def _check_pool_actuators_agree(self) -> Self:
+        """Rejects a pool whose vehicles differ in actuators or in forward axis.
+
+        Returns:
+            Self: the validated config.
+        """
+        check_pool_agrees(
+            "(lift rotor count, cruise rotor count, surface count, cruise "
+            "`thrust_unit`)",
+            [
+                (
+                    len(v.lift_rotors.rotors),
+                    len(v.cruise_rotors.rotors),
+                    len(v.surfaces.surfaces),
+                    v.cruise_rotors.rotors[0].thrust_unit,
+                )
+                for v in self.pool_vehicles
+            ],
+        )
         return self
 
     @property

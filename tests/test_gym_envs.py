@@ -647,14 +647,15 @@ def test_config_rejects_an_agent_hz_that_does_not_divide_control_hz() -> None:
 
 def test_config_step_ratio_follows_the_vehicle_control_hz() -> None:
     """The sim steps per agent step come from the vehicle, not from a constant."""
-    slow_vehicle = QuadXHoverEnvConfig().drone_config.replace({"control_hz": 60})
+    slow_vehicle = QuadXHoverEnvConfig().vehicle.replace({"control_hz": 60})
 
     assert QuadXHoverEnvConfig(agent_hz=40).env_step_ratio == 3
     assert (
-        QuadXHoverEnvConfig(drone_config=slow_vehicle, agent_hz=30).env_step_ratio == 2
+        QuadXHoverEnvConfig(vehicle_pool=(slow_vehicle,), agent_hz=30).env_step_ratio
+        == 2
     )
     with pytest.raises(pydantic.ValidationError, match="`control_hz` \\(60\\)"):
-        QuadXHoverEnvConfig(drone_config=slow_vehicle, agent_hz=40)
+        QuadXHoverEnvConfig(vehicle_pool=(slow_vehicle,), agent_hz=40)
 
 
 def test_config_rejects_a_camera_fps() -> None:
@@ -699,15 +700,18 @@ def test_env_rejects_a_config_of_the_wrong_type(config: object) -> None:
 
 
 def test_env_config_rejects_a_pose_on_the_vehicle() -> None:
-    """A spawn pose on `drone_config` raises, pointing to the env's own pose."""
+    """A spawn pose on a pool vehicle raises, pointing to the env's own pose."""
     moved = QUADX_CF2X.with_pose((1.0, 2.0, 3.0))
     with pytest.raises(
-        pydantic.ValidationError, match=r"drone_config\.start_pos.*`start_pos`"
+        pydantic.ValidationError,
+        match=r"`start_pos` of `vehicle_pool\[0\]`.*`start_pos`",
     ):
-        QuadXHoverEnvConfig(drone_config=moved)
-    with pytest.raises(pydantic.ValidationError, match="drone_config.start_orn_euler"):
+        QuadXHoverEnvConfig(vehicle_pool=(moved,))
+    with pytest.raises(
+        pydantic.ValidationError, match=r"`start_orn_euler` of `vehicle_pool\[0\]`"
+    ):
         QuadXHoverEnvConfig(
-            drone_config=QUADX_CF2X.with_pose((0.0, 0.0, 1.0), (0.0, 0.0, 1.0))
+            vehicle_pool=(QUADX_CF2X.with_pose((0.0, 0.0, 1.0), (0.0, 0.0, 1.0)),)
         )
 
 
@@ -1084,12 +1088,12 @@ def test_quadx_custom_mode_takes_the_bounds_its_controller_declares() -> None:
         {"mode_controllers": [_SpinConfig(mode=8, base_mode=0)]}
     )
     with pytest.raises(ValueError, match=r"Override `setpoint_bounds\(\)`"):
-        QuadXHoverEnvConfig(drone_config=unbounded, flight_mode=8)
+        QuadXHoverEnvConfig(vehicle_pool=(unbounded,), flight_mode=8)
 
     bounded = QUADX_CF2X.replace(
         {"mode_controllers": [_BoundedSpinConfig(mode=8, base_mode=0)]}
     )
-    env = QuadXHoverEnvConfig(drone_config=bounded, flight_mode=8).instantiate()
+    env = QuadXHoverEnvConfig(vehicle_pool=(bounded,), flight_mode=8).instantiate()
     try:
         assert env.action_space == spaces.Box(-1.0, 1.0, (1,), np.float64)
     finally:
@@ -1349,7 +1353,7 @@ def test_quadx_auxiliary_dim_follows_the_rotor_count(
     frame: MultirotorConfig, num_rotors: int
 ) -> None:
     """The auxiliary size and the rotor count come from the vehicle."""
-    config = QuadXHoverEnvConfig(drone_config=frame)
+    config = QuadXHoverEnvConfig(vehicle_pool=(frame,))
     assert config.num_rotors == num_rotors
     assert config.auxiliary_dim == num_rotors
 
@@ -1373,7 +1377,9 @@ def test_quadx_env_takes_any_multirotor(
 ) -> None:
     """A non-quad frame has its own action and observation sizes, and flies."""
     num_rotors = len(frame.rotors.rotors)
-    env = QuadXHoverEnvConfig(drone_config=frame, flight_mode=flight_mode).instantiate()
+    env = QuadXHoverEnvConfig(
+        vehicle_pool=(frame,), flight_mode=flight_mode
+    ).instantiate()
     try:
         obs, _ = env.reset(seed=SEED)
         expected = num_rotors if flight_mode == -1 else 4
@@ -1387,7 +1393,7 @@ def test_quadx_env_takes_any_multirotor(
 
 def test_fixedwing_env_with_glider_has_three_actions() -> None:
     """An unpowered vehicle flies roll, pitch and yaw, with five actuators."""
-    env = FixedwingWaypointsEnvConfig(drone_config=GLIDER).instantiate()
+    env = FixedwingWaypointsEnvConfig(vehicle_pool=(GLIDER,)).instantiate()
     try:
         obs, _ = env.reset(seed=SEED)
         assert env.action_space.shape == (3,)
@@ -1424,7 +1430,7 @@ def test_fixedwing_env_mode_minus_one_has_one_action_per_actuator(
     0, which the vehicle rejected on the first control step.
     """
     env = FixedwingWaypointsEnvConfig(
-        drone_config=vehicle, flight_mode=-1
+        vehicle_pool=(vehicle,), flight_mode=-1
     ).instantiate()
     try:
         obs, _ = env.reset(seed=SEED)

@@ -5,7 +5,7 @@
 
 The agent flies a multirotor to a list of waypoints, in order. Each episode uses a different vehicle.
 
-The pool is the list of vehicles in the `frames` field.
+The pool is the list of vehicles in the `vehicle_pool` field.
 On each `reset`, the environment selects one vehicle of the pool and samples it.
 
 ```{pyflyt-clip} multirotor_waypoints
@@ -47,11 +47,11 @@ If you do not give it, the environment uses the default Config.
 ```{pyflyt-config} PyFlyt.gym_envs.MultirotorWaypointsEnvConfig
 ```
 
-Each entry of `frames` is a `Randomizer` of a `MultirotorConfig`.
+Each entry of the default `vehicle_pool` is a `Randomizer` of a `MultirotorConfig`.
+An entry can also be a `MultirotorConfig` with no Randomizer.
 On each `reset`, the environment selects one entry, with equal probability for each entry.
-Then the environment samples a new Config from that `Randomizer`.
-To make a vehicle more frequent, put its entry in `frames` two or more times.
-The environment does not use the `drone_config` and `randomizer` fields. Keep their default values.
+If the entry is a `Randomizer`, the environment samples a new Config from it.
+To make a vehicle more frequent, put its entry in `vehicle_pool` two or more times.
 
 Each entry of the default pool has these rules:
 
@@ -164,7 +164,7 @@ If `use_yaw_targets=True`, the yaw error must also be less than `goal_reach_angl
 ```
 
 `num_targets_reached` is the count of waypoints that the vehicle reached in the episode.
-`frame_index` is the index in `frames` of the vehicle of the episode.
+`frame_index` is the index in `vehicle_pool` of the vehicle of the episode.
 
 ## Notes
 
@@ -174,12 +174,12 @@ If `use_yaw_targets=True`, the yaw error must also be less than `goal_reach_angl
 - The environment samples new waypoints on each `reset`. Each waypoint is between 1 m and `0.9 * flight_dome_size` from the origin.
 - The default episode is 20 s long, not 10 s.
 - The environment uses one random generator. On `reset`, it selects the vehicle first, then samples its Config, then the waypoints.
-- The reset option `frame_index` selects one vehicle of the pool. It must be an index of `frames`.
+- The reset option `frame_index` selects one vehicle of the pool. It must be an index of `vehicle_pool`.
 
 This snippet flies each vehicle of the pool for 5 agent steps:
 
 ```python
-for frame_index in range(len(config.frames)):
+for frame_index in range(len(config.vehicle_pool)):
     env = MultirotorWaypointsEnv(config)
     observation, info = env.reset(seed=0, options={"frame_index": frame_index})
     for _ in range(5):

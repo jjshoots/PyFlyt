@@ -311,9 +311,11 @@ def test_default_config_builds_one_relay_and_two_scouts() -> None:
             num_targets=6,
             link_range=6.0,
             angle_representation="euler",
-            randomizer=Randomizer(
-                base=QUADX_CF2X,
-                rules={"rotors.rotors.*.max_rpm": ScaledConfig(low=0.9, high=1.1)},
+            vehicle_pool=(
+                Randomizer(
+                    base=QUADX_CF2X,
+                    rules={"rotors.rotors.*.max_rpm": ScaledConfig(low=0.9, high=1.1)},
+                ),
             ),
         ),
     ],
@@ -411,7 +413,7 @@ def test_randomizer_samples_scouts_only() -> None:
         base=QUADX_CF2X,
         rules={"rotors.rotors.*.max_rpm": ScaledConfig(low=0.5, high=1.5)},
     )
-    config = MARelayScoutEnvConfig(randomizer=randomizer)
+    config = MARelayScoutEnvConfig(vehicle_pool=(randomizer,))
     env = _make_env(config)
     try:
         env.reset(seed=SEED)

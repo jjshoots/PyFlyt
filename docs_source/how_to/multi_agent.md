@@ -84,8 +84,8 @@ env.close()
 
 ## Change or randomize the vehicle
 
-Each agent flies the vehicle in `drone_config`.
-If you set `randomizer`, each agent gets its own sample on each `reset`.
+Each agent flies one entry of `vehicle_pool`.
+If an entry is a Randomizer, each agent gets its own sample on each `reset`.
 
 ```python
 from PyFlyt.base import Randomizer, ScaledConfig
@@ -95,7 +95,7 @@ randomizer = Randomizer(
     base=QUADX_CF2X,
     rules={"rotors.rotors.*.thrust_coef": ScaledConfig(low=0.9, high=1.1)},
 )
-env = MAQuadXHoverEnvConfig(randomizer=randomizer).instantiate()
+env = MAQuadXHoverEnvConfig(vehicle_pool=(randomizer,)).instantiate()
 env.reset(seed=0)
 
 coefs = [vehicle.rotors.rotors[0].thrust_coef for vehicle in env.aviary.config.drones]

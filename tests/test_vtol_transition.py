@@ -262,7 +262,7 @@ _BAD_CONFIGS: list[tuple[Callable[[], object], str]] = [
     (lambda: _Config(waypoints=WaypointHandlerConfig(min_height=140.0)), "min_height"),
     (lambda: _Config(start_pos=(5.0, 0.0, 0.11)), "start_pos"),
     (lambda: _Config(cruise_lift_limit=1.5), "cruise_lift_limit"),
-    (lambda: _Config(drone_config=_misaligned_cruise_rotors()), "cruise_rotors"),
+    (lambda: _Config(vehicle_pool=(_misaligned_cruise_rotors(),)), "cruise_rotors"),
 ]
 
 
@@ -365,7 +365,9 @@ def test_a_waypoint_counts_only_when_wing_borne() -> None:
 
     cruising = QUADPLANE_DEFAULT.replace({"starting_velocity": (0.0, 15.0, 0.0)})
     env = _make_env(
-        QuadplaneTransitionEnvConfig(drone_config=cruising, start_pos=(0.0, 0.0, 30.0))
+        QuadplaneTransitionEnvConfig(
+            vehicle_pool=(cruising,), start_pos=(0.0, 0.0, 30.0)
+        )
     )
     try:
         env.reset(seed=SEED)

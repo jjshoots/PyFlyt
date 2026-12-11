@@ -7,8 +7,16 @@ from typing import TypeVar
 
 import numpy as np
 from gymnasium import spaces
+from pydantic import Field
 
-from PyFlyt.base.types import FloatArray, PositiveFloat, StrictBool, Vec3
+from PyFlyt.base import Randomizer
+from PyFlyt.base.types import (
+    FloatArray,
+    FrozenSequence,
+    PositiveFloat,
+    StrictBool,
+    Vec3,
+)
 from PyFlyt.core.vehicles import RocketConfig
 from PyFlyt.core.vehicles.presets import ROCKET_DEFAULT
 from PyFlyt.gym_envs.base_env import ObsT, PyFlytBaseEnv
@@ -20,8 +28,9 @@ class RocketEnvConfig(EnvConfig[RocketConfig]):
     """What every Rocket env is built from.
 
     Attributes:
-        drone_config (RocketConfig): the vehicle to fly; defaults to the
-            SpaceX-style booster (`ROCKET_DEFAULT`).
+        vehicle_pool (FrozenSequence[RocketConfig | Randomizer[RocketConfig]]):
+            the vehicles to fly, one per episode; defaults to the SpaceX-style
+            booster (`ROCKET_DEFAULT`) alone.
         start_pos (Vec3): spawn position of the vehicle.
         ceiling (PositiveFloat): the absolute ceiling of the flying area.
         max_displacement (PositiveFloat): the maximum horizontal distance the
@@ -30,7 +39,9 @@ class RocketEnvConfig(EnvConfig[RocketConfig]):
             environment.
     """
 
-    drone_config: RocketConfig = ROCKET_DEFAULT
+    vehicle_pool: FrozenSequence[RocketConfig | Randomizer[RocketConfig]] = Field(
+        default=(ROCKET_DEFAULT,), min_length=1, validate_default=True
+    )
     start_pos: Vec3 = (0.0, 0.0, 10.0)
     ceiling: PositiveFloat = np.inf
     max_displacement: PositiveFloat = np.inf

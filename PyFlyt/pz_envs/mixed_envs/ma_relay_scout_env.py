@@ -76,11 +76,10 @@ class MARelayScoutEnvConfig(MAQuadXFleetEnvConfig):
     ``uav_<num_scouts>`` fly the scouts.
 
     Attributes:
-        drone_config (MultirotorConfig): the vehicle of every scout; defaults
-            to the CrazyFlie quad-X (`QUADX_CF2X`).
-        randomizer (None | Randomizer[MultirotorConfig]): optional domain
-            randomizer. When set, a new scout vehicle is sampled from it for
-            every scout on every reset; the relay is never sampled.
+        vehicle_pool (FrozenSequence[MultirotorConfig | Randomizer[MultirotorConfig]]):
+            the vehicles of the scouts; defaults to the CrazyFlie quad-X
+            (`QUADX_CF2X`) alone. Each scout takes one entry on every reset,
+            and a `Randomizer` entry is sampled; the relay is never sampled.
         relay_config (AirshipConfig): the vehicle of the relay; a
             two-thruster airship at the default pose, with the `control_hz`
             of the scouts.
@@ -185,13 +184,15 @@ class MARelayScoutEnvConfig(MAQuadXFleetEnvConfig):
         Returns:
             Self: the validated config.
         """
-        if self.relay_config.control_hz != self.vehicle.control_hz:
-            raise ValueError(
-                f"`relay_config.control_hz` ({self.relay_config.control_hz}) "
-                f"must equal the scouts' `control_hz` ({self.vehicle.control_hz}): "
-                "one aviary step serves both vehicles, and `env_step_ratio` "
-                "comes from the scouts."
-            )
+        for index, vehicle in enumerate(self.pool_vehicles):
+            if self.relay_config.control_hz != vehicle.control_hz:
+                raise ValueError(
+                    f"`relay_config.control_hz` ({self.relay_config.control_hz}) "
+                    f"must equal the `control_hz` of the scouts "
+                    f"(`vehicle_pool[{index}]`: {vehicle.control_hz}): one "
+                    "aviary step serves both vehicles, and `env_step_ratio` "
+                    "comes from the scouts."
+                )
         return self
 
     @model_validator(mode="after")
@@ -395,8 +396,8 @@ class MARelayScoutEnv(
             agent_id (int): the agent id.
 
         Returns:
-            DroneConfig: `relay_config` for the relay; for a scout, a sample of
-                the randomizer if set, else `drone_config`.
+            DroneConfig: `relay_config` for the relay; for a scout, one entry
+                of `vehicle_pool`, sampled if it randomizes.
         """
         if agent_id == RELAY_ID:
             return self.config.relay_config

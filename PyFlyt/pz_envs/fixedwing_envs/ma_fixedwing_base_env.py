@@ -6,14 +6,21 @@ from typing import TypeVar
 
 import numpy as np
 from gymnasium import spaces
-from pydantic import model_validator
+from pydantic import Field, model_validator
 from typing_extensions import Self
 
-from PyFlyt.base.types import FloatArray, PositiveFloat, PositiveInt, StrictBool
+from PyFlyt.base import Randomizer
+from PyFlyt.base.types import (
+    FloatArray,
+    FrozenSequence,
+    PositiveFloat,
+    PositiveInt,
+    StrictBool,
+)
 from PyFlyt.core.utils.compile_helpers import jitter
 from PyFlyt.core.vehicles import FixedwingConfig
 from PyFlyt.core.vehicles.presets import ACROWING
-from PyFlyt.gym_envs.env_config import AngleRepresentation
+from PyFlyt.gym_envs.env_config import AngleRepresentation, check_pool_agrees
 from PyFlyt.gym_envs.env_payloads import AircraftEnvInfo
 from PyFlyt.pz_envs.ma_base_env import MAEnvConfig, MAPyFlytBaseEnv, MARenderMode, ObsT
 
@@ -22,9 +29,10 @@ class MAFixedwingEnvConfig(MAEnvConfig[FixedwingConfig]):
     """What every multi-agent Fixedwing env is built from.
 
     Attributes:
-        drone_config (FixedwingConfig): the vehicle every agent flies;
-            defaults to the aerobatic `ACROWING`. Any powered fixed-wing
-            works (`rotors` set).
+        vehicle_pool (FrozenSequence[FixedwingConfig | Randomizer[FixedwingConfig]]):
+            the vehicles the agents fly; defaults to the aerobatic `ACROWING`
+            alone. Any powered fixed-wing works (`rotors` set). Every entry
+            must have the same actuator count.
         assisted_flight (StrictBool): whether the action is the compact
             roll, pitch, yaw, thrust command (4 values) instead of one
             command per actuator (`num_actuators` values, 6 for `ACROWING`).
@@ -39,7 +47,9 @@ class MAFixedwingEnvConfig(MAEnvConfig[FixedwingConfig]):
         world_scale (PositiveFloat): scaling factor for the ground plane.
     """
 
-    drone_config: FixedwingConfig = ACROWING
+    vehicle_pool: FrozenSequence[FixedwingConfig | Randomizer[FixedwingConfig]] = Field(
+        default=(ACROWING,), min_length=1, validate_default=True
+    )
     assisted_flight: StrictBool = True
     flight_dome_size: PositiveFloat = 300.0
     max_duration_seconds: PositiveFloat = 60.0
@@ -54,11 +64,24 @@ class MAFixedwingEnvConfig(MAEnvConfig[FixedwingConfig]):
         Returns:
             Self: the validated config.
         """
-        if self.vehicle.rotors is None:
-            raise ValueError(
-                "`drone_config.rotors` must be set: the multi-agent fixed-wing "
-                "envs fly powered aircraft."
-            )
+        for index, vehicle in enumerate(self.pool_vehicles):
+            if vehicle.rotors is None:
+                raise ValueError(
+                    f"The `rotors` of `vehicle_pool[{index}]` must be set: the "
+                    "multi-agent fixed-wing envs fly powered aircraft."
+                )
+        return self
+
+    @model_validator(mode="after")
+    def _check_pool_actuators_agree(self) -> Self:
+        """Rejects a pool whose vehicles have different actuator counts.
+
+        Returns:
+            Self: the validated config.
+        """
+        check_pool_agrees(
+            "actuator count", [v.num_actuators for v in self.pool_vehicles]
+        )
         return self
 
 

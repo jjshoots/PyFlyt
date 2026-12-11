@@ -28,10 +28,11 @@ import pytest
 from gymnasium import spaces
 from pettingzoo.test import parallel_api_test
 from pettingzoo.test.seed_test import check_environment_deterministic_parallel
+from pydantic import Field
 from tiers import slow_except
 
 from PyFlyt.base import Randomizer, ScaledConfig
-from PyFlyt.base.types import FloatArray
+from PyFlyt.base.types import FloatArray, FrozenSequence
 from PyFlyt.core.vehicles import CameraConfig, DroneConfig, MultirotorConfig
 from PyFlyt.core.vehicles.presets import AIRSHIP_DEFAULT, GLIDER, HEX_X, QUADX_CF2X
 from PyFlyt.core.wind import ConstantWindConfig
@@ -701,7 +702,7 @@ def test_randomizer_samples_one_vehicle_per_agent() -> None:
         base=QUADX_CF2X,
         rules={"rotors.rotors.*.thrust_coef": ScaledConfig(low=0.5, high=1.5)},
     )
-    env = MAQuadXHoverEnvConfig(randomizer=randomizer).instantiate()
+    env = MAQuadXHoverEnvConfig(vehicle_pool=(randomizer,)).instantiate()
     try:
         env.reset(seed=SEED)
         first = [drone.hash for drone in env.aviary.config.drones]
@@ -862,7 +863,9 @@ def test_dogfight_first_step_carries_no_reward_from_the_reset() -> None:
 class _MixedFleetConfig(MAEnvConfig[MultirotorConfig]):
     """Config of a two-agent test fleet: an airship and a quad."""
 
-    drone_config: MultirotorConfig = QUADX_CF2X
+    vehicle_pool: FrozenSequence[MultirotorConfig | Randomizer[MultirotorConfig]] = (
+        Field(default=(QUADX_CF2X,), min_length=1, validate_default=True)
+    )
     flight_dome_size: float = 10.0
 
     @property
@@ -929,7 +932,7 @@ class _MixedFleetEnv(MAPyFlytBaseEnv[FloatArray, _MixedFleetConfig, AircraftEnvI
         Returns:
             DroneConfig: the vehicle.
         """
-        return AIRSHIP_DEFAULT if agent_id == 0 else self.config.drone_config
+        return AIRSHIP_DEFAULT if agent_id == 0 else self.config.vehicle
 
     def compute_observation_by_id(self, agent_id: int) -> FloatArray:
         """A zero observation.
@@ -993,7 +996,7 @@ def test_ma_env_config_defaults_to_still_air() -> None:
 def test_ma_quadx_env_takes_any_multirotor() -> None:
     """A hexacopter fleet has six auxiliary values per agent and passes the API test."""
     config = MAQuadXHoverEnvConfig(
-        drone_config=HEX_X,
+        vehicle_pool=(HEX_X,),
         start_pos=((-1.0, 0.0, 1.0), (1.0, 0.0, 1.0)),
         start_orn=((0.0, 0.0, 0.0),) * 2,
     )
@@ -1009,7 +1012,7 @@ def test_ma_quadx_env_takes_any_multirotor() -> None:
 def test_ma_quadx_mode_minus_one_has_one_pwm_per_rotor() -> None:
     """In flight mode -1, a hexacopter agent commands six rotors."""
     config = MAQuadXHoverEnvConfig(
-        drone_config=HEX_X,
+        vehicle_pool=(HEX_X,),
         flight_mode=-1,
         start_pos=((0.0, 0.0, 1.0),),
         start_orn=((0.0, 0.0, 0.0),),
@@ -1064,4 +1067,4 @@ def test_mixed_fleet_takes_one_action_shape_per_agent() -> None:
 def test_dogfight_rejects_a_glider() -> None:
     """The dogfight flies powered aircraft only."""
     with pytest.raises(pydantic.ValidationError, match="rotors"):
-        MAFixedwingDogfightEnvConfig(drone_config=GLIDER)
+        MAFixedwingDogfightEnvConfig(vehicle_pool=(GLIDER,))

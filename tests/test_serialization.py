@@ -239,9 +239,31 @@ def _randomized_env() -> QuadXHoverEnvConfig:
         QuadXHoverEnvConfig: the hover task with a randomized vehicle.
     """
     return QuadXHoverEnvConfig(
-        randomizer=Randomizer[MultirotorConfig](
-            base=presets.quadx_cf2x(),
-            rules={"rotors.rotors.*.max_rpm": ScaledConfig(low=0.9, high=1.1)},
+        vehicle_pool=(
+            Randomizer[MultirotorConfig](
+                base=presets.quadx_cf2x(),
+                rules={"rotors.rotors.*.max_rpm": ScaledConfig(low=0.9, high=1.1)},
+            ),
+        )
+    )
+
+
+def _mixed_pool_env() -> QuadXHoverEnvConfig:
+    """Builds an env config whose vehicle pool mixes plain vehicles and randomizers.
+
+    Returns:
+        QuadXHoverEnvConfig: the hover task over five entries of four frames.
+    """
+    rules: dict[str, DistributionConfig] = {
+        "rotors.rotors.*.thrust_coef": ScaledConfig(low=0.9, high=1.1)
+    }
+    return QuadXHoverEnvConfig(
+        vehicle_pool=(
+            presets.QUADX_CF2X,
+            Randomizer[MultirotorConfig](base=presets.HEX_X, rules=rules),
+            presets.OCT_X,
+            Randomizer[MultirotorConfig](base=presets.Y6, rules=rules),
+            presets.COAX_X8,
         )
     )
 
@@ -295,6 +317,7 @@ def _discover() -> dict[str, Callable[[], FrozenModel]]:
     cases["aviary:fleet"] = _fleet
     cases["randomizer:fleet"] = _randomized_fleet
     cases["gym_env:randomized"] = _randomized_env
+    cases["gym_env:mixed_pool"] = _mixed_pool_env
     cases["gym_env:wind_randomized"] = _wind_randomized_env
     return cases
 

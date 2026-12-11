@@ -85,18 +85,22 @@ Each [environment page](../environments) lists the full set of fields.
 
 ## The vehicle is a field
 
-The vehicle is the `drone_config` field.
+The vehicles are the `vehicle_pool` field: a tuple with one or more entries.
+Each entry is a vehicle Config, or a Randomizer of a vehicle Config.
 Thus a task runs with each vehicle of the correct class.
+On each `reset`, the environment uses one entry. If the pool has more than one entry, the environment selects one entry at random.
+If the entry is a Randomizer, the environment samples a new vehicle from it.
 The spawn pose of the vehicle comes from the `start_pos` and `start_orn` fields of the environment Config.
-An environment Config does not accept a `drone_config` with a pose that is not the default pose.
-An environment Config also does not accept a `flight_mode` that its vehicle class does not have.
+An environment Config does not accept a vehicle with a pose that is not the default pose.
+An environment Config also does not accept a `flight_mode` that a vehicle of the pool does not have.
+The entries of a pool must give the same spaces. A QuadX pool can mix rotor counts: the auxiliary state has zeros for the missing rotors.
 
 ```python
 from PyFlyt.core.vehicles import QUADX_CF2X
 from PyFlyt.gym_envs import QuadXHoverEnvConfig
 
 heavy = QUADX_CF2X.replace({"rotational_drag_coef": 5e-4})
-env = QuadXHoverEnvConfig(drone_config=heavy).instantiate()
+env = QuadXHoverEnvConfig(vehicle_pool=(heavy,)).instantiate()
 env.reset(seed=0)
 env.close()
 ```

@@ -98,12 +98,14 @@ def _env_config() -> QuadXHoverEnvConfig:
         QuadXHoverEnvConfig: the hover task, off its defaults.
     """
     return QuadXHoverEnvConfig(
-        randomizer=Randomizer[MultirotorConfig](
-            base=QUADX_CF2X,
-            rules={
-                "rotors.rotors.*.max_rpm": ScaledConfig(low=0.9, high=1.1),
-                "rotational_drag_coef": UniformConfig(low=0.0, high=2e-4),
-            },
+        vehicle_pool=(
+            Randomizer[MultirotorConfig](
+                base=QUADX_CF2X,
+                rules={
+                    "rotors.rotors.*.max_rpm": ScaledConfig(low=0.9, high=1.1),
+                    "rotational_drag_coef": UniformConfig(low=0.0, high=2e-4),
+                },
+            ),
         ),
         angle_representation="euler",
         flight_dome_size=5.0,

@@ -320,17 +320,17 @@ class MAFixedwingDogfightEnv(
 
         return start_pos, start_orn
 
-    def configure_drone(self, agent_id: int, drone_config: DroneConfig) -> DroneConfig:
+    def configure_drone(self, agent_id: int, vehicle: DroneConfig) -> DroneConfig:
         """Sends the aircraft of one agent off flying forwards.
 
         Args:
             agent_id (int): the agent id.
-            drone_config (DroneConfig): the posed vehicle config.
+            vehicle (DroneConfig): the posed vehicle config.
 
         Returns:
             DroneConfig: the vehicle config with its starting velocity set.
         """
-        return drone_config.replace(
+        return vehicle.replace(
             {"starting_velocity": as_vec3(self.start_velocity[agent_id])}
         )
 

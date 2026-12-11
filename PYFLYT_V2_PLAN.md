@@ -112,19 +112,16 @@ extremely complex work; always set the model explicitly. `pre-commit run --all-f
 
 Drift review, findings that still need a ruling (each is in the code now):
 
-1. **`MultirotorWaypointsEnvConfig` inherits `drone_config` and `randomizer` and forbids
-   them** (it uses a pool, `frames`). It is the one site left under ruling R18 ("an env
-   config does not inherit a field it forbids"). With single inheritance no base split
-   removes the two fields here and keeps them everywhere else. Options: (a) allow a config
-   to inherit from two pydantic bases; (b) a vehicle-pool slot on the root config, which
-   also settles Open 11 of `patterns.md` (`drone_config` beside `randomizer`) but changes
-   every env config's fields; (c) keep it as the recorded exception. Recommendation: (b).
+1. *Resolved 2026-12-11 (owner: "Put vehicle pool slot on root config"; ruling R19).*
+   The root env config has one vehicle slot, `vehicle_pool`, in place of `drone_config`
+   and `randomizer`. `MultirotorWaypointsEnvConfig` uses it (its `frames` is gone), which
+   settles the last R18 site and Open 11 of `patterns.md`.
 2. **A task config on a task config** (`RocketLandingWindEnvConfig`). Undrift: delete the
    subclass and register the id with a `RocketLandingEnvConfig` that sets the wind
    default; no registration passes a config today, so that is a small new registration
    shape. Recommendation: do it, or accept defaults-only variants as a stated exception.
 3. **Hooks that also write task state** (`sample_drone_config` / `scene_obstacles` set
-   `fault_onsets`, `info.frame_index`, the goal). Undrift: move the writes to
+   `fault_onsets` and the goal; `info.frame_index` moved to `reset_task` with R19). Undrift: move the writes to
    `reset_task`; the obstacle-avoidance goal draw then changes seeded episodes.
    Recommendation: do it.
 4. **Three ways to declare an env-config `Randomizer` default.** Undrift: move the
@@ -248,7 +245,7 @@ randomizer = Randomizer(
 sampled = randomizer.sample(np.random.default_rng(0))   # a fresh MultirotorConfig
 
 # an env is built from one config; it samples a new vehicle on every reset
-env = QuadXHoverEnvConfig(randomizer=randomizer).instantiate()
+env = QuadXHoverEnvConfig(vehicle_pool=(randomizer,)).instantiate()
 env.reset(seed=0)
 env.close()
 ```
@@ -294,7 +291,7 @@ plain Python; instances hold numpy.
 | Sign conventions / motor maps baked into `QuadX` Python | `RotorSpec` list + a mixer; `GeometryMixer` derives allocation from URDF geometry |
 | `assert`/`warnings.warn`/`ValueError` across ~7 files | `model_validator`s on configs (e.g. mixer rank check; orthogonality now *raises*) |
 | `Aviary(BulletClient)` inheritance leaking pybullet's API | `Aviary` **owns** `.client` and forwards nothing |
-| `drone_options` dicts mutated by envs | Env configs hold a `drone_config` and an optional `Randomizer` |
+| `drone_options` dicts mutated by envs | Env configs hold a `vehicle_pool` of vehicle configs and `Randomizer`s |
 | `register_controller` / `ControlClass` | `ModeControllerConfig` in `DroneConfig.mode_controllers` |
 | Flat env keyword arguments, free-form `info` dicts | One typed config per env; typed info models |
 
@@ -386,7 +383,7 @@ underwater, flapping wing.
 ### 6.3 Environments & experiments
 
 - [ ] **Task generalisation across morphologies.** Partly in place: every env config has a
-      `drone_config` field typed to its vehicle family and a `randomizer` field, and the
+      `vehicle_pool` field typed to its vehicle family (vehicles and `Randomizer`s), and the
       QuadX envs accept any multirotor that takes a 4-value command. Not done: the hover
       and waypoint tasks are still one env class per vehicle family, and no env flies the
       quadplane or the airship.
@@ -470,6 +467,9 @@ replaces it is an open decision.
 
 ### Resolved
 
+- **2026-12-11 — R19: one vehicle slot on the env config root** (Jet: "Put vehicle pool
+  slot on root config"). `vehicle_pool` replaces `drone_config` and `randomizer`; seeded
+  rollouts of every registered env are bit-identical before and after.
 - **2026-07-19 — Paper target: ICRA 2027** (deadline 2026-09-15). (Jet) — the deadline has
   passed; see Open.
 - **2026-07-19 — uv for install & deps.** (Jet)

@@ -105,15 +105,14 @@ aviary.disconnect()
 
 ## In an environment
 
-Each environment Config has a `randomizer` field.
-If you set it, the environment samples a new vehicle on each `reset`.
+An entry of the `vehicle_pool` field of an environment Config can be a Randomizer.
+The environment then samples a new vehicle from it on each `reset`.
 The environment uses its own random generator for the sample.
-It then does not use the `drone_config` field.
 
 ```python
 from PyFlyt.gym_envs import QuadXHoverEnvConfig
 
-env = QuadXHoverEnvConfig(randomizer=randomizer).instantiate()
+env = QuadXHoverEnvConfig(vehicle_pool=(randomizer,)).instantiate()
 
 env.reset(seed=0)
 first = env.aviary.config.drones[0]

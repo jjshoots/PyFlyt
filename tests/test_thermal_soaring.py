@@ -397,7 +397,7 @@ def test_config_json_round_trip() -> None:
     assert restored.hash == config.hash
     assert restored.wind_randomizer is not None
     assert type(restored.wind_randomizer.base) is ThermalWindConfig
-    assert type(restored.drone_config) is type(GLIDER)
+    assert type(restored.vehicle) is type(GLIDER)
 
 
 # ===================================================================== #
@@ -562,7 +562,7 @@ def test_reset_rejects_an_option() -> None:
 def test_config_rejects_a_powered_vehicle() -> None:
     """A vehicle with a motor is rejected."""
     with pytest.raises(pydantic.ValidationError, match="rotors"):
-        _config({"drone_config": FIXEDWING_DEFAULT})
+        _config({"vehicle_pool": (FIXEDWING_DEFAULT,)})
 
 
 def test_config_rejects_a_mode_other_than_zero() -> None:

@@ -23,7 +23,7 @@ Skills: `/fanout-gardener` (`.ruler/skills/fanout-gardener/`) finds and reverts 
 
 The contract for all PyFlyt code is the pattern library of the `fanout-gardener` skill:
 
-- `.ruler/skills/fanout-gardener/reference/patterns.md`: for each job, the canonical shape, the legit variants, the drift, the rulings (R1-R17) and the **Open** list.
+- `.ruler/skills/fanout-gardener/reference/patterns.md`: for each job, the canonical shape, the legit variants, the drift, the rulings (R1-R19) and the **Open** list.
 - `.ruler/skills/fanout-gardener/reference/north_star.md`: the exemplar file for each tier, with its skeleton, its known blemishes and the established exceptions.
 
 Read both before you add a config, a component, a vehicle, an env or a test. Copy the exemplar's shape, not its blemishes. An item under **Open** waits for an owner decision; do not add more of it and do not "fix" it in passing. `PYFLYT_V2_PLAN.md` section 2 holds the module map. The rules in short:
@@ -66,7 +66,7 @@ sampled = rand.sample(np_random)  # a new MultirotorConfig
 
 **Envs** (`PyFlyt/gym_envs/`, `PyFlyt/pz_envs/`; exemplars `quadx_envs/quadx_waypoints_env.py` and `pz_envs/ma_base_env.py`).
 
-- Every env has one config class on the tree `BaseEnvConfig` -> `EnvConfig` (Gymnasium) or `MAEnvConfig` (PettingZoo) -> family config -> task config, with `drone_config` and `randomizer` fields. An env takes `config` and `render_mode` and nothing else; `XEnvConfig().instantiate(render_mode)` builds it. The env passes `config` through `checked_env_config(config, XEnvConfig)`, which raises `TypeError` on any other type. The env sets the spawn pose: `drone_config` keeps the default pose.
+- Every env has one config class on the tree `BaseEnvConfig` -> `EnvConfig` (Gymnasium) or `MAEnvConfig` (PettingZoo) -> family config -> task config, with one vehicle slot, `vehicle_pool`: a non-empty tuple of vehicle configs and `Randomizer`s. Each episode flies one entry (no random draw for a one-entry pool), and a `Randomizer` entry is sampled. Write one vehicle as `vehicle_pool=(HEX_X,)`. An env takes `config` and `render_mode` and nothing else; `XEnvConfig().instantiate(render_mode)` builds it. The env passes `config` through `checked_env_config(config, XEnvConfig)`, which raises `TypeError` on any other type. The env sets the spawn pose: every vehicle of `vehicle_pool` keeps the default pose.
 - The common bases `PyFlytBaseEnv` and `MAPyFlytBaseEnv` own `reset` and `step`. A task env overrides hooks (`reset_task`, `compute_state`, `compute_term_trunc_reward`, or the `*_by_id` hooks), never `reset` or `step`.
 - Info is a typed model (`EnvInfo` and its subclasses, `gym_envs/env_payloads.py`) set through attributes and dumped to a `dict` only at the env API boundary. Reset options are a `ResetOptions` subclass; an unknown key raises in a Gymnasium env and is ignored in a PettingZoo env (`parse_known_reset_options`; PettingZoo's `parallel_api_test` requires it).
 

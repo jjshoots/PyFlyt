@@ -48,13 +48,14 @@ AgentInfos = dict[str, dict[str, InfoValue]]
 
 
 class MAEnvConfig(BaseEnvConfig[DroneT], Generic[DroneT]):
-    """What every multi-agent PyFlyt env is built from: a fleet of one vehicle.
+    """What every multi-agent PyFlyt env is built from: a fleet from one pool.
 
     Attributes:
-        drone_config (DroneT): the vehicle every agent flies.
-        randomizer (None | Randomizer[DroneT]): optional domain randomizer.
-            When set, a fresh vehicle is sampled from it for every agent on
-            every reset and `drone_config` is not used.
+        vehicle_pool (FrozenSequence[DroneT | Randomizer[DroneT]]): the
+            vehicles the agents fly, at least one. On every reset each agent
+            takes one entry: a pool of one entry makes no random draw, a
+            larger pool draws one index per agent. A `Randomizer` entry is
+            then sampled. Every entry must give the agents the same spaces.
         max_duration_seconds (PositiveFloat): simulated time after which an
             episode is truncated.
         angle_representation (AngleRepresentation): whether the observation
@@ -370,16 +371,14 @@ class MAPyFlytBaseEnv(
         self.start_pos, self.start_orn = self.spawn_poses()
         drones: list[DroneConfig] = []
         for agent_id in range(self.num_possible_agents):
-            drone_config = self.sample_drone_config(agent_id).with_pose(
+            vehicle = self.sample_drone_config(agent_id).with_pose(
                 start_pos=as_vec3(self.start_pos[agent_id]),
                 start_orn_euler=as_vec3(self.start_orn[agent_id]),
             )
-            drone_config = self.configure_drone(agent_id, drone_config)
+            vehicle = self.configure_drone(agent_id, vehicle)
             if self.uses_camera(agent_id):
-                drone_config = drone_config.replace(
-                    {"camera": self.config.onboard_camera}
-                )
-            drones.append(drone_config)
+                vehicle = vehicle.replace({"camera": self.config.onboard_camera})
+            drones.append(vehicle)
 
         # one wind for the whole fleet, drawn after every vehicle
         wind = self.sample_wind_config()
@@ -432,10 +431,11 @@ class MAPyFlytBaseEnv(
         raise NotImplementedError
 
     def sample_drone_config(self, agent_id: int) -> DroneConfig:
-        """The vehicle of one agent: a fresh sample if domain-randomizing.
+        """The vehicle of one agent: one entry of `vehicle_pool`, sampled if it randomizes.
 
         Called once per agent, in agent order, so every agent gets an
-        independent draw and a seeded reset is deterministic.
+        independent draw and a seeded reset is deterministic. A pool of one
+        entry makes no index draw.
 
         Args:
             agent_id (int): the agent id; the default ignores it, a mixed
@@ -444,9 +444,8 @@ class MAPyFlytBaseEnv(
         Returns:
             DroneConfig: the vehicle config, before it is posed.
         """
-        if self.config.randomizer is not None:
-            return self.config.randomizer.sample(self.np_random)
-        return self.config.drone_config
+        index = self.config.draw_pool_index(self.np_random)
+        return self.config.sample_pool_entry(index, self.np_random)
 
     def sample_wind_config(self) -> None | WindFieldConfig:
         """The wind of this episode: a fresh sample if wind-randomizing.
@@ -462,17 +461,17 @@ class MAPyFlytBaseEnv(
             return self.config.wind_randomizer.sample(self.np_random)
         return self.config.wind
 
-    def configure_drone(self, agent_id: int, drone_config: DroneConfig) -> DroneConfig:
+    def configure_drone(self, agent_id: int, vehicle: DroneConfig) -> DroneConfig:
         """Adapts the posed vehicle of one agent to the task.
 
         Args:
             agent_id (int): the agent id.
-            drone_config (DroneConfig): the posed vehicle config.
+            vehicle (DroneConfig): the posed vehicle config.
 
         Returns:
             DroneConfig: the vehicle config to spawn; by default unchanged.
         """
-        return drone_config
+        return vehicle
 
     def uses_camera(self, agent_id: int) -> bool:
         """Whether the vehicle of an agent carries the onboard camera.

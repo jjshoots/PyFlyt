@@ -176,7 +176,7 @@ def test_sampled_frame_is_randomized() -> None:
         base=HEX_X,
         rules={"rotors.rotors.*.thrust_coef": ScaledConfig(low=0.5, high=0.6)},
     )
-    env = _make_env(MultirotorWaypointsEnvConfig(frames=(frame,)))
+    env = _make_env(MultirotorWaypointsEnvConfig(vehicle_pool=(frame,)))
     try:
         _, info = env.reset(seed=SEED)
         assert info["frame_index"] == 0
@@ -277,7 +277,7 @@ def test_last_waypoint_terminates_as_success() -> None:
     [
         MultirotorWaypointsEnvConfig(),
         MultirotorWaypointsEnvConfig(
-            frames=(MORPHOLOGY_FRAMES[2],), flight_mode=7, sparse_reward=True
+            vehicle_pool=(MORPHOLOGY_FRAMES[2],), flight_mode=7, sparse_reward=True
         ),
     ],
     ids=["default", "one_frame"],
@@ -289,24 +289,26 @@ def test_config_json_round_trip(config: MultirotorWaypointsEnvConfig) -> None:
     )
     assert restored == config
     assert restored.hash == config.hash
-    assert type(restored.frames[0].base) is MultirotorConfig
+    entry = restored.vehicle_pool[0]
+    assert isinstance(entry, Randomizer)
+    assert type(entry.base) is MultirotorConfig
 
 
 def test_config_defaults() -> None:
     """The default pool is the five presets; the spaces come from the largest."""
     config = MultirotorWaypointsEnvConfig()
-    assert config.frames == MORPHOLOGY_FRAMES
-    assert [len(f.base.rotors.rotors) for f in config.frames] == ROTOR_COUNTS
+    assert config.vehicle_pool == MORPHOLOGY_FRAMES
+    assert [len(v.rotors.rotors) for v in config.pool_vehicles] == ROTOR_COUNTS
     assert config.vehicle == QUADX_CF2X
     assert config.auxiliary_dim == 8
     assert config.max_steps == 600
     assert config.env_step_ratio == 4
 
 
-def test_config_rejects_empty_frames() -> None:
+def test_config_rejects_empty_pool() -> None:
     """An empty pool is rejected."""
-    with pytest.raises(pydantic.ValidationError, match="frames"):
-        MultirotorWaypointsEnvConfig(frames=())
+    with pytest.raises(pydantic.ValidationError, match="vehicle_pool"):
+        MultirotorWaypointsEnvConfig(vehicle_pool=())
 
 
 def test_config_rejects_mixed_control_hz() -> None:
@@ -315,12 +317,12 @@ def test_config_rejects_mixed_control_hz() -> None:
         base=HEX_X.replace({"control_hz": 240}), rules={}
     )
     with pytest.raises(pydantic.ValidationError, match="control_hz"):
-        MultirotorWaypointsEnvConfig(frames=(MORPHOLOGY_FRAMES[0], fast))
+        MultirotorWaypointsEnvConfig(vehicle_pool=(MORPHOLOGY_FRAMES[0], fast))
 
 
 @pytest.mark.parametrize("flight_mode", [-1, 8])
 def test_config_rejects_flight_mode(flight_mode: int) -> None:
-    """Mode -1 (one pwm per rotor) and a mode that is not built in are rejected."""
+    """Mode -1 (one pwm per rotor, so its bounds differ over the pool) and an unknown mode are rejected."""
     with pytest.raises(pydantic.ValidationError, match="flight_mode"):
         MultirotorWaypointsEnvConfig(flight_mode=flight_mode)
 
@@ -331,19 +333,14 @@ def test_config_rejects_a_frame_pose() -> None:
         base=HEX_X.with_pose(start_pos=(1.0, 0.0, 1.0)), rules={}
     )
     with pytest.raises(pydantic.ValidationError, match="start_pos"):
-        MultirotorWaypointsEnvConfig(frames=(posed,))
+        MultirotorWaypointsEnvConfig(vehicle_pool=(posed,))
 
 
-def test_config_rejects_randomizer() -> None:
-    """The inherited `randomizer` is not used, so setting it is rejected."""
-    with pytest.raises(pydantic.ValidationError, match="randomizer"):
-        MultirotorWaypointsEnvConfig(randomizer=MORPHOLOGY_FRAMES[0])
-
-
-def test_config_rejects_drone_config() -> None:
-    """The inherited `drone_config` is not used, so changing it is rejected."""
-    with pytest.raises(pydantic.ValidationError, match="drone_config"):
-        MultirotorWaypointsEnvConfig(drone_config=HEX_X)
+def test_config_accepts_a_one_vehicle_pool_in_flight_mode_minus_one() -> None:
+    """A pool of one rotor count may fly mode -1: its action bounds agree."""
+    config = MultirotorWaypointsEnvConfig(vehicle_pool=(HEX_X,), flight_mode=-1)
+    assert len(config.action_bounds.low) == 6
+    assert config.auxiliary_dim == 6
 
 
 def test_env_rejects_another_config_type() -> None:
@@ -359,7 +356,7 @@ def test_env_rejects_another_config_type() -> None:
 
 
 def test_reset_rejects_bad_options() -> None:
-    """An unknown key, a non-int index and an index outside `frames` raise."""
+    """An unknown key, a non-int index and an index outside `vehicle_pool` raise."""
     env = _make_env()
     try:
         with pytest.raises(pydantic.ValidationError, match="frame_idx"):

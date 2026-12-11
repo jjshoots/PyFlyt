@@ -11,11 +11,17 @@ from __future__ import annotations
 
 import numpy as np
 from gymnasium import spaces
-from pydantic import model_validator
+from pydantic import Field, model_validator
 from typing_extensions import Self
 
 from PyFlyt.base import Randomizer, UniformConfig
-from PyFlyt.base.types import FloatArray, PositiveFloat, StrictBool, Vec3
+from PyFlyt.base.types import (
+    FloatArray,
+    FrozenSequence,
+    PositiveFloat,
+    StrictBool,
+    Vec3,
+)
 from PyFlyt.core.simulation import AnyWindFieldConfig
 from PyFlyt.core.vehicles import FixedwingConfig
 from PyFlyt.core.vehicles.presets import GLIDER
@@ -78,8 +84,9 @@ class FixedwingThermalSoaringEnvConfig(FixedwingEnvConfig):
     `ThermalWindConfig`, and leave the other ``None``.
 
     Attributes:
-        drone_config (FixedwingConfig): the vehicle; it must be unpowered
-            (`rotors=None`); defaults to `GLIDER`.
+        vehicle_pool (FrozenSequence[FixedwingConfig | Randomizer[FixedwingConfig]]):
+            the vehicles, one per episode; each must be unpowered
+            (`rotors=None`). Defaults to `GLIDER` alone.
         start_pos (Vec3): spawn position; the vehicle starts heading +x at
             the preset's `starting_velocity`.
         flight_dome_size (PositiveFloat): distance from the origin beyond
@@ -94,7 +101,9 @@ class FixedwingThermalSoaringEnvConfig(FixedwingEnvConfig):
             and right updraft probes from the vehicle, metres.
     """
 
-    drone_config: FixedwingConfig = GLIDER
+    vehicle_pool: FrozenSequence[FixedwingConfig | Randomizer[FixedwingConfig]] = Field(
+        default=(GLIDER,), min_length=1, validate_default=True
+    )
     start_pos: Vec3 = (0.0, 0.0, 100.0)
     flight_dome_size: PositiveFloat = 600.0
     max_duration_seconds: PositiveFloat = 120.0
@@ -109,11 +118,12 @@ class FixedwingThermalSoaringEnvConfig(FixedwingEnvConfig):
         Returns:
             Self: the validated config.
         """
-        if self.vehicle.rotors is not None:
-            raise ValueError(
-                "`drone_config.rotors` must be None: the thermal soaring task "
-                "flies an unpowered glider (use `GLIDER`)."
-            )
+        for index, vehicle in enumerate(self.pool_vehicles):
+            if vehicle.rotors is not None:
+                raise ValueError(
+                    f"The `rotors` of `vehicle_pool[{index}]` must be None: the "
+                    "thermal soaring task flies an unpowered glider (use `GLIDER`)."
+                )
         return self
 
     @model_validator(mode="after")

@@ -30,6 +30,8 @@ from pydantic_core import PydanticUndefined
 from sphinx import addnodes
 from sphinx.application import Sphinx
 
+from PyFlyt.base import Randomizer
+
 DOCS_DIR = Path(__file__).resolve().parent.parent
 
 # --------------------------------------------------------------------------- #
@@ -196,6 +198,16 @@ def preset_name(value: BaseModel) -> None | str:
 
 def short_repr(value: Any, limit: int = 48) -> str:
     """A repr that names presets and keeps nested models short."""
+    if isinstance(value, Randomizer):
+        rules = len(value.rules)
+        return f"Randomizer({short_repr(value.base, limit)}, {rules} rules)"
+    if isinstance(value, tuple) and value and all(isinstance(v, BaseModel) for v in value):
+        # a sequence of models, such as a vehicle pool: name each entry
+        items = [short_repr(v, limit) for v in value]
+        text = f"({', '.join(items)}{',' if len(items) == 1 else ''})"
+        if len(text) <= 2 * limit:
+            return text
+        return f"({items[0]}, ... {len(items)} entries)"
     if isinstance(value, BaseModel):
         name = preset_name(value)
         if name is not None:

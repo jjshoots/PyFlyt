@@ -9,10 +9,11 @@ from typing import Literal, TypeVar
 
 import numpy as np
 from gymnasium import spaces
-from pydantic import model_validator
+from pydantic import Field, model_validator
 from typing_extensions import Self
 
-from PyFlyt.base.types import PositiveFloat, StrictInt
+from PyFlyt.base import Randomizer
+from PyFlyt.base.types import FloatArray, FrozenSequence, PositiveFloat, StrictInt
 from PyFlyt.core.vehicles import (
     ModeControllerConfig,
     MultirotorConfig,
@@ -24,6 +25,7 @@ from PyFlyt.gym_envs.env_config import (
     EnvConfig,
     RenderMode,
     check_flight_mode_supported,
+    check_pool_agrees,
     custom_mode_bounds,
 )
 from PyFlyt.gym_envs.env_payloads import AircraftEnvInfo
@@ -146,10 +148,13 @@ class QuadXEnvConfig(EnvConfig[MultirotorConfig]):
     """What every QuadX env is built from.
 
     Attributes:
-        drone_config (MultirotorConfig): the vehicle to fly; defaults to the
-            CrazyFlie quad-X (`QUADX_CF2X`). Any multirotor works: the
-            auxiliary state and a flight mode -1 action have one value per
-            rotor.
+        vehicle_pool (FrozenSequence[MultirotorConfig | Randomizer[MultirotorConfig]]):
+            the vehicles to fly, one per episode; defaults to the CrazyFlie
+            quad-X (`QUADX_CF2X`) alone. Any multirotor works. The auxiliary
+            state has one value per rotor of the largest vehicle of the pool,
+            zero-padded for a smaller one. Every entry must fly `flight_mode`
+            with the same action bounds, so flight mode -1 (one pwm per
+            rotor) needs one rotor count over the pool.
         flight_mode (StrictInt): the flight mode of the UAV; it fixes the
             meaning and the bounds of the action.
         flight_dome_size (PositiveFloat): radius of the allowable flying area
@@ -160,19 +165,21 @@ class QuadXEnvConfig(EnvConfig[MultirotorConfig]):
             `max_setpoint_velocity`].
     """
 
-    drone_config: MultirotorConfig = QUADX_CF2X
+    vehicle_pool: FrozenSequence[MultirotorConfig | Randomizer[MultirotorConfig]] = (
+        Field(default=(QUADX_CF2X,), min_length=1, validate_default=True)
+    )
     flight_mode: StrictInt = 0
     flight_dome_size: PositiveFloat = np.inf
     max_setpoint_velocity: PositiveFloat = math.pi
 
     @model_validator(mode="after")
     def _check_flight_mode_supported(self) -> Self:
-        """Rejects a `flight_mode` that the vehicle does not implement.
+        """Rejects a `flight_mode` that a vehicle of the pool does not implement.
 
         Returns:
             Self: the validated config.
         """
-        check_flight_mode_supported(self.vehicle, self.flight_mode)
+        check_flight_mode_supported(self.pool_vehicles, self.flight_mode)
         return self
 
     @model_validator(mode="after")
@@ -185,9 +192,24 @@ class QuadXEnvConfig(EnvConfig[MultirotorConfig]):
         _ = self.action_bounds
         return self
 
-    @property
-    def action_bounds(self) -> SetpointBounds:
-        """The bounds of the action of the configured flight mode.
+    @model_validator(mode="after")
+    def _check_pool_action_bounds_agree(self) -> Self:
+        """Rejects a pool whose vehicles give `flight_mode` different action bounds.
+
+        Returns:
+            Self: the validated config.
+        """
+        check_pool_agrees(
+            f"action bounds in `flight_mode` {self.flight_mode}",
+            [self.vehicle_action_bounds(v) for v in self.pool_vehicles],
+        )
+        return self
+
+    def vehicle_action_bounds(self, vehicle: MultirotorConfig) -> SetpointBounds:
+        """The bounds of the action of the configured flight mode, for one vehicle.
+
+        Args:
+            vehicle (MultirotorConfig): a vehicle of the pool.
 
         Returns:
             SetpointBounds: see :func:`quadx_action_bounds`.
@@ -196,9 +218,21 @@ class QuadXEnvConfig(EnvConfig[MultirotorConfig]):
             self.flight_mode,
             self.flight_dome_size,
             self.max_setpoint_velocity,
-            self.vehicle.mode_controllers,
-            self.num_rotors,
+            vehicle.mode_controllers,
+            len(vehicle.rotors.rotors),
         )
+
+    @property
+    def action_bounds(self) -> SetpointBounds:
+        """The bounds of the action of the configured flight mode.
+
+        Every entry of the pool has the same bounds
+        (`_check_pool_action_bounds_agree`).
+
+        Returns:
+            SetpointBounds: see :func:`quadx_action_bounds`.
+        """
+        return self.vehicle_action_bounds(self.vehicle)
 
     @property
     def num_rotors(self) -> int:
@@ -211,15 +245,13 @@ class QuadXEnvConfig(EnvConfig[MultirotorConfig]):
 
     @property
     def auxiliary_dim(self) -> int:
-        """Size of the auxiliary state in the observation.
-
-        A task that flies several frames overrides this to the largest rotor
-        count and zero-pads the smaller frames in `compute_auxiliary`.
+        """Size of the auxiliary state: one slot per rotor of the largest vehicle.
 
         Returns:
-            int: one throttle per rotor of the vehicle, `num_rotors`.
+            int: the largest rotor count of the pool; a vehicle with fewer
+                rotors fills the remaining slots with zeros.
         """
-        return self.num_rotors
+        return max(len(vehicle.rotors.rotors) for vehicle in self.pool_vehicles)
 
 
 QuadXConfigT = TypeVar("QuadXConfigT", bound=QuadXEnvConfig)
@@ -251,6 +283,18 @@ class QuadXBaseEnv(PyFlytBaseEnv[ObsT, QuadXConfigT, QuadXInfoT]):
             auxiliary_dim=config.auxiliary_dim,
             flight_mode=config.flight_mode,
         )
+
+    def compute_auxiliary(self) -> FloatArray:
+        """Returns the rotor throttles, padded with zeros to `auxiliary_dim`.
+
+        Returns:
+            FloatArray: (auxiliary_dim,) throttles, zeros after the last rotor
+                of a vehicle smaller than the largest of the pool.
+        """
+        aux_state = self.aviary.aux_state(0)
+        padded = np.zeros((self.auxiliary_space.shape[0],))
+        padded[: aux_state.shape[0]] = aux_state
+        return padded
 
     def compute_base_term_trunc_reward(self) -> None:
         """Applies the termination rules that every QuadX task shares."""

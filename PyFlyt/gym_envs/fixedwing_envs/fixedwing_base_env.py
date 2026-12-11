@@ -6,10 +6,11 @@ from typing import TypeVar
 
 import numpy as np
 from gymnasium import spaces
-from pydantic import model_validator
+from pydantic import Field, model_validator
 from typing_extensions import Self
 
-from PyFlyt.base.types import FloatArray, PositiveFloat, StrictInt
+from PyFlyt.base import Randomizer
+from PyFlyt.base.types import FloatArray, FrozenSequence, PositiveFloat, StrictInt
 from PyFlyt.core.vehicles import FixedwingConfig
 from PyFlyt.core.vehicles.presets import FIXEDWING_DEFAULT
 from PyFlyt.gym_envs.base_env import ObsT, PyFlytBaseEnv
@@ -17,6 +18,7 @@ from PyFlyt.gym_envs.env_config import (
     EnvConfig,
     RenderMode,
     check_flight_mode_supported,
+    check_pool_agrees,
 )
 from PyFlyt.gym_envs.env_payloads import AircraftEnvInfo
 
@@ -25,26 +27,46 @@ class FixedwingEnvConfig(EnvConfig[FixedwingConfig]):
     """What every Fixedwing env is built from.
 
     Attributes:
-        drone_config (FixedwingConfig): the vehicle to fly; defaults to the
-            standard plane (`FIXEDWING_DEFAULT`). An unpowered vehicle
-            (`rotors=None`, e.g. `GLIDER`) flies with a 3-value action.
+        vehicle_pool (FrozenSequence[FixedwingConfig | Randomizer[FixedwingConfig]]):
+            the vehicles to fly, one per episode; defaults to the standard
+            plane (`FIXEDWING_DEFAULT`) alone. An unpowered vehicle
+            (`rotors=None`, e.g. `GLIDER`) flies with a 3-value action. Every
+            entry must have the same actuator and rotor counts.
         flight_mode (StrictInt): the flight mode of the UAV.
         flight_dome_size (PositiveFloat): radius of the allowable flying area
             around the origin.
     """
 
-    drone_config: FixedwingConfig = FIXEDWING_DEFAULT
+    vehicle_pool: FrozenSequence[FixedwingConfig | Randomizer[FixedwingConfig]] = Field(
+        default=(FIXEDWING_DEFAULT,), min_length=1, validate_default=True
+    )
     flight_mode: StrictInt = 0
     flight_dome_size: PositiveFloat = np.inf
 
     @model_validator(mode="after")
     def _check_flight_mode_supported(self) -> Self:
-        """Rejects a `flight_mode` that the vehicle does not implement.
+        """Rejects a `flight_mode` that a vehicle of the pool does not implement.
 
         Returns:
             Self: the validated config.
         """
-        check_flight_mode_supported(self.vehicle, self.flight_mode)
+        check_flight_mode_supported(self.pool_vehicles, self.flight_mode)
+        return self
+
+    @model_validator(mode="after")
+    def _check_pool_actuators_agree(self) -> Self:
+        """Rejects a pool whose vehicles have different actuator or rotor counts.
+
+        Returns:
+            Self: the validated config.
+        """
+        check_pool_agrees(
+            "(actuator count, rotor count)",
+            [
+                (v.num_actuators, 0 if v.rotors is None else len(v.rotors.rotors))
+                for v in self.pool_vehicles
+            ],
+        )
         return self
 
 

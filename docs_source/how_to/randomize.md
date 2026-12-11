@@ -109,7 +109,7 @@ aviary.disconnect()
 ## Randomize the vehicle of an environment
 
 1. Make a Randomizer with a vehicle Config as its base.
-2. Give the Randomizer to the `randomizer` field of the environment Config.
+2. Put the Randomizer in the `vehicle_pool` field of the environment Config, as a tuple of one entry.
 
 The environment samples a new vehicle on each `reset`.
 It uses its own seeded random generator, thus the same seed gives the same vehicle.
@@ -117,7 +117,7 @@ It uses its own seeded random generator, thus the same seed gives the same vehic
 ```python
 from PyFlyt.gym_envs import QuadXHoverEnvConfig
 
-env = QuadXHoverEnvConfig(randomizer=rotor_spread).instantiate()
+env = QuadXHoverEnvConfig(vehicle_pool=(rotor_spread,)).instantiate()
 
 env.reset(seed=1)
 first = env.aviary.config.drones[0].rotors.rotors[0].max_rpm

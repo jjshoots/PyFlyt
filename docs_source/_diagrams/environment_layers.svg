@@ -28,7 +28,7 @@
   <text x="416" y="219" text-anchor="start" class="pf-sub pf-code">Config: MAEnvConfig (adds flight_dome_size)</text>
   <rect class="pf-box-accent" x="16" y="246" width="748" height="52" rx="6"/>
   <text x="390" y="268" text-anchor="middle" class="pf-title">BaseEnvConfig: the fields of each environment Config</text>
-  <text x="390" y="286" text-anchor="middle" class="pf-sub pf-code">drone_config, randomizer, agent_hz, max_duration_seconds, angle_representation, world_scale, camera</text>
+  <text x="390" y="286" text-anchor="middle" class="pf-sub pf-code">vehicle_pool, agent_hz, max_duration_seconds, angle_representation, world_scale, camera</text>
   <path class="pf-arrow" d="M196 232 L196 243" marker-end="url(#environment_layers-n)"/>
   <path class="pf-arrow" d="M584 232 L584 243" marker-end="url(#environment_layers-n)"/>
   <path class="pf-arrow" d="M390 298 L390 325" marker-end="url(#environment_layers-n)"/>

@@ -127,7 +127,7 @@ def test_config_rejects_a_sampled_fault_over_a_fixed_one() -> None:
     vehicle = _hex_with_faults({0: RotorFaultSpec(onset=1.0)})
     with pytest.raises(ValidationError, match="num_faults"):
         MultirotorRotorFaultEnvConfig(
-            drone_config=vehicle, faults=RotorFaultSampler(num_faults=1)
+            vehicle_pool=(vehicle,), faults=RotorFaultSampler(num_faults=1)
         )
 
 
@@ -205,7 +205,7 @@ def test_action_space_is_finite_per_rotor() -> None:
     assert default.low == (0.0,) * 6
     assert default.high == (0.8,) * 6
 
-    octo = MultirotorRotorFaultEnvConfig(drone_config=OCT_X).action_bounds
+    octo = MultirotorRotorFaultEnvConfig(vehicle_pool=(OCT_X,)).action_bounds
     assert len(octo.low) == 8
 
     mode_zero = MultirotorRotorFaultEnvConfig(flight_mode=0).action_bounds
@@ -220,7 +220,7 @@ def test_action_space_is_finite_per_rotor() -> None:
 def test_fault_flag_rises_at_onset() -> None:
     """The flag of the faulted rotor alone becomes 1 once the onset passes."""
     config = MultirotorRotorFaultEnvConfig(
-        drone_config=_hex_with_faults({2: RotorFaultSpec(onset=0.5)}),
+        vehicle_pool=(_hex_with_faults({2: RotorFaultSpec(onset=0.5)}),),
         faults=RotorFaultSampler(num_faults=0),
     )
     env = _make_env(config)
@@ -246,7 +246,7 @@ def test_forced_full_loss_crash_ends_at_exactly_the_failure_penalty() -> None:
     """A loss of every rotor at t = 0 crashes; that step's reward is -100."""
     lost = RotorFaultSpec(onset=0.0, effectiveness=0.0)
     config = MultirotorRotorFaultEnvConfig(
-        drone_config=_hex_with_faults(dict.fromkeys(range(6), lost)),
+        vehicle_pool=(_hex_with_faults(dict.fromkeys(range(6), lost)),),
         faults=RotorFaultSampler(num_faults=0),
     )
     env = _make_env(config)
@@ -334,7 +334,7 @@ def test_check_env() -> None:
 def test_octorotor_variant_runs() -> None:
     """An octorotor with two sampled faults flies a 1 s rollout inside its space."""
     config = MultirotorRotorFaultEnvConfig(
-        drone_config=OCT_X, faults=RotorFaultSampler(num_faults=2)
+        vehicle_pool=(OCT_X,), faults=RotorFaultSampler(num_faults=2)
     )
     env = _make_env(config)
     try:

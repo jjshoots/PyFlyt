@@ -330,7 +330,7 @@ env.close()
 | Reset | Each `reset` makes a new Aviary and sets the flight mode. Then it runs 10 control steps before the first observation. A Gymnasium `reset` rejects an unknown option key; a PettingZoo `reset` ignores it. |
 | Seed | `reset(seed=...)` seeds the one random generator of the environment. The task, the Randomizer and the simulation use this generator. |
 | Info | Each environment has a fixed set of keys in `info`. Each key is present after each `reset` and each `step`. |
-| Vehicle | The `drone_config` field sets the vehicle. Its pose must be the default pose: `start_pos` and `start_orn` set the start. If you set the `randomizer` field, it samples a new vehicle for each episode. |
+| Vehicle | The `vehicle_pool` field sets the vehicles. Each entry is a vehicle Config or a Randomizer. Each episode uses one entry. Each pose must be the default pose: `start_pos` and `start_orn` set the start. |
 | Simulation | `env.unwrapped.aviary` is the Aviary of the current episode. |
 
 The [environment Configs page](concepts/env_configs) explains the design.

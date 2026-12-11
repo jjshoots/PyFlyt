@@ -327,7 +327,7 @@ Why it is the exemplar:
   (`EnvInfo.to_info`, `env_payloads.py:44`).
 - All sampling goes through gymnasium's seeded `self.np_random`.
 - The base builds the simulator from the config tree each episode:
-  the randomizer's sample or the fixed config, `.with_pose(...)`,
+  one entry of `vehicle_pool` (sampled if it is a `Randomizer`), `.with_pose(...)`,
   `AviaryConfig(...).instantiate(np_random=self.np_random)`
   (`base_env.py:165-199`).
 
@@ -380,7 +380,7 @@ Why it is the exemplar:
   after the physics loop, holds them as arrays indexed by agent id and one
   info model per agent, and turns them into dicts in one place.
 - One generator, `self.np_random` (`ma_base_env.py:180`), reseeded by `reset`
-  and shared by the randomizer, the spawn sampling and the simulation.
+  and shared by the vehicle pool, the spawn sampling and the simulation.
 - The fleet is a list of configs built from the config tree in `begin_reset`
   (`ma_base_env.py:288-319`); a per-agent change derives a new config with
   `.replace({...})` in `configure_drone`.

@@ -20,7 +20,7 @@ It breaks the 1.0 API throughout and ships no compatibility layer.
 - Shared field types in `PyFlyt.base.types`: strict scalars, range-constrained numbers, `Vec2`/`Vec3`/`Vec4`, the self-normalizing `UnitVec3`, and the array aliases `FloatArray`, `IntArray`, `BoolArray`, `VectorLike`.
 - **`AviaryConfig`**, the root of the config tree: one serializable, hashable object that describes a whole simulation, including a JSON round trip of mixed fleets.
 - **Domain randomization**: `Randomizer`, which samples validated configs from a base config and `path -> distribution` rules, and the distribution family `UniformConfig`, `NormalConfig`, `ScaledConfig`, `ShiftedConfig`, `ChoiceConfig`.
-- A `randomizer` field on every environment config, sampling a fresh vehicle per episode (per agent in the PettingZoo envs).
+- A `vehicle_pool` field on every environment config, the one vehicle slot: a non-empty tuple whose entries are vehicle configs of the env's family or `Randomizer`s over one. Each episode (each agent, in the PettingZoo envs) flies one entry: a pool of one entry makes no random draw, a larger pool draws one index from the env's generator, and a `Randomizer` entry is sampled. The Gymnasium bases keep the drawn index as `pool_index`. Every entry must share one `control_hz` and give the env the same spaces; the QuadX Gymnasium envs accept mixed rotor counts and zero-pad the auxiliary state to the largest.
 - **Generic multirotor**: `MultirotorConfig` / `Multirotor` for any rotor count and layout, with the mixer family `SignMixerConfig` and `GeometryMixerConfig`. The geometry mixer derives the allocation from the rotor positions in the URDF and rejects a layout that is not controllable.
 - Multirotor presets `HEX_X`, `OCT_X`, `COAX_X8` and `Y6`.
 - **Quadplane VTOL**: `QuadplaneConfig` / `Quadplane` and the preset `QUADPLANE_DEFAULT`.
@@ -35,7 +35,6 @@ It breaks the 1.0 API throughout and ships no compatibility layer.
 - `CameraConfig` as a field of every vehicle config.
 - Preset builder functions in `PyFlyt.core.vehicles.presets` (`quadx_cf2x()`, `fixedwing_default()`, ...) beside the preset constants.
 - **Typed environment configs**: one config class per environment (`QuadXHoverEnvConfig`, `RocketLandingEnvConfig`, `MAFixedwingDogfightEnvConfig`, ...), each with `instantiate(render_mode)`, and `WaypointHandlerConfig` for the waypoint tasks.
-- A `drone_config` field on every environment config, so a task runs on any vehicle of its family.
 - Typed info models (`EnvInfo`, `AircraftEnvInfo`, `WaypointEnvInfo`, `BallInCupEnvInfo`, `RocketEnvInfo`, `DogfightEnvInfo`) and typed reset options (`ResetOptions`, `RocketResetOptions`).
 - Common environment bases `PyFlytBaseEnv` (Gymnasium) and `MAPyFlytBaseEnv` (PettingZoo), which own the `reset` and `step` skeletons and expose hooks.
 - `wind` and `wind_randomizer` fields on every environment config, and the `sample_wind_config` hook of the env bases: a fixed wind, or a new wind sampled each episode.
@@ -138,7 +137,7 @@ It breaks the 1.0 API throughout and ships no compatibility layer.
 - Re-running a config class definition (a notebook cell) raised `ConfigRegistrationError`; it now replaces its earlier registration. Two different classes with one variant still raise.
 - `Aviary.set_armed`, `set_mode`, `set_setpoint` and `set_all_setpoints` accept any sequence, check the whole call before changing any drone, and raise errors naming the drone, the expected setpoint shape for its mode and what was received (a tuple no longer arms every drone).
 - Every env raises `TypeError` naming its config class when `config` is a dict or another env's config, instead of failing later or running the wrong task.
-- An env config rejects a spawn pose set on `drone_config` (the env overrode it silently) and a `flight_mode` the vehicle does not implement (it failed only at `reset`).
+- An env config rejects a spawn pose set on a vehicle of `vehicle_pool` (the env overrode it silently) and a `flight_mode` the vehicle does not implement (it failed only at `reset`).
 - The Gymnasium envs report `metadata["render_fps"]` as their `agent_hz` instead of a fixed 30.
 - The PettingZoo envs pass PettingZoo's `parallel_api_test` unpatched: an unknown reset-option key is ignored at the PettingZoo boundary (the Gymnasium envs stay strict). Their `render_mode` type now admits `"human"` only, as the runtime does.
 - `FlattenWaypointEnv` validates `context_length` as a positive integer.

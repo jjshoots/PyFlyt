@@ -7,10 +7,11 @@ from typing import TypeVar
 
 import numpy as np
 from gymnasium import spaces
-from pydantic import model_validator
+from pydantic import Field, model_validator
 from typing_extensions import Self
 
-from PyFlyt.base.types import StrictInt, Vec3
+from PyFlyt.base import Randomizer
+from PyFlyt.base.types import FrozenSequence, StrictInt, Vec3
 from PyFlyt.core.vehicles import AirshipConfig, ModeControllerConfig, SetpointBounds
 from PyFlyt.core.vehicles.presets import AIRSHIP_DEFAULT
 from PyFlyt.gym_envs.base_env import ObsT, PyFlytBaseEnv
@@ -18,6 +19,7 @@ from PyFlyt.gym_envs.env_config import (
     EnvConfig,
     RenderMode,
     check_flight_mode_supported,
+    check_pool_agrees,
     custom_mode_bounds,
 )
 from PyFlyt.gym_envs.env_payloads import AircraftEnvInfo
@@ -66,25 +68,29 @@ class AirshipEnvConfig(EnvConfig[AirshipConfig]):
     """What every airship env is built from.
 
     Attributes:
-        drone_config (AirshipConfig): the vehicle to fly; defaults to the
-            thrust-vectored blimp (`AIRSHIP_DEFAULT`).
+        vehicle_pool (FrozenSequence[AirshipConfig | Randomizer[AirshipConfig]]):
+            the vehicles to fly, one per episode; defaults to the
+            thrust-vectored blimp (`AIRSHIP_DEFAULT`) alone. Every entry must
+            give the same action bounds and auxiliary state size.
         flight_mode (StrictInt): the flight mode of the airship; it fixes the
             meaning and the bounds of the action.
         start_pos (Vec3): spawn position of the vehicle.
     """
 
-    drone_config: AirshipConfig = AIRSHIP_DEFAULT
+    vehicle_pool: FrozenSequence[AirshipConfig | Randomizer[AirshipConfig]] = Field(
+        default=(AIRSHIP_DEFAULT,), min_length=1, validate_default=True
+    )
     flight_mode: StrictInt = 0
     start_pos: Vec3 = (0.0, 0.0, 5.0)
 
     @model_validator(mode="after")
     def _check_flight_mode_supported(self) -> Self:
-        """Rejects a `flight_mode` that the vehicle does not implement.
+        """Rejects a `flight_mode` that a vehicle of the pool does not implement.
 
         Returns:
             Self: the validated config.
         """
-        check_flight_mode_supported(self.vehicle, self.flight_mode)
+        check_flight_mode_supported(self.pool_vehicles, self.flight_mode)
         return self
 
     @model_validator(mode="after")
@@ -97,18 +103,57 @@ class AirshipEnvConfig(EnvConfig[AirshipConfig]):
         _ = self.action_bounds
         return self
 
-    @property
-    def action_bounds(self) -> SetpointBounds:
-        """The bounds of the action of the configured flight mode.
+    @model_validator(mode="after")
+    def _check_pool_sizes_agree(self) -> Self:
+        """Rejects a pool whose vehicles give different action bounds or auxiliary sizes.
+
+        Returns:
+            Self: the validated config.
+        """
+        check_pool_agrees(
+            "action bounds and auxiliary state size",
+            [
+                (self.vehicle_action_bounds(v), self.vehicle_auxiliary_dim(v))
+                for v in self.pool_vehicles
+            ],
+        )
+        return self
+
+    def vehicle_action_bounds(self, vehicle: AirshipConfig) -> SetpointBounds:
+        """The bounds of the action of the configured flight mode, for one vehicle.
+
+        Args:
+            vehicle (AirshipConfig): a vehicle of the pool.
 
         Returns:
             SetpointBounds: see :func:`airship_action_bounds`.
         """
         return airship_action_bounds(
-            self.flight_mode,
-            len(self.vehicle.thrusters.rotors),
-            self.vehicle.mode_controllers,
+            self.flight_mode, len(vehicle.thrusters.rotors), vehicle.mode_controllers
         )
+
+    @staticmethod
+    def vehicle_auxiliary_dim(vehicle: AirshipConfig) -> int:
+        """Size of the auxiliary state of one vehicle.
+
+        Args:
+            vehicle (AirshipConfig): a vehicle of the pool.
+
+        Returns:
+            int: one throttle per thruster, then 2 axis states per gimbal.
+        """
+        return len(vehicle.thrusters.rotors) + 2 * len(vehicle.gimbal.gimbals)
+
+    @property
+    def action_bounds(self) -> SetpointBounds:
+        """The bounds of the action of the configured flight mode.
+
+        Every entry of the pool has the same bounds (`_check_pool_sizes_agree`).
+
+        Returns:
+            SetpointBounds: see :func:`airship_action_bounds`.
+        """
+        return self.vehicle_action_bounds(self.vehicle)
 
     @property
     def auxiliary_dim(self) -> int:
@@ -117,7 +162,7 @@ class AirshipEnvConfig(EnvConfig[AirshipConfig]):
         Returns:
             int: one throttle per thruster, then 2 axis states per gimbal.
         """
-        return len(self.vehicle.thrusters.rotors) + 2 * len(self.vehicle.gimbal.gimbals)
+        return self.vehicle_auxiliary_dim(self.vehicle)
 
 
 AirshipConfigT = TypeVar("AirshipConfigT", bound=AirshipEnvConfig)

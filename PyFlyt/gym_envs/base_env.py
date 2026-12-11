@@ -46,7 +46,7 @@ class PyFlytBaseEnv(
     """Base of all PyFlyt Gymnasium environments: one vehicle, one task.
 
     Hooks, in the order a ``reset`` calls them: :meth:`parse_reset_options`,
-    :meth:`spawn_pose`, :meth:`sample_drone_config`,
+    :meth:`spawn_pose`, :meth:`draw_pool_index`, :meth:`sample_drone_config`,
     :meth:`sample_wind_config`, :meth:`scene_obstacles`, :meth:`post_spawn`,
     :meth:`reset_task`, then :meth:`compute_state`. On every simulation step
     of a ``step``: :meth:`compute_state` and
@@ -126,6 +126,7 @@ class PyFlytBaseEnv(
         self.reward: float = 0.0
         self.action: FloatArray = np.zeros((self.action_dim,))
         self.info: InfoT = info_type()
+        self.pool_index: int = 0
         self.state: ObsT
 
     @property
@@ -192,11 +193,12 @@ class PyFlytBaseEnv(
 
         # place the vehicle, and mount a camera when rendering or observing images
         start_pos, start_orn = self.spawn_pose()
-        drone_config = self.sample_drone_config().with_pose(
+        self.pool_index = self.draw_pool_index()
+        vehicle = self.sample_drone_config().with_pose(
             start_pos=start_pos, start_orn_euler=start_orn
         )
         if self.uses_camera():
-            drone_config = drone_config.replace({"camera": self.config.onboard_camera})
+            vehicle = vehicle.replace({"camera": self.config.onboard_camera})
 
         # the wind and the static obstacles, drawn after the vehicle
         wind = self.sample_wind_config()
@@ -204,7 +206,7 @@ class PyFlytBaseEnv(
 
         # init the simulation from the config tree
         self.live_aviary = AviaryConfig(
-            drones=[drone_config],
+            drones=[vehicle],
             render=self.render_mode == "human",
             world_scale=self.config.world_scale,
             wind=wind,
@@ -250,15 +252,24 @@ class PyFlytBaseEnv(
         """
         return self.config.start_pos, self.config.start_orn
 
+    def draw_pool_index(self) -> int:
+        """The index of the `vehicle_pool` entry that flies this episode.
+
+        The base keeps the result as `pool_index`. A pool of one entry makes
+        no draw; a larger pool draws one index from the env's generator.
+
+        Returns:
+            int: an index of `vehicle_pool`.
+        """
+        return self.config.draw_pool_index(self.np_random)
+
     def sample_drone_config(self) -> DroneConfig:
-        """The vehicle of this episode: a fresh sample if domain-randomizing.
+        """The vehicle of this episode: the `pool_index` entry, sampled if it randomizes.
 
         Returns:
             DroneConfig: the vehicle config, before it is posed.
         """
-        if self.config.randomizer is not None:
-            return self.config.randomizer.sample(self.np_random)
-        return self.config.drone_config
+        return self.config.sample_pool_entry(self.pool_index, self.np_random)
 
     def sample_wind_config(self) -> None | WindFieldConfig:
         """The wind of this episode: a fresh sample if wind-randomizing.

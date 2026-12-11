@@ -18,7 +18,8 @@ Override the hooks. Do not write `reset` or `step` again.
 | --- | --- | --- |
 | `parse_reset_options(options)` | Start of `reset` | Accepts no options |
 | `spawn_pose()` | `reset` | `start_pos` and `start_orn` of the Config |
-| `sample_drone_config()` | `reset` | A sample of the Randomizer. If there is none, `drone_config`. |
+| `draw_pool_index()` | `reset` | `0` for a pool of one entry. Else a random index of `vehicle_pool`. The base keeps it in `self.pool_index`. |
+| `sample_drone_config()` | `reset` | The `pool_index` entry of `vehicle_pool`. If it is a Randomizer, a new sample of it. |
 | `uses_camera()` | `reset` | `True` only if you set a render mode |
 | `post_spawn()` | `reset`, after the environment makes the Aviary | No operation |
 | `reset_task()` | `reset`, before the 10 control steps that settle the simulation | No operation |

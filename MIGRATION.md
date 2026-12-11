@@ -101,11 +101,11 @@ The constructor arguments also changed.
 | 40 | `num_targets`, `use_yaw_targets`, `goal_reach_distance`, `goal_reach_angle` keyword arguments of the waypoint environments | `waypoints=WaypointHandlerConfig(...)` on the environment Config |
 | 41 | `camera_resolution=...` on the gates environment | `camera=CameraConfig(resolution=...)` on `QuadXGatesEnvConfig` |
 | 42 | `start_pos`, `start_orn` as `(1, 3)` arrays on the base environments | `start_pos`, `start_orn` as 3-tuples on the environment Config |
-| 43 | `drone_options`, which the environment gave to the Aviary | `drone_config=...` and `randomizer=...` on the environment Config. `drone_config` accepts each vehicle Config of the correct class. |
+| 43 | `drone_options`, which the environment gave to the Aviary | `vehicle_pool=(...,)` on the environment Config. Each entry is a vehicle Config of the correct class, or a `Randomizer` of one. For one vehicle, write a tuple of one entry: `vehicle_pool=(HEX_X,)`. |
 | 44 | `info` has no fixed keys. A key appears when its event occurs. | `info` has a fixed set of keys for each environment. Each key is always there. |
 | 45 | `reset(options=...)` ignores an unknown key. | An unknown key raises `pydantic.ValidationError`. |
 | 46 | `WaypointHandler(enable_render, num_targets, ..., np_random)` | `WaypointHandlerConfig(...).instantiate(WaypointContext(...))`. Give the random generator to `reset`. |
-| 47 | No randomization of vehicle parameters | `randomizer=Randomizer(base=..., rules={...})` on the environment Config |
+| 47 | No randomization of vehicle parameters | `vehicle_pool=(Randomizer(base=..., rules={...}),)` on the environment Config |
 | 48 | An incorrect value fails in `reset` or in `step`. | An incorrect value raises when you make the Config. |
 
 These items did not change: the action layouts and the observation layouts.

@@ -68,7 +68,7 @@ These are the three kinds of rotor fault:
 | Partial loss | `0 < effectiveness < 1` |
 | Stuck motor | `stuck_pwm` has a value. Only a fixed schedule can make a stuck motor. |
 
-To fly a fixed schedule, set `num_faults=0` and put the rotor fault on `drone_config`:
+To fly a fixed schedule, set `num_faults=0` and put the rotor fault on the vehicle in `vehicle_pool`:
 
 ```python
 from PyFlyt.core.components import RotorFaultSpec
@@ -79,7 +79,7 @@ specs = list(HEX_X.rotors.rotors)
 specs[2] = specs[2].replace({"fault": RotorFaultSpec(onset=2.0, stuck_pwm=0.3)})
 vehicle = HEX_X.replace({"rotors": HEX_X.rotors.replace({"rotors": tuple(specs)})})
 config = MultirotorRotorFaultEnvConfig(
-    drone_config=vehicle, faults=RotorFaultSampler(num_faults=0)
+    vehicle_pool=(vehicle,), faults=RotorFaultSampler(num_faults=0)
 )
 ```
 
