@@ -12,6 +12,10 @@ PyFlyt 2.0 is a rewrite around one pattern: every configurable thing is a typed,
 It breaks the 1.0 API throughout and ships no compatibility layer.
 `MIGRATION.md` maps every 1.0 name to its replacement.
 
+The first alpha, `2.0.0a1`, was published on 2026-12-11 and contains everything in this section.
+Install it with `pip install "pyflyt>=2.0.0a1"`.
+Later alphas add to this section.
+
 ### Added
 
 - **Config kernel** (`PyFlyt.base`): `ClassConfig` with `instantiate()`, `ClassInstance`, and `FrozenModel`, the frozen and strict base of all config data.

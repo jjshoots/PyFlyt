@@ -33,8 +33,8 @@ marked unverified.
   `97c373c` (2.0 migration), `ec5eef6` (finite QuadX bounds, failure rule), `0c7d3e3`
   (CI: pybullet build flag), `8616ae0` (twelve envs and shared primitives), then the
   drift-review fixes and the golden-comparison change (see `git log`).
-- Gates on the last commit, run locally: `make format` 16 hooks pass; `make test` 1714
-  passed, 1 xfailed; `make test-fast` 1387 passed in 10 s.
+- Gates on the last commit, run locally: `make format` 16 hooks pass; `make test` 1780
+  passed, 1 xfailed; `make test-fast` 1453 passed in 10.5 s.
 - In flight: nothing. The briefs, rulings and integration notes that drove the build are
   in `/private/tmp/claude-501/s/325235656535/scratchpad/` (`briefs/`, `integration/`,
   `gardener/`); a reboot deletes them and nothing in the repo depends on them.
@@ -157,8 +157,8 @@ Other:
   repository. The consequence is the two open decisions above.
 - **Two cold-reader findings on the docs**: inherited config fields repeat on env pages,
   and the install line is git-only until 2.0 is on PyPI. Follow-up at release.
-- **Linux verification.** Not done on this machine. The consequence is an accepted risk
-  until the first CI run.
+- **Linux verification.** Done by CI since 2026-12-11 (findings 1.9): the full suite
+  passes on Linux for Python 3.10-3.13 and on macOS arm64.
 
 ---
 

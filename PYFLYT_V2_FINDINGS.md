@@ -169,8 +169,17 @@ passed, 1 xfailed; `make format` 16 hooks pass.
   and slung-load keep fields and hash but their JSON key order changed. Seeded rollouts
   bit-identical before and after for QuadX waypoints, multirotor waypoints,
   pursuit-evasion and relay-scout.
-- **Not done:** the Gymnasium site (`MultirotorWaypointsEnvConfig`); see the plan, Open
-  decisions 1.
+- **Vehicle pool (R19, owner ruling 2026-12-11).** `BaseEnvConfig.vehicle_pool` replaces
+  `drone_config` and `randomizer` (and `frames` on the multirotor waypoints config): a
+  non-empty sequence of vehicle configs and/or `Randomizer`s; one entry per episode, no
+  generator draw for a one-entry pool. It closes Open 11 and the last R18 site (commit
+  `479ac6c`). Equivalence, measured before and after: 144 cases over all 22 registered
+  envs (default config and a randomizer variant; multirotor waypoints with each frame
+  forced and with drawn frames; 3 seeds x 100 steps; obs, reward, flags, info compared
+  bitwise): 0 differ. Script:
+  `/private/tmp/claude-501/s/325235656535/scratchpad/pool/equiv.py` (scratchpad; gone at
+  reboot). Every env config hash changed (field rename). Suite after: `make test` 1780
+  passed, 1 xfailed; `make test-fast` 1453 passed in 10.5 s.
 
 ### 1.9 CI on GitHub
 
@@ -239,3 +248,11 @@ Rulings the main session made that the owner has **not** confirmed are in the pl
 17. **R18: an env config does not inherit a field it forbids** (owner, 2026-12-11).
     Applied to the PettingZoo configs; one Gymnasium site remains and needs a ruling.
 18. **Truncation is fixed now, with no env version bump** (owner, 2026-12-11).
+19. **R19: the env config root has one vehicle slot, `vehicle_pool`** (owner, 2026-12-11:
+    "Put vehicle pool slot on root config"). Architect's choices within it: no coercion of
+    a bare config; QuadX Gymnasium envs pad over a mixed pool, other families and
+    PettingZoo require equal sizes; `frame_index` stays a waypoint-only info key; no
+    aliases.
+20. **Publish 2.0 as an alpha** (owner, 2026-12-11): version `2.0.0a1`, a GitHub
+    pre-release from `v2`, which uploads to PyPI; stable users stay on 0.29.0. Do it once
+    the vehicle pool has landed and nothing is in flight.

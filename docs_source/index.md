@@ -30,8 +30,14 @@ Each vehicle and each environment is a typed [Config](concepts/config_instance):
 You can save a Config to a file, compare two Configs by their hash and sample random Configs for domain randomization.
 
 ```sh
-pip install "pyflyt @ git+https://github.com/jjshoots/PyFlyt@v2"
+pip install "pyflyt>=2.0.0a1"
 ```
+
+PyFlyt 2.0 is an alpha (a pre-release).
+The API can change between alphas.
+`pip install pyflyt` without a version installs the stable PyFlyt 1.0.
+The twelve environments marked "Unverified" have no trained policy.
+To get the newest development version, install `pyflyt @ git+https://github.com/jjshoots/PyFlyt@v2`.
 
 ```{div} pyflyt-hero-actions
 [Install PyFlyt](tutorials/installation) [Run your first environment](tutorials/first_environment) [Fly your first simulation](tutorials/first_simulation) [See the environments](environments)

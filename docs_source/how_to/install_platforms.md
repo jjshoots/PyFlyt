@@ -11,7 +11,20 @@ The error message contains the name `fdopen`.
 1. Put `CFLAGS="-Dfdopen=fdopen"` before the installation command.
 
    ```sh
-   CFLAGS="-Dfdopen=fdopen" uv add "pyflyt @ git+https://github.com/jjshoots/PyFlyt@v2"
+   CFLAGS="-Dfdopen=fdopen" uv add "pyflyt>=2.0.0a1"
+   ```
+
+2. Use the same prefix with `uv sync` and with `pip3 install`.
+
+## Install on Linux
+
+PyBullet 3.2.7 has no wheel for recent Linux toolchains, so the installer builds it from source.
+With GCC 14, the build fails with an `incompatible-pointer-types` error.
+
+1. Put `CFLAGS="-Wno-error=incompatible-pointer-types"` before the installation command.
+
+   ```sh
+   CFLAGS="-Wno-error=incompatible-pointer-types" uv add "pyflyt>=2.0.0a1"
    ```
 
 2. Use the same prefix with `uv sync` and with `pip3 install`.
@@ -41,6 +54,7 @@ The compilation needs the Microsoft C++ build tools.
    ```
 
    On macOS, run `CFLAGS="-Dfdopen=fdopen" make install`.
+   On Linux with GCC 14, run `CFLAGS="-Wno-error=incompatible-pointer-types" make install`.
 
 3. Run the fast tests. The tests are headless.
 

@@ -4,9 +4,11 @@ This tutorial installs PyFlyt 2.0 and makes sure that the installation works.
 PyFlyt needs Python 3.10 or newer.
 
 ```{note}
-PyFlyt 2.0 is not on PyPI.
-The command `pip install pyflyt` installs PyFlyt 1.0, and these pages do not describe PyFlyt 1.0.
-Install PyFlyt 2.0 from the `v2` branch, as this page shows.
+PyFlyt 2.0 is an alpha (a pre-release).
+The API can change between alphas.
+The twelve environments marked "Unverified" have no trained policy.
+The command `pip install pyflyt` without a version installs the stable PyFlyt 1.0, and these pages do not describe PyFlyt 1.0.
+Install PyFlyt 2.0 with the version `>=2.0.0a1`, as this page shows.
 ```
 
 ## Install the package
@@ -17,6 +19,12 @@ Use the installer that your project uses.
 
 :::{tab-item} uv
 Run this command in the directory of your project:
+
+```sh
+uv add "pyflyt>=2.0.0a1"
+```
+
+To get the newest development version, use the `v2` branch:
 
 ```sh
 uv add "pyflyt @ git+https://github.com/jjshoots/PyFlyt@v2"
@@ -31,6 +39,12 @@ uv add "pyflyt @ git+https://github.com/jjshoots/PyFlyt@v2"
    ```
 
 2. Install PyFlyt.
+
+   ```sh
+   pip3 install "pyflyt>=2.0.0a1"
+   ```
+
+   To get the newest development version, install from the `v2` branch.
 
    ```sh
    pip3 install "pyflyt @ git+https://github.com/jjshoots/PyFlyt@v2"

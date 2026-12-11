@@ -13,7 +13,7 @@ PyFlyt uses the [PyBullet](https://pybullet.org/wordpress/) physics engine.
 The project is in development.
 If you want to use PyFlyt or to help with its development, open an issue.
 
-> **This branch is PyFlyt 2.0. PyFlyt 2.0 has no release yet.**
+> **This branch is PyFlyt 2.0. PyFlyt 2.0 is an alpha: the first alpha is `2.0.0a1`.**
 > In PyFlyt 2.0, a typed Config describes each vehicle, each simulation and each environment.
 > PyFlyt 2.0 is not compatible with the PyFlyt 1.0 API.
 > If you have PyFlyt 1.0 code, read [MIGRATION.md](MIGRATION.md).
@@ -22,20 +22,27 @@ If you want to use PyFlyt or to help with its development, open an issue.
 ## Installation
 
 PyFlyt needs Python 3.10 or newer.
-PyFlyt 2.0 is not on PyPI.
-Install PyFlyt 2.0 from this branch.
+PyFlyt 2.0 is an alpha (a pre-release).
+The API can change between alphas.
+The twelve environments marked "Unverified" have no trained policy.
 
 Use [uv](https://docs.astral.sh/uv/) (recommended):
 
 ```sh
-uv add "pyflyt @ git+https://github.com/jjshoots/PyFlyt@v2"
+uv add "pyflyt>=2.0.0a1"
 ```
 
 Or use pip:
 
 ```sh
 pip3 install wheel numpy
-pip3 install "pyflyt @ git+https://github.com/jjshoots/PyFlyt@v2"
+pip3 install "pyflyt>=2.0.0a1"
+```
+
+To get the newest development version, install from this branch:
+
+```sh
+uv add "pyflyt @ git+https://github.com/jjshoots/PyFlyt@v2"
 ```
 
 > If you use pip, install `numpy` and `wheel` before `pyflyt`.
@@ -45,7 +52,11 @@ pip3 install "pyflyt @ git+https://github.com/jjshoots/PyFlyt@v2"
 > On macOS, the `pybullet` build can fail with an error about `fdopen`.
 > If it fails, put `CFLAGS="-Dfdopen=fdopen"` before the install command.
 
-`pip3 install pyflyt` installs the latest PyFlyt 1.0 release.
+> On Linux, `pybullet` 3.2.7 has no wheel for recent toolchains, so pip builds it from source.
+> With GCC 14, the build fails with an `incompatible-pointer-types` error.
+> If it fails, put `CFLAGS="-Wno-error=incompatible-pointer-types"` before the install command.
+
+`pip3 install pyflyt` without a version installs the stable PyFlyt 1.0 release.
 This readme does not describe PyFlyt 1.0.
 
 For development:

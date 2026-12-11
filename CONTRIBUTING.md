@@ -49,6 +49,16 @@ Prefix the command that builds it:
 CFLAGS="-Dfdopen=fdopen" make install
 ```
 
+### Linux
+
+`pybullet` 3.2.7 has no wheel for recent Linux toolchains, so uv builds it from source.
+With GCC 14 the build fails with an `incompatible-pointer-types` error.
+Prefix the command that builds it:
+
+```sh
+CFLAGS="-Wno-error=incompatible-pointer-types" make install
+```
+
 ## The design contract
 
 PyFlyt 2.0 is built on one pattern: `Config -> .instantiate(ctx) -> Instance`.
