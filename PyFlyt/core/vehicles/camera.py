@@ -27,7 +27,7 @@ from PyFlyt.core.utils.compile_helpers import check_numpy
 
 
 class CameraConfig(ClassConfig):
-    """Config for a drone-mounted camera.
+    """Config for a vehicle-mounted camera.
 
     A camera is a sensor, not a physics component — it lives directly on the
     drone config rather than in the ``ComponentConfig`` family. (If more

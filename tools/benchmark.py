@@ -203,7 +203,9 @@ def _first_preset_of_each_variant() -> dict[str, tuple[str, DroneConfig]]:
             and not inspect.signature(function).parameters
         ):
             config = function()
-            chosen.setdefault(config.variant, (name, config))
+            # a builder can return a vehicle pool (a tuple), not one vehicle
+            if isinstance(config, DroneConfig):
+                chosen.setdefault(config.variant, (name, config))
     return chosen
 
 

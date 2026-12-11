@@ -86,8 +86,9 @@ class MAQuadXPursuitEvasionEnvConfig(MAQuadXFleetEnvConfig):
         sparse_reward (StrictBool): if ``True``, no dense term.
         flight_mode (StrictInt): the flight mode of every vehicle; 6 is
             `vx, vy, vr, vz` in the ground frame.
-        flight_dome_size (PositiveFloat): radius of the dome around the
-            origin, m.
+        flight_dome_size (PositiveFloat): radius of the flight dome, m: a
+            sphere centred on the origin. An agent farther than this from the
+            origin is out (`out_of_bounds`) and its episode ends as a failure.
         max_setpoint_velocity (PositiveFloat): bound of each linear-velocity
             action, m/s.
         max_duration_seconds (PositiveFloat): simulated time after which every

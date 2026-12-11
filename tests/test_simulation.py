@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import ctypes
+
 import numpy as np
 import pytest
 from golden import assert_matches_golden
@@ -51,6 +53,29 @@ def test_aviary_is_a_class_instance_owning_its_client() -> None:
     assert isinstance(aviary.client, bullet_client.BulletClient)
     assert aviary.wind_field is None
     aviary.disconnect()
+
+
+def test_aviary_connect_prints_nothing(capfd: pytest.CaptureFixture[str]) -> None:
+    """Making an Aviary prints no ``argv[0]=`` line from PyBullet's C code.
+
+    PyBullet prints with C stdio, which buffers when stdout is not a terminal,
+    so the C buffers are flushed before the file descriptors are read.
+
+    Args:
+        capfd (pytest.CaptureFixture[str]): captures file descriptors 1 and 2.
+    """
+    libc = ctypes.CDLL(None)
+    libc.fflush(None)
+    capfd.readouterr()
+
+    aviary = AviaryConfig(drones=[QUADX_CF2X]).instantiate(
+        np_random=np.random.default_rng(SEED)
+    )
+    aviary.disconnect()
+
+    libc.fflush(None)
+    captured = capfd.readouterr()
+    assert "argv[" not in captured.out + captured.err
 
 
 def test_aviary_satisfies_simulation_handle() -> None:

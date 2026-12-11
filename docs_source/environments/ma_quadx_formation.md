@@ -17,7 +17,7 @@ A scripted policy in `MAQuadXFormationEnv` with 4 agents.
 | PettingZoo name | `ma_quadx_formation_v0` |
 | Environment class | `PyFlyt.pz_envs.MAQuadXFormationEnv` |
 | Config class | `PyFlyt.pz_envs.MAQuadXFormationEnvConfig` |
-| Default vehicle | `QUADX_CF2X` |
+| Default vehicle | `QUADX_CF2X`, a quadrotor. Each multirotor preset works: set `vehicle_pool`, for example `vehicle_pool=(HEX_X,)`. |
 | Status | Unverified |
 
 ## Quick start
@@ -27,7 +27,7 @@ import numpy as np
 
 from PyFlyt.pz_envs import MAQuadXFormationEnv, MAQuadXFormationEnvConfig
 
-config = MAQuadXFormationEnvConfig(flight_mode=7)  # x, y, yaw, z setpoints
+config = MAQuadXFormationEnvConfig(flight_mode=7)  # setpoint x, y, yaw angle r, z
 env = MAQuadXFormationEnv(config)
 observations, infos = env.reset(seed=0)
 offsets = np.array(config.slot_offsets)
@@ -43,11 +43,7 @@ while env.agents:
 env.close()
 ```
 
-The `config` argument is optional.
-If you do not give it, the environment uses the default Config.
-The only render mode is the PyBullet window: `render_mode` is `"human"` or `None`.
-Any other value raises an error. Thus `env.render()` does not give frames.
-A `reset` ignores option keys that it does not know.
+The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
 
@@ -84,8 +80,8 @@ The observation of an agent is one vector with these parts, in this order:
 | Orientation | 4 or 3 | Quaternion. Euler angles if `angle_representation="euler"`. |
 | Linear velocity | 3 | Body frame, in m/s |
 | Position | 3 | Ground frame, in m |
-| Auxiliary state | 4 | The throttle of each rotor |
-| Previous action | 4 | The action of the agent in the previous agent step |
+| Auxiliary state | 1 for each rotor, 4 for a quadrotor | The throttle of each rotor |
+| Previous action | 4, or 1 for each rotor in flight mode `-1` | The action of the agent in the previous agent step |
 | Slot delta | 3 | From the agent to its slot, in the body frame, in m |
 | Waypoint delta | 3 | From the formation centre to the next waypoint, in the body frame, in m |
 | Teammates | 6 for each teammate | For each other agent, in id order: the relative position in m, then the relative velocity in m/s. Both are in the body frame. |
@@ -147,8 +143,6 @@ At `reset`, `slot_error` and `centre_distance` are `0.0`.
 - `env.waypoints.targets` holds the waypoints that the formation centre did not reach.
 - The waypoint markers show only in the `"human"` render mode.
 - If the Config has a Randomizer, each agent gets a different sample of the vehicle.
-- A `reset` makes a new simulation and runs 10 control steps before the first observation.
-- A failure is a termination because of a crash or a limit. The reward of that agent step is exactly the failure penalty, `-100`.
 
 ## Verification
 

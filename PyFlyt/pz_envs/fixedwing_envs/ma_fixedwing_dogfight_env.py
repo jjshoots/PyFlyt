@@ -41,13 +41,13 @@ class DogfightEnvInfo(AircraftEnvInfo):
     """Info of one agent of the dogfight.
 
     Attributes:
-        out_of_bounds (StrictBool): the aircraft left the flight dome.
+        out_of_bounds (StrictBool): the vehicle left the flight dome.
         env_complete (StrictBool): the task was completed.
-        collision (StrictBool): the aircraft collided.
-        health (float): remaining health of the aircraft, from 1.0 down to 0.0.
-        received_hits (StrictInt): number of hits the aircraft has taken this
+        collision (StrictBool): the vehicle collided.
+        health (float): remaining health of the vehicle, from 1.0 down to 0.0.
+        received_hits (StrictInt): number of hits the vehicle has taken this
             episode.
-        dead (StrictBool): the aircraft ran out of health.
+        dead (StrictBool): the vehicle ran out of health.
         team_win (StrictBool): every opponent is out of health while any of
             the agent's own team has health left.
     """
@@ -71,7 +71,7 @@ class MAFixedwingDogfightEnvConfig(MAFixedwingEnvConfig):
             at the beginning of the simulation.
         spawn_max_height (PositiveFloat): maximum height to spawn the agents
             at the beginning of the simulation.
-        damage_per_hit (NonNegativeFloat): health taken from an aircraft for
+        damage_per_hit (NonNegativeFloat): health taken from a vehicle for
             each opponent that hits it (in the lethal cone, in range and
             chasing), once per simulation step (one ``Aviary.step``, a control
             step; an env step runs ``env_step_ratio`` of them); each agent
@@ -87,7 +87,9 @@ class MAFixedwingDogfightEnvConfig(MAFixedwingEnvConfig):
         sparse_reward (StrictBool): whether to use sparse rewards or not.
         flatten_observation (StrictBool): if False, this returns a Dict style
             observation.
-        flight_dome_size (PositiveFloat): size of the allowable flying area.
+        flight_dome_size (PositiveFloat): radius of the flight dome, m: a
+            sphere centred on the origin. An agent farther than this from the
+            origin is out (`out_of_bounds`) and its episode ends as a failure.
     """
 
     team_size: PositiveInt = 2

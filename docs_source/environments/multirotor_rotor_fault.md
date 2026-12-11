@@ -34,17 +34,12 @@ config = MultirotorRotorFaultEnvConfig(
 )
 env = MultirotorRotorFaultEnv(config)
 observation, info = env.reset(seed=0)
-
-termination, truncation = False, False
-while not (termination or truncation):
-    action = env.action_space.sample()
-    observation, reward, termination, truncation, info = env.step(action)
+observation, reward, termination, truncation, info = env.step(env.action_space.sample())
 print(info["fault_active"], info["num_faults_active"])
 env.close()
 ```
 
-The `config` argument is optional.
-If you do not give it, the environment uses the default Config.
+The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
 
@@ -123,7 +118,7 @@ The [flight modes](../reference/flight_modes) page gives the meaning of each fli
 | `flight_mode` | Action | Low | High |
 | --- | --- | --- | --- |
 | `-1` (default) | The pwm of each of the `n` rotors | `0` for each rotor | `0.8` for each rotor |
-| `0` | `vp, vq, vr, T`: angular velocities in rad/s, then thrust | `-pi, -pi, -pi, 0` | `pi, pi, pi, 0.8` |
+| `0` | `vp, vq, vr, T`: body rates in rad/s, then the thrust command, a fraction of the full thrust | `-pi, -pi, -pi, 0` | `pi, pi, pi, 0.8` |
 
 Other flight modes use the bounds on the [QuadX hover](quadx_hover) page.
 
@@ -161,9 +156,7 @@ This environment does not set `env_complete`.
 
 ## Notes
 
-- A failure is a termination because of a crash or a limit. The reward of that agent step is exactly the failure penalty, `-100`.
 - The environment applies the failure penalty last. It replaces the dense terms and each bonus of that agent step.
-- A `reset` makes a new simulation and runs 10 control steps before the first observation.
 - The mixer and the flight controller do not see the rotor fault. They use the nominal geometry of the vehicle.
 - The seed of `reset` sets the rotor fault schedule.
 - `env.unwrapped.fault_onsets` gives the onset of each rotor fault of the current episode. A healthy rotor has the value `inf`.

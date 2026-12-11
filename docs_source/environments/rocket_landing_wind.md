@@ -29,18 +29,14 @@ import PyFlyt.gym_envs
 
 env = gymnasium.make("PyFlyt/Rocket-Landing-Wind-v0")
 observation, info = env.reset(seed=0)
-
-termination, truncation = False, False
-while not (termination or truncation):
-    action = env.action_space.sample()
-    observation, reward, termination, truncation, info = env.step(action)
+observation, reward, termination, truncation, info = env.step(env.action_space.sample())
 env.close()
 ```
 
 This id makes the environment of [PyFlyt/Rocket-Landing-v5](rocket_landing).
 The id has a default Config that sets `wind_randomizer`.
 `PyFlyt.gym_envs` registers the id. No other environment class or Config class is necessary.
-Give `render_mode="rgb_array"` to get frames from `env.render()`.
+The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
 
@@ -207,12 +203,10 @@ The environment reads them from the control step before the contact.
 
 ## Notes
 
-- A failure is a termination because of a crash or a limit. The reward of that agent step is exactly the failure penalty, `-100`.
 - The environment applies the failure penalty last. It replaces the dense terms and each bonus of that agent step.
 - The rocket starts each episode with the fuel ratio `starting_fuel_ratio`. This field replaces the value of the vehicle.
 - The Config rejects a `start_pos` that is above `ceiling`.
 - The pad is a fixed body at the origin.
-- A `reset` makes a new simulation and runs 10 control steps before the first observation.
 - The environment class, the observation space and the action space are the same as in `PyFlyt/Rocket-Landing-v5`. A policy for that environment runs in this environment with no change.
 - `reset(options=...)` accepts the keys of `RocketResetOptions`. An unknown key raises an error.
 

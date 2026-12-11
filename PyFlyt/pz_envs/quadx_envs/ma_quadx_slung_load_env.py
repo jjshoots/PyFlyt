@@ -76,8 +76,9 @@ class MAQuadXSlungLoadEnvConfig(MAQuadXEnvConfig):
             in Euler angles (radians); one per entry of `start_pos`.
         flight_mode (StrictInt): the flight mode of all vehicles; the default
             6 commands a ground-frame velocity and a yaw rate.
-        flight_dome_size (PositiveFloat): radius of the allowable flying area
-            around the origin, m.
+        flight_dome_size (PositiveFloat): radius of the flight dome, m: a
+            sphere centred on the origin. An agent farther than this from the
+            origin is out (`out_of_bounds`) and its episode ends as a failure.
         max_setpoint_velocity (PositiveFloat): the bound of a linear-velocity
             action, m/s.
         sparse_reward (StrictBool): whether to drop the dense progress term.

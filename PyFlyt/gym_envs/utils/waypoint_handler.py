@@ -45,8 +45,8 @@ class WaypointContext(NamedTuple):
     """What a waypoint handler takes from the env that owns it.
 
     Attributes:
-        flight_dome_size (float): radius of the allowable flying area; the
-            waypoints are sampled inside it.
+        flight_dome_size (float): radius of the flight dome around the origin,
+            m; the waypoints are sampled inside it.
         enable_render (bool): whether to spawn a visual marker per waypoint.
     """
 

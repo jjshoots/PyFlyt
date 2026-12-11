@@ -27,7 +27,10 @@ class FixedwingWaypointsEnvConfig(FixedwingEnvConfig):
         waypoints (WaypointHandlerConfig): the waypoints to reach; yaw targets
             are not supported.
         start_pos (Vec3): spawn position of the vehicle.
-        flight_dome_size (PositiveFloat): size of the allowable flying area.
+        flight_dome_size (PositiveFloat): radius of the flight dome, m: a
+            sphere centred on the origin. The episode ends as a failure
+            (`out_of_bounds`) when the vehicle is farther than this from the
+            origin. The waypoints are sampled inside it.
         max_duration_seconds (PositiveFloat): maximum simulation time of the
             environment.
     """

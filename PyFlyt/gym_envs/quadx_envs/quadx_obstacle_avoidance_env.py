@@ -91,12 +91,14 @@ class QuadXObstacleAvoidanceEnvConfig(QuadXEnvConfig):
     Attributes:
         sparse_reward (StrictBool): drop the dense progress and yaw-rate
             terms.
-        flight_mode (StrictInt): the flight mode of the UAV; the default 5
+        flight_mode (StrictInt): the flight mode of the vehicle; the default 5
             commands body-frame velocities `u, v, vr, vz`.
         max_setpoint_velocity (PositiveFloat): the bound of a linear-velocity
             action, m/s.
-        flight_dome_size (PositiveFloat): radius of the allowable flying area
-            around the origin, m; it must contain the course.
+        flight_dome_size (PositiveFloat): radius of the flight dome, m: a
+            sphere centred on the origin. The episode ends as a failure
+            (`out_of_bounds`) when the vehicle is farther than this from the
+            origin. It must contain the course.
         start_pos (Vec3): spawn position of the vehicle; the course is laid
             out relative to it.
         max_duration_seconds (PositiveFloat): simulated time after which an

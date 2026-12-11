@@ -27,7 +27,8 @@ If you want to use PyFlyt or to help with its development, open an issue.
 PyFlyt needs Python 3.10 or newer.
 PyFlyt 2.0 is an alpha (a pre-release).
 The API can change between alphas.
-The twelve environments marked "Unverified" have no trained policy.
+The version `>=2.0.0a1` in the commands below selects the newest PyFlyt 2.0 pre-release. `2.0.0a1` is the lowest version that it accepts, not the version that it installs.
+With no version, the installer gets PyFlyt 1.0 (version 0.x on PyPI).
 
 Use [uv](https://docs.astral.sh/uv/) (recommended):
 
@@ -96,7 +97,7 @@ config = AviaryConfig(
 )
 aviary = config.instantiate()
 
-# quadrotor: flight mode 7, the setpoint is x, y, yaw, z
+# quadrotor: flight mode 7, the setpoint is x, y, yaw angle r, z
 # fixed-wing: flight mode 0, the setpoint is roll, pitch, yaw, thrust
 aviary.set_mode([7, 0])
 aviary.set_setpoint(0, np.array([1.0, 0.0, 0.0, 2.0]))

@@ -25,17 +25,11 @@ from PyFlyt.gym_envs import RocketLandingEnvConfig
 config = RocketLandingEnvConfig(sparse_reward=False)
 env = gymnasium.make("PyFlyt/Rocket-Landing-v5", config=config)
 observation, info = env.reset(seed=0)
-
-termination, truncation = False, False
-while not (termination or truncation):
-    action = env.action_space.sample()
-    observation, reward, termination, truncation, info = env.step(action)
+observation, reward, termination, truncation, info = env.step(env.action_space.sample())
 env.close()
 ```
 
-The `config` argument is optional.
-If you do not give it, the environment uses the default Config.
-Give `render_mode="rgb_array"` to get frames from `env.render()`.
+The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
 
@@ -136,13 +130,10 @@ The environment reads them from the control step before the contact.
 
 ## Notes
 
-- A failure is a termination because of a crash or a limit. The reward of that agent step is exactly the failure penalty, `-100`.
 - The environment applies the failure penalty last. It replaces the dense terms and each bonus of that agent step.
 - The rocket starts each episode with the fuel ratio `starting_fuel_ratio`. This field replaces the value of the vehicle.
 - The Config rejects a `start_pos` that is above `ceiling`.
 - The pad is a fixed body at the origin.
-- A `reset` makes a new simulation and runs 10 control steps before the first observation.
-- `env.unwrapped.aviary` is the Aviary of the current episode.
 
 ### Reset options
 

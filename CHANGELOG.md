@@ -114,6 +114,7 @@ The second alpha, `2.0.0a2`, and the third, `2.0.0a3`, were published on 2026-12
 - `MORPHOLOGY_FRAMES` and its builder `morphology_frames()` moved to `PyFlyt.core.vehicles.presets`, and `PyFlyt.core.vehicles` exports the constant; `PyFlyt.gym_envs` still exports it.
 - `QuadXWaypointsTaskEnv`, the shared base of the QuadX and multirotor waypoints envs, moved to `PyFlyt.gym_envs.quadx_envs.quadx_waypoints_base_env`.
 - The env hooks that return config (`spawn_pose`, `draw_pool_index`, `sample_drone_config`, `sample_wind_config`, `scene_obstacles`; PettingZoo `spawn_poses`, `sample_drone_config`, `configure_drone`, `sample_wind_config`) write no task state; a task sets its episode state in `reset_task`.
+- Documentation, after a review by first-time readers: the home page is shorter and shows the Gymnasium snippet first; the install pages say what `>=2.0.0a1` installs; the flight modes page defines `p, q, r` (angles, not body rates), `T`, pwm and the throttle, and says that the height converges in 10 s to 20 s; the Environments page explains the id versions and the `MA` prefix and puts the rules of each environment first; the environment pages lose the repeated episode loop and shared notes, and the QuadX pages say that each multirotor works; a Config table is one list with plain Python types; the glossary shows definitions only; the presets table describes each preset in plain words; a new performance page gives the steps per second from `tools/benchmark.py`.
 
 ### Removed
 
@@ -131,6 +132,7 @@ The second alpha, `2.0.0a2`, and the third, `2.0.0a3`, were published on 2026-12
 
 ### Fixed
 
+- `tools/benchmark.py` failed on the vehicle pool builder `morphology_frames()`; it now skips a builder that does not return one vehicle.
 - Motor and booster throttle noise was a single biased draw shared by all actuators; it is now zero-mean and independent per actuator.
 - A `Boosters` component with more than one booster failed to broadcast its ignition and thrust arrays; arrays of boosters now work elementwise.
 - `Motors.physics_update(rotation=...)`, the gimballed-thrust path, could not be compiled by numba and never ran; the airship is the first vehicle that uses it.
@@ -169,5 +171,7 @@ The second alpha, `2.0.0a2`, and the third, `2.0.0a3`, were published on 2026-12
 - The golden regression tests compared floats bitwise on every Linux x86_64 host, so a different compiler (GCC 14 on GitHub CI, max difference 9.99e-14) failed them; they now compare floats with `rtol = atol = 1e-11` on every platform, and `PYFLYT_GOLDEN_EXACT=1` opts in to bitwise on the capture machine.
 - In `2.0.0a2`, `gymnasium.make("PyFlyt/Rocket-Landing-Wind-v0", config=None)` gave the still-air default, because the explicit `None` replaced the config in the registration kwargs. The id now has an entry point that builds its own default when `config` is `None`, so `config=None` and no `config` give the same wind default for every id, and the registration holds no config: `gymnasium.spec(id).to_json()` works for every PyFlyt id.
 - In `2.0.0a2`, a config that holds a parametrized generic class, such as `Randomizer[MultirotorConfig]` in `vehicle_pool` or `Randomizer[AnyWindFieldConfig]` in `wind_randomizer`, could not be pickled with plain `pickle`. Every config now pickles with every protocol from 2: it stores the class (a parametrized class as its origin and type arguments) and the fields that were set, and loading validates them, so an unknown field raises. The loaded config is frozen and has the same hash and classes. An env built through `gymnasium.make` with such a config runs in a `gymnasium.vector.AsyncVectorEnv` with the `spawn` start method.
+- In `2.0.0a3`, every new `Aviary`, so every env reset, printed `argv[0]=` to stdout from PyBullet's C code. The `Aviary` now connects without an options string, which prints nothing; the connection is otherwise the same. The one `pybullet build time: ...` line that PyBullet prints to stderr when it is first imported remains.
+- The field descriptions of the env configs now give `flight_dome_size` its meaning on every env: the radius in metres of a sphere centred on the origin; a vehicle farther than this from the origin ends its episode as a failure (`out_of_bounds`). The QuadX action bounds say what the thrust and pwm values are: a pwm is a rotor's throttle as a fraction of its `max_rpm`, and the thrust of flight mode 0 is on the same scale.
 
 [2.0.0]: https://github.com/jjshoots/PyFlyt/compare/master...v2

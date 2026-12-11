@@ -36,8 +36,9 @@ class MAFixedwingEnvConfig(MAEnvConfig[FixedwingConfig]):
         assisted_flight (StrictBool): whether the action is the compact
             roll, pitch, yaw, thrust command (4 values) instead of one
             command per actuator (`num_actuators` values, 6 for `ACROWING`).
-        flight_dome_size (PositiveFloat): radius of the allowable flying area
-            around the origin.
+        flight_dome_size (PositiveFloat): radius of the flight dome, m: a
+            sphere centred on the origin. An agent farther than this from the
+            origin is out (`out_of_bounds`) and its episode ends as a failure.
         max_duration_seconds (PositiveFloat): maximum simulation time of the
             environment.
         angle_representation (AngleRepresentation): whether the observation

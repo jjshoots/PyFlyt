@@ -89,8 +89,10 @@ class FixedwingThermalSoaringEnvConfig(FixedwingEnvConfig):
             (`rotors=None`). Defaults to `GLIDER` alone.
         start_pos (Vec3): spawn position; the vehicle starts heading +x at
             the preset's `starting_velocity`.
-        flight_dome_size (PositiveFloat): distance from the origin beyond
-            which the episode fails, metres.
+        flight_dome_size (PositiveFloat): radius of the flight dome, m: a
+            sphere centred on the origin. The episode ends as a failure
+            (`out_of_bounds`) when the vehicle is farther than this from the
+            origin.
         max_duration_seconds (PositiveFloat): time limit of an episode.
         wind_randomizer (None | Randomizer[AnyWindFieldConfig]): samples the
             thermals of each episode; defaults to three thermals in a

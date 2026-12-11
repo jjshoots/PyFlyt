@@ -1,6 +1,9 @@
 # Cite PyFlyt
 
 The paper that describes PyFlyt is on [arXiv](https://arxiv.org/abs/2304.01305).
+The paper describes PyFlyt 1.0.
+PyFlyt 2.0 has a different API, and the ids of its environments have new versions.
+The [migration guide](migration) gives the changes.
 If you use PyFlyt in your research, cite this paper:
 
 ```bibtex

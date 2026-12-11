@@ -54,10 +54,13 @@ class MultirotorRotorFaultEnvConfig(QuadXEnvConfig):
             the vehicles, one per episode; any multirotor works, and every
             entry must have the same rotor count. Defaults to the hexarotor
             `HEX_X` alone.
-        flight_mode (StrictInt): the flight mode of the UAV; -1 (the default)
+        flight_mode (StrictInt): the flight mode of the vehicle; -1 (the default)
             commands the pwm of each rotor.
         sparse_reward (StrictBool): whether to use sparse rewards or not.
-        flight_dome_size (PositiveFloat): size of the allowable flying area.
+        flight_dome_size (PositiveFloat): radius of the flight dome, m: a
+            sphere centred on the origin. The episode ends as a failure
+            (`out_of_bounds`) when the vehicle is farther than this from the
+            origin.
         agent_hz (PositiveInt): looprate of the agent to environment
             interaction.
         faults (RotorFaultSampler): the rotor fault schedule drawn for each

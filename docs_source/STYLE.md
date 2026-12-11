@@ -45,7 +45,7 @@ This table is the source of the glossary page. A word in double quotes matches e
 | variant family | A root Config class and each subclass that is registered below it. | polymorphic family, config family, class family |
 | preset | A complete vehicle Config that PyFlyt supplies as a constant, such as `QUADX_CF2X`. | stock vehicle, prefab, bundled vehicle, ready-made vehicle |
 | Aviary | The Instance of an `AviaryConfig`: one live simulation with its vehicles. | "aviary", simulator object, world object |
-| vehicle | One simulated flying machine. | drone, aircraft, craft |
+| vehicle | One simulated flying machine. The API calls a vehicle a drone, for example in `AviaryConfig.drones` and `DroneConfig`, and an aircraft in `AircraftEnvInfo`. | drone, aircraft, craft |
 | component | One group of physics elements of a vehicle, such as its rotors. | abstraction, building block, sub-system |
 | flight controller | The object that supplies the built-in flight modes of a vehicle. | autopilot, low-level controller, inner controller |
 | mode controller | An object that adds one custom flight mode to a vehicle. | custom controller, user controller, outer controller |
@@ -58,10 +58,10 @@ This table is the source of the glossary page. A word in double quotes matches e
 | body frame | The reference frame that moves with the vehicle. | local frame, vehicle frame |
 | wind field | A function from a time and positions to wind velocities. | wind model, wind function |
 | Randomizer | A base Config together with rules. It samples new Configs for domain randomization. | "randomizer", sampler, perturber |
-| environment | A task with the Gymnasium API or the PettingZoo API. | "env", "envs", gym, task environment |
+| environment | A task with the Gymnasium API or the PettingZoo API. The API uses the short name env, for example in `EnvConfig`. | "env", "envs", gym, task environment |
 | unverified environment | An environment that no trained policy confirms: no result shows that an agent can learn its task. A later release can change the task. | untested environment, experimental environment, unvalidated environment |
 | episode | The agent steps of an environment from one `reset` to termination or truncation. Gymnasium and PettingZoo use the same word. | playthrough, run of the environment |
-| rollout | A recorded or sampled trajectory of a simulation, such as the saved states of one flight. Do not use it for the run of an environment: that is an episode. | - |
+| rollout | A recorded or sampled trajectory of a simulation, such as the saved states of one flight. The run of an environment is an episode, not a rollout. | - |
 | agent step | One call of `step` on an environment. It occurs at `agent_hz`. | env step, environment step, policy step |
 | control step | One update of the flight controller. It occurs at `control_hz`. | control tick, controller step, control loop iteration |
 | physics step | One integration step of PyBullet. It occurs at `physics_hz`. | physics tick, sim step, simulation tick |

@@ -27,8 +27,10 @@ class QuadplaneEnvConfig(EnvConfig[QuadplaneConfig]):
             the vehicles to fly, one per episode; defaults to the quadplane
             VTOL (`QUADPLANE_DEFAULT`) alone. Every entry must have the same
             actuator counts and the same cruise thrust axis.
-        flight_dome_size (PositiveFloat): radius of the allowable flying area
-            around the origin, m.
+        flight_dome_size (PositiveFloat): radius of the flight dome, m: a
+            sphere centred on the origin. The episode ends as a failure
+            (`out_of_bounds`) when the vehicle is farther than this from the
+            origin.
     """
 
     vehicle_pool: FrozenSequence[QuadplaneConfig | Randomizer[QuadplaneConfig]] = Field(

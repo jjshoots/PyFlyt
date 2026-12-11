@@ -78,8 +78,11 @@ class MultirotorWaypointsEnvConfig(QuadXEnvConfig):
         flight_mode (StrictInt): the flight mode of every vehicle; it fixes
             the meaning and the bounds of the action. Mode -1 has one value
             per rotor, so it needs one rotor count over the pool.
-        flight_dome_size (PositiveFloat): radius of the allowable flying area
-            around the origin, m; it bounds the position actions.
+        flight_dome_size (PositiveFloat): radius of the flight dome, m: a
+            sphere centred on the origin. The episode ends as a failure
+            (`out_of_bounds`) when the vehicle is farther than this from the
+            origin. It bounds the position actions, and the waypoints are
+            sampled inside it.
         max_setpoint_velocity (PositiveFloat): the bound of a linear-velocity
             action, m/s.
         max_duration_seconds (PositiveFloat): simulated time after which an

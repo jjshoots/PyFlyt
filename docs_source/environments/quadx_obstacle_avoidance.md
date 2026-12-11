@@ -17,7 +17,7 @@ A scripted policy in `PyFlyt/QuadX-Obstacle-Avoidance-v0`.
 | Gymnasium id | `PyFlyt/QuadX-Obstacle-Avoidance-v0` |
 | Environment class | `PyFlyt.gym_envs.QuadXObstacleAvoidanceEnv` |
 | Config class | `PyFlyt.gym_envs.QuadXObstacleAvoidanceEnvConfig` |
-| Default vehicle | `QUADX_CF2X` |
+| Default vehicle | `QUADX_CF2X`, a quadrotor. Each multirotor preset works: set `vehicle_pool`, for example `vehicle_pool=(HEX_X,)`. |
 | Status | Unverified |
 
 ## Quick start
@@ -28,20 +28,15 @@ from PyFlyt.gym_envs import QuadXObstacleAvoidanceEnv, QuadXObstacleAvoidanceEnv
 config = QuadXObstacleAvoidanceEnvConfig(num_obstacles=8)
 env = QuadXObstacleAvoidanceEnv(config)
 observation, info = env.reset(seed=0)
-
-termination, truncation = False, False
-while not (termination or truncation):
-    action = env.action_space.sample()
-    observation, reward, termination, truncation, info = env.step(action)
+observation, reward, termination, truncation, info = env.step(env.action_space.sample())
 
 print(observation["depth_cam"].shape)  # (1, 48, 64)
 env.close()
 ```
 
-The `config` argument is optional.
-If you do not give it, the environment uses the default Config.
 The environment renders the image of the observation in software, thus it is headless for each `render_mode`.
 Give `render_mode="rgb_array"` to also get frames from `env.render()`.
+The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
 
@@ -67,8 +62,8 @@ Give `render_mode="rgb_array"` to also get frames from `env.render()`.
 | Orientation | 4 or 3 | Quaternion. Euler angles if `angle_representation="euler"`. |
 | Linear velocity | 3 | Body frame, in m/s |
 | Position | 3 | Ground frame, in m |
-| Previous action | 4 | The action of the previous agent step |
-| Auxiliary state | 4 | The throttle of each rotor |
+| Previous action | 4, or 1 for each rotor in flight mode `-1` | The action of the previous agent step |
+| Auxiliary state | 1 for each rotor, 4 for a quadrotor | The throttle of each rotor |
 
 `depth_cam` is the depth image of the onboard camera.
 Its shape is `(1, height, width)`.
@@ -90,15 +85,15 @@ The [flight modes](../reference/flight_modes) page gives the meaning of each fli
 
 | `flight_mode` | Action | Low | High |
 | --- | --- | --- | --- |
-| `0` | `vp, vq, vr, T`: angular velocities in rad/s, then thrust | `-pi, -pi, -pi, 0` | `pi, pi, pi, 0.8` |
-| `-1` | The pwm of each of the 4 rotors | `0, 0, 0, 0` | `0.8, 0.8, 0.8, 0.8` |
+| `0` | `vp, vq, vr, T`: body rates in rad/s, then the thrust command, a fraction of the full thrust | `-pi, -pi, -pi, 0` | `pi, pi, pi, 0.8` |
+| `-1` | The pwm of each rotor, a fraction of `max_rpm` | `0, 0, 0, 0` | `0.8, 0.8, 0.8, 0.8` |
 | `1` | `p, q, r, vz`: angles in rad, then the vertical velocity in m/s | `-pi, -pi, -pi, -V` | `pi, pi, pi, V` |
 | `2` | `vp, vq, vr, z`: angular velocities in rad/s, then the height in m | `-pi, -pi, -pi, 0` | `pi, pi, pi, D` |
 | `3` | `p, q, r, z`: angles in rad, then the height in m | `-pi, -pi, -pi, 0` | `pi, pi, pi, D` |
 | `4` | `u, v, vr, z`: local velocities in m/s, the yaw rate in rad/s, the height in m | `-V, -V, -pi, 0` | `V, V, pi, D` |
 | `5` (default) | `u, v, vr, vz`: local velocities in m/s, the yaw rate in rad/s, the vertical velocity in m/s | `-V, -V, -pi, -V` | `V, V, pi, V` |
 | `6` | `vx, vy, vr, vz`: ground velocities in m/s, the yaw rate in rad/s, the vertical velocity in m/s | `-V, -V, -pi, -V` | `V, V, pi, V` |
-| `7` | `x, y, r, z`: the position in m, the yaw angle in rad, the height in m | `-D, -D, -pi, 0` | `D, D, pi, D` |
+| `7` | `x, y, r, z`: the position in m, the yaw angle `r` in rad, the height in m | `-D, -D, -pi, 0` | `D, D, pi, D` |
 
 Each flight mode has its own bounds, and each bound is finite.
 `D` is `flight_dome_size`, in m. The default is `15`.
@@ -144,10 +139,8 @@ After each control step, the environment adds the terms below.
 - The environment samples a new goal and new pillars on each `reset`. `env.unwrapped.goal` is the goal. `env.unwrapped.aviary.config.obstacles` holds the pillars of the episode.
 - The vehicle always has its onboard camera. The environment captures one image for each agent step.
 - Software render is the slowest part of an agent step. Keep the `resolution` of `camera` small.
-- A failure is a termination because of a crash or a limit. The reward of that agent step is exactly the failure penalty, `-100`.
 - The environment applies the failure penalty last. It replaces the dense terms and each bonus of that agent step.
 - If the vehicle reaches the goal in an agent step that ends in a failure, the reward is `-100`.
-- A `reset` makes a new simulation and runs 10 control steps before the first observation.
 
 ## Verification
 

@@ -32,7 +32,7 @@ Do not write these by hand. The local extension `_ext/pyflyt_docs.py` generates 
 | `pyflyt-config` | The field table of a pydantic model: type, default, constraints, description |
 | `pyflyt-space` | The observation space or the action space of an environment |
 | `pyflyt-info` | The keys of `info` of an environment, from a real `reset` |
-| `pyflyt-presets` | The table of the vehicle presets |
+| `pyflyt-presets` | The table of the vehicle presets. The content of the directive gives one `NAME: description` line for each preset; the build fails if a preset has no line. |
 | `pyflyt-glossary` | The glossary, from the vocabulary table of `STYLE.md` |
 | `pyflyt-diagram` | An inline SVG from `_diagrams/`, with a caption and alt text |
 | `pyflyt-clip` | A clip from `_static/clips/`, with a poster image |

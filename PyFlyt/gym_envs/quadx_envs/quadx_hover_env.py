@@ -15,7 +15,10 @@ class QuadXHoverEnvConfig(QuadXEnvConfig):
 
     Attributes:
         sparse_reward (StrictBool): whether to use sparse rewards or not.
-        flight_dome_size (PositiveFloat): size of the allowable flying area.
+        flight_dome_size (PositiveFloat): radius of the flight dome, m: a
+            sphere centred on the origin. The episode ends as a failure
+            (`out_of_bounds`) when the vehicle is farther than this from the
+            origin.
         agent_hz (PositiveInt): looprate of the agent to environment
             interaction.
     """

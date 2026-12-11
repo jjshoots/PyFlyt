@@ -20,6 +20,11 @@ Flight modes (identical to 1.0):
 - 6: vx, vy, vr, vz         (ground xy-velocity, yaw-rate, z-velocity)
 - 7: x, y, r, z             (position, yaw, height)
 
+Here ``p, q, r`` are the roll, pitch and yaw angles (rad) and ``vp, vq, vr``
+their rates (rad/s). ``T`` is the collective thrust command, clipped to
+``[0, 1]``: it is on the pwm scale, where a rotor's pwm is its throttle as a
+fraction of its ``max_rpm`` (thrust goes as rpm squared).
+
 Mode ``-1`` (raw per-rotor pwm) is a drone-level convention handled entirely by
 the :class:`~PyFlyt.core.vehicles.multirotor.Multirotor`; it never reaches this
 controller, which is why :meth:`QuadXCascadeConfig.valid_modes` excludes it.

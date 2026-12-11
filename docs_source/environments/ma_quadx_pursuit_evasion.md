@@ -17,7 +17,7 @@ A scripted policy in `MAQuadXPursuitEvasionEnv` with 2 pursuers.
 | PettingZoo name | `ma_quadx_pursuit_evasion_v0` |
 | Environment class | `PyFlyt.pz_envs.MAQuadXPursuitEvasionEnv` |
 | Config class | `PyFlyt.pz_envs.MAQuadXPursuitEvasionEnvConfig` |
-| Default vehicle | `QUADX_CF2X` |
+| Default vehicle | `QUADX_CF2X`, a quadrotor. Each multirotor preset works: set `vehicle_pool`, for example `vehicle_pool=(HEX_X,)`. |
 | Status | Unverified |
 
 ## Quick start
@@ -29,17 +29,12 @@ config = MAQuadXPursuitEvasionEnvConfig(num_pursuers=2)
 env = MAQuadXPursuitEvasionEnv(config)
 observations, infos = env.reset(seed=0)
 
-while env.agents:
-    actions = {agent: env.action_space(agent).sample() for agent in env.agents}
-    observations, rewards, terminations, truncations, infos = env.step(actions)
+actions = {agent: env.action_space(agent).sample() for agent in env.agents}
+observations, rewards, terminations, truncations, infos = env.step(actions)
 env.close()
 ```
 
-The `config` argument is optional.
-If you do not give it, the environment uses the default Config.
-The only render mode is the PyBullet window: `render_mode` is `"human"` or `None`.
-Any other value raises an error. Thus `env.render()` does not give frames.
-A `reset` ignores option keys that it does not know.
+The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
 
@@ -65,8 +60,8 @@ The observation of an agent is one vector with these parts, in this order:
 | Orientation | 3 or 4 | Euler angles. Quaternion if `angle_representation="quaternion"`. |
 | Linear velocity | 3 | Body frame, in m/s |
 | Position | 3 | Ground frame, in m |
-| Auxiliary state | 4 | The throttle of each rotor |
-| Previous action | 4 | The action of the agent in the previous agent step |
+| Auxiliary state | 1 for each rotor, 4 for a quadrotor | The throttle of each rotor |
+| Previous action | 4, or 1 for each rotor in flight mode `-1` | The action of the agent in the previous agent step |
 | Role | 1 | `1` for the evader, `0` for a pursuer |
 | Other agents | 7 for each other agent | See the next table |
 
@@ -142,7 +137,6 @@ The `evader_distance` of the evader is the distance to the nearest pursuer in th
 - An agent is in the game if it is in `env.agents` and it has no failure.
 - After a failure, the vehicle of the agent stays in the simulation. It gets a zero action. In `flight_mode=6`, a zero action holds the horizontal position, but the vehicle sinks slowly.
 - The environment applies the failure penalty last. It replaces the other terms of that agent step.
-- A `reset` makes a new simulation and runs 10 control steps before the first observation.
 
 ## Verification
 

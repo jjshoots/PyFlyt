@@ -47,6 +47,18 @@ sampled = rotor_spread.sample(np.random.default_rng(0))
 print([round(rotor.max_rpm) for rotor in sampled.rotors.rotors])
 ```
 
+## Choose the field of the rotor strength
+
+A rotor turns at `throttle * max_rpm`. Its thrust is `thrust_coef * rpm ** 2`, and its yaw torque is `torque_coef * rpm ** 2`.
+
+| Field | Meaning | Effect of a scale `k` |
+| --- | --- | --- |
+| `thrust_coef` | The thrust for each rpm squared | The thrust at each throttle changes by `k`. The yaw torque does not change. |
+| `max_rpm` | The rpm at full throttle | The thrust and the yaw torque at each throttle change by `k ** 2`. |
+| `torque_coef` | The yaw torque for each rpm squared | The yaw torque changes by `k`. The thrust does not change. |
+
+To change only the strength of a rotor, use `thrust_coef`.
+
 ## Make one rotor weak
 
 Use an integer in the path. The integer selects one element.
@@ -131,7 +143,7 @@ The base of the Randomizer must have the vehicle type of the environment:
 
 | Environments | Type of the base |
 | --- | --- |
-| QuadX | `MultirotorConfig` |
+| QuadX and Multirotor | `MultirotorConfig`: each multirotor preset, for example `QUADX_CF2X` or `HEX_X` |
 | Fixed-wing | `FixedwingConfig` |
 | Rocket | `RocketConfig` |
 

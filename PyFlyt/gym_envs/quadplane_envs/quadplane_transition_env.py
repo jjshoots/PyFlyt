@@ -65,8 +65,10 @@ class QuadplaneTransitionEnvConfig(QuadplaneEnvConfig):
         sparse_reward (StrictBool): whether to drop the dense reward terms.
         waypoints (WaypointHandlerConfig): the waypoints to pass while
             wing-borne; yaw targets are not supported.
-        flight_dome_size (PositiveFloat): radius of the allowable flying area
-            around the origin, m; the waypoints are sampled within 0.9 of it.
+        flight_dome_size (PositiveFloat): radius of the flight dome, m: a
+            sphere centred on the origin. The episode ends as a failure
+            (`out_of_bounds`) when the vehicle is farther than this from the
+            origin. The waypoints are sampled within 0.9 of it.
         world_scale (PositiveFloat): scaling factor for the floor; at 2.0 the
             floor is 400 m x 400 m, so it covers the default dome.
         max_duration_seconds (PositiveFloat): simulated time after which an

@@ -30,18 +30,12 @@ wind = GustWindConfig(mean_velocity=(2.0, 0.0, 0.0), intensity=(0.5, 0.5, 0.1))
 config = AirshipStationKeepingEnvConfig(wind=wind)
 env = AirshipStationKeepingEnv(config)
 observation, info = env.reset(seed=0)
-
-termination, truncation = False, False
-while not (termination or truncation):
-    action = env.action_space.sample()
-    observation, reward, termination, truncation, info = env.step(action)
+observation, reward, termination, truncation, info = env.step(env.action_space.sample())
 print(info["time_on_station"])
 env.close()
 ```
 
-The `config` argument is optional.
-If you do not give it, the environment uses the default Config.
-Give `render_mode="rgb_array"` to get frames from `env.render()`.
+The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
 
@@ -121,14 +115,11 @@ The value of `time_on_station` at the end of an episode is the main measure of t
 
 ## Notes
 
-- A failure is a termination because of a crash or a limit. The reward of that agent step is exactly the failure penalty, `-100`.
 - The environment applies the failure penalty last. It replaces the dense terms and each bonus of that agent step.
 - The airship cannot move sideways. To stay on station in a wind, it must turn its nose into the wind.
 - If you set `station_yaw`, a crosswind can make the task impossible.
 - The spawn position is `start_pos` plus a random offset in the box `spawn_offset`. The spawn yaw is random in `spawn_yaw_range`.
 - The wind field uses the random generator of the environment. Thus one seed gives the same gusts each time.
-- A `reset` makes a new simulation and runs 10 control steps before the first observation.
-- `env.unwrapped.aviary` is the Aviary of the current episode.
 
 ## Verification
 

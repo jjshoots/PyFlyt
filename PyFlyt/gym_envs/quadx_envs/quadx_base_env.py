@@ -61,7 +61,7 @@ def _kind_bounds(
 
     Args:
         kind (SetpointKind): what the value commands.
-        flight_dome_size (float): radius of the allowable flying area, m.
+        flight_dome_size (float): radius of the flight dome, m.
         max_setpoint_velocity (float): largest linear-velocity setpoint, m/s.
 
     Returns:
@@ -70,7 +70,7 @@ def _kind_bounds(
     if kind in ("rate", "angle"):
         return (-math.pi, math.pi)  # rad/s or rad
     if kind == "thrust":
-        return (0.0, 0.8)  # a normalized thrust or rotor pwm
+        return (0.0, 0.8)  # a pwm, a fraction of max rpm; 0.8 is 1.0's bound
     if kind == "velocity":
         return (-max_setpoint_velocity, max_setpoint_velocity)
     if kind == "height":
@@ -87,15 +87,24 @@ def quadx_action_bounds(
 ) -> SetpointBounds:
     """The finite action bounds of a QuadX env flown in `flight_mode`.
 
-    Angles and angular rates are in [-pi, pi], thrust and pwm in [0, 0.8],
-    linear velocities in [-`max_setpoint_velocity`, `max_setpoint_velocity`],
-    x and y in [-`flight_dome_size`, `flight_dome_size`] and a height in
+    Angles (rad) and angular rates (rad/s) are in [-pi, pi], thrust and pwm
+    in [0, 0.8], linear velocities in
+    [-`max_setpoint_velocity`, `max_setpoint_velocity`], x and y in
+    [-`flight_dome_size`, `flight_dome_size`] and a height in
     [0, `flight_dome_size`]. A custom mode takes the bounds that its mode
     controller declares.
 
+    A pwm (flight mode -1, one per rotor) is the rotor's throttle command,
+    a fraction of its `max_rpm`; thrust goes as rpm squared, so a held pwm
+    of 0.8 gives 0.64 of the rotor's peak thrust. The thrust T (flight mode
+    0) is the collective command on the same scale: the mixer sums it with
+    the attitude commands into each rotor's pwm (on a symmetric frame T
+    adds equally to every rotor), then fits the result into
+    [`pwm_floor`, 1]. The 0.8 bound is kept from PyFlyt 1.0.
+
     Args:
         flight_mode (int): the flight mode of the vehicle.
-        flight_dome_size (float): radius of the allowable flying area, m.
+        flight_dome_size (float): radius of the flight dome, m.
         max_setpoint_velocity (float): largest linear-velocity setpoint, m/s.
         mode_controllers (Sequence[ModeControllerConfig]): the custom modes of
             the vehicle.
@@ -149,17 +158,20 @@ class QuadXEnvConfig(EnvConfig[MultirotorConfig]):
 
     Attributes:
         vehicle_pool (FrozenSequence[MultirotorConfig | Randomizer[MultirotorConfig]]):
-            the vehicles to fly, one per episode; defaults to the CrazyFlie
+            the vehicles to fly, one per episode; defaults to the Crazyflie
             quad-X (`QUADX_CF2X`) alone. Any multirotor works. The auxiliary
             state has one value per rotor of the largest vehicle of the pool,
             zero-padded for a smaller one. Every entry must fly `flight_mode`
             with the same action bounds, so flight mode -1 (one pwm per
             rotor) needs one rotor count over the pool.
-        flight_mode (StrictInt): the flight mode of the UAV; it fixes the
+        flight_mode (StrictInt): the flight mode of the vehicle; it fixes the
             meaning and the bounds of the action.
-        flight_dome_size (PositiveFloat): radius of the allowable flying area
-            around the origin, m. A flight mode that commands a position
-            needs it finite: it bounds that action.
+        flight_dome_size (PositiveFloat): radius of the flight dome, m: a
+            sphere centred on the origin. The episode ends as a failure
+            (`out_of_bounds`) when the vehicle is farther than this from the
+            origin. `inf` (the default) sets no bound. A flight mode that
+            commands a position needs it finite: it bounds that action (x and y
+            in [-size, size], the height in [0, size]).
         max_setpoint_velocity (PositiveFloat): the bound of a linear-velocity
             action, m/s; the action is in [-`max_setpoint_velocity`,
             `max_setpoint_velocity`].

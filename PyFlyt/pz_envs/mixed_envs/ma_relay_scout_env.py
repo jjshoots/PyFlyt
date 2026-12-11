@@ -77,7 +77,7 @@ class MARelayScoutEnvConfig(MAQuadXFleetEnvConfig):
 
     Attributes:
         vehicle_pool (FrozenSequence[MultirotorConfig | Randomizer[MultirotorConfig]]):
-            the vehicles of the scouts; defaults to the CrazyFlie quad-X
+            the vehicles of the scouts; defaults to the Crazyflie quad-X
             (`QUADX_CF2X`) alone. Each scout takes one entry on every reset,
             and a `Randomizer` entry is sampled; the relay is never sampled.
         relay_config (AirshipConfig): the vehicle of the relay; a
@@ -87,8 +87,9 @@ class MARelayScoutEnvConfig(MAQuadXFleetEnvConfig):
         flight_mode (StrictInt): the flight mode of every scout.
         max_setpoint_velocity (PositiveFloat): the bound of a scout
             linear-velocity action, m/s.
-        flight_dome_size (PositiveFloat): radius of the allowed flight area
-            around the origin, m.
+        flight_dome_size (PositiveFloat): radius of the flight dome, m: a
+            sphere centred on the origin. An agent farther than this from the
+            origin is out (`out_of_bounds`) and its episode ends as a failure.
         max_duration_seconds (PositiveFloat): simulated time after which an
             episode is truncated, s.
         angle_representation (AngleRepresentation): whether the observation

@@ -45,7 +45,7 @@ To open the PyBullet window on your computer, change `render=False` to `render=T
 
 ## Command the vehicle
 
-In flight mode 7, the setpoint is `(x, y, yaw, z)`.
+In flight mode 7, the setpoint is `(x, y, r, z)`: the position in m, the yaw angle `r` in rad and the height in m.
 When you select a flight mode, the vehicle sets the setpoint to its current pose.
 Thus the quadrotor stayed in its position in the first part.
 
@@ -60,7 +60,10 @@ Thus the quadrotor stayed in its position in the first part.
    ```
 
 2. Run the file.
-3. Make sure that the second output is a position near `(1, 0, 2)`.
+3. Make sure that the second output is a position near `(1.1, 0.0, 1.9)`.
+
+After 4 s, the vehicle is still below and past the setpoint. It settles at `(1, 0, 2)` in 10 s to 20 s.
+The [flight modes page](../reference/flight_modes) explains why.
 
 The vehicle keeps a setpoint until you give a new setpoint.
 

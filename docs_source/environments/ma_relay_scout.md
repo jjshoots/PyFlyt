@@ -29,16 +29,12 @@ config = MARelayScoutEnvConfig(num_scouts=2, num_targets=4)
 env = MARelayScoutEnv(config)
 observations, infos = env.reset(seed=0)
 
-while env.agents:
-    actions = {agent: env.action_space(agent).sample() for agent in env.agents}
-    observations, rewards, terminations, truncations, infos = env.step(actions)
+actions = {agent: env.action_space(agent).sample() for agent in env.agents}
+observations, rewards, terminations, truncations, infos = env.step(actions)
 env.close()
 ```
 
-The `config` argument is optional.
-If you do not give it, the environment uses the default Config.
-The only render mode is the PyBullet window: `render_mode` is `"human"` or `None`.
-A `reset` ignores option keys that it does not know.
+The [rules for each environment](../environments.md#rules-for-each-environment) give the arguments, the render modes and the reset.
 
 ## Config
 
@@ -160,8 +156,7 @@ The environment checks contacts, the flight dome and the links after each contro
 - Most targets are out of link range of the relay at the start. Thus the relay must fly to the targets.
 - If a scout has a failure or leaves `env.agents`, it shows as zeros, with alive `0` and linked `0`.
 - If the Config has a Randomizer, each scout gets a different sample of the vehicle. The relay always uses `relay_config`.
-- A failure is a termination because of a crash or a limit. The reward of that agent step is exactly the failure penalty, `-100`.
-- A `reset` makes a new simulation and runs 10 control steps before the first observation. The team does not score a target that a scout touches in these steps.
+- The team does not score a target that a scout touches in the 10 control steps after a `reset`.
 
 ## Verification
 

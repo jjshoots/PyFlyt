@@ -73,8 +73,9 @@ class MAEnvConfig(BaseEnvConfig[DroneT], Generic[DroneT]):
             new wind is sampled from it on every reset (one wind for the
             whole fleet), from the env's generator. Set at most one of `wind`
             and `wind_randomizer`.
-        flight_dome_size (PositiveFloat): radius of the allowable flying area
-            around the origin.
+        flight_dome_size (PositiveFloat): radius of the flight dome, m: a
+            sphere centred on the origin. An agent farther than this from the
+            origin is out (`out_of_bounds`) and its episode ends as a failure.
     """
 
     flight_dome_size: PositiveFloat

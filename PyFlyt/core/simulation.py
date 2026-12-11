@@ -16,6 +16,7 @@ verbatim from the 1.0 Aviary.
 
 from __future__ import annotations
 
+import os
 import time
 from collections.abc import Callable, Sequence
 from pprint import pprint
@@ -66,6 +67,27 @@ return are unchecked here; ``SimulationHandle`` types the subset components use.
 """
 
 
+class _QuietBulletClient(bullet_client.BulletClient):
+    """A ``BulletClient`` that connects without printing ``argv[0]=``.
+
+    ``BulletClient.__init__`` always passes ``options=""`` to
+    ``pybullet.connect``, and PyBullet's C code prints each parsed option
+    (``argv[0]=``) to stdout on every connect. With no ``options`` argument
+    PyBullet connects the same way and prints nothing. This sets the three
+    attributes that ``BulletClient.__init__`` sets, and inherits the rest.
+    """
+
+    def __init__(self, connection_mode: int) -> None:
+        """Connects a new physics client.
+
+        Args:
+            connection_mode (int): ``pybullet.DIRECT`` or ``pybullet.GUI``.
+        """
+        self._shapes: dict[object, object] = {}
+        self._pid = os.getpid()
+        self._client = pybullet.connect(connection_mode)
+
+
 ObstacleShape = Literal["box", "cylinder", "sphere"]
 """The geometry of a static obstacle."""
 
@@ -74,7 +96,7 @@ _HalfExtents = tuple[PositiveFloat, PositiveFloat, PositiveFloat]
 
 
 class ObstacleSpec(FrozenModel):
-    """One static obstacle: a fixed body that drones collide with.
+    """One static obstacle: a fixed body that vehicles collide with.
 
     Attributes:
         shape (ObstacleShape): the geometry.
@@ -124,14 +146,14 @@ class AviaryConfig(ClassConfig):
 
     Attributes:
         drones (FrozenSequence[AnyDroneConfig]): the vehicles to spawn, any mix of
-            variants; spawn poses live on each drone config.
+            variants; spawn poses live on each vehicle config.
         physics_hz (PositiveInt): physics looprate; pybullet recommends 240.
         world_scale (PositiveFloat): scaling factor for the ground plane.
         render (StrictBool): whether to run the GUI client.
         wind (None | AnyWindFieldConfig): optional wind field; ``None`` is
             still air.
-        obstacles (tuple[ObstacleSpec, ...]): static bodies that drones
-            collide with, spawned after the drones; empty by default.
+        obstacles (tuple[ObstacleSpec, ...]): static bodies that the
+            vehicles collide with, spawned after the vehicles; empty by default.
     """
 
     drones: FrozenSequence[AnyDroneConfig] = Field(min_length=1)
@@ -180,8 +202,8 @@ class Aviary(ClassInstance):
         self.np_random = np_random if np_random is not None else np.random.default_rng()
 
         # the owned physics client — 2.0 composes what 1.0 inherited
-        self.client = bullet_client.BulletClient(
-            connection_mode=pybullet.GUI if config.render else pybullet.DIRECT
+        self.client: bullet_client.BulletClient = _QuietBulletClient(
+            pybullet.GUI if config.render else pybullet.DIRECT
         )
 
         self.physics_hz: int = config.physics_hz

@@ -35,11 +35,14 @@ class QuadXBallInCupEnvConfig(QuadXEnvConfig):
     Attributes:
         sparse_reward (StrictBool): whether to use sparse rewards or not.
         goal_reach_distance (PositiveFloat): minimum distance from the ending
-            position that the UAV must reach for success.
-        goal_reach_velocity (PositiveFloat): maximum velocity that the UAV
+            position that the vehicle must reach for success.
+        goal_reach_velocity (PositiveFloat): maximum velocity that the vehicle
             must maintain at the ending position for success.
         start_pos (Vec3): spawn position of the vehicle.
-        flight_dome_size (PositiveFloat): size of the allowable flying area.
+        flight_dome_size (PositiveFloat): radius of the flight dome, m: a
+            sphere centred on the origin. The episode ends as a failure
+            (`out_of_bounds`) when the vehicle is farther than this from the
+            origin.
         camera (CameraConfig): the onboard camera, looking down at the ball
             with a wide lens.
     """

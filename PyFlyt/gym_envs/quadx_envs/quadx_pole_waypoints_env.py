@@ -28,10 +28,13 @@ class QuadXPoleWaypointsEnvConfig(QuadXEnvConfig):
         waypoints (WaypointHandlerConfig): the waypoints to reach; yaw targets
             are not supported, and the default keeps the waypoints above the
             height of the pole.
-        flight_mode (StrictInt): the flight mode of the UAV; direct motor
+        flight_mode (StrictInt): the flight mode of the vehicle; direct motor
             commands by default, because any underlying controller introduces
             too much control latency.
-        flight_dome_size (PositiveFloat): size of the allowable flying area.
+        flight_dome_size (PositiveFloat): radius of the flight dome, m: a
+            sphere centred on the origin. The episode ends as a failure
+            (`out_of_bounds`) when the vehicle is farther than this from the
+            origin. The waypoints are sampled inside it.
         max_duration_seconds (PositiveFloat): maximum simulation time of the
             environment.
         agent_hz (PositiveInt): looprate of the agent to environment

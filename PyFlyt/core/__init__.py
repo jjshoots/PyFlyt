@@ -1,4 +1,4 @@
-"""PyFlyt core: the config-driven simulation and the primitives to build UAVs.
+"""PyFlyt core: the config-driven simulation and the primitives to build vehicles.
 
 The simulation entry points are exported here. Vehicles and their presets are
 in :mod:`PyFlyt.core.vehicles`, components in :mod:`PyFlyt.core.components`,

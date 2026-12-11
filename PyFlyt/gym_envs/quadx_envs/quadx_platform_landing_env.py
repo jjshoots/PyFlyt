@@ -43,9 +43,12 @@ class QuadXPlatformLandingEnvConfig(QuadXEnvConfig):
 
     Attributes:
         sparse_reward (StrictBool): whether to use sparse rewards or not.
-        flight_mode (StrictInt): the flight mode of the UAV; the default, 6,
+        flight_mode (StrictInt): the flight mode of the vehicle; the default, 6,
             commands ground-frame velocities.
-        flight_dome_size (PositiveFloat): radius of the allowable flying area, m.
+        flight_dome_size (PositiveFloat): radius of the flight dome, m: a
+            sphere centred on the origin. The episode ends as a failure
+            (`out_of_bounds`) when the vehicle is farther than this from the
+            origin.
         max_duration_seconds (PositiveFloat): simulated time after which an
             episode is truncated.
         start_pos (Vec3): centre of the box the vehicle spawns in.

@@ -42,14 +42,16 @@ class MAQuadXFleetEnvConfig(MAEnvConfig[MultirotorConfig]):
 
     Attributes:
         vehicle_pool (FrozenSequence[MultirotorConfig | Randomizer[MultirotorConfig]]):
-            the vehicles the agents fly; defaults to the CrazyFlie quad-X
+            the vehicles the agents fly; defaults to the Crazyflie quad-X
             (`QUADX_CF2X`) alone. Any multirotor works: the auxiliary state
             and a flight mode -1 action have one value per rotor. Every entry
             must have the same rotor count and the same action bounds.
-        flight_mode (StrictInt): the flight mode of all UAVs.
-        flight_dome_size (PositiveFloat): radius of the allowable flying area
-            around the origin, m. A flight mode that commands a position
-            needs it finite: it bounds that action.
+        flight_mode (StrictInt): the flight mode of every vehicle.
+        flight_dome_size (PositiveFloat): radius of the flight dome, m: a
+            sphere centred on the origin. An agent farther than this from the
+            origin is out (`out_of_bounds`) and its episode ends as a failure.
+            A flight mode that commands a position needs it finite: it bounds
+            that action (x and y in [-size, size], the height in [0, size]).
         max_setpoint_velocity (PositiveFloat): the bound of a linear-velocity
             action, m/s; the action is in [-`max_setpoint_velocity`,
             `max_setpoint_velocity`].
@@ -160,7 +162,7 @@ class MAQuadXEnvConfig(MAQuadXFleetEnvConfig):
 
     Attributes:
         vehicle_pool (FrozenSequence[MultirotorConfig | Randomizer[MultirotorConfig]]):
-            the vehicles the agents fly; defaults to the CrazyFlie quad-X
+            the vehicles the agents fly; defaults to the Crazyflie quad-X
             (`QUADX_CF2X`) alone. Any multirotor works: the auxiliary state
             and a flight mode -1 action have one value per rotor. Every entry
             must have the same rotor count and the same action bounds.
@@ -168,10 +170,12 @@ class MAQuadXEnvConfig(MAQuadXFleetEnvConfig):
             the number of agents.
         start_orn (FrozenSequence[Vec3]): spawn orientation of every agent, in Euler
             angles (radians); one per entry of `start_pos`.
-        flight_mode (StrictInt): the flight mode of all UAVs.
-        flight_dome_size (PositiveFloat): radius of the allowable flying area
-            around the origin, m. A flight mode that commands a position
-            needs it finite: it bounds that action.
+        flight_mode (StrictInt): the flight mode of every vehicle.
+        flight_dome_size (PositiveFloat): radius of the flight dome, m: a
+            sphere centred on the origin. An agent farther than this from the
+            origin is out (`out_of_bounds`) and its episode ends as a failure.
+            A flight mode that commands a position needs it finite: it bounds
+            that action (x and y in [-size, size], the height in [0, size]).
         max_setpoint_velocity (PositiveFloat): the bound of a linear-velocity
             action, m/s; the action is in [-`max_setpoint_velocity`,
             `max_setpoint_velocity`].

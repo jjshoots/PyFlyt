@@ -32,9 +32,11 @@ class FixedwingEnvConfig(EnvConfig[FixedwingConfig]):
             plane (`FIXEDWING_DEFAULT`) alone. An unpowered vehicle
             (`rotors=None`, e.g. `GLIDER`) flies with a 3-value action. Every
             entry must have the same actuator and rotor counts.
-        flight_mode (StrictInt): the flight mode of the UAV.
-        flight_dome_size (PositiveFloat): radius of the allowable flying area
-            around the origin.
+        flight_mode (StrictInt): the flight mode of the vehicle.
+        flight_dome_size (PositiveFloat): radius of the flight dome, m: a
+            sphere centred on the origin. The episode ends as a failure
+            (`out_of_bounds`) when the vehicle is farther than this from the
+            origin. `inf` (the default) sets no bound.
     """
 
     vehicle_pool: FrozenSequence[FixedwingConfig | Randomizer[FixedwingConfig]] = Field(

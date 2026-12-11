@@ -19,7 +19,7 @@ import inspect
 import json
 import re
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal, get_args, get_origin
 
 import numpy as np
 from docutils import nodes
@@ -239,6 +239,61 @@ def type_text(annotation: Any) -> str:
     return text.replace("NoneType", "None").replace("Union", "").replace("typing.", "")
 
 
+# the type aliases of `PyFlyt.base.types` and the `Any*Config` aliases, as the
+# plain Python type that a reader writes; `constraint_text` reads the alias
+# names first, so the constraint of an alias is not lost
+READABLE_TYPES = {
+    "StrictBool": "bool",
+    "StrictInt": "int",
+    "StrictStr": "str",
+    "PositiveFloat": "float",
+    "NonNegativeFloat": "float",
+    "UnitInterval": "float",
+    "PositiveInt": "int",
+    "NonNegativeInt": "int",
+    "Vec2": "tuple[float, float]",
+    "Vec3": "tuple[float, float, float]",
+    "NonNegativeVec3": "tuple[float, float, float]",
+    "UnitVec3": "tuple[float, float, float]",
+    "Vec4": "tuple[float, float, float, float]",
+}
+
+
+def _close_bracket(text: str, start: int) -> int:
+    """The index of the ``]`` that closes the ``[`` at ``start``."""
+    depth = 0
+    for index in range(start, len(text)):
+        if text[index] == "[":
+            depth += 1
+        elif text[index] == "]":
+            depth -= 1
+            if depth == 0:
+                return index
+    return len(text) - 1
+
+
+def readable_type(declared: str, annotation: Any) -> str:
+    """The declared type of a field, in the names of plain Python.
+
+    A ``Literal`` shows its values. ``FrozenSequence[X]`` becomes
+    ``tuple[X, ...]``, the type that the field stores. ``AnyXConfig`` becomes
+    ``XConfig``: the field accepts each member of that variant family.
+    """
+    if get_origin(annotation) is Literal:
+        return " | ".join(repr(value) for value in get_args(annotation))
+    text = declared
+    while "FrozenSequence[" in text:
+        start = text.index("FrozenSequence[")
+        open_index = start + len("FrozenSequence")
+        end = _close_bracket(text, open_index)
+        inner = text[open_index + 1 : end]
+        text = f"{text[:start]}tuple[{inner}, ...]{text[end + 1 :]}"
+    text = re.sub(r"\bAny(\w+Config)\b", r"\1", text)
+    return re.sub(
+        r"\b(\w+)\b", lambda match: READABLE_TYPES.get(match[1], match[1]), text
+    )
+
+
 def constraint_text(field: FieldInfo, declared_type: str) -> str:
     """The constraints of a field, from its metadata and its declared type."""
     parts: list[str] = []
@@ -268,7 +323,13 @@ def constraint_text(field: FieldInfo, declared_type: str) -> str:
 
 
 class ConfigDirective(Directive):
-    """Renders the field table of a pydantic model, grouped by origin class."""
+    """Renders the field table of a pydantic model as one list.
+
+    The table lists each field that a reader can set, the inherited fields
+    included, in one table: the fields of the model first, then the fields of
+    each base class. ``:no-inherited:`` keeps only the fields of the model.
+    ``:flat:`` is accepted for old pages; each table is flat.
+    """
 
     required_arguments = 1
     option_spec = {
@@ -277,7 +338,7 @@ class ConfigDirective(Directive):
     }
 
     def run(self) -> list[nodes.Node]:
-        """Builds one table per class that declares fields."""
+        """Builds one table of each field."""
         model = import_object(self.arguments[0])
         if not (isinstance(model, type) and issubclass(model, BaseModel)):
             raise self.error(f"{self.arguments[0]} is not a pydantic model")
@@ -294,6 +355,7 @@ class ConfigDirective(Directive):
                 continue
             declared, description = docs.get(name, ("", ""))
             declared = declared or type_text(field.annotation)
+            shown_type = readable_type(declared, field.annotation)
             if field.is_required():
                 default: list[nodes.Node] = [nodes.emphasis("", "required")]
             else:
@@ -308,9 +370,13 @@ class ConfigDirective(Directive):
                 description = description[0].upper() + description[1:]
             # three columns so that the table fits the content column: the type
             # goes under the field name, the constraint under the description
+            # the text between the name and the type keeps them apart in the
+            # page text (a search engine, a screen reader, a copy of the page);
+            # the CSS puts the type on its own line
             field_cell: list[nodes.Node] = [
                 *code(name),
-                nodes.inline("", declared, classes=["pyflyt-field-type"]),
+                nodes.inline("", ": ", classes=["pyflyt-field-sep"]),
+                nodes.inline("", shown_type, classes=["pyflyt-field-type"]),
             ]
             description_cell: list[nodes.Node] = inline(description)
             if constraint:
@@ -326,22 +392,8 @@ class ConfigDirective(Directive):
         headers = ["Field and type", "Default", "Description"]
         if not groups:
             return [nodes.paragraph("", "This model has no fields.")]
-        if "flat" in self.options or len(groups) == 1:
-            rows = [row for klass in lineage for row in groups.get(klass, [])]
-            return [make_table(headers, rows, ["pyflyt-config-table"])]
-        out: list[nodes.Node] = []
-        for klass in lineage:
-            if klass not in groups:
-                continue
-            caption = nodes.paragraph(classes=["pyflyt-table-caption"])
-            if klass is origin_class(model):
-                caption += nodes.Text("Fields of ")
-            else:
-                caption += nodes.Text("Fields from ")
-            caption += class_xref(klass)
-            out.append(caption)
-            out.append(make_table(headers, groups[klass], ["pyflyt-config-table"]))
-        return out
+        rows = [row for klass in lineage for row in groups.get(klass, [])]
+        return [make_table(headers, rows, ["pyflyt-config-table"])]
 
 
 # --------------------------------------------------------------------------- #
@@ -586,24 +638,52 @@ class InfoDirective(Directive):
 
 
 class PresetsDirective(Directive):
-    """Renders the table of the vehicle presets."""
+    """Renders the table of the vehicle presets.
+
+    The content of the directive gives the description of each preset for a
+    reader, one line each: ``NAME: description``. The build fails if a preset
+    has no line, or if a line names no preset, so that the table stays
+    complete when a preset is added.
+    """
+
+    has_content = True
+
+    def descriptions(self, names: list[str]) -> dict[str, str]:
+        """Reads the ``NAME: description`` lines of the content."""
+        out: dict[str, str] = {}
+        for line in self.content:
+            if not line.strip():
+                continue
+            name, separator, text = line.partition(":")
+            if not separator or not text.strip():
+                raise self.error(f"write each line as 'NAME: description': {line!r}")
+            out[name.strip()] = text.strip()
+        missing = [name for name in names if name not in out]
+        unknown = [name for name in out if name not in names]
+        if missing or unknown:
+            raise self.error(
+                f"pyflyt-presets: no description for {missing}; "
+                f"no preset for the descriptions {unknown}"
+            )
+        return out
 
     def run(self) -> list[nodes.Node]:
         """Lists each preset constant with its builder and its class."""
         presets = importlib.import_module("PyFlyt.core.vehicles.presets")
         vehicles = importlib.import_module("PyFlyt.core.vehicles")
+        names = [
+            name
+            for name, value in vars(presets).items()
+            if name.isupper()
+            and isinstance(value, BaseModel)
+            and not name.startswith("_")
+        ]
+        summaries = self.descriptions(names)
         rows = []
-        for name, value in vars(presets).items():
-            if not (name.isupper() and isinstance(value, BaseModel)):
-                continue
-            if name.startswith("_"):
-                continue
+        for name in names:
+            value = getattr(presets, name)
             builder = getattr(presets, name.lower(), None)
-            summary = ""
-            if builder is not None and builder.__doc__:
-                summary = builder.__doc__.strip().splitlines()[0]
-                summary = re.sub(r"^Builds (the|a|an) ", "", summary)
-                summary = summary[0].upper() + summary[1:]
+            summary = summaries[name]
             module = (
                 "PyFlyt.core.vehicles"
                 if hasattr(vehicles, name)
@@ -612,20 +692,20 @@ class PresetsDirective(Directive):
             rows.append(
                 [
                     code(name),
-                    code(f"{name.lower()}()") if builder else [],
-                    [class_xref(type(value))],
-                    code(module),
-                    code(", ".join(str(m) for m in value.builtin_modes())),
                     inline(summary),
+                    [class_xref(type(value))],
+                    code(", ".join(str(m) for m in value.builtin_modes())),
+                    code(f"{name.lower()}()") if builder else [],
+                    code(module),
                 ]
             )
         headers = [
             "Constant",
-            "Builder function",
-            "Class",
-            "Import from",
-            "Built-in modes",
             "Vehicle",
+            "Class",
+            "Built-in modes",
+            "Builder function",
+            "Import from",
         ]
         return [make_table(headers, rows, ["pyflyt-presets-table"])]
 
@@ -778,22 +858,37 @@ class GlossaryDirective(Directive):
     """Renders the controlled vocabulary of ``STYLE.md`` as a glossary."""
 
     def run(self) -> list[nodes.Node]:
-        """Builds a Sphinx glossary so that ``{term}`` references resolve."""
+        """Builds a Sphinx glossary so that ``{term}`` references resolve.
+
+        The directive runs the Sphinx ``glossary`` directive directly. A nested
+        parse of reStructuredText source does not work here: on a MyST page,
+        the nested parse reads Markdown, and the directive text shows as prose.
+        """
         from docutils.statemachine import StringList
+        from sphinx.domains.std import Glossary
 
         style_path = DOCS_DIR / "STYLE.md"
         self.state.document.settings.env.note_dependency(str(style_path))
-        lines = [".. glossary::", "   :sorted:", ""]
-        for term, meaning, avoid in vocabulary(style_path):
-            lines.append(f"   {term.strip('`')}")
-            text = re.sub(r"(?<!`)`([^`]+)`(?!`)", r"``\1``", meaning)
-            lines.append(f"      {text}")
-            if avoid and avoid != "-":
-                lines.append("")
-                lines.append(f"      Do not write: {avoid}.")
+        # the page is for readers: it shows each definition, not the words that
+        # STYLE.md tells writers to avoid
+        lines: list[str] = []
+        for term, meaning, _avoid in vocabulary(style_path):
+            lines.append(term.strip("`"))
+            lines.append(f"   {meaning}")
             lines.append("")
+        glossary = Glossary(
+            "glossary",
+            [],
+            {"sorted": None},
+            StringList(lines, str(style_path)),
+            self.lineno,
+            self.content_offset,
+            "",
+            self.state,
+            self.state_machine,
+        )
         container = nodes.container(classes=["pyflyt-glossary"])
-        self.state.nested_parse(StringList(lines, "STYLE.md"), 0, container)
+        container += glossary.run()
         return [container]
 
 

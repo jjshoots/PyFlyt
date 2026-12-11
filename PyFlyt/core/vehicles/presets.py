@@ -112,7 +112,7 @@ def _quadx_cascade() -> QuadXCascadeConfig:
 
 
 def quadx_cf2x() -> MultirotorConfig:
-    """Builds the CrazyFlie 2.x in the quad-X configuration.
+    """Builds the Crazyflie 2.x in the quad-X configuration.
 
     The 2.0 twin of 1.0's ``drone_type="quadx"`` on the ``cf2x`` model.
 
@@ -157,7 +157,7 @@ def quadx_cf2x() -> MultirotorConfig:
 
 
 QUADX_CF2X: MultirotorConfig = quadx_cf2x()
-"""The CrazyFlie 2.x in the quad-X configuration — 2.0 twin of 1.0's ``quadx``."""
+"""The Crazyflie 2.x in the quad-X configuration — 2.0 twin of 1.0's ``quadx``."""
 
 
 # ===========================================================================
