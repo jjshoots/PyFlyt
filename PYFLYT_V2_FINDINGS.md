@@ -358,3 +358,14 @@ Rulings the main session made that the owner has **not** confirmed are in the pl
 25. **Cold-reader review of the released alpha** (owner, 2026-12-11): run
     `/jet-skills:fanout-minimal-context-review` over the repo; reviewers get a scratch
     directory outside the repository and use the package; no GUI. Report-only.
+
+## 1.15 Alpha 2.0.0a4 and the reviews before it (2026-12-11)
+
+`2.0.0a4` was cut at the owner's request after these changes since `2.0.0a3` (commits `fe1ae0f` to the release commit on `v2`):
+
+- **Package names (owner ruling):** `PyFlyt.gym_envs` -> `PyFlyt.gymnasium_envs`, `PyFlyt.pz_envs` -> `PyFlyt.pettingzoo_envs`, shared parts in the new `PyFlyt.env_base`; the two env packages are independent siblings. Measured: 26 default config hashes, 31 variant strings and 24 presets equal before and after (`848bc46`).
+- **Hover-thrust feedforward (owner ruling, golden recapture approved):** QuadX-Hover in mode 7 at z = 1, lowest z 0.884 -> 0.9996 (CF2X) and 0.818 -> 0.9987 (HEX_X); every fixture recaptured on one machine (macOS arm64), 15 changed by design (`72a46ed`).
+- **Three rounds of cold-reader review** (5 fresh readers each; rounds 1 and 2 on fetched text, round 3 on rendered screenshots) and one **design review of the docs surface** (12 reviewers, 5 refuters; of 18 serious findings refuted, 12 survived). Every say-back matched the intended takeaway in all three rounds. The tally with every finding and verdict was in the session scratchpad (volatile); the fixes are commits `fe1ae0f`, `0fc0a6b`, `15532fa`, `005035c`, `6e26813`.
+- **Docs render check:** `tools/docs_overflow_check.py` in a browser, 72 pages at 390 px and 1440 px: 0 findings at `6e26813`. The check is not run in CI.
+- **Owner ruling, repeated:** the wording "unverified environment / no trained policy" is not to be changed and no evidence is to be added for the other environments. Cold readers flagged the missing evidence in all three rounds.
+- **Not done:** README poster images are from the controller before the feedforward; the published `2.0.0a1` to `2.0.0a3` docs folders keep their old banner.
