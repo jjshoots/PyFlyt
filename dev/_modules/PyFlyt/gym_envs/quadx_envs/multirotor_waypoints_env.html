@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PyFlyt.gym_envs.quadx_envs.multirotor_waypoints_env &#8212; PyFlyt</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=7b302b08" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../../_static/documentation_options.js?v=944fa962"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/PyFlyt/gym_envs/quadx_envs/multirotor_waypoints_env';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/PyFlyt/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../../_static/pyflyt.js?v=9167e7e8"></script>
+    <link rel="canonical" href="https://taijunjet.com/PyFlyt/dev/_modules/PyFlyt/gym_envs/quadx_envs/multirotor_waypoints_env.html" />
+    <link rel="icon" href="../../../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0a1" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">This is the documentation of the development version of PyFlyt. For the documentation of the stable release, go to <a href="/PyFlyt/stable/">stable</a>.</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/logo.svg" class="logo__image only-light" alt="PyFlyt documentation, home"/>
+    <img src="../../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="PyFlyt documentation, home"/>
+  
+  
+    <p class="title logo__title">PyFlyt</p>
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">PyFlyt.gym_envs.quadx_envs.multirotor_waypoints_env</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for PyFlyt.gym_envs.quadx_envs.multirotor_waypoints_env</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;Multirotor Waypoints Environment: a different multirotor in each episode.</span>
+
+<span class="sd">Each episode flies one vehicle of a pool of multirotors (`vehicle_pool`):</span>
+<span class="sd">the env draws one entry of the pool, then samples its `Randomizer`. The</span>
+<span class="sd">action is the 4-value QuadX setpoint for every vehicle of the pool, and the</span>
+<span class="sd">auxiliary state is padded with zeros to the largest rotor count of the pool,</span>
+<span class="sd">so the spaces do not change from one episode to the next.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Field</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">Randomizer</span><span class="p">,</span> <span class="n">ScaledConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base.types</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">FrozenSequence</span><span class="p">,</span>
+    <span class="n">NonNegativeInt</span><span class="p">,</span>
+    <span class="n">PositiveFloat</span><span class="p">,</span>
+    <span class="n">StrictBool</span><span class="p">,</span>
+    <span class="n">StrictInt</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultirotorConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles.presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">COAX_X8</span><span class="p">,</span> <span class="n">HEX_X</span><span class="p">,</span> <span class="n">OCT_X</span><span class="p">,</span> <span class="n">QUADX_CF2X</span><span class="p">,</span> <span class="n">Y6</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs.env_config</span><span class="w"> </span><span class="kn">import</span> <span class="n">RenderMode</span><span class="p">,</span> <span class="n">checked_env_config</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs.env_payloads</span><span class="w"> </span><span class="kn">import</span> <span class="n">ResetOptions</span><span class="p">,</span> <span class="n">parse_reset_options</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs.quadx_envs.quadx_base_env</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXEnvConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs.quadx_envs.quadx_waypoints_env</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXWaypointsTaskEnv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs.utils.waypoint_handler</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">WaypointEnvInfo</span><span class="p">,</span>
+    <span class="n">WaypointHandlerConfig</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="morphology_frames">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.multirotor_waypoints_env.morphology_frames">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">morphology_frames</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Randomizer</span><span class="p">[</span><span class="n">MultirotorConfig</span><span class="p">],</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Builds the default pool of vehicles: five multirotor presets, one rule set.</span>
+
+<span class="sd">    Each preset is randomized by the same rules: the thrust coefficient of</span>
+<span class="sd">    each rotor (x0.9 to x1.1), the motor time constant of each rotor (x0.8 to</span>
+<span class="sd">    x1.2) and the rotational drag (x0.5 to x1.5).</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        tuple[Randomizer[MultirotorConfig], ...]: in this order, which fixes</span>
+<span class="sd">            `frame_index`: `QUADX_CF2X`, `HEX_X`, `OCT_X`, `COAX_X8`, `Y6`.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span>
+        <span class="n">Randomizer</span><span class="p">[</span><span class="n">MultirotorConfig</span><span class="p">](</span>
+            <span class="n">base</span><span class="o">=</span><span class="n">frame</span><span class="p">,</span>
+            <span class="n">rules</span><span class="o">=</span><span class="p">{</span>
+                <span class="s2">&quot;rotors.rotors.*.thrust_coef&quot;</span><span class="p">:</span> <span class="n">ScaledConfig</span><span class="p">(</span><span class="n">low</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="mf">1.1</span><span class="p">),</span>
+                <span class="s2">&quot;rotors.rotors.*.tau&quot;</span><span class="p">:</span> <span class="n">ScaledConfig</span><span class="p">(</span><span class="n">low</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="mf">1.2</span><span class="p">),</span>
+                <span class="s2">&quot;rotational_drag_coef&quot;</span><span class="p">:</span> <span class="n">ScaledConfig</span><span class="p">(</span><span class="n">low</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="mf">1.5</span><span class="p">),</span>
+            <span class="p">},</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">frame</span> <span class="ow">in</span> <span class="p">(</span><span class="n">QUADX_CF2X</span><span class="p">,</span> <span class="n">HEX_X</span><span class="p">,</span> <span class="n">OCT_X</span><span class="p">,</span> <span class="n">COAX_X8</span><span class="p">,</span> <span class="n">Y6</span><span class="p">)</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="n">MORPHOLOGY_FRAMES</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Randomizer</span><span class="p">[</span><span class="n">MultirotorConfig</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">morphology_frames</span><span class="p">()</span>
+<span class="sd">&quot;&quot;&quot;The default `vehicle_pool` of :class:`MultirotorWaypointsEnvConfig`.&quot;&quot;&quot;</span>
+
+
+<div class="viewcode-block" id="MultirotorWaypointsEnvInfo">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.multirotor_waypoints_env.MultirotorWaypointsEnvInfo">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MultirotorWaypointsEnvInfo</span><span class="p">(</span><span class="n">WaypointEnvInfo</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Info of the multirotor waypoints task.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        out_of_bounds (StrictBool): the vehicle left the allowed flying area.</span>
+<span class="sd">        env_complete (StrictBool): every waypoint was reached.</span>
+<span class="sd">        collision (StrictBool): the vehicle collided.</span>
+<span class="sd">        num_targets_reached (NonNegativeInt): number of waypoints reached so far.</span>
+<span class="sd">        frame_index (NonNegativeInt): index into `vehicle_pool` of the</span>
+<span class="sd">            vehicle of this episode.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">frame_index</span><span class="p">:</span> <span class="n">NonNegativeInt</span> <span class="o">=</span> <span class="mi">0</span></div>
+
+
+
+<div class="viewcode-block" id="MultirotorWaypointsResetOptions">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.multirotor_waypoints_env.MultirotorWaypointsResetOptions">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MultirotorWaypointsResetOptions</span><span class="p">(</span><span class="n">ResetOptions</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The options the multirotor waypoints env&#39;s ``reset`` accepts.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        frame_index (None | StrictInt): fly this entry of `vehicle_pool` in</span>
+<span class="sd">            place of a random draw; ``None`` draws one. It must be an index of</span>
+<span class="sd">            `vehicle_pool`.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">frame_index</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">StrictInt</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="MultirotorWaypointsEnvConfig">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.multirotor_waypoints_env.MultirotorWaypointsEnvConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MultirotorWaypointsEnvConfig</span><span class="p">(</span><span class="n">QuadXEnvConfig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Config of the multirotor waypoints task.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        vehicle_pool (FrozenSequence[MultirotorConfig | Randomizer[MultirotorConfig]]):</span>
+<span class="sd">            the pool of vehicles; defaults to `MORPHOLOGY_FRAMES`, five</span>
+<span class="sd">            multirotors with 4 to 8 rotors. Each reset draws one entry</span>
+<span class="sd">            uniformly, then samples it. Repeat an entry to weight it. Every</span>
+<span class="sd">            entry must share one `control_hz`, fly `flight_mode` with the</span>
+<span class="sd">            same action bounds, and keep its default pose.</span>
+<span class="sd">        sparse_reward (StrictBool): whether to use sparse rewards or not.</span>
+<span class="sd">        waypoints (WaypointHandlerConfig): the waypoints to reach: how many,</span>
+<span class="sd">            how close, and whether a yaw target must be matched too.</span>
+<span class="sd">        flight_mode (StrictInt): the flight mode of every vehicle; it fixes</span>
+<span class="sd">            the meaning and the bounds of the action. Mode -1 has one value</span>
+<span class="sd">            per rotor, so it needs one rotor count over the pool.</span>
+<span class="sd">        flight_dome_size (PositiveFloat): radius of the allowable flying area</span>
+<span class="sd">            around the origin, m; it bounds the position actions.</span>
+<span class="sd">        max_setpoint_velocity (PositiveFloat): the bound of a linear-velocity</span>
+<span class="sd">            action, m/s.</span>
+<span class="sd">        max_duration_seconds (PositiveFloat): simulated time after which an</span>
+<span class="sd">            episode is truncated.</span>
+<span class="sd">        angle_representation (AngleRepresentation): whether the observation</span>
+<span class="sd">            carries the orientation as Euler angles (3 values) or as a</span>
+<span class="sd">            quaternion (4 values).</span>
+<span class="sd">        agent_hz (PositiveInt): rate of the agent to environment interaction;</span>
+<span class="sd">            must roundly divide the `control_hz` of the vehicles.</span>
+<span class="sd">        world_scale (PositiveFloat): scaling factor for the ground plane.</span>
+<span class="sd">        camera (CameraConfig): the onboard camera, mounted when the env</span>
+<span class="sd">            renders. Its `fps` must be left unset.</span>
+<span class="sd">        wind (None | AnyWindFieldConfig): the wind field of every episode;</span>
+<span class="sd">            ``None`` is still air.</span>
+<span class="sd">        wind_randomizer (None | Randomizer[AnyWindFieldConfig]): when set, a</span>
+<span class="sd">            new wind is sampled from it on every reset. Set at most one of</span>
+<span class="sd">            `wind` and `wind_randomizer`.</span>
+<span class="sd">        start_pos (Vec3): spawn position of the vehicle.</span>
+<span class="sd">        start_orn (Vec3): spawn orientation of the vehicle, in Euler angles</span>
+<span class="sd">            (radians).</span>
+<span class="sd">        render_resolution (tuple[PositiveInt, PositiveInt]): [height, width]</span>
+<span class="sd">            of the frames returned by ``render()``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">vehicle_pool</span><span class="p">:</span> <span class="n">FrozenSequence</span><span class="p">[</span><span class="n">MultirotorConfig</span> <span class="o">|</span> <span class="n">Randomizer</span><span class="p">[</span><span class="n">MultirotorConfig</span><span class="p">]]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="n">MORPHOLOGY_FRAMES</span><span class="p">,</span> <span class="n">min_length</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">validate_default</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">sparse_reward</span><span class="p">:</span> <span class="n">StrictBool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">waypoints</span><span class="p">:</span> <span class="n">WaypointHandlerConfig</span> <span class="o">=</span> <span class="n">WaypointHandlerConfig</span><span class="p">()</span>
+    <span class="n">flight_dome_size</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">5.0</span>
+    <span class="n">max_duration_seconds</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">20.0</span>
+
+<div class="viewcode-block" id="MultirotorWaypointsEnvConfig.instantiate">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.multirotor_waypoints_env.MultirotorWaypointsEnvConfig.instantiate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">instantiate</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">render_mode</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">RenderMode</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MultirotorWaypointsEnv</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Instantiates the env.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            render_mode (None | RenderMode): how to render, or ``None`` to</span>
+<span class="sd">                not render.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            MultirotorWaypointsEnv: the env.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">MultirotorWaypointsEnv</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">render_mode</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="MultirotorWaypointsEnv">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.multirotor_waypoints_env.MultirotorWaypointsEnv">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MultirotorWaypointsEnv</span><span class="p">(</span>
+    <span class="n">QuadXWaypointsTaskEnv</span><span class="p">[</span><span class="n">MultirotorWaypointsEnvConfig</span><span class="p">,</span> <span class="n">MultirotorWaypointsEnvInfo</span><span class="p">]</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Multirotor Waypoints Environment.</span>
+
+<span class="sd">    Each episode flies one vehicle of `vehicle_pool`, drawn uniformly unless</span>
+<span class="sd">    the reset option `frame_index` names one. The action is the QuadX setpoint of</span>
+<span class="sd">    `flight_mode` (by default vp, vq, vr, T). The target is a set of</span>
+<span class="sd">    `[x, y, z, (optional) yaw]` waypoints in space; reaching the last one</span>
+<span class="sd">    ends the episode by termination.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">default_reset_options</span> <span class="o">=</span> <span class="n">MultirotorWaypointsResetOptions</span><span class="p">()</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The options of a ``reset`` that is given none (``options=None``).&quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">config</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">MultirotorWaypointsEnvConfig</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">render_mode</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">RenderMode</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Builds the env from its config.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            config (None | MultirotorWaypointsEnvConfig): the config</span>
+<span class="sd">                describing this env; ``None`` is the default config.</span>
+<span class="sd">            render_mode (None | RenderMode): how to render, or ``None`` to</span>
+<span class="sd">                not render.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">config</span> <span class="o">=</span> <span class="n">checked_env_config</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">MultirotorWaypointsEnvConfig</span><span class="p">)</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span>
+            <span class="n">render_mode</span><span class="o">=</span><span class="n">render_mode</span><span class="p">,</span>
+            <span class="n">info_type</span><span class="o">=</span><span class="n">MultirotorWaypointsEnvInfo</span><span class="p">,</span>
+            <span class="n">waypoints</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">waypoints</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">reset_options</span><span class="p">:</span> <span class="n">MultirotorWaypointsResetOptions</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">default_reset_options</span>
+
+<div class="viewcode-block" id="MultirotorWaypointsEnv.parse_reset_options">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.multirotor_waypoints_env.MultirotorWaypointsEnv.parse_reset_options">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse_reset_options</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">options</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Parses the options given to ``reset``.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            options (None | Mapping[str, object]): `frame_index`, see</span>
+<span class="sd">                :class:`MultirotorWaypointsResetOptions`; ``None`` selects the</span>
+<span class="sd">                env&#39;s `default_reset_options`.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: if `frame_index` is not an index of `vehicle_pool`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">parsed</span> <span class="o">=</span> <span class="n">parse_reset_options</span><span class="p">(</span><span class="n">MultirotorWaypointsResetOptions</span><span class="p">,</span> <span class="n">options</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">reset_options</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">parsed</span> <span class="k">if</span> <span class="n">parsed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">default_reset_options</span>
+        <span class="p">)</span>
+        <span class="n">index</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">reset_options</span><span class="o">.</span><span class="n">frame_index</span>
+        <span class="n">num_frames</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">vehicle_pool</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">index</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="n">num_frames</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;`frame_index` (</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">) must be in [0, </span><span class="si">{</span><span class="n">num_frames</span><span class="si">}</span><span class="s2">), the &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;indices of `vehicle_pool`.&quot;</span>
+            <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="MultirotorWaypointsEnv.draw_pool_index">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.multirotor_waypoints_env.MultirotorWaypointsEnv.draw_pool_index">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">draw_pool_index</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The entry of `vehicle_pool` of this episode: the forced one, or a draw.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            int: the reset option `frame_index` when set, else the base draw.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">forced</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">reset_options</span><span class="o">.</span><span class="n">frame_index</span>
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">draw_pool_index</span><span class="p">()</span> <span class="k">if</span> <span class="n">forced</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">forced</span></div>
+
+
+<div class="viewcode-block" id="MultirotorWaypointsEnv.reset_task">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.multirotor_waypoints_env.MultirotorWaypointsEnv.reset_task">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reset_task</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Resets the waypoints and reports the vehicle of the episode.&quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">reset_task</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">frame_index</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pool_index</span></div>
+
+
+<div class="viewcode-block" id="MultirotorWaypointsEnv.compute_term_trunc_reward">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.multirotor_waypoints_env.MultirotorWaypointsEnv.compute_term_trunc_reward">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_term_trunc_reward</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Computes the termination, truncation, and reward of the current timestep.&quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">compute_base_term_trunc_reward</span><span class="p">()</span>
+
+        <span class="c1"># bonus reward if we are not sparse</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">sparse_reward</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">reward</span> <span class="o">+=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">3.0</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">waypoints</span><span class="o">.</span><span class="n">progress_to_next_target</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">reward</span> <span class="o">+=</span> <span class="mf">0.1</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">waypoints</span><span class="o">.</span><span class="n">distance_to_next_target</span>
+            <span class="c1"># negative reward for high yaw rate, to prevent high yaw while training</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">reward</span> <span class="o">-=</span> <span class="bp">self</span><span class="o">.</span><span class="n">yaw_rate_penalty</span><span class="p">()</span>
+
+        <span class="c1"># target reached</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">waypoints</span><span class="o">.</span><span class="n">target_reached</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">reward</span> <span class="o">=</span> <span class="mf">100.0</span>
+
+            <span class="c1"># advance the targets</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">waypoints</span><span class="o">.</span><span class="n">advance_targets</span><span class="p">()</span>
+
+            <span class="c1"># the last waypoint ends the episode as a success</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">termination</span> <span class="o">|=</span> <span class="bp">self</span><span class="o">.</span><span class="n">waypoints</span><span class="o">.</span><span class="n">all_targets_reached</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">env_complete</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">waypoints</span><span class="o">.</span><span class="n">all_targets_reached</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">num_targets_reached</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">waypoints</span><span class="o">.</span><span class="n">num_targets_reached</span></div>
+</div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2023, Jet.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

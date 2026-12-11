@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PyFlyt.gym_envs.base_env &#8212; PyFlyt</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=7b302b08" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=944fa962"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/PyFlyt/gym_envs/base_env';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/PyFlyt/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/pyflyt.js?v=9167e7e8"></script>
+    <link rel="canonical" href="https://taijunjet.com/PyFlyt/dev/_modules/PyFlyt/gym_envs/base_env.html" />
+    <link rel="icon" href="../../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0a1" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">This is the documentation of the development version of PyFlyt. For the documentation of the stable release, go to <a href="/PyFlyt/stable/">stable</a>.</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.svg" class="logo__image only-light" alt="PyFlyt documentation, home"/>
+    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="PyFlyt documentation, home"/>
+  
+  
+    <p class="title logo__title">PyFlyt</p>
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">PyFlyt.gym_envs.base_env</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for PyFlyt.gym_envs.base_env</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;The common ancestor of every PyFlyt Gymnasium environment.</span>
+
+<span class="sd">:class:`PyFlytBaseEnv` owns what the vehicle families share: building the</span>
+<span class="sd">simulation from the config tree, the ``reset`` and ``step`` skeletons, the</span>
+<span class="sd">end-of-episode bookkeeping and rendering. A family base (QuadX, Fixedwing,</span>
+<span class="sd">Rocket) adds its spaces and its base termination rules; a task env adds its</span>
+<span class="sd">observation and its reward. Each layer does so by overriding hooks, never by</span>
+<span class="sd">copying the skeleton.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Generic</span><span class="p">,</span> <span class="n">TypeVar</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">gymnasium</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">gymnasium</span><span class="w"> </span><span class="kn">import</span> <span class="n">spaces</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Vec4</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.simulation</span><span class="w"> </span><span class="kn">import</span> <span class="n">Aviary</span><span class="p">,</span> <span class="n">AviaryConfig</span><span class="p">,</span> <span class="n">ObstacleSpec</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.utils.compile_helpers</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_numpy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles</span><span class="w"> </span><span class="kn">import</span> <span class="n">DroneConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.wind</span><span class="w"> </span><span class="kn">import</span> <span class="n">WindFieldConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs.env_config</span><span class="w"> </span><span class="kn">import</span> <span class="n">FAILURE_PENALTY</span><span class="p">,</span> <span class="n">EnvConfig</span><span class="p">,</span> <span class="n">RenderMode</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs.env_payloads</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">EnvInfo</span><span class="p">,</span>
+    <span class="n">InfoValue</span><span class="p">,</span>
+    <span class="n">ResetOptions</span><span class="p">,</span>
+    <span class="n">parse_reset_options</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">ObsT</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">&quot;ObsT&quot;</span><span class="p">)</span>
+<span class="n">ConfigT</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">&quot;ConfigT&quot;</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="n">EnvConfig</span><span class="p">[</span><span class="n">DroneConfig</span><span class="p">])</span>
+<span class="n">InfoT</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">&quot;InfoT&quot;</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="n">EnvInfo</span><span class="p">)</span>
+
+<span class="n">Matrix</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+<span class="sd">&quot;&quot;&quot;A flattened (4, 4) view or projection matrix, as PyBullet exchanges them.&quot;&quot;&quot;</span>
+
+
+<div class="viewcode-block" id="PyFlytBaseEnv">
+<a class="viewcode-back" href="../../../reference/gym_envs.html#PyFlyt.gym_envs.base_env.PyFlytBaseEnv">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PyFlytBaseEnv</span><span class="p">(</span>
+    <span class="n">gymnasium</span><span class="o">.</span><span class="n">Env</span><span class="p">[</span><span class="n">ObsT</span><span class="p">,</span> <span class="n">FloatArray</span><span class="p">],</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">Generic</span><span class="p">[</span><span class="n">ObsT</span><span class="p">,</span> <span class="n">ConfigT</span><span class="p">,</span> <span class="n">InfoT</span><span class="p">]</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Base of all PyFlyt Gymnasium environments: one vehicle, one task.</span>
+
+<span class="sd">    Hooks, in the order a ``reset`` calls them: :meth:`parse_reset_options`,</span>
+<span class="sd">    :meth:`spawn_pose`, :meth:`draw_pool_index`, :meth:`sample_drone_config`,</span>
+<span class="sd">    :meth:`sample_wind_config`, :meth:`scene_obstacles`, :meth:`post_spawn`,</span>
+<span class="sd">    :meth:`reset_task`, then :meth:`compute_state`. On every simulation step</span>
+<span class="sd">    of a ``step``: :meth:`compute_state` and</span>
+<span class="sd">    :meth:`compute_term_trunc_reward`; :meth:`post_step` closes it.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">metadata</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;render_modes&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;human&quot;</span><span class="p">,</span> <span class="s2">&quot;rgb_array&quot;</span><span class="p">],</span> <span class="s2">&quot;render_fps&quot;</span><span class="p">:</span> <span class="mi">30</span><span class="p">}</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Render modes and frame rate; an instance sets `render_fps` to its `agent_hz`.&quot;&quot;&quot;</span>
+
+    <span class="n">step_reward</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.1</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The reward every agent step starts from, before the task adds to it.&quot;&quot;&quot;</span>
+
+    <span class="n">failure_penalty</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">FAILURE_PENALTY</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The reward of a step that ends in a failure (see :meth:`mark_failure`):</span>
+<span class="sd">    it replaces every other term of that step, bonuses included.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">config</span><span class="p">:</span> <span class="n">ConfigT</span><span class="p">,</span>
+        <span class="n">render_mode</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">RenderMode</span><span class="p">,</span>
+        <span class="n">info_type</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">InfoT</span><span class="p">],</span>
+        <span class="n">action_space</span><span class="p">:</span> <span class="n">spaces</span><span class="o">.</span><span class="n">Box</span><span class="p">,</span>
+        <span class="n">auxiliary_dim</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">flight_mode</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Stores the config and builds the spaces shared by every task.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            config (ConfigT): the config describing this env.</span>
+<span class="sd">            render_mode (None | RenderMode): how to render, or ``None`` to</span>
+<span class="sd">                not render.</span>
+<span class="sd">            info_type (type[InfoT]): the info model this env reports.</span>
+<span class="sd">            action_space (spaces.Box): the action space of the vehicle family.</span>
+<span class="sd">            auxiliary_dim (int): size of the vehicle&#39;s auxiliary state.</span>
+<span class="sd">            flight_mode (int): the flight mode the vehicle is set to after</span>
+<span class="sd">                every reset.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">render_mode</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">render_mode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s2">&quot;render_modes&quot;</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;Invalid render mode </span><span class="si">{</span><span class="n">render_mode</span><span class="si">}</span><span class="s2">, only </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s1">&#39;render_modes&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> allowed.&quot;</span>
+            <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">:</span> <span class="n">ConfigT</span> <span class="o">=</span> <span class="n">config</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">render_mode</span> <span class="o">=</span> <span class="n">render_mode</span>
+        <span class="c1"># frames come once per agent step, so the frame rate is the agent rate</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">metadata</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">metadata</span><span class="p">,</span> <span class="s2">&quot;render_fps&quot;</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">agent_hz</span><span class="p">}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">info_type</span> <span class="o">=</span> <span class="n">info_type</span>
+
+        <span class="c1"># spaces: the task env sets `observation_space` from these</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">action_space</span> <span class="o">=</span> <span class="n">action_space</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">action_dim</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">action_space</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">attitude_space</span> <span class="o">=</span> <span class="n">spaces</span><span class="o">.</span><span class="n">Box</span><span class="p">(</span>
+            <span class="n">low</span><span class="o">=-</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">attitude_dim</span><span class="p">,),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">auxiliary_space</span> <span class="o">=</span> <span class="n">spaces</span><span class="o">.</span><span class="n">Box</span><span class="p">(</span>
+            <span class="n">low</span><span class="o">=-</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">auxiliary_dim</span><span class="p">,),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span>
+        <span class="p">)</span>
+        <span class="c1"># the whole implicit state space = attitude + previous action + auxiliary information</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">combined_space</span> <span class="o">=</span> <span class="n">spaces</span><span class="o">.</span><span class="n">Box</span><span class="p">(</span>
+            <span class="n">low</span><span class="o">=-</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span>
+            <span class="n">high</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span>
+            <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">attitude_dim</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">action_dim</span> <span class="o">+</span> <span class="n">auxiliary_dim</span><span class="p">,),</span>
+            <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="c1"># constants</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">flight_mode</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">flight_mode</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_steps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">max_steps</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">env_step_ratio</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">env_step_ratio</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">observe_quaternion</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">angle_representation</span> <span class="o">==</span> <span class="s2">&quot;quaternion&quot;</span>
+
+        <span class="c1"># per-episode state, created in `reset`</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">live_aviary</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">Aviary</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">step_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">termination</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">truncation</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">failure</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">reward</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">action</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">action_dim</span><span class="p">,))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="p">:</span> <span class="n">InfoT</span> <span class="o">=</span> <span class="n">info_type</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pool_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="p">:</span> <span class="n">ObsT</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">aviary</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Aviary</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The simulation of the current episode.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Aviary: the live simulation.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            RuntimeError: if the env has not been reset yet.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">live_aviary</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;The env has no simulation yet, call `reset()` first.&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">live_aviary</span>
+
+<div class="viewcode-block" id="PyFlytBaseEnv.close">
+<a class="viewcode-back" href="../../../reference/gym_envs.html#PyFlyt.gym_envs.base_env.PyFlytBaseEnv.close">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Disconnects the simulation, if there is one.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">live_aviary</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">live_aviary</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">live_aviary</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+    <span class="c1"># ------------------------------------------------------------------ #</span>
+    <span class="c1"># reset</span>
+    <span class="c1"># ------------------------------------------------------------------ #</span>
+
+<div class="viewcode-block" id="PyFlytBaseEnv.reset">
+<a class="viewcode-back" href="../../../reference/gym_envs.html#PyFlyt.gym_envs.base_env.PyFlytBaseEnv.reset">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reset</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">options</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">ObsT</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">InfoValue</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Starts a new episode.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            seed (None | int): seed for the env&#39;s random generator.</span>
+<span class="sd">            options (None | Mapping[str, object]): reset options; see</span>
+<span class="sd">                :meth:`parse_reset_options` for what this env accepts.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            tuple[ObsT, dict[str, InfoValue]]: the first observation and info.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">begin_reset</span><span class="p">(</span><span class="n">options</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">reset_task</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">end_reset</span><span class="p">()</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">to_info</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="PyFlytBaseEnv.begin_reset">
+<a class="viewcode-back" href="../../../reference/gym_envs.html#PyFlyt.gym_envs.base_env.PyFlytBaseEnv.begin_reset">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">begin_reset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">options</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The first half of a reset: clears the episode and builds the simulation.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            options (None | Mapping[str, object]): the options given to</span>
+<span class="sd">                ``reset``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">parse_reset_options</span><span class="p">(</span><span class="n">options</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">step_count</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">termination</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">truncation</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">failure</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">reward</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">action</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">action_dim</span><span class="p">,))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">info</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">info_type</span><span class="p">()</span>
+
+        <span class="c1"># place the vehicle, and mount a camera when rendering or observing images</span>
+        <span class="n">start_pos</span><span class="p">,</span> <span class="n">start_orn</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">spawn_pose</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pool_index</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">draw_pool_index</span><span class="p">()</span>
+        <span class="n">vehicle</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sample_drone_config</span><span class="p">()</span><span class="o">.</span><span class="n">with_pose</span><span class="p">(</span>
+            <span class="n">start_pos</span><span class="o">=</span><span class="n">start_pos</span><span class="p">,</span> <span class="n">start_orn_euler</span><span class="o">=</span><span class="n">start_orn</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">uses_camera</span><span class="p">():</span>
+            <span class="n">vehicle</span> <span class="o">=</span> <span class="n">vehicle</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;camera&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">onboard_camera</span><span class="p">})</span>
+
+        <span class="c1"># the wind and the static obstacles, drawn after the vehicle</span>
+        <span class="n">wind</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sample_wind_config</span><span class="p">()</span>
+        <span class="n">obstacles</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">scene_obstacles</span><span class="p">()</span>
+
+        <span class="c1"># init the simulation from the config tree</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">live_aviary</span> <span class="o">=</span> <span class="n">AviaryConfig</span><span class="p">(</span>
+            <span class="n">drones</span><span class="o">=</span><span class="p">[</span><span class="n">vehicle</span><span class="p">],</span>
+            <span class="n">render</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">render_mode</span> <span class="o">==</span> <span class="s2">&quot;human&quot;</span><span class="p">,</span>
+            <span class="n">world_scale</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">world_scale</span><span class="p">,</span>
+            <span class="n">wind</span><span class="o">=</span><span class="n">wind</span><span class="p">,</span>
+            <span class="n">obstacles</span><span class="o">=</span><span class="n">obstacles</span><span class="p">,</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">instantiate</span><span class="p">(</span><span class="n">np_random</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">np_random</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">post_spawn</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">render_mode</span> <span class="o">==</span> <span class="s2">&quot;human&quot;</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">camera_parameters</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">getDebugVisualizerCamera</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="PyFlytBaseEnv.end_reset">
+<a class="viewcode-back" href="../../../reference/gym_envs.html#PyFlyt.gym_envs.base_env.PyFlytBaseEnv.end_reset">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">end_reset</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The second half of a reset: settles the simulation and observes it.&quot;&quot;&quot;</span>
+        <span class="c1"># register all new collision bodies</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">register_all_new_bodies</span><span class="p">()</span>
+
+        <span class="c1"># set flight mode</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">set_mode</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">flight_mode</span><span class="p">)</span>
+
+        <span class="c1"># wait for env to stabilize</span>
+        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">compute_state</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="PyFlytBaseEnv.parse_reset_options">
+<a class="viewcode-back" href="../../../reference/gym_envs.html#PyFlyt.gym_envs.base_env.PyFlytBaseEnv.parse_reset_options">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse_reset_options</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">options</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Validates the options given to ``reset``; by default none is accepted.</span>
+
+<span class="sd">        A family that takes options overrides this, parses them into its own</span>
+<span class="sd">        model with :func:`~PyFlyt.gym_envs.env_payloads.parse_reset_options`</span>
+<span class="sd">        and keeps the result for the hooks that follow.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            options (None | Mapping[str, object]): the options given to</span>
+<span class="sd">                ``reset``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">parse_reset_options</span><span class="p">(</span><span class="n">ResetOptions</span><span class="p">,</span> <span class="n">options</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="PyFlytBaseEnv.spawn_pose">
+<a class="viewcode-back" href="../../../reference/gym_envs.html#PyFlyt.gym_envs.base_env.PyFlytBaseEnv.spawn_pose">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">spawn_pose</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Vec3</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Where the vehicle spawns this episode.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            tuple[Vec3, Vec3]: the position and the Euler orientation.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">start_pos</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">start_orn</span></div>
+
+
+<div class="viewcode-block" id="PyFlytBaseEnv.draw_pool_index">
+<a class="viewcode-back" href="../../../reference/gym_envs.html#PyFlyt.gym_envs.base_env.PyFlytBaseEnv.draw_pool_index">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">draw_pool_index</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The index of the `vehicle_pool` entry that flies this episode.</span>
+
+<span class="sd">        The base keeps the result as `pool_index`. A pool of one entry makes</span>
+<span class="sd">        no draw; a larger pool draws one index from the env&#39;s generator.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            int: an index of `vehicle_pool`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">draw_pool_index</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">np_random</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="PyFlytBaseEnv.sample_drone_config">
+<a class="viewcode-back" href="../../../reference/gym_envs.html#PyFlyt.gym_envs.base_env.PyFlytBaseEnv.sample_drone_config">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sample_drone_config</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DroneConfig</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The vehicle of this episode: the `pool_index` entry, sampled if it randomizes.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            DroneConfig: the vehicle config, before it is posed.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">sample_pool_entry</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pool_index</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">np_random</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="PyFlytBaseEnv.sample_wind_config">
+<a class="viewcode-back" href="../../../reference/gym_envs.html#PyFlyt.gym_envs.base_env.PyFlytBaseEnv.sample_wind_config">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sample_wind_config</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">WindFieldConfig</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The wind of this episode: a fresh sample if wind-randomizing.</span>
+
+<span class="sd">        Called once per reset, after :meth:`sample_drone_config`, so a wind</span>
+<span class="sd">        draw comes after the vehicle draw.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            None | WindFieldConfig: `wind_randomizer.sample(self.np_random)`</span>
+<span class="sd">                when set, else `wind` (``None`` is still air).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">wind_randomizer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">wind_randomizer</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">np_random</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">wind</span></div>
+
+
+<div class="viewcode-block" id="PyFlytBaseEnv.scene_obstacles">
+<a class="viewcode-back" href="../../../reference/gym_envs.html#PyFlyt.gym_envs.base_env.PyFlytBaseEnv.scene_obstacles">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">scene_obstacles</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">ObstacleSpec</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The static obstacles of this episode, sampled from the env&#39;s generator.</span>
+
+<span class="sd">        Called once per reset, after :meth:`sample_wind_config`. The obstacles</span>
+<span class="sd">        spawn after the vehicle, so the vehicle keeps body id 1.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            tuple[ObstacleSpec, ...]: by default, none.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="PyFlytBaseEnv.uses_camera">
+<a class="viewcode-back" href="../../../reference/gym_envs.html#PyFlyt.gym_envs.base_env.PyFlytBaseEnv.uses_camera">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">uses_camera</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Whether the vehicle carries its onboard camera this episode.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            bool: by default, only when rendering.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">render_mode</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="PyFlytBaseEnv.post_spawn">
+<a class="viewcode-back" href="../../../reference/gym_envs.html#PyFlyt.gym_envs.base_env.PyFlytBaseEnv.post_spawn">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">post_spawn</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Acts on the freshly built simulation, before any task body is added.&quot;&quot;&quot;</span></div>
+
+
+<div class="viewcode-block" id="PyFlytBaseEnv.reset_task">
+<a class="viewcode-back" href="../../../reference/gym_envs.html#PyFlyt.gym_envs.base_env.PyFlytBaseEnv.reset_task">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reset_task</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Spawns the bodies of the task and resets its state.&quot;&quot;&quot;</span></div>
+
+
+    <span class="c1"># ------------------------------------------------------------------ #</span>
+    <span class="c1"># observation</span>
+    <span class="c1"># ------------------------------------------------------------------ #</span>
+
+<div class="viewcode-block" id="PyFlytBaseEnv.compute_state">
+<a class="viewcode-back" href="../../../reference/gym_envs.html#PyFlyt.gym_envs.base_env.PyFlytBaseEnv.compute_state">[docs]</a>
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_state</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Computes the observation of the current timestep into ``self.state``.&quot;&quot;&quot;</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span></div>
+
+
+<div class="viewcode-block" id="PyFlytBaseEnv.compute_auxiliary">
+<a class="viewcode-back" href="../../../reference/gym_envs.html#PyFlyt.gym_envs.base_env.PyFlytBaseEnv.compute_auxiliary">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_auxiliary</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the auxiliary state of the vehicle.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            FloatArray: the auxiliary state.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">aux_state</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="PyFlytBaseEnv.compute_attitude">
+<a class="viewcode-back" href="../../../reference/gym_envs.html#PyFlyt.gym_envs.base_env.PyFlytBaseEnv.compute_attitude">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_attitude</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FloatArray</span><span class="p">,</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">Vec4</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the base attitude of the vehicle.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            tuple[FloatArray, FloatArray, FloatArray, FloatArray, Vec4]:</span>
+<span class="sd">                ang_vel (3 values), ang_pos (3 values), lin_vel (3 values),</span>
+<span class="sd">                lin_pos (3 values) and the quaternion (4 values).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">raw_state</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">state</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+        <span class="c1"># state breakdown</span>
+        <span class="n">ang_vel</span> <span class="o">=</span> <span class="n">raw_state</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">ang_pos</span> <span class="o">=</span> <span class="n">raw_state</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">lin_vel</span> <span class="o">=</span> <span class="n">raw_state</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+        <span class="n">lin_pos</span> <span class="o">=</span> <span class="n">raw_state</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+
+        <span class="c1"># quaternion angles</span>
+        <span class="n">quaternion</span><span class="p">:</span> <span class="n">Vec4</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">getQuaternionFromEuler</span><span class="p">(</span><span class="n">ang_pos</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">ang_vel</span><span class="p">,</span> <span class="n">ang_pos</span><span class="p">,</span> <span class="n">lin_vel</span><span class="p">,</span> <span class="n">lin_pos</span><span class="p">,</span> <span class="n">quaternion</span></div>
+
+
+<div class="viewcode-block" id="PyFlytBaseEnv.attitude_observation">
+<a class="viewcode-back" href="../../../reference/gym_envs.html#PyFlyt.gym_envs.base_env.PyFlytBaseEnv.attitude_observation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">attitude_observation</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">ang_vel</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span>
+        <span class="n">ang_pos</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span>
+        <span class="n">lin_vel</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span>
+        <span class="n">lin_pos</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span>
+        <span class="n">quaternion</span><span class="p">:</span> <span class="n">Vec4</span><span class="p">,</span>
+        <span class="n">aux_state</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Builds the part of the observation that every task shares.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            ang_vel (FloatArray): (3,) angular velocity.</span>
+<span class="sd">            ang_pos (FloatArray): (3,) Euler angles.</span>
+<span class="sd">            lin_vel (FloatArray): (3,) linear velocity.</span>
+<span class="sd">            lin_pos (FloatArray): (3,) position.</span>
+<span class="sd">            quaternion (Vec4): the orientation as a quaternion.</span>
+<span class="sd">            aux_state (FloatArray): the auxiliary state of the vehicle.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            FloatArray: ang_vel, the orientation in the configured angle</span>
+<span class="sd">                representation, lin_vel, lin_pos, the previous action and</span>
+<span class="sd">                aux_state, concatenated; matches ``combined_space``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span>
+            <span class="p">[</span>
+                <span class="n">ang_vel</span><span class="p">,</span>
+                <span class="n">quaternion</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">observe_quaternion</span> <span class="k">else</span> <span class="n">ang_pos</span><span class="p">,</span>
+                <span class="n">lin_vel</span><span class="p">,</span>
+                <span class="n">lin_pos</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">action</span><span class="p">,</span>
+                <span class="n">aux_state</span><span class="p">,</span>
+            <span class="p">],</span>
+            <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+    <span class="c1"># ------------------------------------------------------------------ #</span>
+    <span class="c1"># step</span>
+    <span class="c1"># ------------------------------------------------------------------ #</span>
+
+<div class="viewcode-block" id="PyFlytBaseEnv.compute_term_trunc_reward">
+<a class="viewcode-back" href="../../../reference/gym_envs.html#PyFlyt.gym_envs.base_env.PyFlytBaseEnv.compute_term_trunc_reward">[docs]</a>
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_term_trunc_reward</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Computes the termination, truncation, and reward of the current timestep.&quot;&quot;&quot;</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span></div>
+
+
+<div class="viewcode-block" id="PyFlytBaseEnv.mark_failure">
+<a class="viewcode-back" href="../../../reference/gym_envs.html#PyFlyt.gym_envs.base_env.PyFlytBaseEnv.mark_failure">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">mark_failure</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Ends the episode as a failure: a crash, out of bounds, or another task failure.</span>
+
+<span class="sd">        The step then terminates and its reward is exactly</span>
+<span class="sd">        :attr:`failure_penalty`; ``step`` applies it last, over the dense</span>
+<span class="sd">        terms and any bonus of the same step. The caller sets the info flag</span>
+<span class="sd">        that says which failure it was.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">failure</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">termination</span> <span class="o">=</span> <span class="kc">True</span></div>
+
+
+<div class="viewcode-block" id="PyFlytBaseEnv.compute_step_limit">
+<a class="viewcode-back" href="../../../reference/gym_envs.html#PyFlyt.gym_envs.base_env.PyFlytBaseEnv.compute_step_limit">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_step_limit</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Truncates the episode once it has run for its maximum duration.</span>
+
+<span class="sd">        ``step`` counts the agent step in progress before it simulates, so the</span>
+<span class="sd">        `max_steps`-th call to ``step`` returns ``truncated=True``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">step_count</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_steps</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">truncation</span> <span class="o">|=</span> <span class="kc">True</span></div>
+
+
+<div class="viewcode-block" id="PyFlytBaseEnv.action_to_setpoint">
+<a class="viewcode-back" href="../../../reference/gym_envs.html#PyFlyt.gym_envs.base_env.PyFlytBaseEnv.action_to_setpoint">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">action_to_setpoint</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">action</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Maps the agent&#39;s action to the setpoint of the vehicle.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            action (FloatArray): the action given to ``step``.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            FloatArray: the setpoint; by default the action itself.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">action</span></div>
+
+
+<div class="viewcode-block" id="PyFlytBaseEnv.post_step">
+<a class="viewcode-back" href="../../../reference/gym_envs.html#PyFlyt.gym_envs.base_env.PyFlytBaseEnv.post_step">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">post_step</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Acts after the simulation steps of one agent step, e.g. render effects.&quot;&quot;&quot;</span></div>
+
+
+<div class="viewcode-block" id="PyFlytBaseEnv.step">
+<a class="viewcode-back" href="../../../reference/gym_envs.html#PyFlyt.gym_envs.base_env.PyFlytBaseEnv.step">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">action</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">ObsT</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">InfoValue</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Steps the environment.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            action (FloatArray): the action.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            tuple[ObsT, float, bool, bool, dict[str, InfoValue]]: state,</span>
+<span class="sd">                reward, termination, truncation, info.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">action</span> <span class="o">=</span> <span class="n">action</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+        <span class="c1"># count this agent step before simulating it, for the step limit</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">step_count</span> <span class="o">+=</span> <span class="mi">1</span>
+
+        <span class="c1"># reset the reward and set the action</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">reward</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">step_reward</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">set_setpoint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">action_to_setpoint</span><span class="p">(</span><span class="n">action</span><span class="p">))</span>
+
+        <span class="c1"># step through env, the internal env updates a few steps before the outer env</span>
+        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">env_step_ratio</span><span class="p">):</span>
+            <span class="c1"># if we&#39;ve already ended, don&#39;t continue</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">termination</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">truncation</span><span class="p">:</span>
+                <span class="k">break</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+
+            <span class="c1"># compute state and done</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">compute_state</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">compute_term_trunc_reward</span><span class="p">()</span>
+
+        <span class="c1"># a failure ends the step at exactly the failure penalty</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">failure</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">reward</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">failure_penalty</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">post_step</span><span class="p">()</span>
+
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">reward</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">termination</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">truncation</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">to_info</span><span class="p">(),</span>
+        <span class="p">)</span></div>
+
+
+    <span class="c1"># ------------------------------------------------------------------ #</span>
+    <span class="c1"># render</span>
+    <span class="c1"># ------------------------------------------------------------------ #</span>
+
+<div class="viewcode-block" id="PyFlytBaseEnv.render_matrices">
+<a class="viewcode-back" href="../../../reference/gym_envs.html#PyFlyt.gym_envs.base_env.PyFlytBaseEnv.render_matrices">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">render_matrices</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Matrix</span><span class="p">,</span> <span class="n">Matrix</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The view and projection matrices a frame is rendered with.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            tuple[Matrix, Matrix]: by default, those of the onboard camera.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># the onboard camera is always mounted when a render mode is set</span>
+        <span class="n">camera</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">drones</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">camera</span>
+        <span class="k">if</span> <span class="n">camera</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;The vehicle has no camera to render from.&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">camera</span><span class="o">.</span><span class="n">view_mat</span><span class="p">,</span> <span class="n">camera</span><span class="o">.</span><span class="n">proj_mat</span></div>
+
+
+<div class="viewcode-block" id="PyFlytBaseEnv.render">
+<a class="viewcode-back" href="../../../reference/gym_envs.html#PyFlyt.gym_envs.base_env.PyFlytBaseEnv.render">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">render</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Renders one frame.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            npt.NDArray[np.uint8]: a (height, width, 3) RGB image.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">check_numpy</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">render_mode</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;Please set `render_mode=&#39;human&#39;` or `render_mode=&#39;rgb_array&#39;` in init to use this function.&quot;</span>
+            <span class="p">)</span>
+
+        <span class="n">height</span><span class="p">,</span> <span class="n">width</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">render_resolution</span>
+        <span class="n">view_matrix</span><span class="p">,</span> <span class="n">projection_matrix</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">render_matrices</span><span class="p">()</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">rgba_img</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">getCameraImage</span><span class="p">(</span>
+            <span class="n">width</span><span class="o">=</span><span class="n">width</span><span class="p">,</span>
+            <span class="n">height</span><span class="o">=</span><span class="n">height</span><span class="p">,</span>
+            <span class="n">viewMatrix</span><span class="o">=</span><span class="n">view_matrix</span><span class="p">,</span>
+            <span class="n">projectionMatrix</span><span class="o">=</span><span class="n">projection_matrix</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="n">rgba</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">rgba_img</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">height</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">rgba</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">]</span></div>
+</div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2023, Jet.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

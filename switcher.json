@@ -1,0 +1,18 @@
+[
+  {
+    "name": "0.x (stable)",
+    "version": "0.30.0",
+    "url": "/PyFlyt/stable/",
+    "preferred": true
+  },
+  {
+    "name": "2.0.0a1 (pre-release)",
+    "version": "2.0.0a1",
+    "url": "/PyFlyt/2.0.0a1/"
+  },
+  {
+    "name": "dev",
+    "version": "dev",
+    "url": "/PyFlyt/dev/"
+  }
+]

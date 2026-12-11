@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PyFlyt.core.components.boosters &#8212; PyFlyt</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=7b302b08" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../../_static/documentation_options.js?v=944fa962"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/PyFlyt/core/components/boosters';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/PyFlyt/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.0.0a1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../../_static/pyflyt.js?v=9167e7e8"></script>
+    <link rel="canonical" href="https://taijunjet.com/PyFlyt/2.0.0a1/_modules/PyFlyt/core/components/boosters.html" />
+    <link rel="icon" href="../../../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0a1" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">This is the documentation of PyFlyt 2.0.0a1, a pre-release. For the documentation of the stable release, go to <a href="/PyFlyt/stable/">stable</a>.</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/logo.svg" class="logo__image only-light" alt="PyFlyt documentation, home"/>
+    <img src="../../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="PyFlyt documentation, home"/>
+  
+  
+    <p class="title logo__title">PyFlyt</p>
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">PyFlyt.core.components.boosters</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for PyFlyt.core.components.boosters</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;An array of fueled boosters attached to arbitrary drone links.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Field</span><span class="p">,</span> <span class="n">model_validator</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">FrozenModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base.types</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">FloatArray</span><span class="p">,</span>
+    <span class="n">FrozenSequence</span><span class="p">,</span>
+    <span class="n">NonNegativeFloat</span><span class="p">,</span>
+    <span class="n">PositiveFloat</span><span class="p">,</span>
+    <span class="n">StrictBool</span><span class="p">,</span>
+    <span class="n">StrictInt</span><span class="p">,</span>
+    <span class="n">UnitVec3</span><span class="p">,</span>
+    <span class="n">Vec3</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.components.base</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ComponentConfig</span><span class="p">,</span>
+    <span class="n">ComponentInstance</span><span class="p">,</span>
+    <span class="n">DroneContext</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="BoosterSpec">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.boosters.BoosterSpec">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">BoosterSpec</span><span class="p">(</span><span class="n">FrozenModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Physical description of a single fueled booster.</span>
+
+<span class="sd">    A fueled booster is a propulsion unit that produces no meaningful torque</span>
+<span class="sd">    around its thrust axis and has limited throttleability. It depends on a</span>
+<span class="sd">    fuel source that depletes with usage, changing the mass and inertia</span>
+<span class="sd">    properties of the drone. Some boosters, typically of the solid-fuel</span>
+<span class="sd">    variety, cannot be extinguished and reignited, a property called</span>
+<span class="sd">    reignitability.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        link_id (StrictInt): URDF link ID where this booster&#39;s thrust is applied.</span>
+<span class="sd">        fueltank_id (None | StrictInt): URDF link ID of the fuel tank whose mass and</span>
+<span class="sd">            inertia deplete with usage; ``None`` for a booster with no tank.</span>
+<span class="sd">        tau (PositiveFloat): first-order ramp time constant, seconds; must be</span>
+<span class="sd">            nonzero (``tau = physics_period`` is equivalent to instantaneous).</span>
+<span class="sd">        total_fuel_mass (float): fuel mass of the tank at maximum fuel load.</span>
+<span class="sd">        max_fuel_rate (float): maximum fuel burn rate at full throttle.</span>
+<span class="sd">        max_inertia (Vec3): diagonal elements of the fuel tank&#39;s moment of</span>
+<span class="sd">            inertia matrix at full fuel load.</span>
+<span class="sd">        min_thrust (float): thrust output at the minimum duty cycle that is</span>
+<span class="sd">            NOT off; must not exceed ``max_thrust``.</span>
+<span class="sd">        max_thrust (float): maximum thrust output at full throttle.</span>
+<span class="sd">        thrust_unit (UnitVec3): unit vector along which thrust acts, in the</span>
+<span class="sd">            booster link frame.</span>
+<span class="sd">        reignitable (StrictBool): whether the booster can be extinguished and</span>
+<span class="sd">            then reignited.</span>
+<span class="sd">        noise_ratio (NonNegativeFloat): ratio of noise fluctuation in throttle.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">link_id</span><span class="p">:</span> <span class="n">StrictInt</span>
+    <span class="n">fueltank_id</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">StrictInt</span>
+    <span class="n">tau</span><span class="p">:</span> <span class="n">PositiveFloat</span>
+    <span class="n">total_fuel_mass</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">max_fuel_rate</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">max_inertia</span><span class="p">:</span> <span class="n">Vec3</span>
+    <span class="n">min_thrust</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">max_thrust</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">thrust_unit</span><span class="p">:</span> <span class="n">UnitVec3</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">reignitable</span><span class="p">:</span> <span class="n">StrictBool</span>
+    <span class="n">noise_ratio</span><span class="p">:</span> <span class="n">NonNegativeFloat</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;after&quot;</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_thrusts_and_masses</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BoosterSpec</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Enforces thrust ordering and nonnegative physical quantities.</span>
+
+<span class="sd">        PyFlyt 1.0 assumed these invariants implicitly; 2.0 makes them explicit</span>
+<span class="sd">        construction-time errors.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            BoosterSpec: the validated spec.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: if ``min_thrust &gt; max_thrust`` or any physical quantity</span>
+<span class="sd">                that must be nonnegative is negative.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">min_thrust</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_thrust</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;`min_thrust` (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">min_thrust</span><span class="si">}</span><span class="s2">) must not exceed &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;`max_thrust` (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">max_thrust</span><span class="si">}</span><span class="s2">).&quot;</span>
+            <span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">(</span>
+            <span class="p">(</span><span class="s2">&quot;total_fuel_mass&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">total_fuel_mass</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">&quot;max_fuel_rate&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_fuel_rate</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">&quot;min_thrust&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">min_thrust</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">&quot;max_thrust&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_thrust</span><span class="p">),</span>
+        <span class="p">):</span>
+            <span class="k">if</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;`</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">` must be nonnegative, got </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">inertia</span> <span class="o">&lt;</span> <span class="mf">0.0</span> <span class="k">for</span> <span class="n">inertia</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_inertia</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;`max_inertia` entries must be nonnegative, got </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">max_inertia</span><span class="si">}</span><span class="s2">.&quot;</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+
+
+<div class="viewcode-block" id="BoostersConfig">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.boosters.BoostersConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">BoostersConfig</span><span class="p">(</span><span class="n">ComponentConfig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Config for an array of fueled boosters.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        boosters (FrozenSequence[BoosterSpec]): one spec per booster; order defines the</span>
+<span class="sd">            command (ignition, pwm) ordering.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">boosters</span><span class="p">:</span> <span class="n">FrozenSequence</span><span class="p">[</span><span class="n">BoosterSpec</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">min_length</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+<div class="viewcode-block" id="BoostersConfig.instantiate">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.boosters.BoostersConfig.instantiate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">instantiate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ctx</span><span class="p">:</span> <span class="n">DroneContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Boosters</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Instantiates the vectorized booster array.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            ctx (DroneContext): runtime handles for the owning drone.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Boosters: the live component.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">Boosters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ctx</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="Boosters">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.boosters.Boosters">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Boosters</span><span class="p">(</span><span class="n">ComponentInstance</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Simulates a vectorized array of fueled boosters.</span>
+
+<span class="sd">    Each booster ramps its throttle through a first-order ODE with time</span>
+<span class="sd">    constant ``tau``, optionally perturbed by multiplicative noise. Throttle is</span>
+<span class="sd">    bounded below by a minimum duty cycle when ignited and gated on remaining</span>
+<span class="sd">    fuel; fuel depletion linearly scales the attached tank&#39;s mass and inertia.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">BoostersConfig</span><span class="p">,</span> <span class="n">ctx</span><span class="p">:</span> <span class="n">DroneContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Stacks the booster specs into vectorized arrays.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            config (BoostersConfig): the config describing this booster array.</span>
+<span class="sd">            ctx (DroneContext): runtime handles for the owning drone.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">ctx</span><span class="p">)</span>
+        <span class="n">boosters</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">boosters</span>
+
+        <span class="c1"># store IDs</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">num_boosters</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">boosters</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">booster_ids</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span><span class="o">.</span><span class="n">link_id</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">boosters</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fueltank_ids</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span><span class="o">.</span><span class="n">fueltank_id</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">boosters</span><span class="p">]</span>
+
+        <span class="c1"># constants, stacked once</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tau</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">b</span><span class="o">.</span><span class="n">tau</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">boosters</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">total_fuel_mass</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">b</span><span class="o">.</span><span class="n">total_fuel_mass</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">boosters</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_fuel_rate</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">b</span><span class="o">.</span><span class="n">max_fuel_rate</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">boosters</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_inertia</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">b</span><span class="o">.</span><span class="n">max_inertia</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">boosters</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_thrust</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">b</span><span class="o">.</span><span class="n">max_thrust</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">boosters</span><span class="p">])</span>
+        <span class="c1"># trailing axis eases broadcasting against `(n, 3, 3)` rotations</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">thrust_unit</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">b</span><span class="o">.</span><span class="n">thrust_unit</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">boosters</span><span class="p">])[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">reignitable</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">b</span><span class="o">.</span><span class="n">reignitable</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">boosters</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">min_thrust</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">b</span><span class="o">.</span><span class="n">min_thrust</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">boosters</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ratio_min_throttle</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">min_thrust</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_thrust</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ratio_throttleable</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">ratio_min_throttle</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ratio_fuel_rate</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_fuel_rate</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">total_fuel_mass</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">noise_ratio</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">b</span><span class="o">.</span><span class="n">noise_ratio</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">boosters</span><span class="p">])</span>
+
+<div class="viewcode-block" id="Boosters.reset">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.boosters.Boosters.reset">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">starting_fuel_ratio</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Reset the boosters.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            starting_fuel_ratio (float | FloatArray): ratio amount of fuel that</span>
+<span class="sd">                the booster is reset to.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># deal with everything in percents</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ratio_fuel_remaining</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">num_boosters</span><span class="p">,),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="o">*</span> <span class="n">starting_fuel_ratio</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">throttle</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">num_boosters</span><span class="p">,),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ignition_state</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">num_boosters</span><span class="p">,),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Boosters.get_states">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.boosters.Boosters.get_states">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_states</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Gets the current state of the components.</span>
+
+<span class="sd">        Returns a (a0, a1, ..., an, b0, b1, ... bn, c0, c1, ... cn) array where:</span>
+<span class="sd">        - (a0, a1, ..., an) represent the ignition state</span>
+<span class="sd">        - (b0, b1, ..., bn) represent the remaining fuel ratio</span>
+<span class="sd">        - (c0, c1, ..., cn) represent the current throttle state</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            FloatArray: A (3 * num_boosters, ) array</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span>
+            <span class="p">[</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">ignition_state</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span>  <span class="c1"># [n]</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">ratio_fuel_remaining</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span>  <span class="c1"># [n]</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">throttle</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span>  <span class="c1"># [n]</span>
+            <span class="p">]</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Boosters.physics_update">
+<a class="viewcode-back" href="../../../../reference/components.html#PyFlyt.core.components.boosters.Boosters.physics_update">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">physics_update</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">ignition</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">pwm</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">rotation</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Converts booster settings into forces and fuel-tank inertia changes.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            ignition (FloatArray): (num_boosters,) array of booleans for engine</span>
+<span class="sd">                on or off.</span>
+<span class="sd">            pwm (FloatArray): (num_boosters,) array of floats between [0, 1] for</span>
+<span class="sd">                min or max thrust.</span>
+<span class="sd">            rotation (FloatArray): (num_boosters, 3, 3) rotation matrices to</span>
+<span class="sd">                rotate each booster&#39;s thrust axis around, this is readily</span>
+<span class="sd">                obtained from the `gimbals` component.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">ignition</span> <span class="o">&gt;=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">ignition</span> <span class="o">&lt;=</span> <span class="mf">1.0</span><span class="p">),</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">ignition</span><span class="si">=}</span><span class="s2"> has values out of bounds of 0.0 and 1.0.&quot;</span>
+        <span class="p">)</span>
+        <span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">pwm</span> <span class="o">&gt;=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">pwm</span> <span class="o">&lt;=</span> <span class="mf">1.0</span><span class="p">),</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">pwm</span><span class="si">=}</span><span class="s2"> has values out of bounds of 0.0 and 1.0.&quot;</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">rotation</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">assert</span> <span class="n">rotation</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">num_boosters</span><span class="p">,</span>
+                <span class="mi">3</span><span class="p">,</span>
+                <span class="mi">3</span><span class="p">,</span>
+            <span class="p">),</span> <span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;`rotation` should be of shape (num_boosters, 3, 3), got </span><span class="si">{</span><span class="n">rotation</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+
+        <span class="c1"># compute thrust mass inertia</span>
+        <span class="p">(</span><span class="n">thrust</span><span class="p">,</span> <span class="n">mass</span><span class="p">,</span> <span class="n">inertia</span><span class="p">)</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_compute_thrust_mass_inertia</span><span class="p">(</span><span class="n">ignition</span><span class="p">,</span> <span class="n">pwm</span><span class="p">)</span>
+
+        <span class="c1"># handle rotation</span>
+        <span class="n">thrust_unit</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">thrust_unit</span> <span class="k">if</span> <span class="n">rotation</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">rotation</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">thrust_unit</span>
+        <span class="p">)</span>
+
+        <span class="c1"># final thrust vector is unit vector * scalar, per booster</span>
+        <span class="n">thrust_vector</span> <span class="o">=</span> <span class="p">(</span><span class="n">thrust_unit</span> <span class="o">*</span> <span class="n">thrust</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">])</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+
+        <span class="c1"># apply the forces and fueltanks</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">num_boosters</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">ctx</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">applyExternalForce</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">ctx</span><span class="o">.</span><span class="n">uav_id</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">booster_ids</span><span class="p">[</span><span class="n">i</span><span class="p">],</span>
+                <span class="n">thrust_vector</span><span class="p">[</span><span class="n">i</span><span class="p">],</span>
+                <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">ctx</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">LINK_FRAME</span><span class="p">,</span>
+            <span class="p">)</span>
+
+            <span class="c1"># no need to update inertia if no fueltank</span>
+            <span class="n">fueltank_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fueltank_ids</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">fueltank_id</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">continue</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">ctx</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">changeDynamics</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">ctx</span><span class="o">.</span><span class="n">uav_id</span><span class="p">,</span>
+                <span class="n">fueltank_id</span><span class="p">,</span>
+                <span class="n">mass</span><span class="o">=</span><span class="n">mass</span><span class="p">[</span><span class="n">i</span><span class="p">],</span>
+                <span class="n">localInertiaDiagonal</span><span class="o">=</span><span class="n">inertia</span><span class="p">[</span><span class="n">i</span><span class="p">],</span>
+            <span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_compute_thrust_mass_inertia</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">ignition</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">pwm</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FloatArray</span><span class="p">,</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">FloatArray</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Advances the ignition/throttle/fuel state and derives physical outputs.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            ignition (FloatArray): (num_boosters,) array of booleans for engine</span>
+<span class="sd">                on or off.</span>
+<span class="sd">            pwm (FloatArray): (num_boosters,) array of floats between [0, 1] for</span>
+<span class="sd">                min or max thrust.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            tuple[FloatArray, FloatArray, FloatArray]: the thrust magnitudes,</span>
+<span class="sd">                fuel-tank masses, and fuel-tank inertia diagonals.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># if not reignitable, logical or ignition_state with ignition</span>
+        <span class="c1"># otherwise, just follow ignition</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ignition_state</span> <span class="o">=</span> <span class="p">(</span><span class="o">~</span><span class="bp">self</span><span class="o">.</span><span class="n">reignitable</span> <span class="o">&amp;</span> <span class="bp">self</span><span class="o">.</span><span class="n">ignition_state</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span>
+            <span class="n">ignition</span> <span class="o">&gt;</span> <span class="mf">0.5</span>
+        <span class="p">)</span>
+
+        <span class="c1"># target throttle depends on ignition status and pwm</span>
+        <span class="n">target_throttle</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ignition_state</span> <span class="o">*</span> <span class="p">(</span>
+            <span class="n">pwm</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">ratio_throttleable</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">ratio_min_throttle</span>
+        <span class="p">)</span>
+
+        <span class="c1"># model the booster using first order ODE, y&#39; = T/tau * (setpoint - y)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">throttle</span> <span class="o">+=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ctx</span><span class="o">.</span><span class="n">physics_period</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">tau</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span>
+            <span class="n">target_throttle</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">throttle</span>
+        <span class="p">)</span>
+
+        <span class="c1"># noise in the booster: per-element zero-mean Gaussian, scaled by throttle</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">throttle</span> <span class="o">+=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">ctx</span><span class="o">.</span><span class="n">np_random</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">throttle</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+            <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">throttle</span>
+            <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">noise_ratio</span>
+        <span class="p">)</span>
+
+        <span class="c1"># if no fuel, hard cutoff</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">throttle</span> <span class="o">*=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ratio_fuel_remaining</span> <span class="o">&gt;</span> <span class="mf">0.0</span>
+
+        <span class="c1"># compute fuel remaining, clip if less than 0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ratio_fuel_remaining</span> <span class="o">-=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">throttle</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">ratio_fuel_rate</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">ctx</span><span class="o">.</span><span class="n">physics_period</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ratio_fuel_remaining</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ratio_fuel_remaining</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+
+        <span class="c1"># compute mass properties based on remaining fuel</span>
+        <span class="n">mass</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ratio_fuel_remaining</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">total_fuel_mass</span>
+        <span class="n">inertia</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ratio_fuel_remaining</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_inertia</span>
+
+        <span class="c1"># compute thrust</span>
+        <span class="n">thrust</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">throttle</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_thrust</span>
+
+        <span class="k">return</span> <span class="n">thrust</span><span class="p">,</span> <span class="n">mass</span><span class="p">,</span> <span class="n">inertia</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2023, Jet.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

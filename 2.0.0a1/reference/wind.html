@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Wind" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://taijunjet.com/PyFlyt/2.0.0a1/reference/wind.html" />
+<meta property="og:site_name" content="PyFlyt" />
+<meta property="og:description" content="The API of PyFlyt.core.wind. The build generates this page from the code. PyFlyt.core.wind.base: Wind fields as configs. A wind field maps (time, positions) to local wind velocities. 2.0 wind field..." />
+<meta property="og:image" content="https://taijunjet.com/PyFlyt/2.0.0a1/_static/img/pyflyt_cover.jpg" />
+<meta property="og:image:alt" content="PyFlyt" />
+<meta name="description" content="The API of PyFlyt.core.wind. The build generates this page from the code. PyFlyt.core.wind.base: Wind fields as configs. A wind field maps (time, positions) to local wind velocities. 2.0 wind field..." />
+
+    <title>Wind &#8212; PyFlyt</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7b302b08" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=944fa962"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/wind';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/PyFlyt/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.0.0a1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../_static/pyflyt.js?v=9167e7e8"></script>
+    <link rel="canonical" href="https://taijunjet.com/PyFlyt/2.0.0a1/reference/wind.html" />
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Gymnasium environments" href="gym_envs.html" />
+    <link rel="prev" title="Controllers" href="controllers.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0a1" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">This is the documentation of PyFlyt 2.0.0a1, a pre-release. For the documentation of the stable release, go to <a href="/PyFlyt/stable/">stable</a>.</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.svg" class="logo__image only-light" alt="PyFlyt documentation, home"/>
+    <img src="../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="PyFlyt documentation, home"/>
+  
+  
+    <p class="title logo__title">PyFlyt</p>
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../reference.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../reference.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="presets.html">Presets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flight_modes.html">Flight modes and state</a></li>
+<li class="toctree-l1"><a class="reference internal" href="base.html">Kernel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="components.html">Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vehicles.html">Vehicles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="controllers.html">Controllers</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Wind</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gym_envs.html">Gymnasium environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pz_envs.html">PettingZoo environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../reference.html" class="nav-link">Reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Wind</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="wind">
+<h1>Wind<a class="headerlink" href="#wind" title="Link to this heading">#</a></h1>
+<p>The API of <code class="docutils literal notranslate"><span class="pre">PyFlyt.core.wind</span></code>. The build generates this page from the code.</p>
+<section id="module-PyFlyt.core.wind.base">
+<span id="pyflyt-core-wind-base"></span><span id="pyflytcorewindbase"></span><h2>PyFlyt.core.wind.base<a class="headerlink" href="#module-PyFlyt.core.wind.base" title="Link to this heading">#</a></h2>
+<p>Wind fields as configs.</p>
+<p>A wind field maps (time, positions) to local wind velocities. 2.0 wind fields
+are members of the <a class="reference internal" href="#PyFlyt.core.wind.base.WindFieldConfig" title="PyFlyt.core.wind.base.WindFieldConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">WindFieldConfig</span></code></a> variant family; the built-in
+members live in <a class="reference internal" href="#module-PyFlyt.core.wind.models" title="PyFlyt.core.wind.models"><code class="xref py py-mod docutils literal notranslate"><span class="pre">PyFlyt.core.wind.models</span></code></a>.</p>
+<p>An ad-hoc callable (<a class="reference internal" href="#PyFlyt.core.wind.base.WindFunction" title="PyFlyt.core.wind.base.WindFunction"><code class="xref py py-data docutils literal notranslate"><span class="pre">WindFunction</span></code></a>) can still be registered at runtime
+via <code class="docutils literal notranslate"><span class="pre">Aviary.register_wind_field_function</span></code>. That is an escape hatch: the
+callable is not part of the config tree, so it is neither serialized nor
+covered by <code class="docutils literal notranslate"><span class="pre">AviaryConfig.hash</span></code>.</p>
+<dl class="py data">
+<dt class="sig sig-object py" id="PyFlyt.core.wind.base.WindFunction">
+<span class="sig-prename descclassname"><span class="pre">PyFlyt.core.wind.base.</span></span><span class="sig-name descname"><span class="pre">WindFunction</span></span><a class="headerlink" href="#PyFlyt.core.wind.base.WindFunction" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">(time,</span> <span class="pre">(n,</span> <span class="pre">3)</span> <span class="pre">positions)</span> <span class="pre">-&gt;</span> <span class="pre">(n,</span> <span class="pre">3)</span> <span class="pre">wind</span> <span class="pre">velocities</span></code>.</p>
+<p>Every live wind field (a <a class="reference internal" href="#PyFlyt.core.wind.base.WindField" title="PyFlyt.core.wind.base.WindField"><code class="xref py py-class docutils literal notranslate"><span class="pre">WindField</span></code></a>, a <a class="reference internal" href="#PyFlyt.core.wind.base.WindFieldClass" title="PyFlyt.core.wind.base.WindFieldClass"><code class="xref py py-class docutils literal notranslate"><span class="pre">WindFieldClass</span></code></a>, or a
+plain function) has this call signature.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A wind model</p>
+</dd>
+</dl>
+<p>alias of <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Callable</span></code></a>[[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Any</span></code></a>, …], <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.dtype.html#numpy.dtype" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dtype</span></code></a>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float64</span></code>]]], <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Any</span></code></a>, …], <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.dtype.html#numpy.dtype" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dtype</span></code></a>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float64</span></code>]]]</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="PyFlyt.core.wind.base.validate_wind_function">
+<span class="sig-prename descclassname"><span class="pre">PyFlyt.core.wind.base.</span></span><span class="sig-name descname"><span class="pre">validate_wind_function</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">wind_field</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.dtype.html#numpy.dtype" title="(in NumPy v2.5)"><span class="pre">dtype</span></a><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.dtype.html#numpy.dtype" title="(in NumPy v2.5)"><span class="pre">dtype</span></a><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/PyFlyt/core/wind/base.html#validate_wind_function"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.wind.base.validate_wind_function" title="Link to this definition">#</a></dt>
+<dd><p>Probes a wind model once and checks the shape and dtype of its output.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>wind_field</strong> (<a class="reference internal" href="#PyFlyt.core.wind.base.WindFunction" title="PyFlyt.core.wind.base.WindFunction"><em>WindFunction</em></a>) – the wind model to validate.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – if the model does not return a floating point <code class="docutils literal notranslate"><span class="pre">np.ndarray</span></code>.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – if the returned array is not of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">3)</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFlyt.core.wind.base.WindFieldClass">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.core.wind.base.</span></span><span class="sig-name descname"><span class="pre">WindFieldClass</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">np_random</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="(in NumPy v2.5)"><span class="pre">Generator</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFlyt/core/wind/base.html#WindFieldClass"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.wind.base.WindFieldClass" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/abc.html#abc.ABC" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></a></p>
+<p>Basic wind-field class for implementing custom wind models.</p>
+<p>Subclass this (or register a plain callable via
+<code class="docutils literal notranslate"><span class="pre">Aviary.register_wind_field_function</span></code>) to add wind outside the config
+tree. <code class="docutils literal notranslate"><span class="pre">__call__</span></code> maps a time and an (n, 3) array of positions to an
+(n, 3) array of local wind velocities.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFlyt.core.wind.base.WindFieldConfig">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.core.wind.base.</span></span><span class="sig-name descname"><span class="pre">WindFieldConfig</span></span><a class="reference internal" href="../_modules/PyFlyt/core/wind/base.html#WindFieldConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.wind.base.WindFieldConfig" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="base.html#PyFlyt.base.config.ClassConfig" title="PyFlyt.base.config.ClassConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClassConfig</span></code></a></p>
+<p>Family root for wind field configs.</p>
+<div class="pyflyt-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field and type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-type">str</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">''</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.<span class="pyflyt-constraint">Constraint: no type conversion</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFlyt.core.wind.base.WindFieldConfig.instantiate">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">instantiate</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">np_random</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="(in NumPy v2.5)"><span class="pre">Generator</span></a></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#PyFlyt.core.wind.base.WindField" title="PyFlyt.core.wind.base.WindField"><span class="pre">WindField</span></a></span></span><a class="reference internal" href="../_modules/PyFlyt/core/wind/base.html#WindFieldConfig.instantiate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.wind.base.WindFieldConfig.instantiate" title="Link to this definition">#</a></dt>
+<dd><p>Instantiates the live wind field.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>np_random</strong> (<em>np.random.Generator</em>) – the simulation’s random generator.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the live wind field.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#PyFlyt.core.wind.base.WindField" title="PyFlyt.core.wind.base.WindField"><em>WindField</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFlyt.core.wind.base.WindField">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.core.wind.base.</span></span><span class="sig-name descname"><span class="pre">WindField</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#PyFlyt.core.wind.base.WindFieldConfig" title="PyFlyt.core.wind.base.WindFieldConfig"><span class="pre">WindFieldConfig</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">np_random</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="(in NumPy v2.5)"><span class="pre">Generator</span></a></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFlyt/core/wind/base.html#WindField"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.wind.base.WindField" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="base.html#PyFlyt.base.config.ClassInstance" title="PyFlyt.base.config.ClassInstance"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClassInstance</span></code></a></p>
+<p>A live wind field: callable mapping (time, positions) to velocities.</p>
+</dd></dl>
+
+</section>
+<section id="module-PyFlyt.core.wind.models">
+<span id="pyflyt-core-wind-models"></span><span id="pyflytcorewindmodels"></span><h2>PyFlyt.core.wind.models<a class="headerlink" href="#module-PyFlyt.core.wind.models" title="Link to this heading">#</a></h2>
+<p>Built-in wind fields: constant wind, power-law shear, and a seeded gust.</p>
+<p>Each model is a <code class="docutils literal notranslate"><span class="pre">&lt;Name&gt;WindConfig</span></code> (pure data, a member of the
+<a class="reference internal" href="#PyFlyt.core.wind.base.WindFieldConfig" title="PyFlyt.core.wind.base.WindFieldConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">WindFieldConfig</span></code></a> family) paired with the live
+<a class="reference internal" href="#PyFlyt.core.wind.base.WindField" title="PyFlyt.core.wind.base.WindField"><code class="xref py py-class docutils literal notranslate"><span class="pre">WindField</span></code></a> it instantiates. Pass a config as
+<code class="docutils literal notranslate"><span class="pre">AviaryConfig(...,</span> <span class="pre">wind=...)</span></code>; it is then part of the simulation’s hash.</p>
+<p>All velocities are world-frame, in metres per second; heights are world <code class="docutils literal notranslate"><span class="pre">z</span></code>
+in metres above the ground plane.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFlyt.core.wind.models.ConstantWindConfig">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.core.wind.models.</span></span><span class="sig-name descname"><span class="pre">ConstantWindConfig</span></span><a class="reference internal" href="../_modules/PyFlyt/core/wind/models.html#ConstantWindConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.wind.models.ConstantWindConfig" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#PyFlyt.core.wind.base.WindFieldConfig" title="PyFlyt.core.wind.base.WindFieldConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">WindFieldConfig</span></code></a></p>
+<p>A wind that is the same everywhere and at all times.</p>
+<div class="pyflyt-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field and type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">velocity</span></code><span class="pyflyt-field-type">Vec3</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The wind velocity.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-type">Literal[‘constant_wind’]</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'constant_wind'</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFlyt.core.wind.models.ConstantWindConfig.instantiate">
+<span class="sig-name descname"><span class="pre">instantiate</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">np_random</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="(in NumPy v2.5)"><span class="pre">Generator</span></a></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#PyFlyt.core.wind.models.ConstantWind" title="PyFlyt.core.wind.models.ConstantWind"><span class="pre">ConstantWind</span></a></span></span><a class="reference internal" href="../_modules/PyFlyt/core/wind/models.html#ConstantWindConfig.instantiate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.wind.models.ConstantWindConfig.instantiate" title="Link to this definition">#</a></dt>
+<dd><p>Instantiates the live wind field.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>np_random</strong> (<em>np.random.Generator</em>) – the simulation’s random generator.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the live wind field.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#PyFlyt.core.wind.models.ConstantWind" title="PyFlyt.core.wind.models.ConstantWind"><em>ConstantWind</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFlyt.core.wind.models.ConstantWind">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.core.wind.models.</span></span><span class="sig-name descname"><span class="pre">ConstantWind</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#PyFlyt.core.wind.models.ConstantWindConfig" title="PyFlyt.core.wind.models.ConstantWindConfig"><span class="pre">ConstantWindConfig</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">np_random</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="(in NumPy v2.5)"><span class="pre">Generator</span></a></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFlyt/core/wind/models.html#ConstantWind"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.wind.models.ConstantWind" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#PyFlyt.core.wind.base.WindField" title="PyFlyt.core.wind.base.WindField"><code class="xref py py-class docutils literal notranslate"><span class="pre">WindField</span></code></a></p>
+<p>A live constant wind field.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFlyt.core.wind.models.PowerLawWindConfig">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.core.wind.models.</span></span><span class="sig-name descname"><span class="pre">PowerLawWindConfig</span></span><a class="reference internal" href="../_modules/PyFlyt/core/wind/models.html#PowerLawWindConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.wind.models.PowerLawWindConfig" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#PyFlyt.core.wind.base.WindFieldConfig" title="PyFlyt.core.wind.base.WindFieldConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">WindFieldConfig</span></code></a></p>
+<p>A wind whose speed grows with height by the power-law shear profile.</p>
+<p>The velocity at height <code class="docutils literal notranslate"><span class="pre">z</span></code> is <code class="docutils literal notranslate"><span class="pre">reference_velocity</span> <span class="pre">*</span> <span class="pre">(z</span> <span class="pre">/</span>
+<span class="pre">reference_height)</span> <span class="pre">**</span> <span class="pre">exponent</span></code>, with <code class="docutils literal notranslate"><span class="pre">z</span></code> floored at zero so the wind
+vanishes at and below the ground.</p>
+<div class="pyflyt-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field and type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">reference_velocity</span></code><span class="pyflyt-field-type">Vec3</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The wind velocity at <code class="docutils literal notranslate"><span class="pre">reference_height</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">reference_height</span></code><span class="pyflyt-field-type">PositiveFloat</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">10.0</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The height at which the wind equals <code class="docutils literal notranslate"><span class="pre">reference_velocity</span></code>.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">exponent</span></code><span class="pyflyt-field-type">NonNegativeFloat</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">0.14285714285714285</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The shear exponent; 1/7 is the usual value for open terrain in neutral conditions, 0 is constant wind.<span class="pyflyt-constraint">Constraint: ≥ 0</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-type">Literal[‘power_law_wind’]</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'power_law_wind'</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFlyt.core.wind.models.PowerLawWindConfig.instantiate">
+<span class="sig-name descname"><span class="pre">instantiate</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">np_random</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="(in NumPy v2.5)"><span class="pre">Generator</span></a></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#PyFlyt.core.wind.models.PowerLawWind" title="PyFlyt.core.wind.models.PowerLawWind"><span class="pre">PowerLawWind</span></a></span></span><a class="reference internal" href="../_modules/PyFlyt/core/wind/models.html#PowerLawWindConfig.instantiate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.wind.models.PowerLawWindConfig.instantiate" title="Link to this definition">#</a></dt>
+<dd><p>Instantiates the live wind field.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>np_random</strong> (<em>np.random.Generator</em>) – the simulation’s random generator.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the live wind field.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#PyFlyt.core.wind.models.PowerLawWind" title="PyFlyt.core.wind.models.PowerLawWind"><em>PowerLawWind</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFlyt.core.wind.models.PowerLawWind">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.core.wind.models.</span></span><span class="sig-name descname"><span class="pre">PowerLawWind</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#PyFlyt.core.wind.models.PowerLawWindConfig" title="PyFlyt.core.wind.models.PowerLawWindConfig"><span class="pre">PowerLawWindConfig</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">np_random</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="(in NumPy v2.5)"><span class="pre">Generator</span></a></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFlyt/core/wind/models.html#PowerLawWind"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.wind.models.PowerLawWind" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#PyFlyt.core.wind.base.WindField" title="PyFlyt.core.wind.base.WindField"><code class="xref py py-class docutils literal notranslate"><span class="pre">WindField</span></code></a></p>
+<p>A live power-law shear wind field.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFlyt.core.wind.models.GustWindConfig">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.core.wind.models.</span></span><span class="sig-name descname"><span class="pre">GustWindConfig</span></span><a class="reference internal" href="../_modules/PyFlyt/core/wind/models.html#GustWindConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.wind.models.GustWindConfig" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#PyFlyt.core.wind.base.WindFieldConfig" title="PyFlyt.core.wind.base.WindFieldConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">WindFieldConfig</span></code></a></p>
+<p>A mean wind plus a seeded, time-correlated gust.</p>
+<p>The gust is a spatially uniform Ornstein-Uhlenbeck process per axis: zero
+mean, standard deviation <code class="docutils literal notranslate"><span class="pre">intensity</span></code>, and correlation time
+<code class="docutils literal notranslate"><span class="pre">time_constant</span></code>. It draws from the generator passed to <code class="docutils literal notranslate"><span class="pre">instantiate</span></code>,
+so a seeded simulation reproduces the same gusts.</p>
+<div class="pyflyt-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field and type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">intensity</span></code><span class="pyflyt-field-type">NonNegativeVec3</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Per-axis standard deviation of the gust.<span class="pyflyt-constraint">Constraint: ≥ 0</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">mean_velocity</span></code><span class="pyflyt-field-type">Vec3</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The steady wind velocity the gust fluctuates about.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">time_constant</span></code><span class="pyflyt-field-type">PositiveFloat</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Correlation time of the gust in seconds.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-type">Literal[‘gust_wind’]</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'gust_wind'</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFlyt.core.wind.models.GustWindConfig.instantiate">
+<span class="sig-name descname"><span class="pre">instantiate</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">np_random</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="(in NumPy v2.5)"><span class="pre">Generator</span></a></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#PyFlyt.core.wind.models.GustWind" title="PyFlyt.core.wind.models.GustWind"><span class="pre">GustWind</span></a></span></span><a class="reference internal" href="../_modules/PyFlyt/core/wind/models.html#GustWindConfig.instantiate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.wind.models.GustWindConfig.instantiate" title="Link to this definition">#</a></dt>
+<dd><p>Instantiates the live wind field.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>np_random</strong> (<em>np.random.Generator</em>) – the simulation’s random generator.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the live wind field.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#PyFlyt.core.wind.models.GustWind" title="PyFlyt.core.wind.models.GustWind"><em>GustWind</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFlyt.core.wind.models.GustWind">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.core.wind.models.</span></span><span class="sig-name descname"><span class="pre">GustWind</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#PyFlyt.core.wind.models.GustWindConfig" title="PyFlyt.core.wind.models.GustWindConfig"><span class="pre">GustWindConfig</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">np_random</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="(in NumPy v2.5)"><span class="pre">Generator</span></a></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFlyt/core/wind/models.html#GustWind"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.wind.models.GustWind" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#PyFlyt.core.wind.base.WindField" title="PyFlyt.core.wind.base.WindField"><code class="xref py py-class docutils literal notranslate"><span class="pre">WindField</span></code></a></p>
+<p>A live gust wind field.</p>
+<p>The gust state advances only when queried at a later time than the last
+query, with the exact Ornstein-Uhlenbeck transition for that interval.
+Every query at one time therefore sees the same gust, however many
+components ask.</p>
+</dd></dl>
+
+</section>
+<section id="module-PyFlyt.core.wind.thermal">
+<span id="pyflyt-core-wind-thermal"></span><span id="pyflytcorewindthermal"></span><h2>PyFlyt.core.wind.thermal<a class="headerlink" href="#module-PyFlyt.core.wind.thermal" title="Link to this heading">#</a></h2>
+<p>Thermals: static vertical updrafts, each with a ring of sink around its core.</p>
+<p>A thermal <code class="docutils literal notranslate"><span class="pre">i</span></code> has a ground-frame centre <code class="docutils literal notranslate"><span class="pre">c_i</span></code> (metres), a radius <code class="docutils literal notranslate"><span class="pre">R_i</span></code>
+(metres) and a core updraft <code class="docutils literal notranslate"><span class="pre">W_i</span></code> (m/s). At a point <code class="docutils literal notranslate"><span class="pre">p</span></code> the wind is
+vertical, <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">0,</span> <span class="pre">w(p))</span></code>, with:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">x2_i</span>  <span class="o">=</span> <span class="o">|</span><span class="n">p_xy</span> <span class="o">-</span> <span class="n">c_i</span><span class="o">|^</span><span class="mi">2</span> <span class="o">/</span> <span class="n">R_i</span><span class="o">^</span><span class="mi">2</span>
+<span class="n">w</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>  <span class="o">=</span> <span class="n">taper</span><span class="p">(</span><span class="n">p_z</span><span class="p">)</span> <span class="o">*</span> <span class="n">sum_i</span> <span class="n">W_i</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">x2_i</span><span class="p">)</span> <span class="o">*</span> <span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x2_i</span><span class="p">)</span>
+<span class="n">taper</span> <span class="o">=</span> <span class="n">clip</span><span class="p">((</span><span class="n">ceiling</span> <span class="o">-</span> <span class="n">p_z</span><span class="p">)</span> <span class="o">/</span> <span class="n">fade_depth</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The updraft is <code class="docutils literal notranslate"><span class="pre">W_i</span></code> on the axis and zero at <code class="docutils literal notranslate"><span class="pre">r</span> <span class="pre">=</span> <span class="pre">R_i</span></code>; outside that the
+air sinks, at most <code class="docutils literal notranslate"><span class="pre">W_i</span> <span class="pre">e^-2</span></code> (about 0.135 <code class="docutils literal notranslate"><span class="pre">W_i</span></code>) at <code class="docutils literal notranslate"><span class="pre">r</span> <span class="pre">=</span> <span class="pre">sqrt(2)</span> <span class="pre">R_i</span></code>.
+The integral of each profile over the plane is zero, so the field is
+mass-conserving: it moves air up and down but adds no net lift. The updraft
+fades linearly to zero over <code class="docutils literal notranslate"><span class="pre">fade_depth</span></code> below a common <code class="docutils literal notranslate"><span class="pre">ceiling</span></code> (the
+cloud base), which caps the height a glider can reach. The field does not
+change with time and draws no random numbers.</p>
+<p>Heights are world <code class="docutils literal notranslate"><span class="pre">z</span></code> in metres above the ground plane; velocities are in
+metres per second, world <code class="docutils literal notranslate"><span class="pre">z</span></code> up.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFlyt.core.wind.thermal.ThermalSpec">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.core.wind.thermal.</span></span><span class="sig-name descname"><span class="pre">ThermalSpec</span></span><a class="reference internal" href="../_modules/PyFlyt/core/wind/thermal.html#ThermalSpec"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.wind.thermal.ThermalSpec" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="base.html#PyFlyt.base.config.FrozenModel" title="PyFlyt.base.config.FrozenModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">FrozenModel</span></code></a></p>
+<p>One thermal: a vertical updraft column with a ring of sink.</p>
+<div class="pyflyt-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field and type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">center</span></code><span class="pyflyt-field-type">Vec2</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Ground-frame (x, y) of the thermal axis, metres.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">radius</span></code><span class="pyflyt-field-type">PositiveFloat</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Radius at which the updraft falls to zero, metres; the sink ring peaks at sqrt(2) * radius.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">core_velocity</span></code><span class="pyflyt-field-type">PositiveFloat</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Updraft on the axis, m/s.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFlyt.core.wind.thermal.ThermalWindConfig">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.core.wind.thermal.</span></span><span class="sig-name descname"><span class="pre">ThermalWindConfig</span></span><a class="reference internal" href="../_modules/PyFlyt/core/wind/thermal.html#ThermalWindConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.wind.thermal.ThermalWindConfig" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#PyFlyt.core.wind.base.WindFieldConfig" title="PyFlyt.core.wind.base.WindFieldConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">WindFieldConfig</span></code></a></p>
+<p>A static field of thermals below a common ceiling (cloud base).</p>
+<div class="pyflyt-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field and type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">thermals</span></code><span class="pyflyt-field-type">FrozenSequence[ThermalSpec]</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The thermals; their updrafts add.<span class="pyflyt-constraint">Constraint: min length 1</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">ceiling</span></code><span class="pyflyt-field-type">PositiveFloat</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">300.0</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Height at and above which every updraft is zero, metres.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">fade_depth</span></code><span class="pyflyt-field-type">PositiveFloat</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">30.0</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> Depth below <code class="docutils literal notranslate"><span class="pre">ceiling</span></code> over which the updraft fades linearly to zero, metres.<span class="pyflyt-constraint">Constraint: &gt; 0</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">variant</span></code><span class="pyflyt-field-type">Literal[‘thermal_wind’]</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <code class="docutils literal notranslate"><span class="pre">'thermal_wind'</span></code></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The name of this class in its variant family. Set automatically.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFlyt.core.wind.thermal.ThermalWindConfig.instantiate">
+<span class="sig-name descname"><span class="pre">instantiate</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">np_random</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="(in NumPy v2.5)"><span class="pre">Generator</span></a></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#PyFlyt.core.wind.thermal.ThermalWind" title="PyFlyt.core.wind.thermal.ThermalWind"><span class="pre">ThermalWind</span></a></span></span><a class="reference internal" href="../_modules/PyFlyt/core/wind/thermal.html#ThermalWindConfig.instantiate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.wind.thermal.ThermalWindConfig.instantiate" title="Link to this definition">#</a></dt>
+<dd><p>Instantiates the live wind field.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>np_random</strong> (<em>np.random.Generator</em>) – the simulation’s random generator.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the live wind field.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#PyFlyt.core.wind.thermal.ThermalWind" title="PyFlyt.core.wind.thermal.ThermalWind"><em>ThermalWind</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFlyt.core.wind.thermal.ThermalWind">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.core.wind.thermal.</span></span><span class="sig-name descname"><span class="pre">ThermalWind</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#PyFlyt.core.wind.thermal.ThermalWindConfig" title="PyFlyt.core.wind.thermal.ThermalWindConfig"><span class="pre">ThermalWindConfig</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">np_random</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="(in NumPy v2.5)"><span class="pre">Generator</span></a></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference internal" href="../_modules/PyFlyt/core/wind/thermal.html#ThermalWind"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.core.wind.thermal.ThermalWind" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#PyFlyt.core.wind.base.WindField" title="PyFlyt.core.wind.base.WindField"><code class="xref py py-class docutils literal notranslate"><span class="pre">WindField</span></code></a></p>
+<p>A live thermal field.</p>
+<p>It is stateless: the same query gives the same velocity at every time.</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="controllers.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Controllers</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="gym_envs.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Gymnasium environments</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-PyFlyt.core.wind.base">PyFlyt.core.wind.base</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.core.wind.base.WindFunction"><code class="docutils literal notranslate"><span class="pre">WindFunction</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.core.wind.base.validate_wind_function"><code class="docutils literal notranslate"><span class="pre">validate_wind_function()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.core.wind.base.WindFieldClass"><code class="docutils literal notranslate"><span class="pre">WindFieldClass</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.core.wind.base.WindFieldConfig"><code class="docutils literal notranslate"><span class="pre">WindFieldConfig</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.core.wind.base.WindFieldConfig.instantiate"><code class="docutils literal notranslate"><span class="pre">WindFieldConfig.instantiate()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.core.wind.base.WindField"><code class="docutils literal notranslate"><span class="pre">WindField</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-PyFlyt.core.wind.models">PyFlyt.core.wind.models</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.core.wind.models.ConstantWindConfig"><code class="docutils literal notranslate"><span class="pre">ConstantWindConfig</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.core.wind.models.ConstantWindConfig.instantiate"><code class="docutils literal notranslate"><span class="pre">ConstantWindConfig.instantiate()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.core.wind.models.ConstantWind"><code class="docutils literal notranslate"><span class="pre">ConstantWind</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.core.wind.models.PowerLawWindConfig"><code class="docutils literal notranslate"><span class="pre">PowerLawWindConfig</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.core.wind.models.PowerLawWindConfig.instantiate"><code class="docutils literal notranslate"><span class="pre">PowerLawWindConfig.instantiate()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.core.wind.models.PowerLawWind"><code class="docutils literal notranslate"><span class="pre">PowerLawWind</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.core.wind.models.GustWindConfig"><code class="docutils literal notranslate"><span class="pre">GustWindConfig</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.core.wind.models.GustWindConfig.instantiate"><code class="docutils literal notranslate"><span class="pre">GustWindConfig.instantiate()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.core.wind.models.GustWind"><code class="docutils literal notranslate"><span class="pre">GustWind</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-PyFlyt.core.wind.thermal">PyFlyt.core.wind.thermal</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.core.wind.thermal.ThermalSpec"><code class="docutils literal notranslate"><span class="pre">ThermalSpec</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.core.wind.thermal.ThermalWindConfig"><code class="docutils literal notranslate"><span class="pre">ThermalWindConfig</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.core.wind.thermal.ThermalWindConfig.instantiate"><code class="docutils literal notranslate"><span class="pre">ThermalWindConfig.instantiate()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.core.wind.thermal.ThermalWind"><code class="docutils literal notranslate"><span class="pre">ThermalWind</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/jjshoots/PyFlyt/edit/v2/docs_source/reference/wind.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2023, Jet.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

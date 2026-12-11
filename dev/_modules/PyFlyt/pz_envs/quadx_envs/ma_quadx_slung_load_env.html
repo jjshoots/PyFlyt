@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PyFlyt.pz_envs.quadx_envs.ma_quadx_slung_load_env &#8212; PyFlyt</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=7b302b08" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../../_static/documentation_options.js?v=944fa962"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/PyFlyt/pz_envs/quadx_envs/ma_quadx_slung_load_env';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/PyFlyt/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../../_static/pyflyt.js?v=9167e7e8"></script>
+    <link rel="canonical" href="https://taijunjet.com/PyFlyt/dev/_modules/PyFlyt/pz_envs/quadx_envs/ma_quadx_slung_load_env.html" />
+    <link rel="icon" href="../../../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0a1" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">This is the documentation of the development version of PyFlyt. For the documentation of the stable release, go to <a href="/PyFlyt/stable/">stable</a>.</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/logo.svg" class="logo__image only-light" alt="PyFlyt documentation, home"/>
+    <img src="../../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="PyFlyt documentation, home"/>
+  
+  
+    <p class="title logo__title">PyFlyt</p>
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">PyFlyt.pz_envs.quadx_envs.ma_quadx_slung_load_env</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for PyFlyt.pz_envs.quadx_envs.ma_quadx_slung_load_env</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;Multi-agent QuadX slung-load environment: a team carries one payload on tethers.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">gymnasium</span><span class="w"> </span><span class="kn">import</span> <span class="n">spaces</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Field</span><span class="p">,</span> <span class="n">model_validator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Self</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base.types</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">FloatArray</span><span class="p">,</span>
+    <span class="n">FrozenSequence</span><span class="p">,</span>
+    <span class="n">NonNegativeFloat</span><span class="p">,</span>
+    <span class="n">PositiveFloat</span><span class="p">,</span>
+    <span class="n">StrictBool</span><span class="p">,</span>
+    <span class="n">StrictInt</span><span class="p">,</span>
+    <span class="n">Vec3</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs.env_config</span><span class="w"> </span><span class="kn">import</span> <span class="n">checked_env_config</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs.env_payloads</span><span class="w"> </span><span class="kn">import</span> <span class="n">AircraftEnvInfo</span><span class="p">,</span> <span class="n">ResetOptions</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs.utils.tether_handler</span><span class="w"> </span><span class="kn">import</span> <span class="n">TetherHandlerConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.pz_envs.ma_base_env</span><span class="w"> </span><span class="kn">import</span> <span class="n">MARenderMode</span><span class="p">,</span> <span class="n">parse_known_reset_options</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.pz_envs.quadx_envs.ma_quadx_base_env</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">MAQuadXBaseEnv</span><span class="p">,</span>
+    <span class="n">MAQuadXEnvConfig</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">_PAYLOAD_RGBA</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+<span class="sd">&quot;&quot;&quot;Colour of the payload.&quot;&quot;&quot;</span>
+
+<span class="n">_GOAL_RGBA</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">)</span>
+<span class="sd">&quot;&quot;&quot;Colour of the goal marker.&quot;&quot;&quot;</span>
+
+
+<div class="viewcode-block" id="SlungLoadEnvInfo">
+<a class="viewcode-back" href="../../../../reference/pz_envs.html#PyFlyt.pz_envs.quadx_envs.ma_quadx_slung_load_env.SlungLoadEnvInfo">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SlungLoadEnvInfo</span><span class="p">(</span><span class="n">AircraftEnvInfo</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Info of the slung-load task. Every agent reports the same values.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        out_of_bounds (StrictBool): a vehicle of the team left the flight dome.</span>
+<span class="sd">        env_complete (StrictBool): the payload reached the goal slowly enough.</span>
+<span class="sd">        collision (StrictBool): a vehicle of the team touched a body (the</span>
+<span class="sd">            floor, another vehicle, the payload).</span>
+<span class="sd">        payload_collision (StrictBool): the payload touched the floor.</span>
+<span class="sd">        distance_to_goal (NonNegativeFloat): distance from the payload to the</span>
+<span class="sd">            goal after the step, m.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">payload_collision</span><span class="p">:</span> <span class="n">StrictBool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">distance_to_goal</span><span class="p">:</span> <span class="n">NonNegativeFloat</span> <span class="o">=</span> <span class="mf">0.0</span></div>
+
+
+
+<div class="viewcode-block" id="SlungLoadResetOptions">
+<a class="viewcode-back" href="../../../../reference/pz_envs.html#PyFlyt.pz_envs.quadx_envs.ma_quadx_slung_load_env.SlungLoadResetOptions">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SlungLoadResetOptions</span><span class="p">(</span><span class="n">ResetOptions</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The options a reset of the slung-load task accepts.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        goal (None | Vec3): pins the goal of the payload for this episode,</span>
+<span class="sd">            ground frame, m; ``None`` samples it.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">goal</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">Vec3</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="MAQuadXSlungLoadEnvConfig">
+<a class="viewcode-back" href="../../../../reference/pz_envs.html#PyFlyt.pz_envs.quadx_envs.ma_quadx_slung_load_env.MAQuadXSlungLoadEnvConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MAQuadXSlungLoadEnvConfig</span><span class="p">(</span><span class="n">MAQuadXEnvConfig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Config of the multi-agent QuadX slung-load task.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        max_duration_seconds (PositiveFloat): simulated time after which an</span>
+<span class="sd">            episode is truncated, s.</span>
+<span class="sd">        start_pos (FrozenSequence[Vec3]): spawn position of each vehicle; its</span>
+<span class="sd">            length is the number of agents. The payload hangs below their</span>
+<span class="sd">            centroid.</span>
+<span class="sd">        start_orn (FrozenSequence[Vec3]): spawn orientation of each vehicle,</span>
+<span class="sd">            in Euler angles (radians); one per entry of `start_pos`.</span>
+<span class="sd">        flight_mode (StrictInt): the flight mode of all vehicles; the default</span>
+<span class="sd">            6 commands a ground-frame velocity and a yaw rate.</span>
+<span class="sd">        flight_dome_size (PositiveFloat): radius of the allowable flying area</span>
+<span class="sd">            around the origin, m.</span>
+<span class="sd">        max_setpoint_velocity (PositiveFloat): the bound of a linear-velocity</span>
+<span class="sd">            action, m/s.</span>
+<span class="sd">        sparse_reward (StrictBool): whether to drop the dense progress term.</span>
+<span class="sd">        tether (TetherHandlerConfig): the rope that joins each vehicle to the</span>
+<span class="sd">            payload.</span>
+<span class="sd">        payload_mass (PositiveFloat): mass of the payload, kg. It must be</span>
+<span class="sd">            positive: a massless body is static.</span>
+<span class="sd">        payload_radius (PositiveFloat): radius of the spherical payload, m.</span>
+<span class="sd">        goal_min_distance (NonNegativeFloat): least horizontal distance of the</span>
+<span class="sd">            goal from the payload spawn position, m.</span>
+<span class="sd">        goal_max_distance (NonNegativeFloat): largest horizontal distance of</span>
+<span class="sd">            the goal from the payload spawn position, m.</span>
+<span class="sd">        goal_min_height (PositiveFloat): lowest height of the goal, m.</span>
+<span class="sd">        goal_max_height (PositiveFloat): highest height of the goal, m.</span>
+<span class="sd">        goal_reach_distance (PositiveFloat): the payload reaches the goal</span>
+<span class="sd">            when it is closer than this, m.</span>
+<span class="sd">        goal_reach_speed (PositiveFloat): a reach counts only when the</span>
+<span class="sd">            payload is slower than this, m/s.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">max_duration_seconds</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">20.0</span>
+    <span class="n">start_pos</span><span class="p">:</span> <span class="n">FrozenSequence</span><span class="p">[</span><span class="n">Vec3</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="p">((</span><span class="o">-</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">)),</span>
+        <span class="n">min_length</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+        <span class="n">validate_default</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">start_orn</span><span class="p">:</span> <span class="n">FrozenSequence</span><span class="p">[</span><span class="n">Vec3</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="p">((</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),)</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="n">validate_default</span><span class="o">=</span><span class="kc">True</span>
+    <span class="p">)</span>
+    <span class="n">flight_mode</span><span class="p">:</span> <span class="n">StrictInt</span> <span class="o">=</span> <span class="mi">6</span>
+    <span class="n">flight_dome_size</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">5.0</span>
+    <span class="n">max_setpoint_velocity</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="n">sparse_reward</span><span class="p">:</span> <span class="n">StrictBool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">tether</span><span class="p">:</span> <span class="n">TetherHandlerConfig</span> <span class="o">=</span> <span class="n">TetherHandlerConfig</span><span class="p">()</span>
+    <span class="n">payload_mass</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">0.01</span>
+    <span class="n">payload_radius</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">0.02</span>
+    <span class="n">goal_min_distance</span><span class="p">:</span> <span class="n">NonNegativeFloat</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="n">goal_max_distance</span><span class="p">:</span> <span class="n">NonNegativeFloat</span> <span class="o">=</span> <span class="mf">2.0</span>
+    <span class="n">goal_min_height</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">0.5</span>
+    <span class="n">goal_max_height</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">1.5</span>
+    <span class="n">goal_reach_distance</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">0.25</span>
+    <span class="n">goal_reach_speed</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">0.5</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_horizontal_offsets</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The horizontal distance of each vehicle from the centroid of `start_pos`.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            list[float]: one distance per entry of `start_pos`, m.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">starts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">start_pos</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="n">centroid</span> <span class="o">=</span> <span class="n">starts</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">start</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">centroid</span><span class="p">[:</span><span class="mi">2</span><span class="p">])))</span> <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="n">starts</span><span class="p">]</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">payload_start_pos</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vec3</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Where the payload spawns.</span>
+
+<span class="sd">        Below the centroid of `start_pos`, at the lowest point every tether</span>
+<span class="sd">        reaches: z = max_i(z_i - sqrt(length**2 - r_i**2)), r_i the</span>
+<span class="sd">        horizontal distance of vehicle i from the centroid.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Vec3: the spawn position of the payload, ground frame, m.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">starts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">start_pos</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="n">centroid</span> <span class="o">=</span> <span class="n">starts</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">length</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tether</span><span class="o">.</span><span class="n">length</span>
+        <span class="n">z</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span>
+            <span class="nb">float</span><span class="p">(</span><span class="n">start</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span> <span class="o">-</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">length</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">r</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span>
+            <span class="k">for</span> <span class="n">start</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">starts</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_horizontal_offsets</span><span class="p">())</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">centroid</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">centroid</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">z</span><span class="p">)</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;after&quot;</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_tethers_reach_payload</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Rejects a vehicle too far from the centroid for its tether to reach.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Self: the validated config.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_horizontal_offsets</span><span class="p">()):</span>
+            <span class="k">if</span> <span class="n">r</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tether</span><span class="o">.</span><span class="n">length</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;`start_pos[</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">]` is </span><span class="si">{</span><span class="n">r</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> m from the centroid of &quot;</span>
+                    <span class="sa">f</span><span class="s2">&quot;`start_pos`; it must be less than `tether.length` &quot;</span>
+                    <span class="sa">f</span><span class="s2">&quot;(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">tether</span><span class="o">.</span><span class="n">length</span><span class="si">}</span><span class="s2"> m) for the tether to reach the payload.&quot;</span>
+                <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;after&quot;</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_payload_spawns_above_floor</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Rejects a payload spawn position at or below the floor.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Self: the validated config.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">z</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">payload_start_pos</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">z</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">payload_radius</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;The payload spawns at height </span><span class="si">{</span><span class="n">z</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> m, which must be more &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;than `payload_radius` (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">payload_radius</span><span class="si">}</span><span class="s2"> m); raise &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;`start_pos` or shorten `tether.length`.&quot;</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;after&quot;</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_goal_region</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Rejects a goal region that is empty, below the floor or out of the dome.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Self: the validated config.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">goal_min_distance</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">goal_max_distance</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;`goal_min_distance` (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">goal_min_distance</span><span class="si">}</span><span class="s2">) must not be &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;more than `goal_max_distance` (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">goal_max_distance</span><span class="si">}</span><span class="s2">).&quot;</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">goal_min_height</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">goal_max_height</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;`goal_min_height` (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">goal_min_height</span><span class="si">}</span><span class="s2">) must not be more &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;than `goal_max_height` (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">goal_max_height</span><span class="si">}</span><span class="s2">).&quot;</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">goal_min_height</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">payload_radius</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;`goal_min_height` (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">goal_min_height</span><span class="si">}</span><span class="s2">) must be more than &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;`payload_radius` (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">payload_radius</span><span class="si">}</span><span class="s2">).&quot;</span>
+            <span class="p">)</span>
+        <span class="n">payload_x</span><span class="p">,</span> <span class="n">payload_y</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">payload_start_pos</span>
+        <span class="n">reach</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">math</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">payload_x</span><span class="p">,</span> <span class="n">payload_y</span><span class="p">)</span>
+            <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">goal_max_distance</span>
+            <span class="o">+</span> <span class="nb">max</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_horizontal_offsets</span><span class="p">())</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">reach</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">flight_dome_size</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;A vehicle above the farthest goal is </span><span class="si">{</span><span class="n">reach</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> m from the &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;origin; `flight_dome_size` (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">flight_dome_size</span><span class="si">}</span><span class="s2">) must be &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;more. Reduce `goal_max_distance` or raise `flight_dome_size`.&quot;</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">goal_max_height</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">tether</span><span class="o">.</span><span class="n">length</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">flight_dome_size</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;`goal_max_height` + `tether.length` &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">goal_max_height</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">tether</span><span class="o">.</span><span class="n">length</span><span class="si">}</span><span class="s2">) must be less &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;than `flight_dome_size` (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">flight_dome_size</span><span class="si">}</span><span class="s2">).&quot;</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+<div class="viewcode-block" id="MAQuadXSlungLoadEnvConfig.instantiate">
+<a class="viewcode-back" href="../../../../reference/pz_envs.html#PyFlyt.pz_envs.quadx_envs.ma_quadx_slung_load_env.MAQuadXSlungLoadEnvConfig.instantiate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">instantiate</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">render_mode</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">MARenderMode</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MAQuadXSlungLoadEnv</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Instantiates the env.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            render_mode (None | MARenderMode): ``&quot;human&quot;`` to render, or</span>
+<span class="sd">                ``None`` to not render.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            MAQuadXSlungLoadEnv: the env.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">MAQuadXSlungLoadEnv</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">render_mode</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="MAQuadXSlungLoadEnv">
+<a class="viewcode-back" href="../../../../reference/pz_envs.html#PyFlyt.pz_envs.quadx_envs.ma_quadx_slung_load_env.MAQuadXSlungLoadEnv">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MAQuadXSlungLoadEnv</span><span class="p">(</span>
+    <span class="n">MAQuadXBaseEnv</span><span class="p">[</span><span class="n">FloatArray</span><span class="p">,</span> <span class="n">MAQuadXSlungLoadEnvConfig</span><span class="p">,</span> <span class="n">SlungLoadEnvInfo</span><span class="p">]</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A team of quadrotors carries one payload on tethers to a goal.</span>
+
+<span class="sd">    Each vehicle hangs the payload on its own rope tether. The team succeeds</span>
+<span class="sd">    when the payload is near the goal and slow; it fails when any vehicle</span>
+<span class="sd">    touches a body, the payload touches the floor, or a vehicle leaves the</span>
+<span class="sd">    flight dome. Every agent has the same reward, end flags and info.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">metadata</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;render_modes&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;human&quot;</span><span class="p">],</span> <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;ma_quadx_slung_load_v0&quot;</span><span class="p">}</span>
+
+    <span class="c1"># results once per agent step (R9); the QuadX base sets True (Open 2)</span>
+    <span class="n">results_per_substep</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">config</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">MAQuadXSlungLoadEnvConfig</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">render_mode</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">MARenderMode</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Builds the env from its config.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            config (None | MAQuadXSlungLoadEnvConfig): the config describing</span>
+<span class="sd">                this env; ``None`` is the default config.</span>
+<span class="sd">            render_mode (None | MARenderMode): ``&quot;human&quot;`` to render, or</span>
+<span class="sd">                ``None`` to not render.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="n">config</span><span class="o">=</span><span class="n">checked_env_config</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">MAQuadXSlungLoadEnvConfig</span><span class="p">),</span>
+            <span class="n">render_mode</span><span class="o">=</span><span class="n">render_mode</span><span class="p">,</span>
+            <span class="n">info_type</span><span class="o">=</span><span class="n">SlungLoadEnvInfo</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tethers</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">tether</span><span class="o">.</span><span class="n">instantiate</span><span class="p">()</span>
+
+        <span class="c1"># observation space: the combined state, the payload, the goal and the team</span>
+        <span class="n">num_agents</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_possible_agents</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">agent_observation_space</span> <span class="o">=</span> <span class="n">spaces</span><span class="o">.</span><span class="n">Box</span><span class="p">(</span>
+            <span class="n">low</span><span class="o">=-</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span>
+            <span class="n">high</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span>
+            <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">combined_spaces</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mi">9</span> <span class="o">+</span> <span class="mi">6</span> <span class="o">*</span> <span class="p">(</span><span class="n">num_agents</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),),</span>
+            <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="c1"># per-episode state, created in `reset_task`</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">payload_id</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">goal_marker_id</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">goal</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">3</span><span class="p">,))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">payload_pos</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">3</span><span class="p">,))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">payload_vel</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">3</span><span class="p">,))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">distance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">previous_distance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vehicle_contact</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">payload_contact</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">left_dome</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">reset_options</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">SlungLoadResetOptions</span> <span class="o">=</span> <span class="kc">None</span>
+
+<div class="viewcode-block" id="MAQuadXSlungLoadEnv.observation_space">
+<a class="viewcode-back" href="../../../../reference/pz_envs.html#PyFlyt.pz_envs.quadx_envs.ma_quadx_slung_load_env.MAQuadXSlungLoadEnv.observation_space">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">observation_space</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">agent</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">spaces</span><span class="o">.</span><span class="n">Box</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The observation space of an agent; every agent has the same.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            agent (str): the agent name.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            spaces.Box: the observation space.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">agent_observation_space</span></div>
+
+
+    <span class="c1"># ------------------------------------------------------------------ #</span>
+    <span class="c1"># reset</span>
+    <span class="c1"># ------------------------------------------------------------------ #</span>
+
+<div class="viewcode-block" id="MAQuadXSlungLoadEnv.parse_reset_options">
+<a class="viewcode-back" href="../../../../reference/pz_envs.html#PyFlyt.pz_envs.quadx_envs.ma_quadx_slung_load_env.MAQuadXSlungLoadEnv.parse_reset_options">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse_reset_options</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">options</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Keeps the reset options of this episode; unknown keys are ignored.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            options (None | Mapping[str, object]): the options given to</span>
+<span class="sd">                ``reset``; see :class:`SlungLoadResetOptions`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">reset_options</span> <span class="o">=</span> <span class="n">parse_known_reset_options</span><span class="p">(</span><span class="n">SlungLoadResetOptions</span><span class="p">,</span> <span class="n">options</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="MAQuadXSlungLoadEnv.reset_task">
+<a class="viewcode-back" href="../../../../reference/pz_envs.html#PyFlyt.pz_envs.quadx_envs.ma_quadx_slung_load_env.MAQuadXSlungLoadEnv.reset_task">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reset_task</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Spawns the payload, the tethers and the goal marker; resets the task.&quot;&quot;&quot;</span>
+        <span class="n">client</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">client</span>
+        <span class="n">config</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span>
+
+        <span class="c1"># the payload</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">payload_id</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">createMultiBody</span><span class="p">(</span>
+            <span class="n">baseMass</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">payload_mass</span><span class="p">,</span>
+            <span class="n">baseCollisionShapeIndex</span><span class="o">=</span><span class="n">client</span><span class="o">.</span><span class="n">createCollisionShape</span><span class="p">(</span>
+                <span class="n">client</span><span class="o">.</span><span class="n">GEOM_SPHERE</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">payload_radius</span>
+            <span class="p">),</span>
+            <span class="n">baseVisualShapeIndex</span><span class="o">=</span><span class="n">client</span><span class="o">.</span><span class="n">createVisualShape</span><span class="p">(</span>
+                <span class="n">client</span><span class="o">.</span><span class="n">GEOM_SPHERE</span><span class="p">,</span>
+                <span class="n">radius</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">payload_radius</span><span class="p">,</span>
+                <span class="n">rgbaColor</span><span class="o">=</span><span class="n">_PAYLOAD_RGBA</span><span class="p">,</span>
+            <span class="p">),</span>
+            <span class="n">basePosition</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">payload_start_pos</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="c1"># one tether from each vehicle to the payload</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tethers</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">drone</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">drones</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">tethers</span><span class="o">.</span><span class="n">attach</span><span class="p">(</span><span class="n">drone</span><span class="o">.</span><span class="n">Id</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">payload_id</span><span class="p">)</span>
+
+        <span class="c1"># the goal, pinned or sampled, and its visual-only marker</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">reset_options</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">reset_options</span><span class="o">.</span><span class="n">goal</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">goal</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">reset_options</span><span class="o">.</span><span class="n">goal</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">goal</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sample_goal</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">goal_marker_id</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">createMultiBody</span><span class="p">(</span>
+            <span class="n">baseMass</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">baseCollisionShapeIndex</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span>
+            <span class="n">baseVisualShapeIndex</span><span class="o">=</span><span class="n">client</span><span class="o">.</span><span class="n">createVisualShape</span><span class="p">(</span>
+                <span class="n">client</span><span class="o">.</span><span class="n">GEOM_SPHERE</span><span class="p">,</span>
+                <span class="n">radius</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">goal_reach_distance</span><span class="p">,</span>
+                <span class="n">rgbaColor</span><span class="o">=</span><span class="n">_GOAL_RGBA</span><span class="p">,</span>
+            <span class="p">),</span>
+            <span class="n">basePosition</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">goal</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">clear_latches</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="MAQuadXSlungLoadEnv.sample_goal">
+<a class="viewcode-back" href="../../../../reference/pz_envs.html#PyFlyt.pz_envs.quadx_envs.ma_quadx_slung_load_env.MAQuadXSlungLoadEnv.sample_goal">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sample_goal</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Samples the goal of the payload from the env&#39;s generator.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            FloatArray: (3,) goal, ground frame, m: a horizontal distance in</span>
+<span class="sd">                [`goal_min_distance`, `goal_max_distance`] from the payload</span>
+<span class="sd">                spawn position in a uniform direction, at a height in</span>
+<span class="sd">                [`goal_min_height`, `goal_max_height`].</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">config</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span>
+        <span class="n">distance</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">np_random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span>
+            <span class="n">config</span><span class="o">.</span><span class="n">goal_min_distance</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">goal_max_distance</span>
+        <span class="p">)</span>
+        <span class="n">heading</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">np_random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+        <span class="n">height</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">np_random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">goal_min_height</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">goal_max_height</span><span class="p">)</span>
+        <span class="n">payload_x</span><span class="p">,</span> <span class="n">payload_y</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">payload_start_pos</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+            <span class="p">[</span>
+                <span class="n">payload_x</span> <span class="o">+</span> <span class="n">distance</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">heading</span><span class="p">),</span>
+                <span class="n">payload_y</span> <span class="o">+</span> <span class="n">distance</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">heading</span><span class="p">),</span>
+                <span class="n">height</span><span class="p">,</span>
+            <span class="p">],</span>
+            <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="MAQuadXSlungLoadEnv.end_reset">
+<a class="viewcode-back" href="../../../../reference/pz_envs.html#PyFlyt.pz_envs.quadx_envs.ma_quadx_slung_load_env.MAQuadXSlungLoadEnv.end_reset">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">end_reset</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Settles the simulation, then starts the progress measure from here.&quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">end_reset</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">previous_distance</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">distance</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">clear_latches</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">info</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">infos</span><span class="p">:</span>
+            <span class="n">info</span><span class="o">.</span><span class="n">distance_to_goal</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">distance</span></div>
+
+
+    <span class="c1"># ------------------------------------------------------------------ #</span>
+    <span class="c1"># step</span>
+    <span class="c1"># ------------------------------------------------------------------ #</span>
+
+<div class="viewcode-block" id="MAQuadXSlungLoadEnv.clear_latches">
+<a class="viewcode-back" href="../../../../reference/pz_envs.html#PyFlyt.pz_envs.quadx_envs.ma_quadx_slung_load_env.MAQuadXSlungLoadEnv.clear_latches">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">clear_latches</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Clears the failure events latched over the last agent step.&quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vehicle_contact</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">payload_contact</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">left_dome</span> <span class="o">=</span> <span class="kc">False</span></div>
+
+
+<div class="viewcode-block" id="MAQuadXSlungLoadEnv.update_states">
+<a class="viewcode-back" href="../../../../reference/pz_envs.html#PyFlyt.pz_envs.quadx_envs.ma_quadx_slung_load_env.MAQuadXSlungLoadEnv.update_states">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_states</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Reads the payload and latches the failure events of this control step.</span>
+
+<span class="sd">        ``Aviary.step`` clears its contact array at the start of each control</span>
+<span class="sd">        step, and the results are computed once per agent step, so a contact</span>
+<span class="sd">        in an early control step is latched here.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">aviary</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">aviary</span>
+        <span class="n">client</span> <span class="o">=</span> <span class="n">aviary</span><span class="o">.</span><span class="n">client</span>
+        <span class="n">position</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">getBasePositionAndOrientation</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">payload_id</span><span class="p">)</span>
+        <span class="n">velocity</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">getBaseVelocity</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">payload_id</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">payload_pos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">position</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">payload_vel</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">velocity</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">distance</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">payload_pos</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">goal</span><span class="p">))</span>
+
+        <span class="n">contacts</span> <span class="o">=</span> <span class="n">aviary</span><span class="o">.</span><span class="n">contact_array</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vehicle_contact</span> <span class="o">|=</span> <span class="nb">any</span><span class="p">(</span>
+            <span class="nb">bool</span><span class="p">(</span><span class="n">contacts</span><span class="p">[</span><span class="n">drone</span><span class="o">.</span><span class="n">Id</span><span class="p">]</span><span class="o">.</span><span class="n">any</span><span class="p">())</span> <span class="k">for</span> <span class="n">drone</span> <span class="ow">in</span> <span class="n">aviary</span><span class="o">.</span><span class="n">drones</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">payload_contact</span> <span class="o">|=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">contacts</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">payload_id</span><span class="p">,</span> <span class="n">aviary</span><span class="o">.</span><span class="n">planeId</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">left_dome</span> <span class="o">|=</span> <span class="nb">any</span><span class="p">(</span>
+            <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">aviary</span><span class="o">.</span><span class="n">state</span><span class="p">(</span><span class="n">i</span><span class="p">)[</span><span class="mi">3</span><span class="p">]))</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">flight_dome_size</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">num_possible_agents</span><span class="p">)</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="MAQuadXSlungLoadEnv.compute_observation_by_id">
+<a class="viewcode-back" href="../../../../reference/pz_envs.html#PyFlyt.pz_envs.quadx_envs.ma_quadx_slung_load_env.MAQuadXSlungLoadEnv.compute_observation_by_id">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_observation_by_id</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">agent_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Computes the observation of one agent.</span>
+
+<span class="sd">        - ang_vel (3 values), body frame</span>
+<span class="sd">        - ang_pos (3 values, or 4 for a quaternion)</span>
+<span class="sd">        - lin_vel (3 values), body frame</span>
+<span class="sd">        - lin_pos (3 values), ground frame</span>
+<span class="sd">        - auxiliary information (one value per rotor)</span>
+<span class="sd">        - previous action (4 values, or one per rotor in mode -1)</span>
+<span class="sd">        - payload position relative to the vehicle (3 values), ground frame</span>
+<span class="sd">        - payload velocity (3 values), ground frame</span>
+<span class="sd">        - goal relative to the payload (3 values), ground frame</span>
+<span class="sd">        - for each other vehicle ``j = (agent_id + k) % n``, ``k = 1 .. n-1``:</span>
+<span class="sd">          its position relative to this vehicle and its velocity (6 values),</span>
+<span class="sd">          ground frame</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            agent_id (int): the agent id.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            FloatArray: the observation.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">ang_vel</span><span class="p">,</span> <span class="n">ang_pos</span><span class="p">,</span> <span class="n">lin_vel</span><span class="p">,</span> <span class="n">lin_pos</span><span class="p">,</span> <span class="n">quaternion</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_attitude_by_id</span><span class="p">(</span>
+            <span class="n">agent_id</span>
+        <span class="p">)</span>
+        <span class="n">parts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">FloatArray</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">ang_vel</span><span class="p">,</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">quaternion</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">observe_quaternion</span> <span class="k">else</span> <span class="n">ang_pos</span><span class="p">,</span>
+            <span class="n">lin_vel</span><span class="p">,</span>
+            <span class="n">lin_pos</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">aux_state</span><span class="p">(</span><span class="n">agent_id</span><span class="p">),</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">past_action_by_id</span><span class="p">(</span><span class="n">agent_id</span><span class="p">),</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">payload_pos</span> <span class="o">-</span> <span class="n">lin_pos</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">payload_vel</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">goal</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">payload_pos</span><span class="p">,</span>
+        <span class="p">]</span>
+        <span class="n">num_agents</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_possible_agents</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">num_agents</span><span class="p">):</span>
+            <span class="n">other</span> <span class="o">=</span> <span class="p">(</span><span class="n">agent_id</span> <span class="o">+</span> <span class="n">k</span><span class="p">)</span> <span class="o">%</span> <span class="n">num_agents</span>
+            <span class="n">other_velocity</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">getBaseVelocity</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">drones</span><span class="p">[</span><span class="n">other</span><span class="p">]</span><span class="o">.</span><span class="n">Id</span>
+            <span class="p">)</span>
+            <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">state</span><span class="p">(</span><span class="n">other</span><span class="p">)[</span><span class="mi">3</span><span class="p">]</span> <span class="o">-</span> <span class="n">lin_pos</span><span class="p">)</span>
+            <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">other_velocity</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="MAQuadXSlungLoadEnv.compute_term_trunc_reward_by_id">
+<a class="viewcode-back" href="../../../../reference/pz_envs.html#PyFlyt.pz_envs.quadx_envs.ma_quadx_slung_load_env.MAQuadXSlungLoadEnv.compute_term_trunc_reward_by_id">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_term_trunc_reward_by_id</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">agent_id</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Computes the termination, truncation and reward of one agent.</span>
+
+<span class="sd">        Every agent gets the same values: a failure of any vehicle, or of the</span>
+<span class="sd">        payload, is a failure of the team. Failure wins over success.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            agent_id (int): the agent id.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            tuple[bool, bool, float]: termination, truncation, reward.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">info</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">infos</span><span class="p">[</span><span class="n">agent_id</span><span class="p">]</span>
+        <span class="n">info</span><span class="o">.</span><span class="n">distance_to_goal</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">distance</span>
+        <span class="n">trunc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">step_limit_reached</span><span class="p">()</span>
+        <span class="n">info</span><span class="o">.</span><span class="n">collision</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">vehicle_contact</span>
+        <span class="n">info</span><span class="o">.</span><span class="n">payload_collision</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">payload_contact</span>
+        <span class="n">info</span><span class="o">.</span><span class="n">out_of_bounds</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">left_dome</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">vehicle_contact</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">payload_contact</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">left_dome</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">mark_failure</span><span class="p">(</span><span class="n">agent_id</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="n">trunc</span><span class="p">,</span> <span class="mf">0.0</span>
+
+        <span class="n">reward</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">sparse_reward</span><span class="p">:</span>
+            <span class="n">reward</span> <span class="o">+=</span> <span class="mf">10.0</span> <span class="o">*</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">previous_distance</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">distance</span><span class="p">)</span>
+
+        <span class="n">speed</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">payload_vel</span><span class="p">))</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">distance</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">goal_reach_distance</span>
+            <span class="ow">and</span> <span class="n">speed</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">goal_reach_speed</span>
+        <span class="p">):</span>
+            <span class="n">info</span><span class="o">.</span><span class="n">env_complete</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="n">trunc</span><span class="p">,</span> <span class="n">reward</span> <span class="o">+</span> <span class="mf">100.0</span>
+        <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="n">trunc</span><span class="p">,</span> <span class="n">reward</span></div>
+
+
+<div class="viewcode-block" id="MAQuadXSlungLoadEnv.post_step">
+<a class="viewcode-back" href="../../../../reference/pz_envs.html#PyFlyt.pz_envs.quadx_envs.ma_quadx_slung_load_env.MAQuadXSlungLoadEnv.post_step">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">post_step</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Starts the progress measure and the failure latches of the next step.&quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">previous_distance</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">distance</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">clear_latches</span><span class="p">()</span></div>
+</div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2023, Jet.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

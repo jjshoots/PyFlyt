@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PyFlyt.gym_envs.quadx_envs.quadx_obstacle_avoidance_env &#8212; PyFlyt</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=7b302b08" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../../_static/documentation_options.js?v=944fa962"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/PyFlyt/gym_envs/quadx_envs/quadx_obstacle_avoidance_env';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/PyFlyt/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.0.0a1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../../_static/pyflyt.js?v=9167e7e8"></script>
+    <link rel="canonical" href="https://taijunjet.com/PyFlyt/2.0.0a1/_modules/PyFlyt/gym_envs/quadx_envs/quadx_obstacle_avoidance_env.html" />
+    <link rel="icon" href="../../../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0a1" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">This is the documentation of PyFlyt 2.0.0a1, a pre-release. For the documentation of the stable release, go to <a href="/PyFlyt/stable/">stable</a>.</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/logo.svg" class="logo__image only-light" alt="PyFlyt documentation, home"/>
+    <img src="../../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="PyFlyt documentation, home"/>
+  
+  
+    <p class="title logo__title">PyFlyt</p>
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">PyFlyt.gym_envs.quadx_envs.quadx_obstacle_avoidance_env</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for PyFlyt.gym_envs.quadx_envs.quadx_obstacle_avoidance_env</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;QuadX Obstacle Avoidance Environment.</span>
+
+<span class="sd">The quadrotor flies to a goal through a random field of pillars. It observes</span>
+<span class="sd">its attitude, a depth image from a horizon-locked onboard camera and the</span>
+<span class="sd">body-frame vector to the goal.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">gymnasium</span><span class="w"> </span><span class="kn">import</span> <span class="n">spaces</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">model_validator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Self</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base.types</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">FloatArray</span><span class="p">,</span>
+    <span class="n">NonNegativeFloat</span><span class="p">,</span>
+    <span class="n">NonNegativeInt</span><span class="p">,</span>
+    <span class="n">PositiveFloat</span><span class="p">,</span>
+    <span class="n">StrictBool</span><span class="p">,</span>
+    <span class="n">StrictInt</span><span class="p">,</span>
+    <span class="n">Vec3</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">ObstacleSpec</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles</span><span class="w"> </span><span class="kn">import</span> <span class="n">CameraConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs.env_config</span><span class="w"> </span><span class="kn">import</span> <span class="n">RenderMode</span><span class="p">,</span> <span class="n">checked_env_config</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs.env_payloads</span><span class="w"> </span><span class="kn">import</span> <span class="n">AircraftEnvInfo</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs.quadx_envs.quadx_base_env</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXBaseEnv</span><span class="p">,</span> <span class="n">QuadXEnvConfig</span>
+
+<span class="c1"># the near and far planes of the onboard camera&#39;s projection (`Camera.__init__`,</span>
+<span class="c1"># `PyFlyt/core/vehicles/camera.py`); the depth buffer is non-linear between them</span>
+<span class="n">_CAMERA_NEAR</span> <span class="o">=</span> <span class="mf">0.1</span>
+<span class="n">_CAMERA_FAR</span> <span class="o">=</span> <span class="mf">255.0</span>
+
+<span class="n">_PILLAR_RGBA</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+
+<span class="n">ObstacleAvoidanceObs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">FloatArray</span> <span class="o">|</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">]]</span>
+<span class="sd">&quot;&quot;&quot;The observation: the ``attitude`` vector, the ``depth_cam`` image and the</span>
+<span class="sd">``goal_delta`` vector.&quot;&quot;&quot;</span>
+
+
+<div class="viewcode-block" id="depth_to_normalized">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_obstacle_avoidance_env.depth_to_normalized">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">depth_to_normalized</span><span class="p">(</span>
+    <span class="n">depth_buffer</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">],</span> <span class="n">max_depth</span><span class="p">:</span> <span class="nb">float</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Converts a PyBullet depth buffer to a depth in [0, 1].</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        depth_buffer (npt.NDArray[np.float32]): the non-linear z-buffer of the</span>
+<span class="sd">            onboard camera, values in [0, 1].</span>
+<span class="sd">        max_depth (float): the depth that maps to 1.0, m.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        npt.NDArray[np.float32]: a new array of the same shape: the distance</span>
+<span class="sd">            along the camera axis divided by `max_depth`, clipped to [0, 1].</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">depth_buffer</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="n">metric</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">_CAMERA_FAR</span> <span class="o">*</span> <span class="n">_CAMERA_NEAR</span> <span class="o">/</span> <span class="p">(</span><span class="n">_CAMERA_FAR</span> <span class="o">-</span> <span class="p">(</span><span class="n">_CAMERA_FAR</span> <span class="o">-</span> <span class="n">_CAMERA_NEAR</span><span class="p">)</span> <span class="o">*</span> <span class="n">z</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">metric</span> <span class="o">/</span> <span class="n">max_depth</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="ObstacleAvoidanceEnvInfo">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_obstacle_avoidance_env.ObstacleAvoidanceEnvInfo">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ObstacleAvoidanceEnvInfo</span><span class="p">(</span><span class="n">AircraftEnvInfo</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Info of the obstacle avoidance env.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        out_of_bounds (StrictBool): the vehicle left the corridor, went above</span>
+<span class="sd">            the ceiling, or left the flight dome.</span>
+<span class="sd">        env_complete (StrictBool): the vehicle reached the goal.</span>
+<span class="sd">        collision (StrictBool): the vehicle touched the floor or an obstacle.</span>
+<span class="sd">        obstacle_collision (StrictBool): the vehicle touched an obstacle.</span>
+<span class="sd">        distance_to_goal (NonNegativeFloat): distance from the vehicle to the</span>
+<span class="sd">            goal, m, at the last simulation step.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">obstacle_collision</span><span class="p">:</span> <span class="n">StrictBool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">distance_to_goal</span><span class="p">:</span> <span class="n">NonNegativeFloat</span> <span class="o">=</span> <span class="mf">0.0</span></div>
+
+
+
+<div class="viewcode-block" id="QuadXObstacleAvoidanceEnvConfig">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_obstacle_avoidance_env.QuadXObstacleAvoidanceEnvConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">QuadXObstacleAvoidanceEnvConfig</span><span class="p">(</span><span class="n">QuadXEnvConfig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Config of the QuadX obstacle avoidance task.</span>
+
+<span class="sd">    The course is laid out relative to `start_pos`: the goal is</span>
+<span class="sd">    `goal_distance` ahead along +x, at the start height, with a random</span>
+<span class="sd">    lateral offset. Pillars stand from the floor to the ceiling on a jittered</span>
+<span class="sd">    grid between the start and the goal.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        sparse_reward (StrictBool): drop the dense progress and yaw-rate</span>
+<span class="sd">            terms.</span>
+<span class="sd">        flight_mode (StrictInt): the flight mode of the UAV; the default 5</span>
+<span class="sd">            commands body-frame velocities `u, v, vr, vz`.</span>
+<span class="sd">        max_setpoint_velocity (PositiveFloat): the bound of a linear-velocity</span>
+<span class="sd">            action, m/s.</span>
+<span class="sd">        flight_dome_size (PositiveFloat): radius of the allowable flying area</span>
+<span class="sd">            around the origin, m; it must contain the course.</span>
+<span class="sd">        start_pos (Vec3): spawn position of the vehicle; the course is laid</span>
+<span class="sd">            out relative to it.</span>
+<span class="sd">        max_duration_seconds (PositiveFloat): simulated time after which an</span>
+<span class="sd">            episode is truncated, s.</span>
+<span class="sd">        camera (CameraConfig): the depth camera; its `resolution` fixes the</span>
+<span class="sd">            shape of the image observation.</span>
+<span class="sd">        max_depth (PositiveFloat): the depth at which the image saturates at</span>
+<span class="sd">            1.0, m.</span>
+<span class="sd">        goal_distance (PositiveFloat): distance of the goal ahead of the</span>
+<span class="sd">            start along +x, m.</span>
+<span class="sd">        goal_lateral_range (NonNegativeFloat): the goal&#39;s y offset is sampled</span>
+<span class="sd">            from U(-`goal_lateral_range`, +`goal_lateral_range`), m.</span>
+<span class="sd">        goal_reach_distance (PositiveFloat): distance to the goal that</span>
+<span class="sd">            completes the task, m.</span>
+<span class="sd">        corridor_half_width (PositiveFloat): lateral limit from</span>
+<span class="sd">            `start_pos[1]`, m.</span>
+<span class="sd">        ceiling_height (PositiveFloat): height limit and pillar height, m.</span>
+<span class="sd">        obstacle_clearance (PositiveFloat): pillar-free length along x after</span>
+<span class="sd">            the start and before the goal, m.</span>
+<span class="sd">        num_obstacles (NonNegativeInt): number of pillars.</span>
+<span class="sd">        obstacle_radius (PositiveFloat): pillar radius, m.</span>
+<span class="sd">        obstacle_cell_size (PositiveFloat): side of one grid cell, m; each</span>
+<span class="sd">            pillar sits in its own cell.</span>
+<span class="sd">        min_obstacle_gap (PositiveFloat): smallest distance between two</span>
+<span class="sd">            pillar surfaces, m.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">sparse_reward</span><span class="p">:</span> <span class="n">StrictBool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">flight_mode</span><span class="p">:</span> <span class="n">StrictInt</span> <span class="o">=</span> <span class="mi">5</span>
+    <span class="n">max_setpoint_velocity</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">2.0</span>
+    <span class="n">flight_dome_size</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">15.0</span>
+    <span class="n">start_pos</span><span class="p">:</span> <span class="n">Vec3</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">)</span>
+    <span class="n">max_duration_seconds</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">20.0</span>
+    <span class="n">camera</span><span class="p">:</span> <span class="n">CameraConfig</span> <span class="o">=</span> <span class="n">CameraConfig</span><span class="p">(</span><span class="n">use_gimbal</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="p">(</span><span class="mi">48</span><span class="p">,</span> <span class="mi">64</span><span class="p">))</span>
+    <span class="n">max_depth</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">10.0</span>
+    <span class="n">goal_distance</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">10.0</span>
+    <span class="n">goal_lateral_range</span><span class="p">:</span> <span class="n">NonNegativeFloat</span> <span class="o">=</span> <span class="mf">1.5</span>
+    <span class="n">goal_reach_distance</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">0.5</span>
+    <span class="n">corridor_half_width</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">3.0</span>
+    <span class="n">ceiling_height</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">3.0</span>
+    <span class="n">obstacle_clearance</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">2.0</span>
+    <span class="n">num_obstacles</span><span class="p">:</span> <span class="n">NonNegativeInt</span> <span class="o">=</span> <span class="mi">12</span>
+    <span class="n">obstacle_radius</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">0.2</span>
+    <span class="n">obstacle_cell_size</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">1.5</span>
+    <span class="n">min_obstacle_gap</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">0.6</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">grid_shape</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The number of pillar cells along x and along y.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            tuple[int, int]: cells along x in the pillar field, cells across</span>
+<span class="sd">                the corridor.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">field_length</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">goal_distance</span> <span class="o">-</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">obstacle_clearance</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">field_length</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">obstacle_cell_size</span><span class="p">)),</span>
+            <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">corridor_half_width</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">obstacle_cell_size</span><span class="p">),</span>
+        <span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">max_jitter</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The largest offset of a pillar from its cell centre, along x and y.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            float: half of `obstacle_cell_size`, minus `obstacle_radius`,</span>
+<span class="sd">                minus half of `min_obstacle_gap`, m.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">obstacle_cell_size</span> <span class="o">/</span> <span class="mf">2.0</span>
+            <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">obstacle_radius</span>
+            <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">min_obstacle_gap</span> <span class="o">/</span> <span class="mf">2.0</span>
+        <span class="p">)</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;after&quot;</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_obstacle_grid_fits</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Rejects a pillar field that cannot keep its gaps or its count.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Self: the validated config.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_jitter</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;`obstacle_cell_size` (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">obstacle_cell_size</span><span class="si">}</span><span class="s2">) must be at &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;least `2 * obstacle_radius + min_obstacle_gap` &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;(</span><span class="si">{</span><span class="mf">2.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">obstacle_radius</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">min_obstacle_gap</span><span class="si">}</span><span class="s2">).&quot;</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">goal_distance</span> <span class="o">&lt;=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">obstacle_clearance</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;`goal_distance` (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">goal_distance</span><span class="si">}</span><span class="s2">) must exceed &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;`2 * obstacle_clearance` (</span><span class="si">{</span><span class="mf">2.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">obstacle_clearance</span><span class="si">}</span><span class="s2">).&quot;</span>
+            <span class="p">)</span>
+        <span class="n">num_cells</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid_shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid_shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_obstacles</span> <span class="o">&gt;</span> <span class="n">num_cells</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;`num_obstacles` (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">num_obstacles</span><span class="si">}</span><span class="s2">) must not exceed the &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">num_cells</span><span class="si">}</span><span class="s2"> cells of the pillar field; reduce it or &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;`obstacle_cell_size`.&quot;</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;after&quot;</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_goal_inside_corridor</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Rejects a goal region that reaches outside the corridor.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Self: the validated config.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">goal_lateral_range</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">goal_reach_distance</span>
+            <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">corridor_half_width</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;`goal_lateral_range + goal_reach_distance` &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">goal_lateral_range</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">goal_reach_distance</span><span class="si">}</span><span class="s2">) must &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;not exceed `corridor_half_width` (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">corridor_half_width</span><span class="si">}</span><span class="s2">).&quot;</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;after&quot;</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_start_below_ceiling</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Rejects a spawn height outside (0, `ceiling_height`).</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Self: the validated config.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="mf">0.0</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">start_pos</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">ceiling_height</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;The height of `start_pos` (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">start_pos</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2">) must be &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;above 0 and below `ceiling_height` (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">ceiling_height</span><span class="si">}</span><span class="s2">).&quot;</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;after&quot;</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_dome_contains_course</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Rejects a flight dome that does not contain the whole course.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Self: the validated config.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">corner</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">start_pos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">goal_distance</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">goal_reach_distance</span><span class="p">,</span>
+            <span class="nb">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">start_pos</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">corridor_half_width</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">ceiling_height</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">flight_dome_size</span> <span class="o">&lt;=</span> <span class="n">corner</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;`flight_dome_size` (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">flight_dome_size</span><span class="si">}</span><span class="s2">) must exceed &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">corner</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, the distance from the origin to the far corner &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;of the course.&quot;</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;after&quot;</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_max_depth_inside_camera_range</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Rejects a `max_depth` at or beyond the camera&#39;s far plane.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Self: the validated config.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_depth</span> <span class="o">&gt;=</span> <span class="n">_CAMERA_FAR</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;`max_depth` (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">max_depth</span><span class="si">}</span><span class="s2">) must be below the far plane &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;of the camera (</span><span class="si">{</span><span class="n">_CAMERA_FAR</span><span class="si">}</span><span class="s2">).&quot;</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+<div class="viewcode-block" id="QuadXObstacleAvoidanceEnvConfig.instantiate">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_obstacle_avoidance_env.QuadXObstacleAvoidanceEnvConfig.instantiate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">instantiate</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">render_mode</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">RenderMode</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuadXObstacleAvoidanceEnv</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Instantiates the env.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            render_mode (None | RenderMode): how to render, or ``None`` to</span>
+<span class="sd">                not render.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            QuadXObstacleAvoidanceEnv: the env.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">QuadXObstacleAvoidanceEnv</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">render_mode</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="QuadXObstacleAvoidanceEnv">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_obstacle_avoidance_env.QuadXObstacleAvoidanceEnv">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">QuadXObstacleAvoidanceEnv</span><span class="p">(</span>
+    <span class="n">QuadXBaseEnv</span><span class="p">[</span>
+        <span class="n">ObstacleAvoidanceObs</span><span class="p">,</span> <span class="n">QuadXObstacleAvoidanceEnvConfig</span><span class="p">,</span> <span class="n">ObstacleAvoidanceEnvInfo</span>
+    <span class="p">]</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;QuadX Obstacle Avoidance Environment.</span>
+
+<span class="sd">    Actions are u, v, vr, vz by default: body-frame velocities and yaw rate.</span>
+
+<span class="sd">    The goal is one point ahead of the start; the pillars of each episode are</span>
+<span class="sd">    in `aviary.config.obstacles`.</span>
+
+<span class="sd">    Reward is -0.1 for each step, a dense progress term toward the goal and</span>
+<span class="sd">    +100 at the goal. Touching a pillar or the floor, leaving the corridor,</span>
+<span class="sd">    flying above the ceiling or leaving the dome ends the step at the failure</span>
+<span class="sd">    penalty.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">config</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">QuadXObstacleAvoidanceEnvConfig</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">render_mode</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">RenderMode</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Builds the env from its config.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            config (None | QuadXObstacleAvoidanceEnvConfig): the config</span>
+<span class="sd">                describing this env; ``None`` is the default config.</span>
+<span class="sd">            render_mode (None | RenderMode): how to render, or ``None`` to</span>
+<span class="sd">                not render.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="n">config</span><span class="o">=</span><span class="n">checked_env_config</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">QuadXObstacleAvoidanceEnvConfig</span><span class="p">),</span>
+            <span class="n">render_mode</span><span class="o">=</span><span class="n">render_mode</span><span class="p">,</span>
+            <span class="n">info_type</span><span class="o">=</span><span class="n">ObstacleAvoidanceEnvInfo</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="n">height</span><span class="p">,</span> <span class="n">width</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">resolution</span>
+        <span class="n">bound</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">flight_dome_size</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">observation_space</span> <span class="o">=</span> <span class="n">spaces</span><span class="o">.</span><span class="n">Dict</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">&quot;attitude&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">combined_space</span><span class="p">,</span>
+                <span class="s2">&quot;depth_cam&quot;</span><span class="p">:</span> <span class="n">spaces</span><span class="o">.</span><span class="n">Box</span><span class="p">(</span>
+                    <span class="n">low</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">width</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span>
+                <span class="p">),</span>
+                <span class="s2">&quot;goal_delta&quot;</span><span class="p">:</span> <span class="n">spaces</span><span class="o">.</span><span class="n">Box</span><span class="p">(</span>
+                    <span class="n">low</span><span class="o">=-</span><span class="n">bound</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="n">bound</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span>
+                <span class="p">),</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+
+        <span class="c1"># per-episode state, created in `reset`</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">goal</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">distance_to_goal</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">previous_distance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+<div class="viewcode-block" id="QuadXObstacleAvoidanceEnv.uses_camera">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_obstacle_avoidance_env.QuadXObstacleAvoidanceEnv.uses_camera">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">uses_camera</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Whether the vehicle carries its onboard camera this episode.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            bool: always, the agent observes its depth image.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="kc">True</span></div>
+
+
+<div class="viewcode-block" id="QuadXObstacleAvoidanceEnv.scene_obstacles">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_obstacle_avoidance_env.QuadXObstacleAvoidanceEnv.scene_obstacles">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">scene_obstacles</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">ObstacleSpec</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Samples the goal and the pillars of the new episode.</span>
+
+<span class="sd">        The draws, in a fixed order: the goal&#39;s lateral offset, the cells of</span>
+<span class="sd">        the pillars (without replacement), then the jitter of each pillar.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            tuple[ObstacleSpec, ...]: one cylinder per pillar, floor to</span>
+<span class="sd">                ceiling.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">cfg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span>
+        <span class="n">sx</span><span class="p">,</span> <span class="n">sy</span><span class="p">,</span> <span class="n">sz</span> <span class="o">=</span> <span class="n">cfg</span><span class="o">.</span><span class="n">start_pos</span>
+        <span class="n">y_offset</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">np_random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="n">cfg</span><span class="o">.</span><span class="n">goal_lateral_range</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">goal_lateral_range</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">goal</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">sx</span> <span class="o">+</span> <span class="n">cfg</span><span class="o">.</span><span class="n">goal_distance</span><span class="p">,</span> <span class="n">sy</span> <span class="o">+</span> <span class="n">y_offset</span><span class="p">,</span> <span class="n">sz</span><span class="p">])</span>
+
+        <span class="k">if</span> <span class="n">cfg</span><span class="o">.</span><span class="n">num_obstacles</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">()</span>
+
+        <span class="n">nx</span><span class="p">,</span> <span class="n">ny</span> <span class="o">=</span> <span class="n">cfg</span><span class="o">.</span><span class="n">grid_shape</span>
+        <span class="n">cell</span> <span class="o">=</span> <span class="n">cfg</span><span class="o">.</span><span class="n">obstacle_cell_size</span>
+        <span class="n">cells</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">np_random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">nx</span> <span class="o">*</span> <span class="n">ny</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">cfg</span><span class="o">.</span><span class="n">num_obstacles</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">jitter</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">np_random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span>
+            <span class="o">-</span><span class="n">cfg</span><span class="o">.</span><span class="n">max_jitter</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">max_jitter</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">num_obstacles</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="p">)</span>
+
+        <span class="c1"># centre the grid in the pillar field and across the corridor</span>
+        <span class="n">field_length</span> <span class="o">=</span> <span class="n">cfg</span><span class="o">.</span><span class="n">goal_distance</span> <span class="o">-</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">cfg</span><span class="o">.</span><span class="n">obstacle_clearance</span>
+        <span class="n">x0</span> <span class="o">=</span> <span class="n">sx</span> <span class="o">+</span> <span class="n">cfg</span><span class="o">.</span><span class="n">obstacle_clearance</span> <span class="o">+</span> <span class="p">(</span><span class="n">field_length</span> <span class="o">-</span> <span class="n">nx</span> <span class="o">*</span> <span class="n">cell</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span>
+        <span class="n">y0</span> <span class="o">=</span> <span class="n">sy</span> <span class="o">-</span> <span class="n">cfg</span><span class="o">.</span><span class="n">corridor_half_width</span>
+        <span class="n">y0</span> <span class="o">+=</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">cfg</span><span class="o">.</span><span class="n">corridor_half_width</span> <span class="o">-</span> <span class="n">ny</span> <span class="o">*</span> <span class="n">cell</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span>
+        <span class="n">half_height</span> <span class="o">=</span> <span class="n">cfg</span><span class="o">.</span><span class="n">ceiling_height</span> <span class="o">/</span> <span class="mf">2.0</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span>
+            <span class="n">ObstacleSpec</span><span class="p">(</span>
+                <span class="n">shape</span><span class="o">=</span><span class="s2">&quot;cylinder&quot;</span><span class="p">,</span>
+                <span class="n">position</span><span class="o">=</span><span class="p">(</span>
+                    <span class="n">x0</span> <span class="o">+</span> <span class="p">(</span><span class="n">k</span> <span class="o">//</span> <span class="n">ny</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="n">cell</span> <span class="o">+</span> <span class="nb">float</span><span class="p">(</span><span class="n">dx</span><span class="p">),</span>
+                    <span class="n">y0</span> <span class="o">+</span> <span class="p">(</span><span class="n">k</span> <span class="o">%</span> <span class="n">ny</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="n">cell</span> <span class="o">+</span> <span class="nb">float</span><span class="p">(</span><span class="n">dy</span><span class="p">),</span>
+                    <span class="n">half_height</span><span class="p">,</span>
+                <span class="p">),</span>
+                <span class="n">half_extents</span><span class="o">=</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">obstacle_radius</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">obstacle_radius</span><span class="p">,</span> <span class="n">half_height</span><span class="p">),</span>
+                <span class="n">rgba</span><span class="o">=</span><span class="n">_PILLAR_RGBA</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="p">(</span><span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">cells</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">jitter</span><span class="p">)</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="QuadXObstacleAvoidanceEnv.end_reset">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_obstacle_avoidance_env.QuadXObstacleAvoidanceEnv.end_reset">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">end_reset</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Settles and observes the simulation, then seeds the progress term.&quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">end_reset</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">previous_distance</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">distance_to_goal</span></div>
+
+
+<div class="viewcode-block" id="QuadXObstacleAvoidanceEnv.compute_state">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_obstacle_avoidance_env.QuadXObstacleAvoidanceEnv.compute_state">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_state</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Computes the observation and the distance to the goal.</span>
+
+<span class="sd">        - &quot;attitude&quot; (Box)</span>
+<span class="sd">            - ang_vel (vector of 3 values)</span>
+<span class="sd">            - ang_pos (vector of 3/4 values)</span>
+<span class="sd">            - lin_vel (vector of 3 values)</span>
+<span class="sd">            - lin_pos (vector of 3 values)</span>
+<span class="sd">            - previous_action (vector of 4 values)</span>
+<span class="sd">            - auxiliary information (vector of 4 values)</span>
+<span class="sd">        - &quot;depth_cam&quot; (Box)</span>
+<span class="sd">            - (1, height, width) depth along the camera axis over `max_depth`</span>
+<span class="sd">        - &quot;goal_delta&quot; (Box)</span>
+<span class="sd">            - body-frame vector from the vehicle to the goal (vector of 3</span>
+<span class="sd">              values)</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">ang_vel</span><span class="p">,</span> <span class="n">ang_pos</span><span class="p">,</span> <span class="n">lin_vel</span><span class="p">,</span> <span class="n">lin_pos</span><span class="p">,</span> <span class="n">quaternion</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_attitude</span><span class="p">()</span>
+        <span class="n">aux_state</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_auxiliary</span><span class="p">()</span>
+
+        <span class="n">rotation</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">getMatrixFromQuaternion</span><span class="p">(</span><span class="n">quaternion</span><span class="p">))</span>
+            <span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">T</span>
+        <span class="p">)</span>
+        <span class="n">goal_vector</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">goal</span> <span class="o">-</span> <span class="n">lin_pos</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">distance_to_goal</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">goal_vector</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">distance_to_goal</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">distance_to_goal</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">state</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">observation</span><span class="p">(</span>
+            <span class="n">attitude</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">attitude_observation</span><span class="p">(</span>
+                <span class="n">ang_vel</span><span class="p">,</span> <span class="n">ang_pos</span><span class="p">,</span> <span class="n">lin_vel</span><span class="p">,</span> <span class="n">lin_pos</span><span class="p">,</span> <span class="n">quaternion</span><span class="p">,</span> <span class="n">aux_state</span>
+            <span class="p">),</span>
+            <span class="n">depth_cam</span><span class="o">=</span><span class="n">depth_to_normalized</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">drones</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">depthImg</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">max_depth</span>
+            <span class="p">)[</span><span class="kc">None</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+            <span class="n">goal_delta</span><span class="o">=</span><span class="n">rotation</span> <span class="o">@</span> <span class="n">goal_vector</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="QuadXObstacleAvoidanceEnv.observation">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_obstacle_avoidance_env.QuadXObstacleAvoidanceEnv.observation">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">observation</span><span class="p">(</span>
+        <span class="n">attitude</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span>
+        <span class="n">depth_cam</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">],</span>
+        <span class="n">goal_delta</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ObstacleAvoidanceObs</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Builds the observation of the obstacle avoidance env.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            attitude (FloatArray): the ``attitude`` vector.</span>
+<span class="sd">            depth_cam (npt.NDArray[np.float32]): (1, height, width) normalized</span>
+<span class="sd">                depth image.</span>
+<span class="sd">            goal_delta (FloatArray): (3,) body-frame vector to the goal.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            ObstacleAvoidanceObs: the observation.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">&quot;attitude&quot;</span><span class="p">:</span> <span class="n">attitude</span><span class="p">,</span>
+            <span class="s2">&quot;depth_cam&quot;</span><span class="p">:</span> <span class="n">depth_cam</span><span class="p">,</span>
+            <span class="s2">&quot;goal_delta&quot;</span><span class="p">:</span> <span class="n">goal_delta</span><span class="p">,</span>
+        <span class="p">}</span></div>
+
+
+<div class="viewcode-block" id="QuadXObstacleAvoidanceEnv.compute_term_trunc_reward">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_obstacle_avoidance_env.QuadXObstacleAvoidanceEnv.compute_term_trunc_reward">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_term_trunc_reward</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Computes the termination, truncation, and reward of the current step.&quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">compute_base_term_trunc_reward</span><span class="p">()</span>
+
+        <span class="n">lin_pos</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">state</span><span class="p">(</span><span class="mi">0</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">obstacle_ids</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">obstacle_ids</span>
+        <span class="n">drone_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">drones</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">Id</span>
+        <span class="k">if</span> <span class="n">obstacle_ids</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">contact_array</span><span class="p">[</span><span class="n">drone_id</span><span class="p">,</span> <span class="n">obstacle_ids</span><span class="p">]):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">collision</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">obstacle_collision</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">mark_failure</span><span class="p">()</span>
+
+        <span class="n">outside_corridor</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="nb">abs</span><span class="p">(</span><span class="n">lin_pos</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">start_pos</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">corridor_half_width</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">outside_corridor</span> <span class="ow">or</span> <span class="n">lin_pos</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">ceiling_height</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">out_of_bounds</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">mark_failure</span><span class="p">()</span>
+
+        <span class="c1"># potential-based progress: sums to 3 * (start distance - end distance)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">sparse_reward</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">reward</span> <span class="o">+=</span> <span class="mf">3.0</span> <span class="o">*</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">previous_distance</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">distance_to_goal</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">reward</span> <span class="o">-=</span> <span class="bp">self</span><span class="o">.</span><span class="n">yaw_rate_penalty</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">previous_distance</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">distance_to_goal</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">distance_to_goal</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">goal_reach_distance</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">reward</span> <span class="o">+=</span> <span class="mf">100.0</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">env_complete</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">termination</span> <span class="o">=</span> <span class="kc">True</span></div>
+</div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2023, Jet.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

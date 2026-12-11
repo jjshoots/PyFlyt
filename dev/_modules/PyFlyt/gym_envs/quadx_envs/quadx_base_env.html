@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PyFlyt.gym_envs.quadx_envs.quadx_base_env &#8212; PyFlyt</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=7b302b08" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../../_static/documentation_options.js?v=944fa962"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/PyFlyt/gym_envs/quadx_envs/quadx_base_env';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/PyFlyt/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../../_static/pyflyt.js?v=9167e7e8"></script>
+    <link rel="canonical" href="https://taijunjet.com/PyFlyt/dev/_modules/PyFlyt/gym_envs/quadx_envs/quadx_base_env.html" />
+    <link rel="icon" href="../../../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0a1" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">This is the documentation of the development version of PyFlyt. For the documentation of the stable release, go to <a href="/PyFlyt/stable/">stable</a>.</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/logo.svg" class="logo__image only-light" alt="PyFlyt documentation, home"/>
+    <img src="../../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="PyFlyt documentation, home"/>
+  
+  
+    <p class="title logo__title">PyFlyt</p>
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../how_to.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../concepts.html">
+    Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../environments.html">
+    Environments
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../migration.html">
+    Migration from PyFlyt 1.0 to PyFlyt 2.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../cite.html">
+    Cite PyFlyt
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jjshoots/PyFlyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFlyt/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">PyFlyt.gym_envs.quadx_envs.quadx_base_env</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for PyFlyt.gym_envs.quadx_envs.quadx_base_env</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;Base PyFlyt Environment for the QuadX model using the Gymnasium API.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">types</span><span class="w"> </span><span class="kn">import</span> <span class="n">MappingProxyType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">TypeVar</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">gymnasium</span><span class="w"> </span><span class="kn">import</span> <span class="n">spaces</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Field</span><span class="p">,</span> <span class="n">model_validator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Self</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">Randomizer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">FrozenSequence</span><span class="p">,</span> <span class="n">PositiveFloat</span><span class="p">,</span> <span class="n">StrictInt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ModeControllerConfig</span><span class="p">,</span>
+    <span class="n">MultirotorConfig</span><span class="p">,</span>
+    <span class="n">SetpointBounds</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.core.vehicles.presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">QUADX_CF2X</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs.base_env</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span><span class="p">,</span> <span class="n">ObsT</span><span class="p">,</span> <span class="n">PyFlytBaseEnv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs.env_config</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">EnvConfig</span><span class="p">,</span>
+    <span class="n">RenderMode</span><span class="p">,</span>
+    <span class="n">check_flight_mode_supported</span><span class="p">,</span>
+    <span class="n">check_pool_agrees</span><span class="p">,</span>
+    <span class="n">custom_mode_bounds</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs.env_payloads</span><span class="w"> </span><span class="kn">import</span> <span class="n">AircraftEnvInfo</span>
+
+<span class="n">SetpointKind</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;thrust&quot;</span><span class="p">,</span> <span class="s2">&quot;rate&quot;</span><span class="p">,</span> <span class="s2">&quot;angle&quot;</span><span class="p">,</span> <span class="s2">&quot;velocity&quot;</span><span class="p">,</span> <span class="s2">&quot;height&quot;</span><span class="p">,</span> <span class="s2">&quot;position&quot;</span><span class="p">]</span>
+<span class="sd">&quot;&quot;&quot;What one action value of a QuadX flight mode commands; the kind fixes the</span>
+<span class="sd">bounds of the value (see :func:`quadx_action_bounds`).&quot;&quot;&quot;</span>
+
+<span class="n">QUADX_SETPOINT_KINDS</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">SetpointKind</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="n">MappingProxyType</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="o">-</span><span class="mi">1</span><span class="p">:</span> <span class="p">(</span><span class="s2">&quot;thrust&quot;</span><span class="p">,</span> <span class="s2">&quot;thrust&quot;</span><span class="p">,</span> <span class="s2">&quot;thrust&quot;</span><span class="p">,</span> <span class="s2">&quot;thrust&quot;</span><span class="p">),</span>  <span class="c1"># pwm per rotor; 4 for a quad</span>
+        <span class="mi">0</span><span class="p">:</span> <span class="p">(</span><span class="s2">&quot;rate&quot;</span><span class="p">,</span> <span class="s2">&quot;rate&quot;</span><span class="p">,</span> <span class="s2">&quot;rate&quot;</span><span class="p">,</span> <span class="s2">&quot;thrust&quot;</span><span class="p">),</span>  <span class="c1"># vp, vq, vr, T</span>
+        <span class="mi">1</span><span class="p">:</span> <span class="p">(</span><span class="s2">&quot;angle&quot;</span><span class="p">,</span> <span class="s2">&quot;angle&quot;</span><span class="p">,</span> <span class="s2">&quot;angle&quot;</span><span class="p">,</span> <span class="s2">&quot;velocity&quot;</span><span class="p">),</span>  <span class="c1"># p, q, r, vz</span>
+        <span class="mi">2</span><span class="p">:</span> <span class="p">(</span><span class="s2">&quot;rate&quot;</span><span class="p">,</span> <span class="s2">&quot;rate&quot;</span><span class="p">,</span> <span class="s2">&quot;rate&quot;</span><span class="p">,</span> <span class="s2">&quot;height&quot;</span><span class="p">),</span>  <span class="c1"># vp, vq, vr, z</span>
+        <span class="mi">3</span><span class="p">:</span> <span class="p">(</span><span class="s2">&quot;angle&quot;</span><span class="p">,</span> <span class="s2">&quot;angle&quot;</span><span class="p">,</span> <span class="s2">&quot;angle&quot;</span><span class="p">,</span> <span class="s2">&quot;height&quot;</span><span class="p">),</span>  <span class="c1"># p, q, r, z</span>
+        <span class="mi">4</span><span class="p">:</span> <span class="p">(</span><span class="s2">&quot;velocity&quot;</span><span class="p">,</span> <span class="s2">&quot;velocity&quot;</span><span class="p">,</span> <span class="s2">&quot;rate&quot;</span><span class="p">,</span> <span class="s2">&quot;height&quot;</span><span class="p">),</span>  <span class="c1"># u, v, vr, z</span>
+        <span class="mi">5</span><span class="p">:</span> <span class="p">(</span><span class="s2">&quot;velocity&quot;</span><span class="p">,</span> <span class="s2">&quot;velocity&quot;</span><span class="p">,</span> <span class="s2">&quot;rate&quot;</span><span class="p">,</span> <span class="s2">&quot;velocity&quot;</span><span class="p">),</span>  <span class="c1"># u, v, vr, vz</span>
+        <span class="mi">6</span><span class="p">:</span> <span class="p">(</span><span class="s2">&quot;velocity&quot;</span><span class="p">,</span> <span class="s2">&quot;velocity&quot;</span><span class="p">,</span> <span class="s2">&quot;rate&quot;</span><span class="p">,</span> <span class="s2">&quot;velocity&quot;</span><span class="p">),</span>  <span class="c1"># vx, vy, vr, vz</span>
+        <span class="mi">7</span><span class="p">:</span> <span class="p">(</span><span class="s2">&quot;position&quot;</span><span class="p">,</span> <span class="s2">&quot;position&quot;</span><span class="p">,</span> <span class="s2">&quot;angle&quot;</span><span class="p">,</span> <span class="s2">&quot;height&quot;</span><span class="p">),</span>  <span class="c1"># x, y, r, z</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="sd">&quot;&quot;&quot;The kind of each action value of each built-in QuadX flight mode. With</span>
+<span class="sd">:func:`quadx_action_bounds`, the one bounds table of the Gymnasium and the</span>
+<span class="sd">PettingZoo QuadX envs.&quot;&quot;&quot;</span>
+
+<span class="n">_POSITION_KINDS</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="n">SetpointKind</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">&quot;height&quot;</span><span class="p">,</span> <span class="s2">&quot;position&quot;</span><span class="p">})</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_kind_bounds</span><span class="p">(</span>
+    <span class="n">kind</span><span class="p">:</span> <span class="n">SetpointKind</span><span class="p">,</span> <span class="n">flight_dome_size</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">max_setpoint_velocity</span><span class="p">:</span> <span class="nb">float</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The (low, high) bounds of one action value.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        kind (SetpointKind): what the value commands.</span>
+<span class="sd">        flight_dome_size (float): radius of the allowable flying area, m.</span>
+<span class="sd">        max_setpoint_velocity (float): largest linear-velocity setpoint, m/s.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        tuple[float, float]: the lower and the upper bound.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;rate&quot;</span><span class="p">,</span> <span class="s2">&quot;angle&quot;</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">(</span><span class="o">-</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>  <span class="c1"># rad/s or rad</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">&quot;thrust&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">)</span>  <span class="c1"># a normalized thrust or rotor pwm</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">&quot;velocity&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span><span class="o">-</span><span class="n">max_setpoint_velocity</span><span class="p">,</span> <span class="n">max_setpoint_velocity</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">&quot;height&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">flight_dome_size</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="o">-</span><span class="n">flight_dome_size</span><span class="p">,</span> <span class="n">flight_dome_size</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="quadx_action_bounds">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_base_env.quadx_action_bounds">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">quadx_action_bounds</span><span class="p">(</span>
+    <span class="n">flight_mode</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">flight_dome_size</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">max_setpoint_velocity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">mode_controllers</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">ModeControllerConfig</span><span class="p">],</span>
+    <span class="n">num_rotors</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SetpointBounds</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The finite action bounds of a QuadX env flown in `flight_mode`.</span>
+
+<span class="sd">    Angles and angular rates are in [-pi, pi], thrust and pwm in [0, 0.8],</span>
+<span class="sd">    linear velocities in [-`max_setpoint_velocity`, `max_setpoint_velocity`],</span>
+<span class="sd">    x and y in [-`flight_dome_size`, `flight_dome_size`] and a height in</span>
+<span class="sd">    [0, `flight_dome_size`]. A custom mode takes the bounds that its mode</span>
+<span class="sd">    controller declares.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        flight_mode (int): the flight mode of the vehicle.</span>
+<span class="sd">        flight_dome_size (float): radius of the allowable flying area, m.</span>
+<span class="sd">        max_setpoint_velocity (float): largest linear-velocity setpoint, m/s.</span>
+<span class="sd">        mode_controllers (Sequence[ModeControllerConfig]): the custom modes of</span>
+<span class="sd">            the vehicle.</span>
+<span class="sd">        num_rotors (int): the rotor count of the vehicle; flight mode -1 has</span>
+<span class="sd">            one pwm bound per rotor.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        SetpointBounds: the bounds of each action value.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: if a bound would be infinite, or a custom mode declares</span>
+<span class="sd">            no bounds.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">max_setpoint_velocity</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;`max_setpoint_velocity` (</span><span class="si">{</span><span class="n">max_setpoint_velocity</span><span class="si">}</span><span class="s2">) must be finite.&quot;</span>
+        <span class="p">)</span>
+    <span class="n">kinds</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="p">(</span><span class="s2">&quot;thrust&quot;</span><span class="p">,)</span> <span class="o">*</span> <span class="n">num_rotors</span>
+        <span class="k">if</span> <span class="n">flight_mode</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span>
+        <span class="k">else</span> <span class="n">QUADX_SETPOINT_KINDS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">flight_mode</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">kinds</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">custom_mode_bounds</span><span class="p">(</span><span class="n">flight_mode</span><span class="p">,</span> <span class="n">mode_controllers</span><span class="p">,</span> <span class="s2">&quot;QuadX&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">flight_dome_size</span><span class="p">)</span> <span class="ow">and</span> <span class="n">_POSITION_KINDS</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">kinds</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;`flight_mode` (</span><span class="si">{</span><span class="n">flight_mode</span><span class="si">}</span><span class="s2">) commands a position, so its action &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;bounds need a finite `flight_dome_size` (now </span><span class="si">{</span><span class="n">flight_dome_size</span><span class="si">}</span><span class="s2">). &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;Set `flight_dome_size` on the env config.&quot;</span>
+        <span class="p">)</span>
+    <span class="n">pairs</span> <span class="o">=</span> <span class="p">[</span><span class="n">_kind_bounds</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">flight_dome_size</span><span class="p">,</span> <span class="n">max_setpoint_velocity</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">kinds</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">SetpointBounds</span><span class="p">(</span><span class="n">low</span><span class="o">=</span><span class="p">[</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">],</span> <span class="n">high</span><span class="o">=</span><span class="p">[</span><span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">])</span></div>
+
+
+
+<div class="viewcode-block" id="quadx_action_space">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_base_env.quadx_action_space">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">quadx_action_space</span><span class="p">(</span><span class="n">bounds</span><span class="p">:</span> <span class="n">SetpointBounds</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">spaces</span><span class="o">.</span><span class="n">Box</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The action space that some action bounds describe.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        bounds (SetpointBounds): the bounds, from :func:`quadx_action_bounds`.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        spaces.Box: a float64 box from `low` to `high`.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">spaces</span><span class="o">.</span><span class="n">Box</span><span class="p">(</span>
+        <span class="n">low</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">bounds</span><span class="o">.</span><span class="n">low</span><span class="p">),</span> <span class="n">high</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">bounds</span><span class="o">.</span><span class="n">high</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="QuadXEnvConfig">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_base_env.QuadXEnvConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">QuadXEnvConfig</span><span class="p">(</span><span class="n">EnvConfig</span><span class="p">[</span><span class="n">MultirotorConfig</span><span class="p">]):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;What every QuadX env is built from.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        vehicle_pool (FrozenSequence[MultirotorConfig | Randomizer[MultirotorConfig]]):</span>
+<span class="sd">            the vehicles to fly, one per episode; defaults to the CrazyFlie</span>
+<span class="sd">            quad-X (`QUADX_CF2X`) alone. Any multirotor works. The auxiliary</span>
+<span class="sd">            state has one value per rotor of the largest vehicle of the pool,</span>
+<span class="sd">            zero-padded for a smaller one. Every entry must fly `flight_mode`</span>
+<span class="sd">            with the same action bounds, so flight mode -1 (one pwm per</span>
+<span class="sd">            rotor) needs one rotor count over the pool.</span>
+<span class="sd">        flight_mode (StrictInt): the flight mode of the UAV; it fixes the</span>
+<span class="sd">            meaning and the bounds of the action.</span>
+<span class="sd">        flight_dome_size (PositiveFloat): radius of the allowable flying area</span>
+<span class="sd">            around the origin, m. A flight mode that commands a position</span>
+<span class="sd">            needs it finite: it bounds that action.</span>
+<span class="sd">        max_setpoint_velocity (PositiveFloat): the bound of a linear-velocity</span>
+<span class="sd">            action, m/s; the action is in [-`max_setpoint_velocity`,</span>
+<span class="sd">            `max_setpoint_velocity`].</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">vehicle_pool</span><span class="p">:</span> <span class="n">FrozenSequence</span><span class="p">[</span><span class="n">MultirotorConfig</span> <span class="o">|</span> <span class="n">Randomizer</span><span class="p">[</span><span class="n">MultirotorConfig</span><span class="p">]]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="p">(</span><span class="n">QUADX_CF2X</span><span class="p">,),</span> <span class="n">min_length</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">validate_default</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">flight_mode</span><span class="p">:</span> <span class="n">StrictInt</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">flight_dome_size</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span>
+    <span class="n">max_setpoint_velocity</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;after&quot;</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_flight_mode_supported</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Rejects a `flight_mode` that a vehicle of the pool does not implement.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Self: the validated config.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">check_flight_mode_supported</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pool_vehicles</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">flight_mode</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;after&quot;</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_action_bounds_finite</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Rejects a config whose action space would have an infinite bound.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Self: the validated config.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">action_bounds</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;after&quot;</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_pool_action_bounds_agree</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Rejects a pool whose vehicles give `flight_mode` different action bounds.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Self: the validated config.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">check_pool_agrees</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;action bounds in `flight_mode` </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">flight_mode</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+            <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">vehicle_action_bounds</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">pool_vehicles</span><span class="p">],</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+<div class="viewcode-block" id="QuadXEnvConfig.vehicle_action_bounds">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_base_env.QuadXEnvConfig.vehicle_action_bounds">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">vehicle_action_bounds</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vehicle</span><span class="p">:</span> <span class="n">MultirotorConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SetpointBounds</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The bounds of the action of the configured flight mode, for one vehicle.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            vehicle (MultirotorConfig): a vehicle of the pool.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            SetpointBounds: see :func:`quadx_action_bounds`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">quadx_action_bounds</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">flight_mode</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">flight_dome_size</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">max_setpoint_velocity</span><span class="p">,</span>
+            <span class="n">vehicle</span><span class="o">.</span><span class="n">mode_controllers</span><span class="p">,</span>
+            <span class="nb">len</span><span class="p">(</span><span class="n">vehicle</span><span class="o">.</span><span class="n">rotors</span><span class="o">.</span><span class="n">rotors</span><span class="p">),</span>
+        <span class="p">)</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">action_bounds</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SetpointBounds</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The bounds of the action of the configured flight mode.</span>
+
+<span class="sd">        Every entry of the pool has the same bounds</span>
+<span class="sd">        (`_check_pool_action_bounds_agree`).</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            SetpointBounds: see :func:`quadx_action_bounds`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">vehicle_action_bounds</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vehicle</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">num_rotors</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Number of rotors of the vehicle: the size of a flight mode -1 action.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            int: the length of `vehicle.rotors.rotors`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vehicle</span><span class="o">.</span><span class="n">rotors</span><span class="o">.</span><span class="n">rotors</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">auxiliary_dim</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Size of the auxiliary state: one slot per rotor of the largest vehicle.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            int: the largest rotor count of the pool; a vehicle with fewer</span>
+<span class="sd">                rotors fills the remaining slots with zeros.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">vehicle</span><span class="o">.</span><span class="n">rotors</span><span class="o">.</span><span class="n">rotors</span><span class="p">)</span> <span class="k">for</span> <span class="n">vehicle</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">pool_vehicles</span><span class="p">)</span></div>
+
+
+
+<span class="n">QuadXConfigT</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">&quot;QuadXConfigT&quot;</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="n">QuadXEnvConfig</span><span class="p">)</span>
+<span class="n">QuadXInfoT</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">&quot;QuadXInfoT&quot;</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="n">AircraftEnvInfo</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="QuadXBaseEnv">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_base_env.QuadXBaseEnv">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">QuadXBaseEnv</span><span class="p">(</span><span class="n">PyFlytBaseEnv</span><span class="p">[</span><span class="n">ObsT</span><span class="p">,</span> <span class="n">QuadXConfigT</span><span class="p">,</span> <span class="n">QuadXInfoT</span><span class="p">]):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Base PyFlyt Environment for the QuadX model using the Gymnasium API.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">config</span><span class="p">:</span> <span class="n">QuadXConfigT</span><span class="p">,</span>
+        <span class="n">render_mode</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">RenderMode</span><span class="p">,</span>
+        <span class="n">info_type</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">QuadXInfoT</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Builds the QuadX action space for the configured flight mode.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            config (QuadXConfigT): the config describing this env.</span>
+<span class="sd">            render_mode (None | RenderMode): how to render, or ``None`` to</span>
+<span class="sd">                not render.</span>
+<span class="sd">            info_type (type[QuadXInfoT]): the info model this env reports.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span>
+            <span class="n">render_mode</span><span class="o">=</span><span class="n">render_mode</span><span class="p">,</span>
+            <span class="n">info_type</span><span class="o">=</span><span class="n">info_type</span><span class="p">,</span>
+            <span class="n">action_space</span><span class="o">=</span><span class="n">quadx_action_space</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">action_bounds</span><span class="p">),</span>
+            <span class="n">auxiliary_dim</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">auxiliary_dim</span><span class="p">,</span>
+            <span class="n">flight_mode</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">flight_mode</span><span class="p">,</span>
+        <span class="p">)</span>
+
+<div class="viewcode-block" id="QuadXBaseEnv.compute_auxiliary">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_base_env.QuadXBaseEnv.compute_auxiliary">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_auxiliary</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the rotor throttles, padded with zeros to `auxiliary_dim`.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            FloatArray: (auxiliary_dim,) throttles, zeros after the last rotor</span>
+<span class="sd">                of a vehicle smaller than the largest of the pool.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">aux_state</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">aux_state</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">padded</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">auxiliary_space</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],))</span>
+        <span class="n">padded</span><span class="p">[:</span> <span class="n">aux_state</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">=</span> <span class="n">aux_state</span>
+        <span class="k">return</span> <span class="n">padded</span></div>
+
+
+<div class="viewcode-block" id="QuadXBaseEnv.compute_base_term_trunc_reward">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_base_env.QuadXBaseEnv.compute_base_term_trunc_reward">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_base_term_trunc_reward</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Applies the termination rules that every QuadX task shares.&quot;&quot;&quot;</span>
+        <span class="c1"># exceed step count</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">compute_step_limit</span><span class="p">()</span>
+
+        <span class="c1"># if anything hits the floor, basically game over</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">contact_array</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">planeId</span><span class="p">]):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">collision</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">mark_failure</span><span class="p">()</span>
+
+        <span class="c1"># exceed flight dome</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">state</span><span class="p">(</span><span class="mi">0</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">flight_dome_size</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">out_of_bounds</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">mark_failure</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="QuadXBaseEnv.yaw_rate_penalty">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_base_env.QuadXBaseEnv.yaw_rate_penalty">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">yaw_rate_penalty</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The dense-reward penalty that discourages spinning about the yaw axis.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            float: 0.01 times the squared yaw rate.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">yaw_rate</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">aviary</span><span class="o">.</span><span class="n">state</span><span class="p">(</span><span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">2</span><span class="p">])</span>
+        <span class="k">return</span> <span class="mf">0.01</span> <span class="o">*</span> <span class="n">yaw_rate</span><span class="o">**</span><span class="mi">2</span></div>
+
+
+<div class="viewcode-block" id="QuadXBaseEnv.render_matrices">
+<a class="viewcode-back" href="../../../../reference/gym_envs.html#PyFlyt.gym_envs.quadx_envs.quadx_base_env.QuadXBaseEnv.render_matrices">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">render_matrices</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Matrix</span><span class="p">,</span> <span class="n">Matrix</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The view and projection matrices a frame is rendered with.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            tuple[Matrix, Matrix]: those of the debug visualizer in human</span>
+<span class="sd">                mode, else those of the onboard camera.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">render_mode</span> <span class="o">==</span> <span class="s2">&quot;human&quot;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera_parameters</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera_parameters</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">render_matrices</span><span class="p">()</span></div>
+</div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2023, Jet.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

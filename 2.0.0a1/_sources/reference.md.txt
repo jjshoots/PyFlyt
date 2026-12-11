@@ -1,0 +1,63 @@
+# Reference
+
+The reference pages list facts.
+The build generates the API pages from the docstrings and from the live pydantic models.
+
+```{toctree}
+:hidden:
+reference/presets
+reference/flight_modes
+reference/base
+reference/simulation
+reference/components
+reference/vehicles
+reference/controllers
+reference/wind
+reference/gym_envs
+reference/pz_envs
+reference/glossary
+```
+
+## Tables
+
+::::{grid} 1 2 2 3
+:gutter: 3
+
+:::{grid-item-card} Presets
+:link: reference/presets
+:link-type: doc
+
+Each vehicle preset, its class and its built-in flight modes.
+:::
+
+:::{grid-item-card} Flight modes and state
+:link: reference/flight_modes
+:link-type: doc
+
+The setpoint of each flight mode. The layout of the state and of the auxiliary state.
+:::
+
+:::{grid-item-card} Glossary
+:link: reference/glossary
+:link-type: doc
+
+The approved term for each concept of PyFlyt.
+:::
+
+::::
+
+## API
+
+A Config class shows a table of its fields.
+The constructor of a Config class accepts those fields as keyword arguments.
+
+| Page | Package | Content |
+| --- | --- | --- |
+| [Kernel](reference/base) | `PyFlyt.base` | `FrozenModel`, `ClassConfig`, variant families, the hash, field types, `Randomizer` |
+| [Simulation](reference/simulation) | `PyFlyt.core` | `AviaryConfig`, `Aviary`, functions that load OBJ files |
+| [Components](reference/components) | `PyFlyt.core.components` | Rotors, lifting surfaces, drag bodies, boosters, gimbals, buoyancy |
+| [Vehicles](reference/vehicles) | `PyFlyt.core.vehicles` | `DroneConfig`, each vehicle class, the camera, the presets |
+| [Controllers](reference/controllers) | `PyFlyt.core.vehicles.controllers` | Flight controllers, mode controllers, PID |
+| [Wind](reference/wind) | `PyFlyt.core.wind` | `WindFieldConfig` and the wind fields |
+| [Gymnasium environments](reference/gym_envs) | `PyFlyt.gym_envs` | Environment Configs, info models, base classes, each environment |
+| [PettingZoo environments](reference/pz_envs) | `PyFlyt.pz_envs` | The multi-agent base classes and environments |
