@@ -48,7 +48,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=a3b72308"></script>
+    <script src="../_static/documentation_options.js?v=07cfa711"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -73,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a2" />
+  <meta name="docsearch:version" content="2.0.0a3" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -609,6 +609,10 @@ is declared as <a class="reference internal" href="#PyFlyt.base.types.FrozenSequ
 tuple; do not declare a <code class="docutils literal notranslate"><span class="pre">list</span></code> field. A <code class="docutils literal notranslate"><span class="pre">dict</span></code> field (the rules of a
 <code class="docutils literal notranslate"><span class="pre">Randomizer</span></code>) can still be mutated in place. Do not do that; derive a
 new config with <a class="reference internal" href="#PyFlyt.base.config.FrozenModel.replace" title="PyFlyt.base.config.FrozenModel.replace"><code class="xref py py-meth docutils literal notranslate"><span class="pre">replace()</span></code></a>.</p>
+<p>A model pickles as its class and the fields it was given, and unpickles
+through validation (<code class="xref py py-meth docutils literal notranslate"><span class="pre">__reduce__()</span></code>). This also covers a parametrized
+generic class such as <code class="docutils literal notranslate"><span class="pre">Randomizer[MultirotorConfig]</span></code>, which <code class="docutils literal notranslate"><span class="pre">pickle</span></code>
+cannot find by its name.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="PyFlyt.base.config.FrozenModel.hash">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">hash</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#PyFlyt.base.config.FrozenModel.hash" title="Link to this definition">#</a></dt>
@@ -696,6 +700,51 @@ copy, unvalidated.</p></li>
 </dl>
 </dd></dl>
 
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFlyt.base.config.ParametrizedClass">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">PyFlyt.base.config.</span></span><span class="sig-name descname"><span class="pre">ParametrizedClass</span></span><a class="reference internal" href="../_modules/PyFlyt/base/config.html#ParametrizedClass"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFlyt.base.config.ParametrizedClass" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#PyFlyt.base.config.FrozenModel" title="PyFlyt.base.config.FrozenModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">FrozenModel</span></code></a></p>
+<p>A parametrized generic model class, as data that <code class="docutils literal notranslate"><span class="pre">pickle</span></code> can store.</p>
+<p>Pydantic names a class such as <code class="docutils literal notranslate"><span class="pre">Randomizer[MultirotorConfig]</span></code> by its
+parameters, and no module holds that name, so <code class="docutils literal notranslate"><span class="pre">pickle</span></code> cannot find it.
+This records the generic origin and the type arguments instead;
+<code class="xref py py-func docutils literal notranslate"><span class="pre">_class_from_ref()</span></code> subscripts the origin again, and pydantic returns
+its cached class for the same arguments. It is a pickle record, not a
+config: it has no <code class="docutils literal notranslate"><span class="pre">hash</span></code> use and no JSON form.</p>
+<div class="pyflyt-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="pyflyt-table pyflyt-config-table table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field and type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">origin</span></code><span class="pyflyt-field-type">type[BaseModel]</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The unparametrized generic class.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="pyflyt-cell-label">Field and type</span> <code class="docutils literal notranslate"><span class="pre">args</span></code><span class="pyflyt-field-type">tuple[object, …]</span></p></td>
+<td><p><span class="pyflyt-cell-label">Default</span> <em>required</em></p></td>
+<td><p><span class="pyflyt-cell-label">Description</span> The type arguments; a parametrized model class among them is itself a <code class="docutils literal notranslate"><span class="pre">ParametrizedClass</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="PyFlyt.base.config.ModelClassRef">
+<span class="sig-prename descclassname"><span class="pre">PyFlyt.base.config.</span></span><span class="sig-name descname"><span class="pre">ModelClassRef</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">type[pydantic.main.BaseModel]</span> <span class="pre">|</span> <span class="pre">PyFlyt.base.config.ParametrizedClass</span></span><a class="headerlink" href="#PyFlyt.base.config.ModelClassRef" title="Link to this definition">#</a></dt>
+<dd><p>the class, or its parametrization.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A model class as <code class="docutils literal notranslate"><span class="pre">pickle</span></code> can store it</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py class">
@@ -1578,6 +1627,8 @@ relative distributions, ignored by absolute ones.</p></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.config.FrozenModel.model_copy"><code class="docutils literal notranslate"><span class="pre">FrozenModel.model_copy()</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.config.ParametrizedClass"><code class="docutils literal notranslate"><span class="pre">ParametrizedClass</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.config.ModelClassRef"><code class="docutils literal notranslate"><span class="pre">ModelClassRef</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.config.ClassConfig"><code class="docutils literal notranslate"><span class="pre">ClassConfig</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.config.ClassConfig.resolve"><code class="docutils literal notranslate"><span class="pre">ClassConfig.resolve()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFlyt.base.config.ClassConfig.instantiate"><code class="docutils literal notranslate"><span class="pre">ClassConfig.instantiate()</span></code></a></li>

@@ -48,7 +48,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=a3b72308"></script>
+    <script src="../_static/documentation_options.js?v=07cfa711"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -73,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a2" />
+  <meta name="docsearch:version" content="2.0.0a3" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -631,6 +631,33 @@ If you need strict JSON, set the field to a finite value before you dump.</p>
 To load it by its variant, Python must first import its module.
 The import registers the class in its variant family.</p>
 </section>
+<section id="pickle-and-multiprocessing">
+<h2>Pickle and multiprocessing<a class="headerlink" href="#pickle-and-multiprocessing" title="Link to this heading">#</a></h2>
+<p>You can pickle each Config with the <code class="docutils literal notranslate"><span class="pre">pickle</span></code> module, with each protocol from 2.
+This includes a Config that holds a <code class="docutils literal notranslate"><span class="pre">Randomizer[...]</span></code>.
+The <code class="docutils literal notranslate"><span class="pre">pickle</span></code> module stores the Config class and the fields that you set.
+When <code class="docutils literal notranslate"><span class="pre">pickle</span></code> loads the data, the Config class validates the fields again.
+Thus an unknown field or a value that is not valid causes an error.
+The loaded Config is frozen, and it has the same hash and the same classes.</p>
+<p><code class="docutils literal notranslate"><span class="pre">copy.copy</span></code>, <code class="docutils literal notranslate"><span class="pre">copy.deepcopy</span></code> and <code class="docutils literal notranslate"><span class="pre">cloudpickle</span></code> also keep the Config.
+Thus you can send a Config to a different process.
+For example, <code class="docutils literal notranslate"><span class="pre">gymnasium.vector.AsyncVectorEnv</span></code> with the <code class="docutils literal notranslate"><span class="pre">spawn</span></code> start method can make an environment from your Config:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">functools</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pickle</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">gymnasium</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadXHoverEnvConfig</span>
+
+<span class="n">hover</span> <span class="o">=</span> <span class="n">QuadXHoverEnvConfig</span><span class="p">(</span><span class="n">sparse_reward</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pickle</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">pickle</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">hover</span><span class="p">))</span><span class="o">.</span><span class="n">hash</span> <span class="o">==</span> <span class="n">hover</span><span class="o">.</span><span class="n">hash</span><span class="p">)</span>  <span class="c1"># True</span>
+<span class="n">make</span> <span class="o">=</span> <span class="n">functools</span><span class="o">.</span><span class="n">partial</span><span class="p">(</span><span class="n">gymnasium</span><span class="o">.</span><span class="n">make</span><span class="p">,</span> <span class="s2">&quot;PyFlyt/QuadX-Hover-v5&quot;</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">hover</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Give <code class="docutils literal notranslate"><span class="pre">make</span></code> to <code class="docutils literal notranslate"><span class="pre">AsyncVectorEnv</span></code> one time for each environment.
+If the id is not in the registry of the new process, write the id as <code class="docutils literal notranslate"><span class="pre">&quot;PyFlyt.gym_envs:PyFlyt/QuadX-Hover-v5&quot;</span></code>.
+Then <code class="docutils literal notranslate"><span class="pre">gymnasium.make</span></code> imports <code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs</span></code> first.</p>
+</section>
 <section id="what-pyflyt-does-not-serialize">
 <h2>What PyFlyt does not serialize<a class="headerlink" href="#what-pyflyt-does-not-serialize" title="Link to this heading">#</a></h2>
 <ul class="simple">
@@ -710,6 +737,7 @@ The hash changes when a field in the config tree changes.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-configs">Environment Configs</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#infinite-values">Infinite values</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#your-own-classes">Your own classes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pickle-and-multiprocessing">Pickle and multiprocessing</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-pyflyt-does-not-serialize">What PyFlyt does not serialize</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hash">The hash</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#related-pages">Related pages</a></li>

@@ -38,7 +38,7 @@ env.close()
 ```
 
 This id makes the environment of [PyFlyt/Rocket-Landing-v5](rocket_landing).
-The registration of the id gives a default Config that sets `wind_randomizer`.
+The id has a default Config that sets `wind_randomizer`.
 `PyFlyt.gym_envs` registers the id. No other environment class or Config class is necessary.
 Give `render_mode="rgb_array"` to get frames from `env.render()`.
 
@@ -49,15 +49,18 @@ Give `render_mode="rgb_array"` to get frames from `env.render()`.
 
 The table gives the defaults of the class.
 The default Config of this id is different only in `wind_randomizer`.
-`gymnasium.spec("PyFlyt/Rocket-Landing-Wind-v0").kwargs["config"]` is the default Config of this id.
+If you give no `config` or `config=None` to `gymnasium.make`, the environment uses the default Config of the id.
+`env.unwrapped.config` is the Config of an environment.
 
-If you give `config=` to `gymnasium.make`, your Config replaces the default Config of the id.
+If you give a Config to `gymnasium.make`, your Config replaces the default Config of the id.
 To keep the wind, call `replace` on the default Config of the id:
 
 ```python
 from PyFlyt.gym_envs import RocketLandingEnvConfig
 
-default = gymnasium.spec("PyFlyt/Rocket-Landing-Wind-v0").kwargs["config"]
+probe = gymnasium.make("PyFlyt/Rocket-Landing-Wind-v0")
+default = probe.unwrapped.config
+probe.close()
 assert isinstance(default, RocketLandingEnvConfig)
 sparse = default.replace({"sparse_reward": True})
 env = gymnasium.make("PyFlyt/Rocket-Landing-Wind-v0", config=sparse)

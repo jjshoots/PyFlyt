@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=a3b72308"></script>
+    <script src="../../../_static/documentation_options.js?v=07cfa711"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -62,7 +62,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a2" />
+  <meta name="docsearch:version" content="2.0.0a3" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -525,7 +525,6 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Annotated</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">TypeVar</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BeforeValidator</span><span class="p">,</span> <span class="n">SerializeAsAny</span>
@@ -664,26 +663,73 @@
 
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_make_variant_resolver</span><span class="p">(</span>
-    <span class="n">base_cls</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">ClassConfig</span><span class="p">],</span> <span class="n">registry_module</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">object</span><span class="p">],</span> <span class="nb">object</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Creates a ``BeforeValidator`` resolving ``{&quot;variant&quot;: ...}`` dicts.</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_VariantResolver</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The ``BeforeValidator`` that resolves ``{&quot;variant&quot;: ...}`` dicts.</span>
 
-<span class="sd">    Args:</span>
+<span class="sd">    It is a module-level class, not a closure, so that the ``AnyVariant``</span>
+<span class="sd">    annotation that holds it can be pickled, and two resolvers of one family</span>
+<span class="sd">    compare equal. A parametrized generic config class, such as</span>
+<span class="sd">    ``Randomizer[AnyWindFieldConfig]``, is pickled by its origin and its type</span>
+<span class="sd">    arguments (``PyFlyt.base.config``), and this annotation is one of them;</span>
+<span class="sd">    the equality lets pydantic return its cached class for it on load.</span>
+
+<span class="sd">    Attributes:</span>
 <span class="sd">        base_cls (type[ClassConfig]): the family root class.</span>
 <span class="sd">        registry_module (None | str): dotted module path for lazy registration.</span>
-
-<span class="sd">    Returns:</span>
-<span class="sd">        Callable[[object], object]: validator suitable for ``BeforeValidator``.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_resolve</span><span class="p">(</span><span class="n">v</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">base_cls</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">ClassConfig</span><span class="p">],</span> <span class="n">registry_module</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Stores the family root and its registry module.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            base_cls (type[ClassConfig]): the family root class.</span>
+<span class="sd">            registry_module (None | str): dotted module path for lazy</span>
+<span class="sd">                registration.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">base_cls</span> <span class="o">=</span> <span class="n">base_cls</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">registry_module</span> <span class="o">=</span> <span class="n">registry_module</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">v</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Loads a dict that has a ``variant`` key as its member class.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            v (object): the raw field input.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            object: the loaded member config, or ``v`` unchanged.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">is_dict</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="ow">and</span> <span class="s2">&quot;variant&quot;</span> <span class="ow">in</span> <span class="n">v</span><span class="p">:</span>
-            <span class="n">subcls</span> <span class="o">=</span> <span class="n">resolve_variant_class</span><span class="p">(</span><span class="n">base_cls</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="s2">&quot;variant&quot;</span><span class="p">]),</span> <span class="n">registry_module</span><span class="p">)</span>
+            <span class="n">subcls</span> <span class="o">=</span> <span class="n">resolve_variant_class</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">base_cls</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="s2">&quot;variant&quot;</span><span class="p">]),</span> <span class="bp">self</span><span class="o">.</span><span class="n">registry_module</span>
+            <span class="p">)</span>
             <span class="k">return</span> <span class="n">subcls</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">v</span>
 
-    <span class="k">return</span> <span class="n">_resolve</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compares the family root and the registry module.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            other (object): the object to compare.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            bool: whether ``other`` resolves the same family in the same way.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">_VariantResolver</span><span class="p">):</span>
+            <span class="k">return</span> <span class="bp">NotImplemented</span>
+        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">base_cls</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">registry_module</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span>
+            <span class="n">other</span><span class="o">.</span><span class="n">base_cls</span><span class="p">,</span>
+            <span class="n">other</span><span class="o">.</span><span class="n">registry_module</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__hash__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Hashes the family root and the registry module.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            int: the hash.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="nb">hash</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">base_cls</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">registry_module</span><span class="p">))</span>
 
 
 <div class="viewcode-block" id="AnyVariant">
@@ -713,7 +759,7 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="n">Annotated</span><span class="p">[</span>  <span class="c1"># pyright: ignore[reportReturnType]</span>
         <span class="n">SerializeAsAny</span><span class="p">[</span><span class="n">base_cls</span><span class="p">],</span>
-        <span class="n">BeforeValidator</span><span class="p">(</span><span class="n">_make_variant_resolver</span><span class="p">(</span><span class="n">base_cls</span><span class="p">,</span> <span class="n">registry_module</span><span class="p">)),</span>
+        <span class="n">BeforeValidator</span><span class="p">(</span><span class="n">_VariantResolver</span><span class="p">(</span><span class="n">base_cls</span><span class="p">,</span> <span class="n">registry_module</span><span class="p">)),</span>
     <span class="p">]</span></div>
 
 </pre></div>

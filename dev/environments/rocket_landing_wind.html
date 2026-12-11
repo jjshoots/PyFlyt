@@ -48,7 +48,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=a3b72308"></script>
+    <script src="../_static/documentation_options.js?v=07cfa711"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -73,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a2" />
+  <meta name="docsearch:version" content="2.0.0a3" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -619,7 +619,7 @@
 </pre></div>
 </div>
 <p>This id makes the environment of <a class="reference internal" href="rocket_landing.html"><span class="doc std std-doc">PyFlyt/Rocket-Landing-v5</span></a>.
-The registration of the id gives a default Config that sets <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code>.
+The id has a default Config that sets <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code>.
 <code class="docutils literal notranslate"><span class="pre">PyFlyt.gym_envs</span></code> registers the id. No other environment class or Config class is necessary.
 Give <code class="docutils literal notranslate"><span class="pre">render_mode=&quot;rgb_array&quot;</span></code> to get frames from <code class="docutils literal notranslate"><span class="pre">env.render()</span></code>.</p>
 </section>
@@ -743,12 +743,15 @@ Give <code class="docutils literal notranslate"><span class="pre">render_mode=&q
 </div>
 <p>The table gives the defaults of the class.
 The default Config of this id is different only in <code class="docutils literal notranslate"><span class="pre">wind_randomizer</span></code>.
-<code class="docutils literal notranslate"><span class="pre">gymnasium.spec(&quot;PyFlyt/Rocket-Landing-Wind-v0&quot;).kwargs[&quot;config&quot;]</span></code> is the default Config of this id.</p>
-<p>If you give <code class="docutils literal notranslate"><span class="pre">config=</span></code> to <code class="docutils literal notranslate"><span class="pre">gymnasium.make</span></code>, your Config replaces the default Config of the id.
+If you give no <code class="docutils literal notranslate"><span class="pre">config</span></code> or <code class="docutils literal notranslate"><span class="pre">config=None</span></code> to <code class="docutils literal notranslate"><span class="pre">gymnasium.make</span></code>, the environment uses the default Config of the id.
+<code class="docutils literal notranslate"><span class="pre">env.unwrapped.config</span></code> is the Config of an environment.</p>
+<p>If you give a Config to <code class="docutils literal notranslate"><span class="pre">gymnasium.make</span></code>, your Config replaces the default Config of the id.
 To keep the wind, call <code class="docutils literal notranslate"><span class="pre">replace</span></code> on the default Config of the id:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.gym_envs</span><span class="w"> </span><span class="kn">import</span> <span class="n">RocketLandingEnvConfig</span>
 
-<span class="n">default</span> <span class="o">=</span> <span class="n">gymnasium</span><span class="o">.</span><span class="n">spec</span><span class="p">(</span><span class="s2">&quot;PyFlyt/Rocket-Landing-Wind-v0&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;config&quot;</span><span class="p">]</span>
+<span class="n">probe</span> <span class="o">=</span> <span class="n">gymnasium</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">&quot;PyFlyt/Rocket-Landing-Wind-v0&quot;</span><span class="p">)</span>
+<span class="n">default</span> <span class="o">=</span> <span class="n">probe</span><span class="o">.</span><span class="n">unwrapped</span><span class="o">.</span><span class="n">config</span>
+<span class="n">probe</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">default</span><span class="p">,</span> <span class="n">RocketLandingEnvConfig</span><span class="p">)</span>
 <span class="n">sparse</span> <span class="o">=</span> <span class="n">default</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">&quot;sparse_reward&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
 <span class="n">env</span> <span class="o">=</span> <span class="n">gymnasium</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">&quot;PyFlyt/Rocket-Landing-Wind-v0&quot;</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">sparse</span><span class="p">)</span>

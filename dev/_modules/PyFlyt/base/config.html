@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=a3b72308"></script>
+    <script src="../../../_static/documentation_options.js?v=07cfa711"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -62,7 +62,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0a2" />
+  <meta name="docsearch:version" content="2.0.0a3" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -548,15 +548,17 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Mapping</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">cached_property</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">importlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">import_module</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span><span class="p">,</span> <span class="n">ConfigDict</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Self</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Self</span><span class="p">,</span> <span class="n">TypeIs</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base._narrowing</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_tuple</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base.auto_variant</span><span class="w"> </span><span class="kn">import</span> <span class="n">register_auto_variant</span><span class="p">,</span> <span class="n">resolve_variant_class</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base.hashing</span><span class="w"> </span><span class="kn">import</span> <span class="n">hash_basemodel</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFlyt.base.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">StrictStr</span>
@@ -582,6 +584,11 @@
 <span class="sd">    tuple; do not declare a ``list`` field. A ``dict`` field (the rules of a</span>
 <span class="sd">    ``Randomizer``) can still be mutated in place. Do not do that; derive a</span>
 <span class="sd">    new config with :meth:`replace`.</span>
+
+<span class="sd">    A model pickles as its class and the fields it was given, and unpickles</span>
+<span class="sd">    through validation (:meth:`__reduce__`). This also covers a parametrized</span>
+<span class="sd">    generic class such as ``Randomizer[MultirotorConfig]``, which ``pickle``</span>
+<span class="sd">    cannot find by its name.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="n">model_config</span> <span class="o">=</span> <span class="n">ConfigDict</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">extra</span><span class="o">=</span><span class="s2">&quot;forbid&quot;</span><span class="p">,</span> <span class="n">ser_json_inf_nan</span><span class="o">=</span><span class="s2">&quot;constants&quot;</span><span class="p">)</span>
@@ -646,6 +653,36 @@
         <span class="k">return</span> <span class="n">replaced</span></div>
 
 
+    <span class="k">def</span><span class="w"> </span><span class="nf">__reduce__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span>
+        <span class="n">Callable</span><span class="p">[[</span><span class="n">ModelClassRef</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]],</span> <span class="n">FrozenModel</span><span class="p">],</span>
+        <span class="nb">tuple</span><span class="p">[</span><span class="n">ModelClassRef</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]],</span>
+    <span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Pickles the model as its class and the fields it was given.</span>
+
+<span class="sd">        Pydantic&#39;s default pickles the class by its qualified name and writes</span>
+<span class="sd">        the instance ``__dict__`` back without validation. A parametrized</span>
+<span class="sd">        generic class (``Randomizer[MultirotorConfig]``) has a name that no</span>
+<span class="sd">        module holds, so that fails. Here the class is stored by reference,</span>
+<span class="sd">        or as its generic origin and type arguments (:class:`ParametrizedClass`),</span>
+<span class="sd">        and :func:`_unpickle` validates the fields with the concrete class, so</span>
+<span class="sd">        an unknown field or a bad value raises. Nested models pickle the same</span>
+<span class="sd">        way. ``copy.copy`` and ``copy.deepcopy`` use pydantic&#39;s own hooks and</span>
+<span class="sd">        do not come here.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            tuple[Callable[[ModelClassRef, dict[str, object]], FrozenModel], tuple[ModelClassRef, dict[str, object]]]:</span>
+<span class="sd">                the function that rebuilds the model, and its arguments: the</span>
+<span class="sd">                class reference and the values of the fields that were set.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">name</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">model_fields</span>
+            <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_fields_set</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="n">_unpickle</span><span class="p">,</span> <span class="p">(</span><span class="n">_class_ref</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)),</span> <span class="n">fields</span><span class="p">)</span>
+
 <div class="viewcode-block" id="FrozenModel.model_copy">
 <a class="viewcode-back" href="../../../reference/base.html#PyFlyt.base.config.FrozenModel.model_copy">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">model_copy</span><span class="p">(</span>
@@ -672,6 +709,162 @@
         <span class="k">return</span> <span class="n">copied</span></div>
 </div>
 
+
+
+<div class="viewcode-block" id="ParametrizedClass">
+<a class="viewcode-back" href="../../../reference/base.html#PyFlyt.base.config.ParametrizedClass">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ParametrizedClass</span><span class="p">(</span><span class="n">FrozenModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A parametrized generic model class, as data that ``pickle`` can store.</span>
+
+<span class="sd">    Pydantic names a class such as ``Randomizer[MultirotorConfig]`` by its</span>
+<span class="sd">    parameters, and no module holds that name, so ``pickle`` cannot find it.</span>
+<span class="sd">    This records the generic origin and the type arguments instead;</span>
+<span class="sd">    :func:`_class_from_ref` subscripts the origin again, and pydantic returns</span>
+<span class="sd">    its cached class for the same arguments. It is a pickle record, not a</span>
+<span class="sd">    config: it has no ``hash`` use and no JSON form.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        origin (type[BaseModel]): the unparametrized generic class.</span>
+<span class="sd">        args (tuple[object, ...]): the type arguments; a parametrized model</span>
+<span class="sd">            class among them is itself a ``ParametrizedClass``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">origin</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">BaseModel</span><span class="p">]</span>
+    <span class="n">args</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></div>
+
+
+
+<span class="n">ModelClassRef</span> <span class="o">=</span> <span class="nb">type</span><span class="p">[</span><span class="n">BaseModel</span><span class="p">]</span> <span class="o">|</span> <span class="n">ParametrizedClass</span>
+<span class="sd">&quot;&quot;&quot;A model class as ``pickle`` can store it: the class, or its parametrization.&quot;&quot;&quot;</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_class_ref</span><span class="p">(</span><span class="bp">cls</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">BaseModel</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">ModelClassRef</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Describes a model class so that ``pickle`` can store it.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        cls (type[BaseModel]): the concrete model class.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        ModelClassRef: ``cls`` itself, or its origin and type arguments if it</span>
+<span class="sd">            is a parametrized generic class.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">metadata</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">__pydantic_generic_metadata__</span>
+    <span class="n">origin</span> <span class="o">=</span> <span class="n">metadata</span><span class="p">[</span><span class="s2">&quot;origin&quot;</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">origin</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">cls</span>
+    <span class="n">args</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">_arg_ref</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span> <span class="k">for</span> <span class="n">arg</span> <span class="ow">in</span> <span class="n">metadata</span><span class="p">[</span><span class="s2">&quot;args&quot;</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">ParametrizedClass</span><span class="p">(</span><span class="n">origin</span><span class="o">=</span><span class="n">origin</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="n">args</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_arg_ref</span><span class="p">(</span><span class="n">arg</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Describes one type argument so that ``pickle`` can store it.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        arg (object): a type argument of a parametrized generic class.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        object: the class reference of a model class, else ``arg`` itself.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">_is_model_class</span><span class="p">(</span><span class="n">arg</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">_class_ref</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">arg</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_is_model_class</span><span class="p">(</span><span class="n">arg</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TypeIs</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="n">BaseModel</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Checks for a pydantic model class.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        arg (object): the value to check.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        TypeIs[type[BaseModel]]: whether ``arg`` is a model class.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">arg</span><span class="p">,</span> <span class="nb">type</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">issubclass</span><span class="p">(</span><span class="n">arg</span><span class="p">,</span> <span class="n">BaseModel</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_class_from_ref</span><span class="p">(</span><span class="n">ref</span><span class="p">:</span> <span class="n">ModelClassRef</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">type</span><span class="p">[</span><span class="n">BaseModel</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Finds the model class that :func:`_class_ref` described.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        ref (ModelClassRef): the stored class reference.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        type[BaseModel]: the model class.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        TypeError: if subscripting the origin does not give a model class.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ref</span><span class="p">,</span> <span class="n">ParametrizedClass</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">ref</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span>
+        <span class="n">_class_from_ref</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">arg</span><span class="p">,</span> <span class="n">ParametrizedClass</span><span class="p">)</span> <span class="k">else</span> <span class="n">arg</span>
+        <span class="k">for</span> <span class="n">arg</span> <span class="ow">in</span> <span class="n">ref</span><span class="o">.</span><span class="n">args</span>
+    <span class="p">)</span>
+    <span class="c1"># pydantic types the arguments as classes, but an `Annotated` alias such as</span>
+    <span class="c1"># `AnyVariant(...)` is a valid argument too</span>
+    <span class="bp">cls</span> <span class="o">=</span> <span class="n">ref</span><span class="o">.</span><span class="n">origin</span><span class="o">.</span><span class="n">__class_getitem__</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>  <span class="c1"># pyright: ignore[reportArgumentType]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="nb">type</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">ref</span><span class="o">.</span><span class="n">origin</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}{</span><span class="nb">list</span><span class="p">(</span><span class="n">args</span><span class="p">)</span><span class="si">}</span><span class="s2"> is not a model class.&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="bp">cls</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_agrees</span><span class="p">(</span><span class="n">stored</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">validated</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Checks that a stored field value is its validated value up to rounding.</span>
+
+<span class="sd">    Validation can change the last bits of a float that it computes again: a</span>
+<span class="sd">    :data:`~PyFlyt.base.types.UnitVec3` is divided by its norm on each pass.</span>
+<span class="sd">    A value agrees when it has the same type and shape as the validated one</span>
+<span class="sd">    and each float is within a relative ``1e-12`` of it.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        stored (object): the value from the pickle.</span>
+<span class="sd">        validated (object): the value that validation made from it.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        bool: whether ``stored`` can be kept in place of ``validated``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">stored</span> <span class="ow">is</span> <span class="n">validated</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">stored</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">type</span><span class="p">(</span><span class="n">validated</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">stored</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">validated</span><span class="p">,</span> <span class="nb">float</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">stored</span><span class="p">,</span> <span class="n">validated</span><span class="p">,</span> <span class="n">rel_tol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">,</span> <span class="n">abs_tol</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">is_tuple</span><span class="p">(</span><span class="n">stored</span><span class="p">)</span> <span class="ow">and</span> <span class="n">is_tuple</span><span class="p">(</span><span class="n">validated</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">stored</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">validated</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span>
+            <span class="n">_agrees</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">stored</span><span class="p">,</span> <span class="n">validated</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">stored</span> <span class="o">==</span> <span class="n">validated</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_unpickle</span><span class="p">(</span><span class="n">ref</span><span class="p">:</span> <span class="n">ModelClassRef</span><span class="p">,</span> <span class="n">fields</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">FrozenModel</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Rebuilds a pickled model through validation.</span>
+
+<span class="sd">    The fields go through the concrete class&#39;s ``model_validate``, so</span>
+<span class="sd">    ``extra=&quot;forbid&quot;``, strict types, field constraints and model validators</span>
+<span class="sd">    all apply: an unknown field or a bad value raises. A field then keeps its</span>
+<span class="sd">    pickled value where that agrees with the validated value up to float</span>
+<span class="sd">    rounding (:func:`_agrees`), as :meth:`FrozenModel.replace` keeps an</span>
+<span class="sd">    untouched field, so the model and its hash are bit-identical to the</span>
+<span class="sd">    pickled one; anything else keeps the validated value.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        ref (ModelClassRef): the stored class reference.</span>
+<span class="sd">        fields (dict[str, object]): the values of the fields that were set.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        FrozenModel: the rebuilt model, of the pickled class.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        TypeError: if the class reference is not a ``FrozenModel`` class.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="bp">cls</span> <span class="o">=</span> <span class="n">_class_from_ref</span><span class="p">(</span><span class="n">ref</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">issubclass</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">FrozenModel</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> is not a FrozenModel.&quot;</span><span class="p">)</span>
+    <span class="n">restored</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">fields</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">fields</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">_agrees</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">restored</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">name</span><span class="p">]):</span>
+            <span class="n">restored</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+    <span class="k">return</span> <span class="n">restored</span>
 
 
 <span class="n">_FAMILY_ROOTS</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="n">ClassConfig</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
