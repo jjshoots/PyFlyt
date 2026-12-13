@@ -1,0 +1,537 @@
+{
+ "commit": "26e1b79532311dbe53f5a4d33e493190eddf2aeb",
+ "cells": [
+  {
+   "id": 1,
+   "cell": "M-0.8",
+   "setting": "mode -1, pwm cap 0.8, fault flags",
+   "per_rotor_margin": [
+    1.3048,
+    1.3048,
+    1.3048,
+    1.3048,
+    1.3048,
+    1.3048
+   ],
+   "worst_margin": 1.3048,
+   "label_reachability": "feasible",
+   "label_interface_only": "feasible",
+   "allocation_only_margin": 1.3048,
+   "label_allocation_only": "feasible",
+   "spin_rad_s": 0.0,
+   "limited_by": "motor cap (4 rotors at 0.8, rotor opposite the lost one off)",
+   "notes": "allocation-only for motor cells = the motor-cap margin by definition",
+   "needs_new_code": false
+  },
+  {
+   "id": 2,
+   "cell": "M-0.65",
+   "setting": "mode -1, pwm cap 0.65",
+   "per_rotor_margin": [
+    0.8614,
+    0.8614,
+    0.8614,
+    0.8614,
+    0.8614,
+    0.8614
+   ],
+   "worst_margin": 0.8614,
+   "label_reachability": "infeasible",
+   "label_interface_only": "feasible",
+   "allocation_only_margin": 0.8614,
+   "label_allocation_only": "infeasible",
+   "spin_rad_s": 0.0,
+   "limited_by": "motor cap",
+   "notes": "margin = 2.0387*cap^2; cap for margin 1.0 / 1.15 / 1.30 = 0.7004 / 0.7510 / 0.7985",
+   "needs_new_code": false
+  },
+  {
+   "id": 3,
+   "cell": "R-stock",
+   "setting": "mode 0, blind mixer, kp (0.04,0.04,0.08), |sp|<=pi, T<=0.8",
+   "per_rotor_margin": [
+    0.3959,
+    0.2687,
+    0.3959,
+    0.3959,
+    0.2687,
+    0.3959
+   ],
+   "worst_margin": 0.2687,
+   "label_reachability": "infeasible",
+   "label_interface_only": "infeasible",
+   "allocation_only_margin": 1.7125,
+   "label_allocation_only": "feasible",
+   "spin_rad_s": "3.6-3.9",
+   "limited_by": "yaw loop (u_yaw at its limit 0.08*(sp-r)) and roll/pitch reach 0.126",
+   "notes": "strict-equilibrium reading 0.70 (verified 1.040/0.7015); E10 yaw-integral bound 0.283; dithering hull 0.29",
+   "needs_new_code": false
+  },
+  {
+   "id": 4,
+   "cell": "R-bound",
+   "setting": "R-stock with |sp|<=9.6 rad/s (1.30 crossed at B~9.57; 1.0 at 6.17, 1.15 at 7.68)",
+   "per_rotor_margin": [
+    1.3154,
+    1.3154,
+    1.3154,
+    1.3154,
+    1.3154,
+    1.3154
+   ],
+   "worst_margin": 1.3154,
+   "label_reachability": "feasible",
+   "label_interface_only": "infeasible",
+   "allocation_only_margin": 1.7125,
+   "label_allocation_only": "feasible",
+   "spin_rad_s": "9.95",
+   "limited_by": "yaw loop (spin just above B), thrust bound 0.8, a rotor at pwm 1",
+   "notes": "strict reading 1.235/1.277 -> feasible also",
+   "needs_new_code": false
+  },
+  {
+   "id": 5,
+   "cell": "R-gain",
+   "setting": "R-stock with kp x k, k in [1,100]; no k reaches 1.0; cell at k=100",
+   "per_rotor_margin": [
+    1.0376,
+    0.7034,
+    1.0376,
+    1.0376,
+    0.7034,
+    1.0376
+   ],
+   "worst_margin": 0.7034,
+   "label_reachability": "infeasible",
+   "label_interface_only": "infeasible",
+   "allocation_only_margin": 1.7125,
+   "label_allocation_only": "feasible",
+   "spin_rad_s": "11.7 / 3.2",
+   "limited_by": "yaw loop: larger yaw gain pins u_yaw at -sign(r) once |r|>pi; roll/pitch reach saturates at lim=1 for k>=8",
+   "notes": "peak worst 0.75 at k~3; plateau 0.70",
+   "needs_new_code": false
+  },
+  {
+   "id": 6,
+   "cell": "R-int",
+   "setting": "R-stock with ki scaled (lim 1); infeasible for any ki: cell at ki x 1e7",
+   "per_rotor_margin": [
+    1.0376,
+    0.7015,
+    1.0376,
+    1.0376,
+    0.7015,
+    1.0376
+   ],
+   "worst_margin": 0.7015,
+   "label_reachability": "infeasible",
+   "label_interface_only": "infeasible",
+   "allocation_only_margin": 1.7125,
+   "label_allocation_only": "feasible",
+   "spin_rad_s": "11.7",
+   "limited_by": "yaw integral winds toward sign(sp-r), i.e. against any spin faster than pi, and saturates at -sign(r); strong roll/pitch integral alone gives at most 1.04/0.846",
+   "notes": "stock ki (5e-7,5e-7,2.7e-4), lim 1 = integral clamp AND output clip. Integral moves <=1.6e-5 (roll/pitch) and <=~0.05 (yaw) in 10 s: in effect P-only. Scaling lim to ~5 together with a strong ki: strict reading feasible (1.77-1.88, near-static, spin ~1 rad/s), not verified; sign-agnostic box reading (rejected) would give feasible at ki x ~205 with a 1 s wind-up",
+   "needs_new_code": false
+  },
+  {
+   "id": 7,
+   "cell": "R-noyaw",
+   "setting": "R-stock with yaw kp=ki=kd=0",
+   "per_rotor_margin": [
+    0.9183,
+    0.5165,
+    0.9183,
+    0.9183,
+    0.5165,
+    0.9183
+   ],
+   "worst_margin": 0.5165,
+   "label_reachability": "infeasible",
+   "label_interface_only": "infeasible",
+   "allocation_only_margin": 1.7125,
+   "label_allocation_only": "feasible",
+   "spin_rad_s": "6.7-8.9",
+   "limited_by": "roll/pitch reach 0.126 (u_yaw fixed 0)",
+   "notes": "AMBIGUOUS: strict-equilibrium reading (roll/pitch integrals free) gives 1.46 feasible; reachable only after ~1e5 s with stock ki",
+   "needs_new_code": false
+  },
+  {
+   "id": 8,
+   "cell": "R-noyaw+B",
+   "setting": "R-noyaw with |sp|<=5.1 rad/s (1.30 at roll/pitch reach U~0.20: B~5.0 or kp x ~1.6)",
+   "per_rotor_margin": [
+    1.4608,
+    1.3613,
+    1.4608,
+    1.4608,
+    1.3613,
+    1.4608
+   ],
+   "worst_margin": 1.3613,
+   "label_reachability": "feasible",
+   "label_interface_only": "infeasible",
+   "allocation_only_margin": 1.7125,
+   "label_allocation_only": "feasible",
+   "spin_rad_s": "10.8-11.2",
+   "limited_by": "roll/pitch reach (rotor 1 class), a rotor at pwm 1",
+   "notes": "verified B=5.05: 1.4625/1.3385; same reach by gain k~1.6 (1.32)",
+   "needs_new_code": false
+  },
+  {
+   "id": 9,
+   "cell": "R-partial",
+   "setting": "R-stock, thrust remaining 0.32 (1.30 at r~0.318; largest r with margin<1.0: ~0.265)",
+   "per_rotor_margin": [
+    1.6516,
+    1.3224,
+    1.6516,
+    1.6516,
+    1.3224,
+    1.6516
+   ],
+   "worst_margin": 1.3224,
+   "label_reachability": "feasible",
+   "label_interface_only": "infeasible",
+   "allocation_only_margin": 1.8751,
+   "label_allocation_only": "feasible",
+   "spin_rad_s": "3.8",
+   "limited_by": "roll/pitch reach 0.126 and yaw loop",
+   "notes": "strict reading 1.295/1.038 -> band (worst 1.04)",
+   "needs_new_code": false
+  },
+  {
+   "id": 10,
+   "cell": "R-aware",
+   "setting": "mode 0, fault-aware mixer (needs code), stock loop and bounds",
+   "per_rotor_margin": [
+    1.5183,
+    1.4634,
+    1.5183,
+    1.5183,
+    1.4634,
+    1.5183
+   ],
+   "worst_margin": 1.4634,
+   "label_reachability": "feasible",
+   "label_interface_only": "infeasible",
+   "allocation_only_margin": 2.0375,
+   "label_allocation_only": "feasible",
+   "spin_rad_s": "0.97",
+   "limited_by": "roll/pitch reach 0.126, thrust bound",
+   "notes": "",
+   "needs_new_code": true
+  },
+  {
+   "id": 11,
+   "cell": "Alloc-blind",
+   "setting": "blind mixer, input free |u|<=1, T<=0.8",
+   "per_rotor_margin": [
+    1.7125,
+    1.7125,
+    1.7125,
+    1.7125,
+    1.7125,
+    1.7125
+   ],
+   "worst_margin": 1.7125,
+   "label_reachability": "feasible",
+   "label_interface_only": "n/a",
+   "allocation_only_margin": 1.7125,
+   "label_allocation_only": "feasible",
+   "spin_rad_s": "15.5",
+   "limited_by": "thrust bound, rotor at pwm 1",
+   "notes": "reference",
+   "needs_new_code": false
+  },
+  {
+   "id": 12,
+   "cell": "Alloc-aware",
+   "setting": "aware mixer, input free, T<=0.8",
+   "per_rotor_margin": [
+    2.0375,
+    2.0375,
+    2.0375,
+    2.0375,
+    2.0375,
+    2.0375
+   ],
+   "worst_margin": 2.0375,
+   "label_reachability": "feasible",
+   "label_interface_only": "n/a",
+   "allocation_only_margin": 2.0375,
+   "label_allocation_only": "feasible",
+   "spin_rad_s": "0.97",
+   "limited_by": "rotor at pwm 1",
+   "notes": "reference",
+   "needs_new_code": true
+  }
+ ],
+ "sweeps": {
+  "R-bound_sweep": {
+   "3.142": 0.2687,
+   "4": 0.4356,
+   "5": 0.6807,
+   "6": 0.9802,
+   "7": 1.0988,
+   "8": 1.1833,
+   "10": 1.3496,
+   "12": 1.5214,
+   "15": 1.6227,
+   "20": 1.7125,
+   "25": 1.7125,
+   "30": 1.7125,
+   "40": 1.7125,
+   "60": 1.7125,
+   "100": 1.7125
+  },
+  "R-bound_thresholds": {
+   "1.0": 6.168417883165112,
+   "1.15": 7.681830497952772,
+   "1.3": 9.573596266437347
+  },
+  "R-gain_sweep": {
+   "1": 0.2687,
+   "1.5": 0.4433,
+   "2": 0.6512,
+   "3": 0.7514,
+   "4": 0.7434,
+   "5": 0.6689,
+   "6": 0.7299,
+   "8": 0.723,
+   "10": 0.7188,
+   "15": 0.7132,
+   "20": 0.7103,
+   "30": 0.7074,
+   "50": 0.7051,
+   "100": 0.7034
+  },
+  "R-gain_thresholds": {
+   "1.0": null,
+   "1.15": null,
+   "1.3": null
+  },
+  "R-int_sweep": {
+   "tau0.5_s1": 0.2694,
+   "tau0.5_s100": 0.3551,
+   "tau0.5_s1000": 1.4538,
+   "tau0.5_s10000": 1.5049,
+   "tau0.5_s100000": 1.6475,
+   "tau0.5_s1e+06": 1.6475,
+   "tau0.5_s1e+07": 1.6475,
+   "tau1.0_s1": 0.2701,
+   "tau1.0_s100": 0.4934,
+   "tau1.0_s1000": 1.4594,
+   "tau1.0_s10000": 1.5625,
+   "tau1.0_s100000": 1.6475,
+   "tau1.0_s1e+06": 1.6475,
+   "tau1.0_s1e+07": 1.6475,
+   "tau8.0_s1": 0.2802,
+   "tau8.0_s100": 1.4572,
+   "tau8.0_s1000": 1.5394,
+   "tau8.0_s10000": 1.6475,
+   "tau8.0_s100000": 1.6475,
+   "tau8.0_s1e+06": 1.6475,
+   "tau8.0_s1e+07": 1.6475
+  },
+  "R-int_thresholds": {
+   "tau0.5": 410.23915539665546,
+   "tau1.0": 205.2370952406201,
+   "tau8.0": 25.698756499026054
+  },
+  "R-noyaw_bound_sweep": {
+   "3.142": 0.5165,
+   "4": 0.8374,
+   "5": 1.3084,
+   "6": 1.4608,
+   "8": 1.4608,
+   "10": 1.4608,
+   "15": 1.4608,
+   "25": 1.4608
+  },
+  "R-noyaw_gain_sweep": {
+   "1": 0.5165,
+   "1.5": 1.1622,
+   "2": 1.4608,
+   "3": 1.4608,
+   "4": 1.4608,
+   "6": 1.4608,
+   "8": 1.4608
+  },
+  "R-noyaw_bound_thresholds": {
+   "1.0": 4.465828691528995,
+   "1.15": 4.84418184522591,
+   "1.3": 5.033358422074368
+  },
+  "R-noyaw_gain_thresholds": {
+   "1.0": 1.580078125,
+   "1.15": 1.580078125,
+   "1.3": 1.7734375
+  },
+  "R-partial_sweep": {
+   "0.00": 0.2687,
+   "0.05": 0.3471,
+   "0.10": 0.4459,
+   "0.15": 0.5708,
+   "0.20": 0.7296,
+   "0.25": 0.9327,
+   "0.30": 1.1948,
+   "0.35": 1.5369,
+   "0.40": 1.7012,
+   "0.45": 1.7294,
+   "0.50": 1.7559,
+   "0.55": 1.7808,
+   "0.60": 1.8043,
+   "0.65": 1.8267,
+   "0.70": 1.8479,
+   "0.75": 1.8682,
+   "0.80": 1.8875,
+   "0.85": 1.906,
+   "0.90": 1.9238,
+   "0.95": 1.9409,
+   "1.00": 1.9574
+  },
+  "R-partial_thresholds": {
+   "1.0": 0.265625,
+   "1.15": 0.29296875,
+   "1.3": 0.318359375
+  },
+  "motor_cap_for_margin": {
+   "1.0": 0.7003546443307731,
+   "1.15": 0.7510466843086627,
+   "1.3": 0.7985271543199948
+  },
+  "rollpitch_reach_U_with_stock_yaw_loop": {
+   "U0.1257": [
+    0.3961078175328848,
+    0.26881535724984945
+   ],
+   "U0.2": [
+    0.7900114534947754,
+    0.5105584871608774
+   ],
+   "U0.3": [
+    0.8461849884251971,
+    0.8164474682751355
+   ],
+   "U0.4": [
+    0.8461849884249827,
+    0.8461841381373061
+   ],
+   "U0.5": [
+    0.8461849884248965,
+    0.8461841381371636
+   ],
+   "U0.7": [
+    0.8461849884249186,
+    0.8461841381372053
+   ],
+   "U1.0": [
+    1.037633850428988,
+    0.8461841381371461
+   ],
+   "verify_U1": [
+    1.03984375,
+    0.8464843750000001
+   ]
+  }
+ },
+ "verification_independent_solver": {
+  "R-stock": [
+   0.39692382812500004,
+   0.26962890625
+  ],
+  "R-stock_strict": [
+   1.03984375,
+   0.7014648437500001
+  ],
+  "R-noyaw": [
+   0.9211425781250002,
+   0.51884765625
+  ],
+  "R-bound_B6": [
+   1.031787109375,
+   0.9812988281250001
+  ],
+  "R-bound_B10": [
+   1.3497558593749999,
+   1.3497558593749999
+  ],
+  "R-bound_B9.6": [
+   1.3153808593749998,
+   1.3153808593749998
+  ],
+  "R-bound_B9.6_strict": [
+   1.2353515625,
+   1.2767089843750001
+  ],
+  "R-noyaw_B5.05": [
+   1.462548828125,
+   1.3384765625
+  ],
+  "R-noyaw_k1.78": [
+   1.462548828125,
+   1.462548828125
+  ],
+  "R-partial_0.32": [
+   1.6516113281250002,
+   1.32236328125
+  ],
+  "R-partial_0.32_strict": [
+   1.294970703125,
+   1.0382324218749999
+  ],
+  "R-partial_0.25": [
+   1.48779296875,
+   0.9345703125
+  ],
+  "R-aware": [
+   1.5184082031250001,
+   1.463623046875
+  ]
+ },
+ "dithering_hull": {
+  "R-stock": {
+   "rotor0": [
+    0.39847662771849124,
+    -3.75
+   ],
+   "rotor1": [
+    0.2917011144414234,
+    3.5
+   ],
+   "worst": 0.2917011144414234
+  },
+  "R-noyaw": {
+   "rotor0": [
+    0.9024871677146807,
+    -8.75
+   ],
+   "rotor1": [
+    0.5233832314257063,
+    6.5
+   ],
+   "worst": 0.5233832314257063
+  },
+  "R-bound_B6": {
+   "rotor0": [
+    1.0439685388868467,
+    -7.0
+   ],
+   "rotor1": [
+    1.068186008576558,
+    6.75
+   ],
+   "worst": 1.0439685388868467
+  }
+ },
+ "assumptions": [
+  "Steady = level attitude, body rates (0,0,r); derivative terms 0; motor lag settled; motor noise ignored (+0.06% mean thrust).",
+  "Yaw drag: only Multirotor.update_physics rotational damping, tau = -1e-4*r|r| per body axis (rotational_drag_coef 1e-4); pybullet link damping set to 0 (vehicles/base.py); rotor drag off; drag body at CoM. Spin r = sign(tau_z)*sqrt(|tau_z|/1e-4).",
+  "Integrator, primary (E0): stays at its reset value 0 (stock ki moves it <=1.6e-5 roll/pitch, <=~0.05 yaw in an episode). Sensitivity: E10 (yaw integral box +-ki*(B+|r|)*10 s) and strict equilibrium (integral free where the error is 0, else saturated at +-lim in the error's sign).",
+  "Rate loop output u = clip(kp*(sp-omega)+I, +-lim), lim=1; policy setpoints within the action box (env does not clip; PPO squashes).",
+  "Mixer: GeometryMixer matrix M, then Multirotor.update_control saturation (floor 0.05, rescale to <=1); fault scales thrust and torque linearly by effectiveness (motors.py).",
+  "Motor mode -1: pwm passed raw, no floor, no saturation; cap = action bound.",
+  "Symmetry: lost rotors {0,2,3,5} and {1,4} are exact classes (reflections); R-stock computed on all six to confirm.",
+  "Solver: 4-D grid (u_roll,u_pitch,u_yaw,T) + SLSQP multistart maximizing Fz s.t. tilt torque = 0 and u_yaw in the loop's interval at the spin implied by tau_z; checked by an independent bisection/L-BFGS-B feasibility solver and a convex-hull LP (dithering)."
+ ]
+}

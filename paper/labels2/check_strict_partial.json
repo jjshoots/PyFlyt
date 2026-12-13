@@ -1,0 +1,39 @@
+{
+ "0.1": {
+  "I0": 0.1,
+  "u": [
+   0.1257,
+   0.0,
+   -0.0564,
+   0.6971
+  ],
+  "Fz_over_W": 1.252060496839955,
+  "tilt": 0.00012072181438557613,
+  "spin": 2.6007285331789385,
+  "strict_interval": [
+   -1.0,
+   1.0
+  ],
+  "u_yaw_inside_strict": true,
+  "roll_pitch_inside": false
+ },
+ "0.2": {
+  "I0": 0.2,
+  "u": [
+   0.1257,
+   0.0,
+   -0.0609,
+   0.6848
+  ],
+  "Fz_over_W": 1.2064275011213001,
+  "tilt": 0.00012913618089387195,
+  "spin": 1.4132616913018028,
+  "strict_interval": [
+   -1.0,
+   1.0
+  ],
+  "u_yaw_inside_strict": true,
+  "roll_pitch_inside": false
+ },
+ "strict_resolve_class1": 1.0369585733061253
+}

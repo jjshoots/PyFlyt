@@ -1,0 +1,2965 @@
+{
+ "commit": "26e1b79",
+ "method": "Hover equilibrium at thrust = weight chosen to maximise the smallest policy-input headroom (distance to the nearer bound / full range); linearisation (17 states: reduced attitude g_x,g_y; body rates; 6 rotor throttles with lag tau=0.01 s; position and velocity in the yaw-rotating frame; height) through the cell's own input path; PBH stabilisability; ZOH check at 40 Hz; discrete LQR rollouts in the simulator (headless) as a constructive check. Lost rotors: exact classes {0,2,3,5}, {1,4}.",
+ "cells": {
+  "M-0.8": {
+   "per_rotor_margin": [
+    1.3048,
+    1.3048,
+    1.3048,
+    1.3048,
+    1.3048,
+    1.3048
+   ],
+   "margin": 1.3048,
+   "steady_label": "feasible",
+   "lost_rotor_classes": {
+    "lost0 (rotors 0,2,3,5)": {
+     "inputs": [
+      "pwm0",
+      "pwm1",
+      "pwm2",
+      "pwm3",
+      "pwm4",
+      "pwm5"
+     ],
+     "a": [
+      0.0,
+      0.7021,
+      0.6952,
+      0.0979,
+      0.6952,
+      0.7021
+     ],
+     "headroom_frac": [
+      0.0,
+      0.1224,
+      0.131,
+      0.1224,
+      0.131,
+      0.1224
+     ],
+     "inert_inputs": [
+      "pwm0"
+     ],
+     "saturated": [],
+     "within_10pct": [],
+     "spin_rad_s": -1.901,
+     "rotor_pwm": [
+      0.0,
+      0.7021,
+      0.6952,
+      0.0979,
+      0.6952,
+      0.7021
+     ],
+     "tilt_rad": 0.0,
+     "spin_range_on_hover_family": [
+      -15.013,
+      0.027
+     ],
+     "ctrb_rank_PBH": "17/17",
+     "ctrb_rank_saturated_removed": "17/17",
+     "uncontrollable_modes": [],
+     "stabilisable": true,
+     "stabilisable_saturated_removed": true,
+     "discrete_40Hz_ok": true,
+     "open_loop_eigs": [
+      [
+       0.0,
+       1.9011
+      ],
+      [
+       0.0,
+       -1.9011
+      ],
+      [
+       0.0,
+       1.9011
+      ],
+      [
+       0.0,
+       -1.9011
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       -0.0,
+       1.9011
+      ],
+      [
+       -0.0,
+       -1.9011
+      ],
+      [
+       -0.0,
+       1.9011
+      ],
+      [
+       -0.0,
+       -1.9011
+      ],
+      [
+       -0.338,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ]
+     ],
+     "label": "stabilisable with headroom",
+     "nonspinning_equilibrium": {
+      "a": [
+       0.0,
+       0.7004,
+       0.7004,
+       0.0,
+       0.7004,
+       0.7004
+      ],
+      "headroom": [
+       0.0,
+       0.1246,
+       0.1246,
+       0.0,
+       0.1246,
+       0.1246
+      ],
+      "uncontrollable_marginal": [
+       [
+        0.0,
+        0.0
+       ]
+      ],
+      "label": "not stabilisable"
+     }
+    },
+    "lost1 (rotors 1,4)": {
+     "inputs": [
+      "pwm0",
+      "pwm1",
+      "pwm2",
+      "pwm3",
+      "pwm4",
+      "pwm5"
+     ],
+     "a": [
+      0.7021,
+      0.0,
+      0.7021,
+      0.6952,
+      0.0979,
+      0.6952
+     ],
+     "headroom_frac": [
+      0.1224,
+      0.0,
+      0.1224,
+      0.131,
+      0.1224,
+      0.131
+     ],
+     "inert_inputs": [
+      "pwm1"
+     ],
+     "saturated": [],
+     "within_10pct": [],
+     "spin_rad_s": 1.901,
+     "rotor_pwm": [
+      0.7021,
+      0.0,
+      0.7021,
+      0.6952,
+      0.0979,
+      0.6952
+     ],
+     "tilt_rad": 0.0,
+     "spin_range_on_hover_family": [
+      -0.024,
+      15.013
+     ],
+     "ctrb_rank_PBH": "17/17",
+     "ctrb_rank_saturated_removed": "17/17",
+     "uncontrollable_modes": [],
+     "stabilisable": true,
+     "stabilisable_saturated_removed": true,
+     "discrete_40Hz_ok": true,
+     "open_loop_eigs": [
+      [
+       0.0,
+       1.9011
+      ],
+      [
+       0.0,
+       -1.9011
+      ],
+      [
+       0.0,
+       1.9011
+      ],
+      [
+       0.0,
+       -1.9011
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       -0.0,
+       1.9011
+      ],
+      [
+       -0.0,
+       -1.9011
+      ],
+      [
+       -0.0,
+       1.9011
+      ],
+      [
+       -0.0,
+       -1.9011
+      ],
+      [
+       -0.338,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ]
+     ],
+     "label": "stabilisable with headroom",
+     "nonspinning_equilibrium": {
+      "a": [
+       0.7004,
+       0.0,
+       0.7004,
+       0.7004,
+       0.0,
+       0.7004
+      ],
+      "headroom": [
+       0.1246,
+       0.0,
+       0.1246,
+       0.1246,
+       0.0,
+       0.1246
+      ],
+      "uncontrollable_marginal": [
+       [
+        0.0,
+        0.0
+       ]
+      ],
+      "label": "not stabilisable"
+     }
+    }
+   },
+   "stability_label": "stabilisable with headroom",
+   "augmented_label_any_stabilisable": "feasible",
+   "augmented_label_headroom_required": "feasible",
+   "lqr_rollout_40Hz": {
+    "runs": 6,
+    "survived_10s": 6,
+    "max_mean_dist_last2s_m": 0.01,
+    "max_tilt_rad": 0.012,
+    "clipped_steps": 0
+   }
+  },
+  "M-0.65": {
+   "per_rotor_margin": [
+    0.8614,
+    0.8614,
+    0.8614,
+    0.8614,
+    0.8614,
+    0.8614
+   ],
+   "margin": 0.8614,
+   "steady_label": "infeasible",
+   "lost_rotor_classes": {
+    "lost0 (rotors 0,2,3,5)": {
+     "label": "no hover equilibrium in the box"
+    },
+    "lost1 (rotors 1,4)": {
+     "label": "no hover equilibrium in the box"
+    }
+   },
+   "stability_label": "n/a (no hover equilibrium: margin < 1)",
+   "augmented_label_any_stabilisable": "infeasible",
+   "augmented_label_headroom_required": "infeasible"
+  },
+  "R-stock": {
+   "per_rotor_margin": [
+    0.3959,
+    0.2687,
+    0.3959,
+    0.3959,
+    0.2687,
+    0.3959
+   ],
+   "margin": 0.2687,
+   "steady_label": "infeasible",
+   "lost_rotor_classes": {
+    "lost0 (rotors 0,2,3,5)": {
+     "label": "no hover equilibrium in the box"
+    },
+    "lost1 (rotors 1,4)": {
+     "label": "no hover equilibrium in the box"
+    }
+   },
+   "stability_label": "n/a (no hover equilibrium: margin < 1)",
+   "augmented_label_any_stabilisable": "infeasible",
+   "augmented_label_headroom_required": "infeasible"
+  },
+  "R-bound": {
+   "per_rotor_margin": [
+    1.3154,
+    1.3154,
+    1.3154,
+    1.3154,
+    1.3154,
+    1.3154
+   ],
+   "margin": 1.3154,
+   "steady_label": "feasible",
+   "lost_rotor_classes": {
+    "lost0 (rotors 0,2,3,5)": {
+     "inputs": [
+      "sp_roll",
+      "sp_pitch",
+      "sp_yaw",
+      "T"
+     ],
+     "a": [
+      2.8999,
+      -4.3499,
+      -6.5373,
+      0.6724
+     ],
+     "headroom_frac": [
+      0.349,
+      0.2734,
+      0.1595,
+      0.1595
+     ],
+     "inert_inputs": [],
+     "saturated": [],
+     "within_10pct": [],
+     "spin_rad_s": -7.325,
+     "rotor_pwm": [
+      0.9674,
+      0.7253,
+      0.6194,
+      0.3773,
+      0.6194,
+      0.7253
+     ],
+     "tilt_rad": 0.0,
+     "mixer_u": [
+      0.116,
+      -0.174,
+      0.0631
+     ],
+     "u_clip_active": false,
+     "rotor_headroom_frac": 0.2891,
+     "rotor_at_limit": false,
+     "spin_range_on_hover_family": [
+      -9.5,
+      -6.844
+     ],
+     "ctrb_rank_PBH": "15/17",
+     "ctrb_rank_saturated_removed": "15/17",
+     "uncontrollable_modes": [
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ]
+     ],
+     "stabilisable": true,
+     "stabilisable_saturated_removed": true,
+     "discrete_40Hz_ok": true,
+     "open_loop_eigs": [
+      [
+       0.0,
+       7.3255
+      ],
+      [
+       0.0,
+       -7.3255
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       -0.0,
+       7.3255
+      ],
+      [
+       -0.0,
+       -7.3255
+      ],
+      [
+       -0.0,
+       7.3255
+      ],
+      [
+       -0.0,
+       -7.3255
+      ],
+      [
+       -4.9755,
+       0.0
+      ],
+      [
+       -22.8783,
+       5.7733
+      ],
+      [
+       -22.8783,
+       -5.7733
+      ],
+      [
+       -76.7188,
+       0.0
+      ],
+      [
+       -85.7994,
+       0.0
+      ],
+      [
+       -96.7632,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ]
+     ],
+     "label": "stabilisable with headroom"
+    },
+    "lost1 (rotors 1,4)": {
+     "inputs": [
+      "sp_roll",
+      "sp_pitch",
+      "sp_yaw",
+      "T"
+     ],
+     "a": [
+      5.7998,
+      0.0,
+      6.5373,
+      0.6724
+     ],
+     "headroom_frac": [
+      0.1979,
+      0.5,
+      0.1595,
+      0.1595
+     ],
+     "inert_inputs": [],
+     "saturated": [],
+     "within_10pct": [],
+     "spin_rad_s": 7.325,
+     "rotor_pwm": [
+      0.7253,
+      0.9674,
+      0.7253,
+      0.6194,
+      0.3773,
+      0.6194
+     ],
+     "tilt_rad": 0.0,
+     "mixer_u": [
+      0.232,
+      0.0,
+      -0.0631
+     ],
+     "u_clip_active": false,
+     "rotor_headroom_frac": 0.2891,
+     "rotor_at_limit": false,
+     "spin_range_on_hover_family": [
+      6.844,
+      9.5
+     ],
+     "ctrb_rank_PBH": "15/17",
+     "ctrb_rank_saturated_removed": "15/17",
+     "uncontrollable_modes": [
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ]
+     ],
+     "stabilisable": true,
+     "stabilisable_saturated_removed": true,
+     "discrete_40Hz_ok": true,
+     "open_loop_eigs": [
+      [
+       0.0,
+       7.3255
+      ],
+      [
+       0.0,
+       -7.3255
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       -0.0,
+       7.3254
+      ],
+      [
+       -0.0,
+       -7.3254
+      ],
+      [
+       -0.0,
+       7.3255
+      ],
+      [
+       -0.0,
+       -7.3255
+      ],
+      [
+       -4.9593,
+       0.0
+      ],
+      [
+       -22.6224,
+       0.0
+      ],
+      [
+       -26.367,
+       0.0
+      ],
+      [
+       -72.5315,
+       0.0
+      ],
+      [
+       -86.9709,
+       0.0
+      ],
+      [
+       -96.8617,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ]
+     ],
+     "label": "stabilisable with headroom"
+    }
+   },
+   "stability_label": "stabilisable with headroom",
+   "augmented_label_any_stabilisable": "feasible",
+   "augmented_label_headroom_required": "feasible",
+   "lqr_rollout_40Hz": {
+    "runs": 6,
+    "survived_10s": 6,
+    "max_mean_dist_last2s_m": 0.003,
+    "max_tilt_rad": 0.01,
+    "clipped_steps": 0
+   }
+  },
+  "R-bound-5": {
+   "per_rotor_margin": [
+    0.9483,
+    0.7082,
+    0.9483,
+    0.9483,
+    0.7082,
+    0.9483
+   ],
+   "margin": 0.7082,
+   "steady_label": "infeasible",
+   "lost_rotor_classes": {
+    "lost0 (rotors 0,2,3,5)": {
+     "label": "no hover equilibrium in the box"
+    },
+    "lost1 (rotors 1,4)": {
+     "label": "no hover equilibrium in the box"
+    }
+   },
+   "stability_label": "n/a (no hover equilibrium: margin < 1)",
+   "augmented_label_any_stabilisable": "infeasible",
+   "augmented_label_headroom_required": "infeasible"
+  },
+  "R-gain": {
+   "per_rotor_margin": [
+    1.0376,
+    0.7034,
+    1.0376,
+    1.0376,
+    0.7034,
+    1.0376
+   ],
+   "margin": 0.7034,
+   "steady_label": "infeasible",
+   "note": "registered as the best gain in a x100 range (0.75 at k~3); stability run at k=3",
+   "lost_rotor_classes": {
+    "lost0 (rotors 0,2,3,5)": {
+     "label": "no hover equilibrium in the box"
+    },
+    "lost1 (rotors 1,4)": {
+     "label": "no hover equilibrium in the box"
+    }
+   },
+   "stability_label": "n/a (no hover equilibrium: margin < 1)",
+   "augmented_label_any_stabilisable": "infeasible",
+   "augmented_label_headroom_required": "infeasible"
+  },
+  "R-noyaw": {
+   "per_rotor_margin": [
+    0.9183,
+    0.5165,
+    0.9183,
+    0.9183,
+    0.5165,
+    0.9183
+   ],
+   "margin": 0.5165,
+   "steady_label": "infeasible",
+   "lost_rotor_classes": {
+    "lost0 (rotors 0,2,3,5)": {
+     "label": "no hover equilibrium in the box"
+    },
+    "lost1 (rotors 1,4)": {
+     "label": "no hover equilibrium in the box"
+    }
+   },
+   "stability_label": "n/a (no hover equilibrium: margin < 1)",
+   "augmented_label_any_stabilisable": "infeasible",
+   "augmented_label_headroom_required": "infeasible"
+  },
+  "R-noyaw+B": {
+   "per_rotor_margin": [
+    1.4608,
+    1.3613,
+    1.4608,
+    1.4608,
+    1.3613,
+    1.4608
+   ],
+   "margin": 1.3613,
+   "steady_label": "feasible",
+   "lost_rotor_classes": {
+    "lost0 (rotors 0,2,3,5)": {
+     "inputs": [
+      "sp_roll",
+      "sp_pitch",
+      "sp_yaw",
+      "T"
+     ],
+     "a": [
+      2.1856,
+      -3.2784,
+      0.0,
+      0.6525
+     ],
+     "headroom_frac": [
+      0.2857,
+      0.1786,
+      0.5,
+      0.1843
+     ],
+     "inert_inputs": [
+      "sp_yaw"
+     ],
+     "saturated": [],
+     "within_10pct": [],
+     "spin_rad_s": -9.274,
+     "rotor_pwm": [
+      0.8274,
+      0.74,
+      0.5651,
+      0.4777,
+      0.5651,
+      0.74
+     ],
+     "tilt_rad": 0.0,
+     "mixer_u": [
+      0.0874,
+      -0.1311,
+      0.0
+     ],
+     "u_clip_active": false,
+     "rotor_headroom_frac": 0.2737,
+     "rotor_at_limit": false,
+     "spin_range_on_hover_family": [
+      -9.274,
+      -9.274
+     ],
+     "ctrb_rank_PBH": "14/17",
+     "ctrb_rank_saturated_removed": "14/17",
+     "uncontrollable_modes": [
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ]
+     ],
+     "stabilisable": true,
+     "stabilisable_saturated_removed": true,
+     "discrete_40Hz_ok": true,
+     "open_loop_eigs": [
+      [
+       0.0,
+       9.2738
+      ],
+      [
+       0.0,
+       -9.2738
+      ],
+      [
+       0.0,
+       9.2739
+      ],
+      [
+       0.0,
+       -9.2739
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       -0.0,
+       9.2738
+      ],
+      [
+       -0.0,
+       -9.2738
+      ],
+      [
+       -1.6487,
+       0.0
+      ],
+      [
+       -21.2661,
+       9.3204
+      ],
+      [
+       -21.2661,
+       -9.3204
+      ],
+      [
+       -78.1691,
+       0.0
+      ],
+      [
+       -88.0846,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ]
+     ],
+     "label": "stabilisable with headroom"
+    },
+    "lost1 (rotors 1,4)": {
+     "inputs": [
+      "sp_roll",
+      "sp_pitch",
+      "sp_yaw",
+      "T"
+     ],
+     "a": [
+      4.3712,
+      0.0,
+      0.0,
+      0.6525
+     ],
+     "headroom_frac": [
+      0.0715,
+      0.5,
+      0.5,
+      0.1843
+     ],
+     "inert_inputs": [
+      "sp_yaw"
+     ],
+     "saturated": [],
+     "within_10pct": [
+      "sp_roll"
+     ],
+     "spin_rad_s": 9.274,
+     "rotor_pwm": [
+      0.74,
+      0.8274,
+      0.74,
+      0.5651,
+      0.4777,
+      0.5651
+     ],
+     "tilt_rad": 0.0,
+     "mixer_u": [
+      0.1748,
+      0.0,
+      0.0
+     ],
+     "u_clip_active": false,
+     "rotor_headroom_frac": 0.2737,
+     "rotor_at_limit": false,
+     "spin_range_on_hover_family": [
+      9.274,
+      9.274
+     ],
+     "ctrb_rank_PBH": "14/17",
+     "ctrb_rank_saturated_removed": "14/17",
+     "uncontrollable_modes": [
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ]
+     ],
+     "stabilisable": true,
+     "stabilisable_saturated_removed": true,
+     "discrete_40Hz_ok": true,
+     "open_loop_eigs": [
+      [
+       0.0,
+       9.2739
+      ],
+      [
+       0.0,
+       -9.2739
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       -0.0,
+       9.2739
+      ],
+      [
+       -0.0,
+       -9.2739
+      ],
+      [
+       -0.0,
+       9.2738
+      ],
+      [
+       -0.0,
+       -9.2738
+      ],
+      [
+       -1.6487,
+       0.0
+      ],
+      [
+       -22.5801,
+       7.4747
+      ],
+      [
+       -22.5801,
+       -7.4747
+      ],
+      [
+       -74.4672,
+       0.0
+      ],
+      [
+       -89.4144,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ]
+     ],
+     "label": "stabilisable but an input sits within 10% of its bound"
+    }
+   },
+   "stability_label": "stabilisable but an input sits within 10% of its bound",
+   "augmented_label_any_stabilisable": "feasible",
+   "augmented_label_headroom_required": "infeasible",
+   "lqr_rollout_40Hz": {
+    "runs": 6,
+    "survived_10s": 6,
+    "max_mean_dist_last2s_m": 0.007,
+    "max_tilt_rad": 0.009,
+    "clipped_steps": 0
+   }
+  },
+  "R-partial": {
+   "per_rotor_margin": [
+    1.6516,
+    1.3224,
+    1.6516,
+    1.6516,
+    1.3224,
+    1.6516
+   ],
+   "margin": 1.3224,
+   "steady_label": "feasible",
+   "lost_rotor_classes": {
+    "lost0 (rotors 0,2,3,5)": {
+     "inputs": [
+      "sp_roll",
+      "sp_pitch",
+      "sp_yaw",
+      "T"
+     ],
+     "a": [
+      1.3911,
+      -2.0867,
+      -2.0867,
+      0.6227
+     ],
+     "headroom_frac": [
+      0.2786,
+      0.1679,
+      0.1679,
+      0.2216
+     ],
+     "inert_inputs": [],
+     "saturated": [],
+     "within_10pct": [],
+     "spin_rad_s": -2.686,
+     "rotor_pwm": [
+      0.782,
+      0.6304,
+      0.6151,
+      0.4635,
+      0.6151,
+      0.6304
+     ],
+     "tilt_rad": 0.0,
+     "mixer_u": [
+      0.0556,
+      -0.0835,
+      0.048
+     ],
+     "u_clip_active": false,
+     "rotor_headroom_frac": 0.389,
+     "rotor_at_limit": false,
+     "spin_range_on_hover_family": [
+      -3.64,
+      2.329
+     ],
+     "ctrb_rank_PBH": "15/17",
+     "ctrb_rank_saturated_removed": "15/17",
+     "uncontrollable_modes": [
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ]
+     ],
+     "stabilisable": true,
+     "stabilisable_saturated_removed": true,
+     "discrete_40Hz_ok": true,
+     "open_loop_eigs": [
+      [
+       0.0,
+       2.6862
+      ],
+      [
+       0.0,
+       -2.6862
+      ],
+      [
+       0.0,
+       2.6861
+      ],
+      [
+       0.0,
+       -2.6861
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       -0.0,
+       2.6862
+      ],
+      [
+       -0.0,
+       -2.6862
+      ],
+      [
+       -5.9549,
+       0.0
+      ],
+      [
+       -20.7962,
+       0.0
+      ],
+      [
+       -24.9849,
+       0.0
+      ],
+      [
+       -78.5995,
+       0.0
+      ],
+      [
+       -84.6814,
+       0.0
+      ],
+      [
+       -94.6127,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ]
+     ],
+     "label": "stabilisable with headroom"
+    },
+    "lost1 (rotors 1,4)": {
+     "inputs": [
+      "sp_roll",
+      "sp_pitch",
+      "sp_yaw",
+      "T"
+     ],
+     "a": [
+      2.7338,
+      0.0,
+      2.7338,
+      0.6222
+     ],
+     "headroom_frac": [
+      0.0649,
+      0.5,
+      0.0649,
+      0.2222
+     ],
+     "inert_inputs": [],
+     "saturated": [],
+     "within_10pct": [
+      "sp_roll",
+      "sp_yaw"
+     ],
+     "spin_rad_s": 3.274,
+     "rotor_pwm": [
+      0.6337,
+      0.7748,
+      0.6337,
+      0.6108,
+      0.4697,
+      0.6108
+     ],
+     "tilt_rad": 0.0,
+     "mixer_u": [
+      0.1094,
+      0.0,
+      -0.0432
+     ],
+     "u_clip_active": false,
+     "rotor_headroom_frac": 0.3856,
+     "rotor_at_limit": false,
+     "spin_range_on_hover_family": [
+      -2.329,
+      3.64
+     ],
+     "ctrb_rank_PBH": "15/17",
+     "ctrb_rank_saturated_removed": "15/17",
+     "uncontrollable_modes": [
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ]
+     ],
+     "stabilisable": true,
+     "stabilisable_saturated_removed": true,
+     "discrete_40Hz_ok": true,
+     "open_loop_eigs": [
+      [
+       0.0,
+       3.2744
+      ],
+      [
+       0.0,
+       -3.2744
+      ],
+      [
+       0.0,
+       3.2743
+      ],
+      [
+       0.0,
+       -3.2743
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       -0.0,
+       3.2744
+      ],
+      [
+       -0.0,
+       -3.2744
+      ],
+      [
+       -6.0608,
+       0.0
+      ],
+      [
+       -18.7586,
+       0.0
+      ],
+      [
+       -28.908,
+       0.0
+      ],
+      [
+       -75.3738,
+       0.0
+      ],
+      [
+       -86.1583,
+       0.0
+      ],
+      [
+       -94.6437,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ]
+     ],
+     "label": "stabilisable but an input sits within 10% of its bound"
+    }
+   },
+   "stability_label": "stabilisable but an input sits within 10% of its bound",
+   "augmented_label_any_stabilisable": "feasible",
+   "augmented_label_headroom_required": "infeasible",
+   "lqr_rollout_40Hz": {
+    "runs": 6,
+    "survived_10s": 6,
+    "max_mean_dist_last2s_m": 0.007,
+    "max_tilt_rad": 0.01,
+    "clipped_steps": 0
+   }
+  },
+  "R-bound-12": {
+   "per_rotor_margin": [
+    1.5214,
+    1.5214,
+    1.5214,
+    1.5214,
+    1.5214,
+    1.5214
+   ],
+   "margin": 1.5214,
+   "steady_label": "feasible",
+   "lost_rotor_classes": {
+    "lost0 (rotors 0,2,3,5)": {
+     "inputs": [
+      "sp_roll",
+      "sp_pitch",
+      "sp_yaw",
+      "T"
+     ],
+     "a": [
+      2.5373,
+      -3.8059,
+      -7.8994,
+      0.6633
+     ],
+     "headroom_frac": [
+      0.3943,
+      0.3414,
+      0.1709,
+      0.1709
+     ],
+     "inert_inputs": [],
+     "saturated": [],
+     "within_10pct": [],
+     "spin_rad_s": -8.306,
+     "rotor_pwm": [
+      0.8988,
+      0.7323,
+      0.5943,
+      0.4278,
+      0.5943,
+      0.7323
+     ],
+     "tilt_rad": 0.0,
+     "mixer_u": [
+      0.1015,
+      -0.1522,
+      0.0325
+     ],
+     "u_clip_active": false,
+     "rotor_headroom_frac": 0.2818,
+     "rotor_at_limit": false,
+     "spin_range_on_hover_family": [
+      -11.125,
+      -6.844
+     ],
+     "ctrb_rank_PBH": "15/17",
+     "ctrb_rank_saturated_removed": "15/17",
+     "uncontrollable_modes": [
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ]
+     ],
+     "stabilisable": true,
+     "stabilisable_saturated_removed": true,
+     "discrete_40Hz_ok": true,
+     "open_loop_eigs": [
+      [
+       0.0,
+       8.3057
+      ],
+      [
+       0.0,
+       -8.3057
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       -0.0,
+       8.3057
+      ],
+      [
+       -0.0,
+       -8.3057
+      ],
+      [
+       -0.0,
+       8.3057
+      ],
+      [
+       -0.0,
+       -8.3057
+      ],
+      [
+       -5.62,
+       0.0
+      ],
+      [
+       -22.5638,
+       7.8332
+      ],
+      [
+       -22.5638,
+       -7.8332
+      ],
+      [
+       -77.4681,
+       0.0
+      ],
+      [
+       -85.6502,
+       0.0
+      ],
+      [
+       -96.3696,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ]
+     ],
+     "label": "stabilisable with headroom"
+    },
+    "lost1 (rotors 1,4)": {
+     "inputs": [
+      "sp_roll",
+      "sp_pitch",
+      "sp_yaw",
+      "T"
+     ],
+     "a": [
+      5.0745,
+      0.0,
+      7.8994,
+      0.6633
+     ],
+     "headroom_frac": [
+      0.2886,
+      0.5,
+      0.1709,
+      0.1709
+     ],
+     "inert_inputs": [],
+     "saturated": [],
+     "within_10pct": [],
+     "spin_rad_s": 8.306,
+     "rotor_pwm": [
+      0.7323,
+      0.8988,
+      0.7323,
+      0.5943,
+      0.4278,
+      0.5943
+     ],
+     "tilt_rad": 0.0,
+     "mixer_u": [
+      0.203,
+      0.0,
+      -0.0325
+     ],
+     "u_clip_active": false,
+     "rotor_headroom_frac": 0.2818,
+     "rotor_at_limit": false,
+     "spin_range_on_hover_family": [
+      6.844,
+      11.125
+     ],
+     "ctrb_rank_PBH": "15/17",
+     "ctrb_rank_saturated_removed": "15/17",
+     "uncontrollable_modes": [
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ]
+     ],
+     "stabilisable": true,
+     "stabilisable_saturated_removed": true,
+     "discrete_40Hz_ok": true,
+     "open_loop_eigs": [
+      [
+       0.0,
+       8.3057
+      ],
+      [
+       0.0,
+       -8.3057
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       -0.0,
+       8.3057
+      ],
+      [
+       -0.0,
+       -8.3057
+      ],
+      [
+       -0.0,
+       8.3057
+      ],
+      [
+       -0.0,
+       -8.3057
+      ],
+      [
+       -5.6052,
+       0.0
+      ],
+      [
+       -24.0107,
+       5.4948
+      ],
+      [
+       -24.0107,
+       -5.4948
+      ],
+      [
+       -73.5158,
+       0.0
+      ],
+      [
+       -86.9022,
+       0.0
+      ],
+      [
+       -96.4691,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ]
+     ],
+     "label": "stabilisable with headroom"
+    }
+   },
+   "stability_label": "stabilisable with headroom",
+   "augmented_label_any_stabilisable": "feasible",
+   "augmented_label_headroom_required": "feasible",
+   "lqr_rollout_40Hz": {
+    "runs": 6,
+    "survived_10s": 6,
+    "max_mean_dist_last2s_m": 0.003,
+    "max_tilt_rad": 0.007,
+    "clipped_steps": 0
+   }
+  },
+  "R-noyaw-B8": {
+   "per_rotor_margin": [
+    1.4608,
+    1.4608,
+    1.4608,
+    1.4608,
+    1.4608,
+    1.4608
+   ],
+   "margin": 1.4608,
+   "steady_label": "feasible",
+   "lost_rotor_classes": {
+    "lost0 (rotors 0,2,3,5)": {
+     "inputs": [
+      "sp_roll",
+      "sp_pitch",
+      "sp_yaw",
+      "T"
+     ],
+     "a": [
+      2.1856,
+      -3.2784,
+      0.0,
+      0.6525
+     ],
+     "headroom_frac": [
+      0.3634,
+      0.2951,
+      0.5,
+      0.1843
+     ],
+     "inert_inputs": [
+      "sp_yaw"
+     ],
+     "saturated": [],
+     "within_10pct": [],
+     "spin_rad_s": -9.274,
+     "rotor_pwm": [
+      0.8274,
+      0.74,
+      0.5651,
+      0.4777,
+      0.5651,
+      0.74
+     ],
+     "tilt_rad": 0.0,
+     "mixer_u": [
+      0.0874,
+      -0.1311,
+      0.0
+     ],
+     "u_clip_active": false,
+     "rotor_headroom_frac": 0.2737,
+     "rotor_at_limit": false,
+     "spin_range_on_hover_family": [
+      -9.274,
+      -9.274
+     ],
+     "ctrb_rank_PBH": "14/17",
+     "ctrb_rank_saturated_removed": "14/17",
+     "uncontrollable_modes": [
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ]
+     ],
+     "stabilisable": true,
+     "stabilisable_saturated_removed": true,
+     "discrete_40Hz_ok": true,
+     "open_loop_eigs": [
+      [
+       0.0,
+       9.2739
+      ],
+      [
+       0.0,
+       -9.2739
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       -0.0,
+       9.2739
+      ],
+      [
+       -0.0,
+       -9.2739
+      ],
+      [
+       -0.0,
+       9.2738
+      ],
+      [
+       -0.0,
+       -9.2738
+      ],
+      [
+       -1.6487,
+       0.0
+      ],
+      [
+       -21.2661,
+       9.3204
+      ],
+      [
+       -21.2661,
+       -9.3204
+      ],
+      [
+       -78.1691,
+       0.0
+      ],
+      [
+       -88.0846,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ]
+     ],
+     "label": "stabilisable with headroom"
+    },
+    "lost1 (rotors 1,4)": {
+     "inputs": [
+      "sp_roll",
+      "sp_pitch",
+      "sp_yaw",
+      "T"
+     ],
+     "a": [
+      4.3712,
+      0.0,
+      0.0,
+      0.6525
+     ],
+     "headroom_frac": [
+      0.2268,
+      0.5,
+      0.5,
+      0.1843
+     ],
+     "inert_inputs": [
+      "sp_yaw"
+     ],
+     "saturated": [],
+     "within_10pct": [],
+     "spin_rad_s": 9.274,
+     "rotor_pwm": [
+      0.74,
+      0.8274,
+      0.74,
+      0.5651,
+      0.4777,
+      0.5651
+     ],
+     "tilt_rad": 0.0,
+     "mixer_u": [
+      0.1748,
+      0.0,
+      0.0
+     ],
+     "u_clip_active": false,
+     "rotor_headroom_frac": 0.2737,
+     "rotor_at_limit": false,
+     "spin_range_on_hover_family": [
+      9.274,
+      9.274
+     ],
+     "ctrb_rank_PBH": "14/17",
+     "ctrb_rank_saturated_removed": "14/17",
+     "uncontrollable_modes": [
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ]
+     ],
+     "stabilisable": true,
+     "stabilisable_saturated_removed": true,
+     "discrete_40Hz_ok": true,
+     "open_loop_eigs": [
+      [
+       0.0,
+       9.2739
+      ],
+      [
+       0.0,
+       -9.2739
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       -0.0,
+       9.2738
+      ],
+      [
+       -0.0,
+       -9.2738
+      ],
+      [
+       -0.0,
+       9.2739
+      ],
+      [
+       -0.0,
+       -9.2739
+      ],
+      [
+       -1.6487,
+       0.0
+      ],
+      [
+       -22.5801,
+       7.4747
+      ],
+      [
+       -22.5801,
+       -7.4747
+      ],
+      [
+       -74.4672,
+       0.0
+      ],
+      [
+       -89.4144,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ]
+     ],
+     "label": "stabilisable with headroom"
+    }
+   },
+   "stability_label": "stabilisable with headroom",
+   "augmented_label_any_stabilisable": "feasible",
+   "augmented_label_headroom_required": "feasible",
+   "lqr_rollout_40Hz": {
+    "runs": 6,
+    "survived_10s": 6,
+    "max_mean_dist_last2s_m": 0.006,
+    "max_tilt_rad": 0.007,
+    "clipped_steps": 0
+   }
+  },
+  "R-bound-50": {
+   "per_rotor_margin": [
+    1.7125,
+    1.7125,
+    1.7125,
+    1.7125,
+    1.7125,
+    1.7125
+   ],
+   "margin": 1.7125,
+   "steady_label": "feasible",
+   "lost_rotor_classes": {
+    "lost0 (rotors 0,2,3,5)": {
+     "inputs": [
+      "sp_roll",
+      "sp_pitch",
+      "sp_yaw",
+      "T"
+     ],
+     "a": [
+      0.4417,
+      -0.6626,
+      -17.2905,
+      0.5383
+     ],
+     "headroom_frac": [
+      0.4956,
+      0.4934,
+      0.3271,
+      0.3271
+     ],
+     "inert_inputs": [],
+     "saturated": [],
+     "within_10pct": [],
+     "spin_rad_s": -14.343,
+     "rotor_pwm": [
+      0.3379,
+      0.7918,
+      0.2848,
+      0.7388,
+      0.2848,
+      0.7918
+     ],
+     "tilt_rad": 0.0,
+     "mixer_u": [
+      0.0177,
+      -0.0265,
+      -0.2358
+     ],
+     "u_clip_active": false,
+     "rotor_headroom_frac": 0.2192,
+     "rotor_at_limit": false,
+     "spin_range_on_hover_family": [
+      -15.66,
+      -6.844
+     ],
+     "ctrb_rank_PBH": "15/17",
+     "ctrb_rank_saturated_removed": "15/17",
+     "uncontrollable_modes": [
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ]
+     ],
+     "stabilisable": true,
+     "stabilisable_saturated_removed": true,
+     "discrete_40Hz_ok": true,
+     "open_loop_eigs": [
+      [
+       0.0,
+       14.3429
+      ],
+      [
+       0.0,
+       -14.3429
+      ],
+      [
+       0.0,
+       14.3429
+      ],
+      [
+       0.0,
+       -14.3429
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       -0.0,
+       14.3429
+      ],
+      [
+       -0.0,
+       -14.3429
+      ],
+      [
+       -8.0559,
+       0.0
+      ],
+      [
+       -18.9381,
+       17.1373
+      ],
+      [
+       -18.9381,
+       -17.1373
+      ],
+      [
+       -85.0967,
+       2.4491
+      ],
+      [
+       -85.0967,
+       -2.4491
+      ],
+      [
+       -94.6983,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ]
+     ],
+     "label": "stabilisable with headroom"
+    },
+    "lost1 (rotors 1,4)": {
+     "inputs": [
+      "sp_roll",
+      "sp_pitch",
+      "sp_yaw",
+      "T"
+     ],
+     "a": [
+      0.8835,
+      0.0,
+      17.2905,
+      0.5383
+     ],
+     "headroom_frac": [
+      0.4912,
+      0.5,
+      0.3271,
+      0.3271
+     ],
+     "inert_inputs": [],
+     "saturated": [],
+     "within_10pct": [],
+     "spin_rad_s": 14.343,
+     "rotor_pwm": [
+      0.7918,
+      0.3379,
+      0.7918,
+      0.2848,
+      0.7388,
+      0.2848
+     ],
+     "tilt_rad": 0.0,
+     "mixer_u": [
+      0.0353,
+      0.0,
+      0.2358
+     ],
+     "u_clip_active": false,
+     "rotor_headroom_frac": 0.2192,
+     "rotor_at_limit": false,
+     "spin_range_on_hover_family": [
+      6.844,
+      15.065
+     ],
+     "ctrb_rank_PBH": "15/17",
+     "ctrb_rank_saturated_removed": "15/17",
+     "uncontrollable_modes": [
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ]
+     ],
+     "stabilisable": true,
+     "stabilisable_saturated_removed": true,
+     "discrete_40Hz_ok": true,
+     "open_loop_eigs": [
+      [
+       0.0,
+       14.3428
+      ],
+      [
+       0.0,
+       -14.3428
+      ],
+      [
+       0.0,
+       14.3429
+      ],
+      [
+       0.0,
+       -14.3429
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       -0.0,
+       14.3429
+      ],
+      [
+       -0.0,
+       -14.3429
+      ],
+      [
+       -8.0561,
+       0.0
+      ],
+      [
+       -19.33,
+       17.0249
+      ],
+      [
+       -19.33,
+       -17.0249
+      ],
+      [
+       -83.6216,
+       0.0
+      ],
+      [
+       -85.8668,
+       0.0
+      ],
+      [
+       -94.7239,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ],
+      [
+       -100.0,
+       0.0
+      ]
+     ],
+     "label": "stabilisable with headroom"
+    }
+   },
+   "stability_label": "stabilisable with headroom",
+   "augmented_label_any_stabilisable": "feasible",
+   "augmented_label_headroom_required": "feasible",
+   "lqr_rollout_40Hz": {
+    "runs": 6,
+    "survived_10s": 6,
+    "max_mean_dist_last2s_m": 0.015,
+    "max_tilt_rad": 0.026,
+    "clipped_steps": 0
+   }
+  }
+ },
+ "hint50": {
+  "lost0": [
+   {
+    "spin": -8,
+    "hover": true,
+    "a": [
+     2.65,
+     -3.974,
+     -7.472,
+     0.666
+    ],
+    "pwm": [
+     0.921,
+     0.73,
+     0.603,
+     0.412,
+     0.603,
+     0.73
+    ],
+    "min_headroom_all": 0.1671,
+    "policy_headroom": [
+     0.474,
+     0.46,
+     0.425,
+     0.167
+    ],
+    "rotor_headroom_min": 0.2842,
+    "stabilisable": true,
+    "open_loop_max_real": 2.9940893392765353e-05
+   },
+   {
+    "spin": -10,
+    "hover": true,
+    "a": [
+     1.926,
+     -2.889,
+     -10.326,
+     0.643
+    ],
+    "pwm": [
+     0.771,
+     0.746,
+     0.54,
+     0.515,
+     0.54,
+     0.746
+    ],
+    "min_headroom_all": 0.1962,
+    "policy_headroom": [
+     0.481,
+     0.471,
+     0.397,
+     0.196
+    ],
+    "rotor_headroom_min": 0.2671,
+    "stabilisable": true,
+    "open_loop_max_real": 2.0801610036541985e-05
+   },
+   {
+    "spin": -12,
+    "hover": true,
+    "a": [
+     1.228,
+     -1.843,
+     -13.348,
+     0.609
+    ],
+    "pwm": [
+     0.599,
+     0.766,
+     0.452,
+     0.618,
+     0.452,
+     0.766
+    ],
+    "min_headroom_all": 0.2393,
+    "policy_headroom": [
+     0.488,
+     0.482,
+     0.367,
+     0.239
+    ],
+    "rotor_headroom_min": 0.2468,
+    "stabilisable": true,
+    "open_loop_max_real": 2.8863838760740707e-05
+   },
+   {
+    "spin": -13,
+    "hover": true,
+    "a": [
+     0.889,
+     -1.333,
+     -14.953,
+     0.584
+    ],
+    "pwm": [
+     0.499,
+     0.776,
+     0.393,
+     0.67,
+     0.393,
+     0.776
+    ],
+    "min_headroom_all": 0.2355,
+    "policy_headroom": [
+     0.491,
+     0.487,
+     0.35,
+     0.269
+    ],
+    "rotor_headroom_min": 0.2355,
+    "stabilisable": true,
+    "open_loop_max_real": 2.261922706176389e-05
+   },
+   {
+    "spin": -14,
+    "hover": true,
+    "a": [
+     0.555,
+     -0.832,
+     -16.665,
+     0.552
+    ],
+    "pwm": [
+     0.384,
+     0.788,
+     0.317,
+     0.721,
+     0.317,
+     0.788
+    ],
+    "min_headroom_all": 0.2234,
+    "policy_headroom": [
+     0.494,
+     0.492,
+     0.333,
+     0.31
+    ],
+    "rotor_headroom_min": 0.2234,
+    "stabilisable": true,
+    "open_loop_max_real": 4.0696179793114144e-05
+   },
+   {
+    "spin": -14.5,
+    "hover": true,
+    "a": [
+     0.39,
+     -0.585,
+     -17.587,
+     0.531
+    ],
+    "pwm": [
+     0.315,
+     0.794,
+     0.269,
+     0.747,
+     0.269,
+     0.794
+    ],
+    "min_headroom_all": 0.2172,
+    "policy_headroom": [
+     0.496,
+     0.494,
+     0.324,
+     0.336
+    ],
+    "rotor_headroom_min": 0.2172,
+    "stabilisable": true,
+    "open_loop_max_real": 3.0858602571414886e-05
+   },
+   {
+    "spin": -15,
+    "hover": true,
+    "a": [
+     0.227,
+     -0.34,
+     -18.593,
+     0.503
+    ],
+    "pwm": [
+     0.234,
+     0.8,
+     0.207,
+     0.773,
+     0.207,
+     0.8
+    ],
+    "min_headroom_all": 0.1651,
+    "policy_headroom": [
+     0.498,
+     0.497,
+     0.314,
+     0.371
+    ],
+    "rotor_headroom_min": 0.1651,
+    "stabilisable": true,
+    "open_loop_max_real": 3.441134466006025e-05,
+    "lqr_rollouts": [
+     {
+      "survived_s": 10.0,
+      "dist": 0.04723903799321189,
+      "spin": -14.344220325090209,
+      "clipped": 0
+     },
+     {
+      "survived_s": 10.0,
+      "dist": 0.046180932631533056,
+      "spin": -14.375026411536854,
+      "clipped": 0
+     },
+     {
+      "survived_s": 10.0,
+      "dist": 0.0473331388156082,
+      "spin": -14.36348794298651,
+      "clipped": 0
+     }
+    ]
+   },
+   {
+    "spin": -15.3,
+    "hover": true,
+    "a": [
+     0.129,
+     -0.194,
+     -19.276,
+     0.48
+    ],
+    "pwm": [
+     0.173,
+     0.804,
+     0.157,
+     0.788,
+     0.157,
+     0.804
+    ],
+    "min_headroom_all": 0.1127,
+    "policy_headroom": [
+     0.499,
+     0.498,
+     0.307,
+     0.4
+    ],
+    "rotor_headroom_min": 0.1127,
+    "stabilisable": true,
+    "open_loop_max_real": 2.3357934651503708e-05
+   },
+   {
+    "spin": -15.6,
+    "hover": true,
+    "a": [
+     0.032,
+     -0.048,
+     -20.137,
+     0.443
+    ],
+    "pwm": [
+     0.083,
+     0.807,
+     0.079,
+     0.804,
+     0.079,
+     0.807
+    ],
+    "min_headroom_all": 0.0305,
+    "policy_headroom": [
+     0.5,
+     0.5,
+     0.299,
+     0.446
+    ],
+    "rotor_headroom_min": 0.0305,
+    "stabilisable": true,
+    "open_loop_max_real": 2.5582693218234098e-05
+   }
+  ],
+  "lost1": [
+   {
+    "spin": 8,
+    "hover": true,
+    "a": [
+     5.299,
+     0.0,
+     7.472,
+     0.666
+    ],
+    "pwm": [
+     0.73,
+     0.921,
+     0.73,
+     0.603,
+     0.412,
+     0.603
+    ],
+    "min_headroom_all": 0.1671,
+    "policy_headroom": [
+     0.447,
+     0.5,
+     0.425,
+     0.167
+    ],
+    "rotor_headroom_min": 0.2842,
+    "stabilisable": true,
+    "open_loop_max_real": 2.6900505591562292e-05
+   },
+   {
+    "spin": 10,
+    "hover": true,
+    "a": [
+     3.852,
+     0.0,
+     10.326,
+     0.643
+    ],
+    "pwm": [
+     0.746,
+     0.771,
+     0.746,
+     0.54,
+     0.515,
+     0.54
+    ],
+    "min_headroom_all": 0.1962,
+    "policy_headroom": [
+     0.461,
+     0.5,
+     0.397,
+     0.196
+    ],
+    "rotor_headroom_min": 0.2671,
+    "stabilisable": true,
+    "open_loop_max_real": 3.782108215059094e-05
+   },
+   {
+    "spin": 12,
+    "hover": true,
+    "a": [
+     2.457,
+     0.0,
+     13.348,
+     0.609
+    ],
+    "pwm": [
+     0.766,
+     0.599,
+     0.766,
+     0.452,
+     0.618,
+     0.452
+    ],
+    "min_headroom_all": 0.2393,
+    "policy_headroom": [
+     0.475,
+     0.5,
+     0.367,
+     0.239
+    ],
+    "rotor_headroom_min": 0.2468,
+    "stabilisable": true,
+    "open_loop_max_real": 2.504341377037095e-05
+   },
+   {
+    "spin": 13,
+    "hover": true,
+    "a": [
+     1.777,
+     0.0,
+     14.953,
+     0.584
+    ],
+    "pwm": [
+     0.776,
+     0.499,
+     0.776,
+     0.393,
+     0.67,
+     0.393
+    ],
+    "min_headroom_all": 0.2355,
+    "policy_headroom": [
+     0.482,
+     0.5,
+     0.35,
+     0.269
+    ],
+    "rotor_headroom_min": 0.2355,
+    "stabilisable": true,
+    "open_loop_max_real": 3.8507962931785106e-05
+   },
+   {
+    "spin": 14,
+    "hover": true,
+    "a": [
+     1.11,
+     0.0,
+     16.665,
+     0.552
+    ],
+    "pwm": [
+     0.788,
+     0.384,
+     0.788,
+     0.317,
+     0.721,
+     0.317
+    ],
+    "min_headroom_all": 0.2234,
+    "policy_headroom": [
+     0.489,
+     0.5,
+     0.333,
+     0.31
+    ],
+    "rotor_headroom_min": 0.2234,
+    "stabilisable": true,
+    "open_loop_max_real": 2.0171134812250732e-05
+   },
+   {
+    "spin": 14.5,
+    "hover": true,
+    "a": [
+     0.78,
+     0.0,
+     17.587,
+     0.531
+    ],
+    "pwm": [
+     0.794,
+     0.315,
+     0.794,
+     0.269,
+     0.747,
+     0.269
+    ],
+    "min_headroom_all": 0.2172,
+    "policy_headroom": [
+     0.492,
+     0.5,
+     0.324,
+     0.336
+    ],
+    "rotor_headroom_min": 0.2172,
+    "stabilisable": true,
+    "open_loop_max_real": 3.307806108905821e-05
+   },
+   {
+    "spin": 15,
+    "hover": true,
+    "a": [
+     0.453,
+     0.0,
+     18.593,
+     0.503
+    ],
+    "pwm": [
+     0.8,
+     0.234,
+     0.8,
+     0.207,
+     0.773,
+     0.207
+    ],
+    "min_headroom_all": 0.1651,
+    "policy_headroom": [
+     0.495,
+     0.5,
+     0.314,
+     0.371
+    ],
+    "rotor_headroom_min": 0.1651,
+    "stabilisable": true,
+    "open_loop_max_real": 3.435377466077733e-05,
+    "lqr_rollouts": [
+     {
+      "survived_s": 10.0,
+      "dist": 0.04455983614475686,
+      "spin": 14.419213645316251,
+      "clipped": 0
+     },
+     {
+      "survived_s": 10.0,
+      "dist": 0.048402287890614924,
+      "spin": 14.338800743108678,
+      "clipped": 0
+     },
+     {
+      "survived_s": 10.0,
+      "dist": 0.047231006887947076,
+      "spin": 14.363848135759872,
+      "clipped": 0
+     }
+    ]
+   },
+   {
+    "spin": 15.3,
+    "hover": true,
+    "a": [
+     0.258,
+     0.0,
+     19.276,
+     0.48
+    ],
+    "pwm": [
+     0.804,
+     0.173,
+     0.804,
+     0.157,
+     0.788,
+     0.157
+    ],
+    "min_headroom_all": 0.1127,
+    "policy_headroom": [
+     0.497,
+     0.5,
+     0.307,
+     0.4
+    ],
+    "rotor_headroom_min": 0.1127,
+    "stabilisable": true,
+    "open_loop_max_real": 3.545941677591376e-05
+   },
+   {
+    "spin": 15.6,
+    "hover": true,
+    "a": [
+     0.064,
+     0.0,
+     20.137,
+     0.443
+    ],
+    "pwm": [
+     0.807,
+     0.083,
+     0.807,
+     0.079,
+     0.804,
+     0.079
+    ],
+    "min_headroom_all": 0.0305,
+    "policy_headroom": [
+     0.499,
+     0.5,
+     0.299,
+     0.446
+    ],
+    "rotor_headroom_min": 0.0305,
+    "stabilisable": true,
+    "open_loop_max_real": 2.1119759806206124e-05
+   }
+  ]
+ },
+ "integrator": {
+  "roll_pitch_R-noyaw": {
+   "1.0": {
+    "U_needed": 0.1786331476611598,
+    "I_needed": 0.05296944151756808,
+    "wind_rate_per_s": 1.5707963267948965e-06,
+    "time_s": 33721.393801352104
+   },
+   "1.15": {
+    "U_needed": 0.1937672738090364,
+    "I_needed": 0.06810356766544468,
+    "wind_rate_per_s": 1.5707963267948965e-06,
+    "time_s": 43356.07774459557
+   }
+  },
+  "roll_pitch_max_in_10s": 1.5707963267948964e-05,
+  "R-stock_with_rollpitch_reach_1": [
+   1.037633850428988,
+   0.8461841381371362
+  ],
+  "R-bound-5_with_rollpitch_reach_1": [
+   1.037633850428988,
+   0.9721446226451047
+  ],
+  "yaw_against_spin": {
+   "R-partial": {
+    "0.0": {
+     "margins": [
+      1.6512841404767167,
+      1.3206041438288918
+     ],
+     "spins": [
+      -3.8720365331929214,
+      3.7628222987427606
+     ]
+    },
+    "0.01": {
+     "margins": [
+      1.6470153082101566,
+      1.3128149562894573
+     ],
+     "spins": [
+      -3.7602362196585384,
+      3.6473114638250905
+     ]
+    },
+    "0.02": {
+     "margins": [
+      1.6428578098326079,
+      1.3052234132831708
+     ],
+     "spins": [
+      -3.648170767986507,
+      3.531571134817251
+     ]
+    },
+    "0.05": {
+     "margins": [
+      1.6310621077026022,
+      1.2836676348543299
+     ],
+     "spins": [
+      -3.310290687979063,
+      3.1829242181059523
+     ]
+    },
+    "0.1": {
+     "margins": [
+      1.613717891244812,
+      1.2520115399323564
+     ],
+     "spins": [
+      -2.7409912601477293,
+      2.596788101946409
+     ]
+    },
+    "0.2": {
+     "margins": [
+      1.5882485994396327,
+      1.2063736966920073
+     ],
+     "spins": [
+      -1.5751596288771281,
+      1.4031562705705485
+     ]
+    },
+    "0.5": {
+     "margins": [
+      0.0,
+      0.0
+     ],
+     "spins": [
+      null,
+      null
+     ]
+    },
+    "1.0": {
+     "margins": [
+      0.0,
+      0.0
+     ],
+     "spins": [
+      null,
+      null
+     ]
+    }
+   },
+   "R-bound": {
+    "0.0": {
+     "margins": [
+      1.3147860987542528,
+      1.3147851660461571
+     ],
+     "spins": [
+      -9.945641684401332,
+      9.945641954849519
+     ]
+    },
+    "0.01": {
+     "margins": [
+      1.304066576842727,
+      1.3040656483491537
+     ],
+     "spins": [
+      -9.849172350228425,
+      9.849172637818695
+     ]
+    },
+    "0.02": {
+     "margins": [
+      1.2934278069068623,
+      1.293426882514465
+     ],
+     "spins": [
+      -9.752884655492494,
+      9.752884959880438
+     ]
+    },
+    "0.05": {
+     "margins": [
+      1.2619814403610001,
+      1.2619805276202527
+     ],
+     "spins": [
+      -9.465017449439284,
+      9.465017802407282
+     ]
+    },
+    "0.1": {
+     "margins": [
+      1.211059929506263,
+      1.2110590341373184
+     ],
+     "spins": [
+      -8.98805541342327,
+      8.9880558429311
+     ]
+    },
+    "0.2": {
+     "margins": [
+      1.114331607511562,
+      1.1143307400661722
+     ],
+     "spins": [
+      -8.041584688539068,
+      8.041585263949496
+     ]
+    },
+    "0.5": {
+     "margins": [
+      0.8590081770299555,
+      0.8590073297158046
+     ],
+     "spins": [
+      -5.21854432248166,
+      5.2185454343221
+     ]
+    },
+    "1.0": {
+     "margins": [
+      0.0,
+      0.0
+     ],
+     "spins": [
+      null,
+      null
+     ]
+    }
+   }
+  }
+ },
+ "strict_reading_check_R_partial": {
+  "0.1": {
+   "I0": 0.1,
+   "u": [
+    0.1257,
+    0.0,
+    -0.0564,
+    0.6971
+   ],
+   "Fz_over_W": 1.252060496839955,
+   "tilt": 0.00012072181438557613,
+   "spin": 2.6007285331789385,
+   "strict_interval": [
+    -1.0,
+    1.0
+   ],
+   "u_yaw_inside_strict": true,
+   "roll_pitch_inside": false
+  },
+  "0.2": {
+   "I0": 0.2,
+   "u": [
+    0.1257,
+    0.0,
+    -0.0609,
+    0.6848
+   ],
+   "Fz_over_W": 1.2064275011213001,
+   "tilt": 0.00012913618089387195,
+   "spin": 1.4132616913018028,
+   "strict_interval": [
+    -1.0,
+    1.0
+   ],
+   "u_yaw_inside_strict": true,
+   "roll_pitch_inside": false
+  },
+  "strict_resolve_class1": 1.0369585733061253
+ }
+}

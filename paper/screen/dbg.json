@@ -1,0 +1,120 @@
+[
+ {
+  "row": "R6a_hex",
+  "env_id": "PyFlyt/Multirotor-Rotor-Fault-v0",
+  "vehicle": "HEX_X",
+  "flight_mode": -1,
+  "faults": "none (num_faults=0)",
+  "observe_faults": true,
+  "seeds": "0..19",
+  "agent_hz": 40,
+  "max_duration_s": 10.0,
+  "success": 3,
+  "no_failure": 3,
+  "n": 3,
+  "mean_final2s_dist": 0.03162148280648792,
+  "median_fail_time_s": null,
+  "mean_abs_yawrate_last2s": 0.021810251533300445,
+  "episodes": [
+   {
+    "seed": 0,
+    "steps": 400,
+    "time_s": 10.0,
+    "collision": false,
+    "oob": false,
+    "no_failure": true,
+    "final2s_dist": 0.033922803268581735,
+    "success": true,
+    "fault": [],
+    "max_dist": 0.22928597292131583,
+    "mean_abs_yawrate_last2s": 0.023411494792066133
+   },
+   {
+    "seed": 1,
+    "steps": 400,
+    "time_s": 10.0,
+    "collision": false,
+    "oob": false,
+    "no_failure": true,
+    "final2s_dist": 0.031139873195892776,
+    "success": true,
+    "fault": [],
+    "max_dist": 0.22830136588645877,
+    "mean_abs_yawrate_last2s": 0.016000612384176674
+   },
+   {
+    "seed": 2,
+    "steps": 400,
+    "time_s": 10.0,
+    "collision": false,
+    "oob": false,
+    "no_failure": true,
+    "final2s_dist": 0.02980177195498924,
+    "success": true,
+    "fault": [],
+    "max_dist": 0.22889725070970246,
+    "mean_abs_yawrate_last2s": 0.026018647423658524
+   }
+  ],
+  "wall_s": 0.3780989646911621
+ },
+ {
+  "row": "R6b_hex",
+  "env_id": "PyFlyt/Multirotor-Rotor-Fault-v0",
+  "vehicle": "HEX_X",
+  "flight_mode": 0,
+  "faults": "none (num_faults=0)",
+  "observe_faults": true,
+  "seeds": "0..19",
+  "agent_hz": 40,
+  "max_duration_s": 10.0,
+  "success": 3,
+  "no_failure": 3,
+  "n": 3,
+  "mean_final2s_dist": 0.01679980043568816,
+  "median_fail_time_s": null,
+  "mean_abs_yawrate_last2s": 0.014082175836599277,
+  "episodes": [
+   {
+    "seed": 0,
+    "steps": 400,
+    "time_s": 10.0,
+    "collision": false,
+    "oob": false,
+    "no_failure": true,
+    "final2s_dist": 0.017019507589297753,
+    "success": true,
+    "fault": [],
+    "max_dist": 0.2238894535985886,
+    "mean_abs_yawrate_last2s": 0.01489572790146836
+   },
+   {
+    "seed": 1,
+    "steps": 400,
+    "time_s": 10.0,
+    "collision": false,
+    "oob": false,
+    "no_failure": true,
+    "final2s_dist": 0.017738113225905915,
+    "success": true,
+    "fault": [],
+    "max_dist": 0.22402824375501643,
+    "mean_abs_yawrate_last2s": 0.010880676797094044
+   },
+   {
+    "seed": 2,
+    "steps": 400,
+    "time_s": 10.0,
+    "collision": false,
+    "oob": false,
+    "no_failure": true,
+    "final2s_dist": 0.01564178049186081,
+    "success": true,
+    "fault": [],
+    "max_dist": 0.22484516464462823,
+    "mean_abs_yawrate_last2s": 0.016470122811235423
+   }
+  ],
+  "wall_s": 0.4029068946838379
+ }
+]

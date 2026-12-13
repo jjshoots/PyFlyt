@@ -1,0 +1,550 @@
+{
+ "lost0": [
+  {
+   "spin": -8,
+   "hover": true,
+   "a": [
+    2.65,
+    -3.974,
+    -7.472,
+    0.666
+   ],
+   "pwm": [
+    0.921,
+    0.73,
+    0.603,
+    0.412,
+    0.603,
+    0.73
+   ],
+   "min_headroom_all": 0.1671,
+   "policy_headroom": [
+    0.474,
+    0.46,
+    0.425,
+    0.167
+   ],
+   "rotor_headroom_min": 0.2842,
+   "stabilisable": true,
+   "open_loop_max_real": 2.9940893392765353e-05
+  },
+  {
+   "spin": -10,
+   "hover": true,
+   "a": [
+    1.926,
+    -2.889,
+    -10.326,
+    0.643
+   ],
+   "pwm": [
+    0.771,
+    0.746,
+    0.54,
+    0.515,
+    0.54,
+    0.746
+   ],
+   "min_headroom_all": 0.1962,
+   "policy_headroom": [
+    0.481,
+    0.471,
+    0.397,
+    0.196
+   ],
+   "rotor_headroom_min": 0.2671,
+   "stabilisable": true,
+   "open_loop_max_real": 2.0801610036541985e-05
+  },
+  {
+   "spin": -12,
+   "hover": true,
+   "a": [
+    1.228,
+    -1.843,
+    -13.348,
+    0.609
+   ],
+   "pwm": [
+    0.599,
+    0.766,
+    0.452,
+    0.618,
+    0.452,
+    0.766
+   ],
+   "min_headroom_all": 0.2393,
+   "policy_headroom": [
+    0.488,
+    0.482,
+    0.367,
+    0.239
+   ],
+   "rotor_headroom_min": 0.2468,
+   "stabilisable": true,
+   "open_loop_max_real": 2.8863838760740707e-05
+  },
+  {
+   "spin": -13,
+   "hover": true,
+   "a": [
+    0.889,
+    -1.333,
+    -14.953,
+    0.584
+   ],
+   "pwm": [
+    0.499,
+    0.776,
+    0.393,
+    0.67,
+    0.393,
+    0.776
+   ],
+   "min_headroom_all": 0.2355,
+   "policy_headroom": [
+    0.491,
+    0.487,
+    0.35,
+    0.269
+   ],
+   "rotor_headroom_min": 0.2355,
+   "stabilisable": true,
+   "open_loop_max_real": 2.261922706176389e-05
+  },
+  {
+   "spin": -14,
+   "hover": true,
+   "a": [
+    0.555,
+    -0.832,
+    -16.665,
+    0.552
+   ],
+   "pwm": [
+    0.384,
+    0.788,
+    0.317,
+    0.721,
+    0.317,
+    0.788
+   ],
+   "min_headroom_all": 0.2234,
+   "policy_headroom": [
+    0.494,
+    0.492,
+    0.333,
+    0.31
+   ],
+   "rotor_headroom_min": 0.2234,
+   "stabilisable": true,
+   "open_loop_max_real": 4.0696179793114144e-05
+  },
+  {
+   "spin": -14.5,
+   "hover": true,
+   "a": [
+    0.39,
+    -0.585,
+    -17.587,
+    0.531
+   ],
+   "pwm": [
+    0.315,
+    0.794,
+    0.269,
+    0.747,
+    0.269,
+    0.794
+   ],
+   "min_headroom_all": 0.2172,
+   "policy_headroom": [
+    0.496,
+    0.494,
+    0.324,
+    0.336
+   ],
+   "rotor_headroom_min": 0.2172,
+   "stabilisable": true,
+   "open_loop_max_real": 3.0858602571414886e-05
+  },
+  {
+   "spin": -15,
+   "hover": true,
+   "a": [
+    0.227,
+    -0.34,
+    -18.593,
+    0.503
+   ],
+   "pwm": [
+    0.234,
+    0.8,
+    0.207,
+    0.773,
+    0.207,
+    0.8
+   ],
+   "min_headroom_all": 0.1651,
+   "policy_headroom": [
+    0.498,
+    0.497,
+    0.314,
+    0.371
+   ],
+   "rotor_headroom_min": 0.1651,
+   "stabilisable": true,
+   "open_loop_max_real": 3.441134466006025e-05,
+   "lqr_rollouts": [
+    {
+     "survived_s": 10.0,
+     "dist": 0.04723903799321189,
+     "spin": -14.344220325090209,
+     "clipped": 0
+    },
+    {
+     "survived_s": 10.0,
+     "dist": 0.046180932631533056,
+     "spin": -14.375026411536854,
+     "clipped": 0
+    },
+    {
+     "survived_s": 10.0,
+     "dist": 0.0473331388156082,
+     "spin": -14.36348794298651,
+     "clipped": 0
+    }
+   ]
+  },
+  {
+   "spin": -15.3,
+   "hover": true,
+   "a": [
+    0.129,
+    -0.194,
+    -19.276,
+    0.48
+   ],
+   "pwm": [
+    0.173,
+    0.804,
+    0.157,
+    0.788,
+    0.157,
+    0.804
+   ],
+   "min_headroom_all": 0.1127,
+   "policy_headroom": [
+    0.499,
+    0.498,
+    0.307,
+    0.4
+   ],
+   "rotor_headroom_min": 0.1127,
+   "stabilisable": true,
+   "open_loop_max_real": 2.3357934651503708e-05
+  },
+  {
+   "spin": -15.6,
+   "hover": true,
+   "a": [
+    0.032,
+    -0.048,
+    -20.137,
+    0.443
+   ],
+   "pwm": [
+    0.083,
+    0.807,
+    0.079,
+    0.804,
+    0.079,
+    0.807
+   ],
+   "min_headroom_all": 0.0305,
+   "policy_headroom": [
+    0.5,
+    0.5,
+    0.299,
+    0.446
+   ],
+   "rotor_headroom_min": 0.0305,
+   "stabilisable": true,
+   "open_loop_max_real": 2.5582693218234098e-05
+  }
+ ],
+ "lost1": [
+  {
+   "spin": 8,
+   "hover": true,
+   "a": [
+    5.299,
+    0.0,
+    7.472,
+    0.666
+   ],
+   "pwm": [
+    0.73,
+    0.921,
+    0.73,
+    0.603,
+    0.412,
+    0.603
+   ],
+   "min_headroom_all": 0.1671,
+   "policy_headroom": [
+    0.447,
+    0.5,
+    0.425,
+    0.167
+   ],
+   "rotor_headroom_min": 0.2842,
+   "stabilisable": true,
+   "open_loop_max_real": 2.6900505591562292e-05
+  },
+  {
+   "spin": 10,
+   "hover": true,
+   "a": [
+    3.852,
+    0.0,
+    10.326,
+    0.643
+   ],
+   "pwm": [
+    0.746,
+    0.771,
+    0.746,
+    0.54,
+    0.515,
+    0.54
+   ],
+   "min_headroom_all": 0.1962,
+   "policy_headroom": [
+    0.461,
+    0.5,
+    0.397,
+    0.196
+   ],
+   "rotor_headroom_min": 0.2671,
+   "stabilisable": true,
+   "open_loop_max_real": 3.782108215059094e-05
+  },
+  {
+   "spin": 12,
+   "hover": true,
+   "a": [
+    2.457,
+    0.0,
+    13.348,
+    0.609
+   ],
+   "pwm": [
+    0.766,
+    0.599,
+    0.766,
+    0.452,
+    0.618,
+    0.452
+   ],
+   "min_headroom_all": 0.2393,
+   "policy_headroom": [
+    0.475,
+    0.5,
+    0.367,
+    0.239
+   ],
+   "rotor_headroom_min": 0.2468,
+   "stabilisable": true,
+   "open_loop_max_real": 2.504341377037095e-05
+  },
+  {
+   "spin": 13,
+   "hover": true,
+   "a": [
+    1.777,
+    0.0,
+    14.953,
+    0.584
+   ],
+   "pwm": [
+    0.776,
+    0.499,
+    0.776,
+    0.393,
+    0.67,
+    0.393
+   ],
+   "min_headroom_all": 0.2355,
+   "policy_headroom": [
+    0.482,
+    0.5,
+    0.35,
+    0.269
+   ],
+   "rotor_headroom_min": 0.2355,
+   "stabilisable": true,
+   "open_loop_max_real": 3.8507962931785106e-05
+  },
+  {
+   "spin": 14,
+   "hover": true,
+   "a": [
+    1.11,
+    0.0,
+    16.665,
+    0.552
+   ],
+   "pwm": [
+    0.788,
+    0.384,
+    0.788,
+    0.317,
+    0.721,
+    0.317
+   ],
+   "min_headroom_all": 0.2234,
+   "policy_headroom": [
+    0.489,
+    0.5,
+    0.333,
+    0.31
+   ],
+   "rotor_headroom_min": 0.2234,
+   "stabilisable": true,
+   "open_loop_max_real": 2.0171134812250732e-05
+  },
+  {
+   "spin": 14.5,
+   "hover": true,
+   "a": [
+    0.78,
+    0.0,
+    17.587,
+    0.531
+   ],
+   "pwm": [
+    0.794,
+    0.315,
+    0.794,
+    0.269,
+    0.747,
+    0.269
+   ],
+   "min_headroom_all": 0.2172,
+   "policy_headroom": [
+    0.492,
+    0.5,
+    0.324,
+    0.336
+   ],
+   "rotor_headroom_min": 0.2172,
+   "stabilisable": true,
+   "open_loop_max_real": 3.307806108905821e-05
+  },
+  {
+   "spin": 15,
+   "hover": true,
+   "a": [
+    0.453,
+    0.0,
+    18.593,
+    0.503
+   ],
+   "pwm": [
+    0.8,
+    0.234,
+    0.8,
+    0.207,
+    0.773,
+    0.207
+   ],
+   "min_headroom_all": 0.1651,
+   "policy_headroom": [
+    0.495,
+    0.5,
+    0.314,
+    0.371
+   ],
+   "rotor_headroom_min": 0.1651,
+   "stabilisable": true,
+   "open_loop_max_real": 3.435377466077733e-05,
+   "lqr_rollouts": [
+    {
+     "survived_s": 10.0,
+     "dist": 0.04455983614475686,
+     "spin": 14.419213645316251,
+     "clipped": 0
+    },
+    {
+     "survived_s": 10.0,
+     "dist": 0.048402287890614924,
+     "spin": 14.338800743108678,
+     "clipped": 0
+    },
+    {
+     "survived_s": 10.0,
+     "dist": 0.047231006887947076,
+     "spin": 14.363848135759872,
+     "clipped": 0
+    }
+   ]
+  },
+  {
+   "spin": 15.3,
+   "hover": true,
+   "a": [
+    0.258,
+    0.0,
+    19.276,
+    0.48
+   ],
+   "pwm": [
+    0.804,
+    0.173,
+    0.804,
+    0.157,
+    0.788,
+    0.157
+   ],
+   "min_headroom_all": 0.1127,
+   "policy_headroom": [
+    0.497,
+    0.5,
+    0.307,
+    0.4
+   ],
+   "rotor_headroom_min": 0.1127,
+   "stabilisable": true,
+   "open_loop_max_real": 3.545941677591376e-05
+  },
+  {
+   "spin": 15.6,
+   "hover": true,
+   "a": [
+    0.064,
+    0.0,
+    20.137,
+    0.443
+   ],
+   "pwm": [
+    0.807,
+    0.083,
+    0.807,
+    0.079,
+    0.804,
+    0.079
+   ],
+   "min_headroom_all": 0.0305,
+   "policy_headroom": [
+    0.499,
+    0.5,
+    0.299,
+    0.446
+   ],
+   "rotor_headroom_min": 0.0305,
+   "stabilisable": true,
+   "open_loop_max_real": 2.1119759806206124e-05
+  }
+ ]
+}

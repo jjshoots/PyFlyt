@@ -1,0 +1,319 @@
+{
+ "R-bound-5": {
+  "B": 5.1,
+  "kpy": 0.08,
+  "U_rp": 0.204,
+  "per_rotor_margin": [
+   0.9483,
+   0.7082,
+   0.9483,
+   0.9483,
+   0.7082,
+   0.9483
+  ],
+  "worst": 0.7082,
+  "label": "infeasible",
+  "verify_class0_class1": [
+   0.9485,
+   0.709
+  ],
+  "detail_class0": {
+   "grid_min_tilt_at_Fz>=W_yawok": 0.057878516728377884,
+   "grid_points_yawok_frac": 0.056545558315582015,
+   "grid_best_Fz_tilt<=2e-3": 0.28706986521689776,
+   "margin": 0.9482556348136016,
+   "u": [
+    0.136,
+    -0.204,
+    0.0935,
+    0.6883
+   ],
+   "pwm": [
+    1.0,
+    0.7008,
+    0.622,
+    0.3229,
+    0.622,
+    0.7008
+   ],
+   "tau_z": -0.003929189567507093,
+   "spin_rad_s": -6.268324790170889,
+   "u_yaw_interval": [
+    0.09346598321367118,
+    0.9094659832136711
+   ],
+   "active": [
+    "roll/pitch command at its reach |u|=0.204",
+    "yaw command at the yaw-loop limit [0.093,0.909]",
+    "a rotor at pwm 1"
+   ]
+  },
+  "detail_class1": {
+   "grid_min_tilt_at_Fz>=W_yawok": 0.13593351362541103,
+   "grid_points_yawok_frac": 0.056259029489249594,
+   "grid_best_Fz_tilt<=2e-3": 0.2870698652168978,
+   "margin": 0.7081624224756081,
+   "u": [
+    0.204,
+    0.0,
+    -0.0618,
+    0.5682
+   ],
+   "pwm": [
+    0.6085,
+    0.834,
+    0.6085,
+    0.528,
+    0.3025,
+    0.528
+   ],
+   "tau_z": 0.0034479017990589143,
+   "spin_rad_s": 5.8718836833327295,
+   "u_yaw_interval": [
+    -0.8777506946666184,
+    -0.06175069466661839
+   ],
+   "active": [
+    "roll/pitch command at its reach |u|=0.204",
+    "yaw command at the yaw-loop limit [-0.878,-0.062]"
+   ]
+  }
+ },
+ "R-bound-12": {
+  "B": 12.0,
+  "kpy": 0.08,
+  "U_rp": 0.48,
+  "per_rotor_margin": [
+   1.5214,
+   1.5214,
+   1.5214,
+   1.5214,
+   1.5214,
+   1.5214
+  ],
+  "worst": 1.5214,
+  "label": "feasible",
+  "verify_class0_class1": [
+   1.5216,
+   1.5216
+  ],
+  "detail_class0": {
+   "grid_min_tilt_at_Fz>=W_yawok": 0.002300516137326361,
+   "grid_points_yawok_frac": 0.2561558419605445,
+   "grid_best_Fz_tilt<=2e-3": 0.7684152189005433,
+   "margin": 1.521418221784562,
+   "u": [
+    0.1022,
+    -0.1534,
+    -0.0138,
+    0.8
+   ],
+   "pwm": [
+    0.9907,
+    0.916,
+    0.684,
+    0.6093,
+    0.684,
+    0.916
+   ],
+   "tau_z": -0.013990366190744088,
+   "spin_rad_s": -11.828087838168978,
+   "u_yaw_interval": [
+    -0.013752972946481777,
+    1.0
+   ],
+   "active": [
+    "thrust command at its bound",
+    "yaw command at the yaw-loop limit [-0.014,1.000]"
+   ]
+  },
+  "detail_class1": {
+   "grid_min_tilt_at_Fz>=W_yawok": 0.002301205526259195,
+   "grid_points_yawok_frac": 0.2537368327930152,
+   "grid_best_Fz_tilt<=2e-3": 0.9918765266618684,
+   "margin": 1.521418007462812,
+   "u": [
+    0.2045,
+    0.0,
+    0.0138,
+    0.8
+   ],
+   "pwm": [
+    0.916,
+    0.9907,
+    0.916,
+    0.684,
+    0.6093,
+    0.684
+   ],
+   "tau_z": 0.013990368282278932,
+   "spin_rad_s": 11.828088722307983,
+   "u_yaw_interval": [
+    -1.0,
+    0.013752902215361332
+   ],
+   "active": [
+    "thrust command at its bound",
+    "yaw command at the yaw-loop limit [-1.000,0.014]"
+   ]
+  }
+ },
+ "R-noyaw-B8": {
+  "B": 8.0,
+  "kpy": 0.0,
+  "U_rp": 0.32,
+  "per_rotor_margin": [
+   1.4608,
+   1.4608,
+   1.4608,
+   1.4608,
+   1.4608,
+   1.4608
+  ],
+  "worst": 1.4608,
+  "label": "feasible",
+  "verify_class0_class1": [
+   1.4625,
+   1.4625
+  ],
+  "detail_class0": {
+   "grid_min_tilt_at_Fz>=W_yawok": 0.0023005161373262284,
+   "grid_points_yawok_frac": 0.01639344262295082,
+   "grid_best_Fz_tilt<=2e-3": 0.5412273190621792,
+   "margin": 1.4607723219128903,
+   "u": [
+    0.109,
+    -0.1636,
+    -0.0,
+    0.7954
+   ],
+   "pwm": [
+    1.0,
+    0.8943,
+    0.683,
+    0.5774,
+    0.683,
+    0.8943
+   ],
+   "tau_z": -0.012563291139240559,
+   "spin_rad_s": -11.208608807180559,
+   "u_yaw_interval": [
+    0.0,
+    0.0
+   ],
+   "active": [
+    "yaw command at the yaw-loop limit [0.000,0.000]",
+    "a rotor at pwm 1"
+   ]
+  },
+  "detail_class1": {
+   "grid_min_tilt_at_Fz>=W_yawok": 0.002301205526259487,
+   "grid_points_yawok_frac": 0.01639344262295082,
+   "grid_best_Fz_tilt<=2e-3": 0.8456676860346555,
+   "margin": 1.4607713255898283,
+   "u": [
+    0.217,
+    0.0,
+    0.0,
+    0.7943
+   ],
+   "pwm": [
+    0.8943,
+    1.0,
+    0.8943,
+    0.683,
+    0.5774,
+    0.683
+   ],
+   "tau_z": 0.012563291139240564,
+   "spin_rad_s": 11.20860880718056,
+   "u_yaw_interval": [
+    -0.0,
+    0.0
+   ],
+   "active": [
+    "yaw command at the yaw-loop limit [-0.000,0.000]",
+    "a rotor at pwm 1"
+   ]
+  }
+ },
+ "R-bound-50": {
+  "B": 50.0,
+  "kpy": 0.08,
+  "U_rp": 1.0,
+  "per_rotor_margin": [
+   1.7125,
+   1.7125,
+   1.7125,
+   1.7125,
+   1.7125,
+   1.7125
+  ],
+  "worst": 1.7125,
+  "label": "feasible",
+  "verify_class0_class1": [
+   1.7128,
+   1.7128
+  ],
+  "detail_class0": {
+   "grid_min_tilt_at_Fz>=W_yawok": 0.0024956183776580353,
+   "grid_points_yawok_frac": 1.0,
+   "grid_best_Fz_tilt<=2e-3": 0.977058342174358,
+   "margin": 1.7125399689856595,
+   "u": [
+    0.0667,
+    -0.1,
+    -0.1333,
+    0.8
+   ],
+   "pwm": [
+    0.8,
+    1.0,
+    0.6,
+    0.8,
+    0.6,
+    1.0
+   ],
+   "tau_z": -0.024121543498142824,
+   "spin_rad_s": -15.531111839833883,
+   "u_yaw_interval": [
+    -1.0,
+    1.0
+   ],
+   "active": [
+    "thrust command at its bound",
+    "a rotor at pwm 1"
+   ]
+  },
+  "detail_class1": {
+   "grid_min_tilt_at_Fz>=W_yawok": 2.56884281213758e-05,
+   "grid_points_yawok_frac": 1.0,
+   "grid_best_Fz_tilt<=2e-3": 1.5965664908745398,
+   "margin": 1.7125387318590253,
+   "u": [
+    0.1333,
+    0.0,
+    0.1333,
+    0.8
+   ],
+   "pwm": [
+    1.0,
+    0.8,
+    1.0,
+    0.6,
+    0.8,
+    0.6
+   ],
+   "tau_z": 0.024121494563780134,
+   "spin_rad_s": 15.53109608616859,
+   "u_yaw_interval": [
+    -1.0,
+    1.0
+   ],
+   "active": [
+    "thrust command at its bound",
+    "a rotor at pwm 1"
+   ]
+  }
+ }
+}

@@ -1,0 +1,1584 @@
+{
+ "geometry_HEX_X": {
+  "weight_N": 0.9810000000000001,
+  "hover_thrust_cmd": 0.571839138219833,
+  "rotor_pos_m": [
+   [
+    0.1299,
+    0.075,
+    0.00338
+   ],
+   [
+    0.0,
+    0.15,
+    0.00338
+   ],
+   [
+    -0.1299,
+    0.075,
+    0.00338
+   ],
+   [
+    -0.1299,
+    -0.075,
+    0.00338
+   ],
+   [
+    0.0,
+    -0.15,
+    0.00338
+   ],
+   [
+    0.1299,
+    -0.075,
+    0.00338
+   ]
+  ],
+  "spin": [
+   1,
+   -1,
+   1,
+   -1,
+   1,
+   -1
+  ],
+  "thrust_coef": 3.16e-10,
+  "torque_coef": 7.94e-12,
+  "max_rpm": 39777.8642087865,
+  "rotor_max_thrust_N": 0.49999999999999994,
+  "B_rows_Fz_tx_ty_tz_per_pwm2": [
+   [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   [
+    0.0375,
+    0.075,
+    0.0375,
+    -0.0375,
+    -0.075,
+    -0.0375
+   ],
+   [
+    -0.064952,
+    -0.0,
+    0.064952,
+    0.064952,
+    -0.0,
+    -0.064952
+   ],
+   [
+    0.012563,
+    -0.012563,
+    0.012563,
+    -0.012563,
+    0.012563,
+    -0.012563
+   ]
+  ],
+  "mixer_matrix_rows_rotor_cols_roll_pitch_yaw_T": [
+   [
+    0.5,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    -0.0,
+    -1.0,
+    1.0
+   ],
+   [
+    0.5,
+    1.0,
+    1.0,
+    1.0
+   ],
+   [
+    -0.5,
+    1.0,
+    -1.0,
+    1.0
+   ],
+   [
+    -1.0,
+    -0.0,
+    1.0,
+    1.0
+   ],
+   [
+    -0.5,
+    -1.0,
+    -1.0,
+    1.0
+   ]
+  ],
+  "pwm_floor": 0.05
+ },
+ "geometry_Y6": {
+  "weight_N": 0.9810000000000001,
+  "hover_thrust_cmd": 0.5718391382198347,
+  "rotor_pos_m": [
+   [
+    -0.0,
+    0.15,
+    0.02338
+   ],
+   [
+    -0.0,
+    0.15,
+    -0.01662
+   ],
+   [
+    -0.1299,
+    -0.075,
+    0.02338
+   ],
+   [
+    -0.1299,
+    -0.075,
+    -0.01662
+   ],
+   [
+    0.1299,
+    -0.075,
+    0.02338
+   ],
+   [
+    0.1299,
+    -0.075,
+    -0.01662
+   ]
+  ],
+  "spin": [
+   1,
+   -1,
+   -1,
+   1,
+   1,
+   -1
+  ],
+  "thrust_coef": 3.16e-10,
+  "torque_coef": 7.94e-12,
+  "max_rpm": 39777.8642087865,
+  "rotor_max_thrust_N": 0.49999999999999994,
+  "B_rows_Fz_tx_ty_tz_per_pwm2": [
+   [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   [
+    0.075,
+    0.075,
+    -0.0375,
+    -0.0375,
+    -0.0375,
+    -0.0375
+   ],
+   [
+    0.0,
+    0.0,
+    0.064952,
+    0.064952,
+    -0.064952,
+    -0.064952
+   ],
+   [
+    0.012563,
+    -0.012563,
+    -0.012563,
+    0.012563,
+    0.012563,
+    -0.012563
+   ]
+  ],
+  "mixer_matrix_rows_rotor_cols_roll_pitch_yaw_T": [
+   [
+    1.0,
+    -0.0,
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    0.0,
+    -1.0,
+    1.0
+   ],
+   [
+    -0.5,
+    1.0,
+    -1.0,
+    1.0
+   ],
+   [
+    -0.5,
+    1.0,
+    1.0,
+    1.0
+   ],
+   [
+    -0.5,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   [
+    -0.5,
+    -1.0,
+    -1.0,
+    1.0
+   ]
+  ],
+  "pwm_floor": 0.05
+ },
+ "b_lift_LP": {
+  "cap0.8_lost0": {
+   "yaw_free": {
+    "max_Fz_over_W": 1.3048,
+    "feasible": true,
+    "pwm": [
+     0.0,
+     0.8,
+     0.8,
+     0.002,
+     0.8,
+     0.8
+    ],
+    "tau_z_at_opt_Nm": -7.519530988153722e-08
+   },
+   "static_hover_tz0": {
+    "max_Fz_over_W": 1.3048,
+    "feasible": true,
+    "pwm": [
+     0.0,
+     0.8,
+     0.8,
+     0.002,
+     0.8,
+     0.8
+    ],
+    "tau_z_at_opt_Nm": 0.0
+   }
+  },
+  "cap0.8_lost1": {
+   "yaw_free": {
+    "max_Fz_over_W": 1.3048,
+    "feasible": true,
+    "pwm": [
+     0.8,
+     0.0,
+     0.8,
+     0.8,
+     0.002,
+     0.8
+    ],
+    "tau_z_at_opt_Nm": 9.379764423500525e-08
+   },
+   "static_hover_tz0": {
+    "max_Fz_over_W": 1.3048,
+    "feasible": true,
+    "pwm": [
+     0.8,
+     0.0,
+     0.8,
+     0.8,
+     0.002,
+     0.8
+    ],
+    "tau_z_at_opt_Nm": 9.379764423500525e-08
+   }
+  },
+  "cap0.8_lost2": {
+   "yaw_free": {
+    "max_Fz_over_W": 1.3048,
+    "feasible": true,
+    "pwm": [
+     0.8,
+     0.8,
+     0.0,
+     0.8,
+     0.8,
+     0.001
+    ],
+    "tau_z_at_opt_Nm": -7.519513468834393e-08
+   },
+   "static_hover_tz0": {
+    "max_Fz_over_W": 1.3048,
+    "feasible": true,
+    "pwm": [
+     0.8,
+     0.8,
+     0.0,
+     0.8,
+     0.8,
+     0.001
+    ],
+    "tau_z_at_opt_Nm": -7.519513468834393e-08
+   }
+  },
+  "cap0.8_lost3": {
+   "yaw_free": {
+    "max_Fz_over_W": 1.3048,
+    "feasible": true,
+    "pwm": [
+     0.0,
+     0.8,
+     0.8,
+     0.0,
+     0.8,
+     0.8
+    ],
+    "tau_z_at_opt_Nm": 9.379731566797056e-08
+   },
+   "static_hover_tz0": {
+    "max_Fz_over_W": -0.0,
+    "feasible": false,
+    "pwm": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tau_z_at_opt_Nm": 0.0
+   }
+  },
+  "cap0.8_lost4": {
+   "yaw_free": {
+    "max_Fz_over_W": 1.3048,
+    "feasible": true,
+    "pwm": [
+     0.8,
+     0.0,
+     0.8,
+     0.8,
+     0.0,
+     0.8
+    ],
+    "tau_z_at_opt_Nm": -7.519504647765518e-08
+   },
+   "static_hover_tz0": {
+    "max_Fz_over_W": 1.3048,
+    "feasible": true,
+    "pwm": [
+     0.8,
+     0.0,
+     0.8,
+     0.8,
+     0.0,
+     0.8
+    ],
+    "tau_z_at_opt_Nm": -7.519504647765518e-08
+   }
+  },
+  "cap0.8_lost5": {
+   "yaw_free": {
+    "max_Fz_over_W": 1.3048,
+    "feasible": true,
+    "pwm": [
+     0.8,
+     0.8,
+     0.002,
+     0.8,
+     0.8,
+     0.0
+    ],
+    "tau_z_at_opt_Nm": 9.379753420843406e-08
+   },
+   "static_hover_tz0": {
+    "max_Fz_over_W": 1.3048,
+    "feasible": true,
+    "pwm": [
+     0.8,
+     0.8,
+     0.002,
+     0.8,
+     0.8,
+     0.0
+    ],
+    "tau_z_at_opt_Nm": 9.379753420843406e-08
+   }
+  },
+  "cap1.0_lost0": {
+   "yaw_free": {
+    "max_Fz_over_W": 2.0387,
+    "feasible": true,
+    "pwm": [
+     0.0,
+     1.0,
+     1.0,
+     0.003,
+     1.0,
+     1.0
+    ],
+    "tau_z_at_opt_Nm": -1.1749267168903454e-07
+   },
+   "static_hover_tz0": {
+    "max_Fz_over_W": 2.0387,
+    "feasible": true,
+    "pwm": [
+     0.0,
+     1.0,
+     1.0,
+     0.002,
+     1.0,
+     1.0
+    ],
+    "tau_z_at_opt_Nm": 3.469446951953614e-18
+   }
+  },
+  "cap1.0_lost1": {
+   "yaw_free": {
+    "max_Fz_over_W": 2.0387,
+    "feasible": true,
+    "pwm": [
+     1.0,
+     0.0,
+     1.0,
+     1.0,
+     0.003,
+     1.0
+    ],
+    "tau_z_at_opt_Nm": 1.4655881911199153e-07
+   },
+   "static_hover_tz0": {
+    "max_Fz_over_W": 2.0387,
+    "feasible": true,
+    "pwm": [
+     1.0,
+     0.0,
+     1.0,
+     1.0,
+     0.002,
+     1.0
+    ],
+    "tau_z_at_opt_Nm": -3.469446951953614e-18
+   }
+  },
+  "cap1.0_lost2": {
+   "yaw_free": {
+    "max_Fz_over_W": 2.0387,
+    "feasible": true,
+    "pwm": [
+     1.0,
+     1.0,
+     0.0,
+     1.0,
+     1.0,
+     0.002
+    ],
+    "tau_z_at_opt_Nm": -1.1749239794967004e-07
+   },
+   "static_hover_tz0": {
+    "max_Fz_over_W": -0.0,
+    "feasible": false,
+    "pwm": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tau_z_at_opt_Nm": 0.0
+   }
+  },
+  "cap1.0_lost3": {
+   "yaw_free": {
+    "max_Fz_over_W": 2.0387,
+    "feasible": true,
+    "pwm": [
+     0.0,
+     1.0,
+     1.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tau_z_at_opt_Nm": 1.4655830572404827e-07
+   },
+   "static_hover_tz0": {
+    "max_Fz_over_W": -0.0,
+    "feasible": false,
+    "pwm": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tau_z_at_opt_Nm": 0.0
+   }
+  },
+  "cap1.0_lost4": {
+   "yaw_free": {
+    "max_Fz_over_W": 2.0387,
+    "feasible": true,
+    "pwm": [
+     1.0,
+     0.0,
+     1.0,
+     1.0,
+     0.0,
+     1.0
+    ],
+    "tau_z_at_opt_Nm": -1.1749226011895098e-07
+   },
+   "static_hover_tz0": {
+    "max_Fz_over_W": -0.0,
+    "feasible": false,
+    "pwm": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tau_z_at_opt_Nm": 0.0
+   }
+  },
+  "cap1.0_lost5": {
+   "yaw_free": {
+    "max_Fz_over_W": 2.0387,
+    "feasible": true,
+    "pwm": [
+     1.0,
+     1.0,
+     0.002,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "tau_z_at_opt_Nm": 1.4655864719742562e-07
+   },
+   "static_hover_tz0": {
+    "max_Fz_over_W": 2.0387,
+    "feasible": true,
+    "pwm": [
+     1.0,
+     1.0,
+     0.001,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "tau_z_at_opt_Nm": 0.0
+   }
+  }
+ },
+ "b_nominal_6rotor_cap0.8_Fz_over_W": 1.9572,
+ "check_recipe_matches_repo_mixer_maxabs": 5.832799064076077e-06,
+ "c_blind_mixer_reach": {
+  "Tcap0.8_lost0": {
+   "max_Fz_over_W_tilt_tol0.01": 1.5392,
+   "max_Fz_over_W_tilt_tol0.05": 1.59,
+   "grid_min_tilt_resid_at_Fz>=W_over_rotor_moment": 0.0025,
+   "refined_max_Fz_over_W_exact_tilt0": 1.7125,
+   "u_at_opt": [
+    0.067,
+    -0.1,
+    -0.133,
+    0.8
+   ],
+   "pwm_at_opt": [
+    0.8,
+    1.0,
+    0.6,
+    0.8,
+    0.6,
+    1.0
+   ],
+   "tau_z_at_opt_Nm": -0.024121543814709174,
+   "feasible": true
+  },
+  "Tcap0.8_lost1": {
+   "max_Fz_over_W_tilt_tol0.01": 1.6539,
+   "max_Fz_over_W_tilt_tol0.05": 1.6751,
+   "grid_min_tilt_resid_at_Fz>=W_over_rotor_moment": 0.0006,
+   "refined_max_Fz_over_W_exact_tilt0": 1.7125,
+   "u_at_opt": [
+    0.133,
+    0.0,
+    0.133,
+    0.8
+   ],
+   "pwm_at_opt": [
+    1.0,
+    0.8,
+    1.0,
+    0.6,
+    0.8,
+    0.6
+   ],
+   "tau_z_at_opt_Nm": 0.024121494569135496,
+   "feasible": true
+  },
+  "Tcap0.8_lost2": {
+   "max_Fz_over_W_tilt_tol0.01": 1.5348,
+   "max_Fz_over_W_tilt_tol0.05": 1.59,
+   "grid_min_tilt_resid_at_Fz>=W_over_rotor_moment": 0.0025,
+   "refined_max_Fz_over_W_exact_tilt0": 1.5303,
+   "u_at_opt": [
+    0.001,
+    0.001,
+    -0.901,
+    0.098
+   ],
+   "pwm_at_opt": [
+    0.05,
+    1.0,
+    0.051,
+    1.0,
+    0.05,
+    0.999
+   ],
+   "tau_z_at_opt_Nm": -0.03759553872366895,
+   "feasible": true
+  },
+  "Tcap0.8_lost3": {
+   "max_Fz_over_W_tilt_tol0.01": 1.5348,
+   "max_Fz_over_W_tilt_tol0.05": 1.59,
+   "grid_min_tilt_resid_at_Fz>=W_over_rotor_moment": 0.0025,
+   "refined_max_Fz_over_W_exact_tilt0": 1.7125,
+   "u_at_opt": [
+    -0.067,
+    0.1,
+    0.133,
+    0.8
+   ],
+   "pwm_at_opt": [
+    0.8,
+    0.6,
+    1.0,
+    0.8,
+    1.0,
+    0.6
+   ],
+   "tau_z_at_opt_Nm": 0.024121420305079796,
+   "feasible": true
+  },
+  "Tcap0.8_lost4": {
+   "max_Fz_over_W_tilt_tol0.01": 1.6539,
+   "max_Fz_over_W_tilt_tol0.05": 1.6751,
+   "grid_min_tilt_resid_at_Fz>=W_over_rotor_moment": 0.0006,
+   "refined_max_Fz_over_W_exact_tilt0": 1.7125,
+   "u_at_opt": [
+    -0.133,
+    0.0,
+    -0.133,
+    0.8
+   ],
+   "pwm_at_opt": [
+    0.6,
+    0.8,
+    0.6,
+    1.0,
+    0.8,
+    1.0
+   ],
+   "tau_z_at_opt_Nm": -0.024121396026722107,
+   "feasible": true
+  },
+  "Tcap0.8_lost5": {
+   "max_Fz_over_W_tilt_tol0.01": 1.5392,
+   "max_Fz_over_W_tilt_tol0.05": 1.59,
+   "grid_min_tilt_resid_at_Fz>=W_over_rotor_moment": 0.0025,
+   "refined_max_Fz_over_W_exact_tilt0": 1.7125,
+   "u_at_opt": [
+    -0.067,
+    -0.1,
+    0.133,
+    0.8
+   ],
+   "pwm_at_opt": [
+    1.0,
+    0.6,
+    0.8,
+    0.6,
+    1.0,
+    0.8
+   ],
+   "tau_z_at_opt_Nm": 0.024121420302824843,
+   "feasible": true
+  },
+  "Tcap1.0_lost0": {
+   "max_Fz_over_W_tilt_tol0.01": 1.7237,
+   "max_Fz_over_W_tilt_tol0.05": 1.7753,
+   "grid_min_tilt_resid_at_Fz>=W_over_rotor_moment": 0.002,
+   "refined_max_Fz_over_W_exact_tilt0": 1.7839,
+   "u_at_opt": [
+    0.136,
+    -0.204,
+    -0.068,
+    0.911
+   ],
+   "pwm_at_opt": [
+    1.0,
+    1.0,
+    0.707,
+    0.707,
+    0.707,
+    1.0
+   ],
+   "tau_z_at_opt_Nm": -0.018844885528708985,
+   "feasible": true
+  },
+  "Tcap1.0_lost1": {
+   "max_Fz_over_W_tilt_tol0.01": 1.7673,
+   "max_Fz_over_W_tilt_tol0.05": 1.7753,
+   "grid_min_tilt_resid_at_Fz>=W_over_rotor_moment": 0.0002,
+   "refined_max_Fz_over_W_exact_tilt0": 1.7839,
+   "u_at_opt": [
+    0.337,
+    0.0,
+    0.084,
+    0.96
+   ],
+   "pwm_at_opt": [
+    1.0,
+    1.0,
+    1.0,
+    0.707,
+    0.707,
+    0.707
+   ],
+   "tau_z_at_opt_Nm": 0.01884487258933577,
+   "feasible": true
+  },
+  "Tcap1.0_lost2": {
+   "max_Fz_over_W_tilt_tol0.01": 1.7237,
+   "max_Fz_over_W_tilt_tol0.05": 1.7753,
+   "grid_min_tilt_resid_at_Fz>=W_over_rotor_moment": 0.002,
+   "refined_max_Fz_over_W_exact_tilt0": 1.7839,
+   "u_at_opt": [
+    0.098,
+    0.146,
+    -0.049,
+    0.854
+   ],
+   "pwm_at_opt": [
+    0.707,
+    1.0,
+    1.0,
+    1.0,
+    0.707,
+    0.707
+   ],
+   "tau_z_at_opt_Nm": -0.01884488532186343,
+   "feasible": true
+  },
+  "Tcap1.0_lost3": {
+   "max_Fz_over_W_tilt_tol0.01": 1.7237,
+   "max_Fz_over_W_tilt_tol0.05": 1.7753,
+   "grid_min_tilt_resid_at_Fz>=W_over_rotor_moment": 0.0019,
+   "refined_max_Fz_over_W_exact_tilt0": 1.7839,
+   "u_at_opt": [
+    -0.104,
+    0.156,
+    0.052,
+    0.863
+   ],
+   "pwm_at_opt": [
+    0.707,
+    0.707,
+    1.0,
+    1.0,
+    1.0,
+    0.707
+   ],
+   "tau_z_at_opt_Nm": 0.01884494942810254,
+   "feasible": true
+  },
+  "Tcap1.0_lost4": {
+   "max_Fz_over_W_tilt_tol0.01": 1.7673,
+   "max_Fz_over_W_tilt_tol0.05": 1.7753,
+   "grid_min_tilt_resid_at_Fz>=W_over_rotor_moment": 0.0002,
+   "refined_max_Fz_over_W_exact_tilt0": 1.7839,
+   "u_at_opt": [
+    -0.196,
+    0.0,
+    -0.049,
+    0.854
+   ],
+   "pwm_at_opt": [
+    0.707,
+    0.707,
+    0.707,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tau_z_at_opt_Nm": -0.018844923976001543,
+   "feasible": true
+  },
+  "Tcap1.0_lost5": {
+   "max_Fz_over_W_tilt_tol0.01": 1.7237,
+   "max_Fz_over_W_tilt_tol0.05": 1.7753,
+   "grid_min_tilt_resid_at_Fz>=W_over_rotor_moment": 0.002,
+   "refined_max_Fz_over_W_exact_tilt0": 1.7839,
+   "u_at_opt": [
+    -0.11,
+    -0.165,
+    0.055,
+    0.872
+   ],
+   "pwm_at_opt": [
+    1.0,
+    0.707,
+    0.707,
+    0.707,
+    1.0,
+    1.0
+   ],
+   "tau_z_at_opt_Nm": 0.01884487258756399,
+   "feasible": true
+  }
+ },
+ "d_aware_mixer_reach": {
+  "Tcap0.8_lost0": {
+   "max_Fz_over_W_tilt_tol0.01": 2.04,
+   "max_Fz_over_W_tilt_tol0.05": 2.04,
+   "grid_min_tilt_resid_at_Fz>=W_over_rotor_moment": 0.0001,
+   "refined_max_Fz_over_W_exact_tilt0": 2.0375,
+   "u_at_opt": [
+    0.388,
+    -0.931,
+    0.617,
+    0.534
+   ],
+   "pwm_at_opt": [
+    0.668,
+    1.0,
+    0.999,
+    0.05,
+    0.999,
+    1.0
+   ],
+   "tau_z_at_opt_Nm": -9.407821560865684e-05,
+   "feasible": true
+  },
+  "Tcap0.8_lost1": {
+   "max_Fz_over_W_tilt_tol0.01": 2.04,
+   "max_Fz_over_W_tilt_tol0.05": 2.04,
+   "grid_min_tilt_resid_at_Fz>=W_over_rotor_moment": 0.0001,
+   "refined_max_Fz_over_W_exact_tilt0": 2.0375,
+   "u_at_opt": [
+    1.0,
+    0.0,
+    -0.497,
+    0.624
+   ],
+   "pwm_at_opt": [
+    1.0,
+    0.62,
+    1.0,
+    0.999,
+    0.05,
+    0.999
+   ],
+   "tau_z_at_opt_Nm": 9.410726346498546e-05,
+   "feasible": true
+  },
+  "Tcap0.8_lost2": {
+   "max_Fz_over_W_tilt_tol0.01": 2.04,
+   "max_Fz_over_W_tilt_tol0.05": 2.04,
+   "grid_min_tilt_resid_at_Fz>=W_over_rotor_moment": 0.0001,
+   "refined_max_Fz_over_W_exact_tilt0": 2.0375,
+   "u_at_opt": [
+    0.219,
+    0.524,
+    0.347,
+    0.737
+   ],
+   "pwm_at_opt": [
+    0.999,
+    1.0,
+    0.536,
+    1.0,
+    0.999,
+    0.05
+   ],
+   "tau_z_at_opt_Nm": -9.425050570953386e-05,
+   "feasible": true
+  },
+  "Tcap0.8_lost3": {
+   "max_Fz_over_W_tilt_tol0.01": 2.04,
+   "max_Fz_over_W_tilt_tol0.05": 2.04,
+   "grid_min_tilt_resid_at_Fz>=W_over_rotor_moment": 0.0001,
+   "refined_max_Fz_over_W_exact_tilt0": 2.0375,
+   "u_at_opt": [
+    -0.328,
+    0.788,
+    -0.522,
+    0.605
+   ],
+   "pwm_at_opt": [
+    0.05,
+    0.999,
+    1.0,
+    0.631,
+    1.0,
+    0.999
+   ],
+   "tau_z_at_opt_Nm": 9.434658995034761e-05,
+   "feasible": true
+  },
+  "Tcap0.8_lost4": {
+   "max_Fz_over_W_tilt_tol0.01": 2.04,
+   "max_Fz_over_W_tilt_tol0.05": 2.04,
+   "grid_min_tilt_resid_at_Fz>=W_over_rotor_moment": 0.0001,
+   "refined_max_Fz_over_W_exact_tilt0": 2.0375,
+   "u_at_opt": [
+    -1.0,
+    0.0,
+    0.497,
+    0.624
+   ],
+   "pwm_at_opt": [
+    0.999,
+    0.05,
+    0.999,
+    1.0,
+    0.619,
+    1.0
+   ],
+   "tau_z_at_opt_Nm": -9.434210244237823e-05,
+   "feasible": true
+  },
+  "Tcap0.8_lost5": {
+   "max_Fz_over_W_tilt_tol0.01": 2.04,
+   "max_Fz_over_W_tilt_tol0.05": 2.04,
+   "grid_min_tilt_resid_at_Fz>=W_over_rotor_moment": 0.0001,
+   "refined_max_Fz_over_W_exact_tilt0": 2.0375,
+   "u_at_opt": [
+    -0.35,
+    -0.839,
+    -0.556,
+    0.58
+   ],
+   "pwm_at_opt": [
+    1.0,
+    0.999,
+    0.05,
+    0.999,
+    1.0,
+    0.645
+   ],
+   "tau_z_at_opt_Nm": 9.419548930688498e-05,
+   "feasible": true
+  },
+  "Tcap1.0_lost0": {
+   "max_Fz_over_W_tilt_tol0.01": 2.04,
+   "max_Fz_over_W_tilt_tol0.05": 2.04,
+   "grid_min_tilt_resid_at_Fz>=W_over_rotor_moment": 0.0001,
+   "refined_max_Fz_over_W_exact_tilt0": 2.0375,
+   "u_at_opt": [
+    0.357,
+    -0.856,
+    0.567,
+    0.571
+   ],
+   "pwm_at_opt": [
+    0.649,
+    1.0,
+    0.999,
+    0.05,
+    0.999,
+    1.0
+   ],
+   "tau_z_at_opt_Nm": -9.32820363978501e-05,
+   "feasible": true
+  },
+  "Tcap1.0_lost1": {
+   "max_Fz_over_W_tilt_tol0.01": 2.04,
+   "max_Fz_over_W_tilt_tol0.05": 2.04,
+   "grid_min_tilt_resid_at_Fz>=W_over_rotor_moment": 0.0001,
+   "refined_max_Fz_over_W_exact_tilt0": 2.0375,
+   "u_at_opt": [
+    0.238,
+    -0.0,
+    -0.117,
+    0.91
+   ],
+   "pwm_at_opt": [
+    1.0,
+    0.299,
+    1.0,
+    0.999,
+    0.05,
+    0.999
+   ],
+   "tau_z_at_opt_Nm": 9.410726433290231e-05,
+   "feasible": true
+  },
+  "Tcap1.0_lost2": {
+   "max_Fz_over_W_tilt_tol0.01": 2.04,
+   "max_Fz_over_W_tilt_tol0.05": 2.04,
+   "grid_min_tilt_resid_at_Fz>=W_over_rotor_moment": 0.0001,
+   "refined_max_Fz_over_W_exact_tilt0": 2.0375,
+   "u_at_opt": [
+    0.0,
+    0.001,
+    -0.001,
+    0.999
+   ],
+   "pwm_at_opt": [
+    0.999,
+    1.0,
+    0.05,
+    1.0,
+    0.999,
+    0.05
+   ],
+   "tau_z_at_opt_Nm": -9.425417985256535e-05,
+   "feasible": true
+  },
+  "Tcap1.0_lost3": {
+   "max_Fz_over_W_tilt_tol0.01": 2.04,
+   "max_Fz_over_W_tilt_tol0.05": 2.04,
+   "grid_min_tilt_resid_at_Fz>=W_over_rotor_moment": 0.0001,
+   "refined_max_Fz_over_W_exact_tilt0": 2.0375,
+   "u_at_opt": [
+    -0.401,
+    0.963,
+    -0.638,
+    0.518
+   ],
+   "pwm_at_opt": [
+    0.05,
+    0.999,
+    1.0,
+    0.675,
+    1.0,
+    0.999
+   ],
+   "tau_z_at_opt_Nm": 9.437112547241305e-05,
+   "feasible": true
+  },
+  "Tcap1.0_lost4": {
+   "max_Fz_over_W_tilt_tol0.01": 2.04,
+   "max_Fz_over_W_tilt_tol0.05": 2.04,
+   "grid_min_tilt_resid_at_Fz>=W_over_rotor_moment": 0.0001,
+   "refined_max_Fz_over_W_exact_tilt0": 2.0375,
+   "u_at_opt": [
+    -0.802,
+    0.0,
+    0.398,
+    0.699
+   ],
+   "pwm_at_opt": [
+    0.999,
+    0.05,
+    0.999,
+    1.0,
+    0.568,
+    1.0
+   ],
+   "tau_z_at_opt_Nm": -9.433294416312174e-05,
+   "feasible": true
+  },
+  "Tcap1.0_lost5": {
+   "max_Fz_over_W_tilt_tol0.01": 2.04,
+   "max_Fz_over_W_tilt_tol0.05": 2.04,
+   "grid_min_tilt_resid_at_Fz>=W_over_rotor_moment": 0.0001,
+   "refined_max_Fz_over_W_exact_tilt0": 2.0375,
+   "u_at_opt": [
+    -0.219,
+    -0.525,
+    -0.347,
+    0.737
+   ],
+   "pwm_at_opt": [
+    1.0,
+    0.999,
+    0.05,
+    0.999,
+    1.0,
+    0.536
+   ],
+   "tau_z_at_opt_Nm": 9.41956238942783e-05,
+   "feasible": true
+  }
+ },
+ "e_airframe": {
+  "hover_T_Y6_own": 0.5718391382198347,
+  "hover_T_HEX": 0.571839138219833,
+  "hover_cmd_wrench_own": [
+   0.981,
+   0.0,
+   -0.0,
+   -0.0
+  ],
+  "hover_cmd_wrench_wrongHEXmixer": [
+   0.981,
+   0.0,
+   -0.0,
+   0.0
+  ],
+  "thrust+0.05_dwrench_own_[Fz,tx,ty,tz]": [
+   0.17905,
+   0.0,
+   -0.0,
+   0.0
+  ],
+  "thrust+0.05_dwrench_wrongHEX_[Fz,tx,ty,tz]": [
+   0.17905,
+   0.0,
+   -0.0,
+   0.0
+  ],
+  "roll+0.1_dwrench_own_[Fz,tx,ty,tz]": [
+   0.015,
+   0.02686,
+   0.0,
+   0.0
+  ],
+  "roll+0.1_dwrench_wrongHEX_[Fz,tx,ty,tz]": [
+   0.015,
+   0.01958,
+   0.01066,
+   -0.00287
+  ],
+  "pitch+0.1_dwrench_own_[Fz,tx,ty,tz]": [
+   0.02,
+   -0.0015,
+   0.02971,
+   -0.0
+  ],
+  "pitch+0.1_dwrench_wrongHEX_[Fz,tx,ty,tz]": [
+   0.02,
+   -0.01324,
+   0.02293,
+   0.0
+  ],
+  "yaw+0.1_dwrench_own_[Fz,tx,ty,tz]": [
+   0.03,
+   0.0,
+   -0.0,
+   0.00862
+  ],
+  "yaw+0.1_dwrench_wrongHEX_[Fz,tx,ty,tz]": [
+   0.03,
+   0.0,
+   -0.0,
+   0.00287
+  ],
+  "G_hex_on_hex": [
+   [
+    -0.0,
+    -0.0,
+    0.0,
+    3.43103
+   ],
+   [
+    0.25733,
+    -0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.29714,
+    0.0,
+    -0.0
+   ],
+   [
+    0.0,
+    -0.0,
+    0.08621,
+    0.0
+   ]
+  ],
+  "G_y6_own": [
+   [
+    -0.0,
+    0.0,
+    0.0,
+    3.43103
+   ],
+   [
+    0.25733,
+    -0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.29714,
+    -0.0,
+    -0.0
+   ],
+   [
+    -0.0,
+    -0.0,
+    0.08621,
+    -0.0
+   ]
+  ],
+  "G_hexmixer_on_y6": [
+   [
+    -0.0,
+    -0.0,
+    0.0,
+    3.43103
+   ],
+   [
+    0.193,
+    -0.12866,
+    0.0,
+    0.0
+   ],
+   [
+    0.11143,
+    0.22285,
+    -0.0,
+    -0.0
+   ],
+   [
+    -0.02874,
+    0.0,
+    0.02874,
+    0.0
+   ]
+  ],
+  "P_y6w_from_hexw_minnorm": [
+   [
+    0.5,
+    0.333,
+    0.5,
+    -0.167,
+    0.0,
+    -0.167
+   ],
+   [
+    0.167,
+    0.667,
+    0.167,
+    0.167,
+    -0.333,
+    0.167
+   ],
+   [
+    -0.333,
+    0.167,
+    0.167,
+    0.667,
+    0.167,
+    0.167
+   ],
+   [
+    -0.0,
+    -0.167,
+    0.5,
+    0.333,
+    0.5,
+    -0.167
+   ],
+   [
+    0.5,
+    -0.167,
+    -0.0,
+    -0.167,
+    0.5,
+    0.333
+   ],
+   [
+    0.167,
+    0.167,
+    -0.333,
+    0.167,
+    0.167,
+    0.667
+   ]
+  ],
+  "P_rank": 4,
+  "rotor_azimuth_deg_HEX": [
+   30.0,
+   90.0,
+   150.0,
+   210.0,
+   270.0,
+   330.0
+  ],
+  "rotor_azimuth_deg_Y6": [
+   90.0,
+   90.0,
+   210.0,
+   210.0,
+   330.0,
+   330.0
+  ],
+  "rotor_z_m_Y6": [
+   0.0234,
+   -0.0166,
+   0.0234,
+   -0.0166,
+   0.0234,
+   -0.0166
+  ],
+  "A_column_cosine_hex_i_vs_y6_i_normalized_rows": [
+   0.801,
+   1.0,
+   0.231,
+   0.385,
+   0.801,
+   1.0
+  ]
+ },
+ "b2_tau_z_range_at_hover_wrench": {
+  "cap0.8_lost0": {
+   "tau_z_min_Nm": -0.02253868807791471,
+   "tau_z_max_Nm": 7.188705861954193e-08
+  },
+  "cap0.8_lost1": {
+   "tau_z_min_Nm": -5.763008832957671e-08,
+   "tau_z_max_Nm": 0.022538659563974127
+  },
+  "cap0.8_lost2": {
+   "tau_z_min_Nm": -0.022538515789856897,
+   "tau_z_max_Nm": -1.4256970284898252e-08
+  },
+  "cap0.8_lost3": {
+   "tau_z_min_Nm": 7.188705861337957e-08,
+   "tau_z_max_Nm": 0.02253840052968026
+  },
+  "cap0.8_lost4": {
+   "tau_z_min_Nm": -0.0225384290436208,
+   "tau_z_max_Nm": -5.7630088330591264e-08
+  },
+  "cap0.8_lost5": {
+   "tau_z_min_Nm": -1.4256970287013683e-08,
+   "tau_z_max_Nm": 0.022538572817738026
+  },
+  "cap1.0_lost0": {
+   "tau_z_min_Nm": -0.02464917721518988,
+   "tau_z_max_Nm": 7.188705861832512e-08
+  },
+  "cap1.0_lost1": {
+   "tau_z_min_Nm": -5.7630088329621186e-08,
+   "tau_z_max_Nm": 0.02464917721518988
+  },
+  "cap1.0_lost2": {
+   "tau_z_min_Nm": -0.02464917721518988,
+   "tau_z_max_Nm": -1.4256970280491748e-08
+  },
+  "cap1.0_lost3": {
+   "tau_z_min_Nm": 7.188705860908392e-08,
+   "tau_z_max_Nm": 0.02464917721518988
+  },
+  "cap1.0_lost4": {
+   "tau_z_min_Nm": -0.02464917721518988,
+   "tau_z_max_Nm": -5.763008832930118e-08
+  },
+  "cap1.0_lost5": {
+   "tau_z_min_Nm": -1.4256970286979746e-08,
+   "tau_z_max_Nm": 0.02464917721518988
+  }
+ },
+ "c2_blind_mixer_min_rollpitch_cmd": {
+  "u_roll_pitch_reachable_by_setpoint_at_zero_rate": 0.12566370614359174,
+  "integral_contribution_roll_after_10s_at_err_pi": 1.5707963267948964e-05,
+  "lost0": {
+   "min_u_rp_inf_for_hover_wrench": 0.0008,
+   "u": [
+    0.0005,
+    -0.0008,
+    -0.3786,
+    0.4291
+   ],
+   "tau_z_Nm": -0.024523542624189907,
+   "within_setpoint_reach": true,
+   "steady_spin_rate_rad_s_from_rot_drag": 15.65999445216693
+  },
+  "lost1": {
+   "min_u_rp_inf_for_hover_wrench": 0.001,
+   "u": [
+    0.001,
+    0.0,
+    0.3786,
+    0.4291
+   ],
+   "tau_z_Nm": 0.02452354095832392,
+   "within_setpoint_reach": true,
+   "steady_spin_rate_rad_s_from_rot_drag": 15.659993920281043
+  },
+  "lost2": {
+   "min_u_rp_inf_for_hover_wrench": 0.0008,
+   "u": [
+    0.0005,
+    0.0008,
+    -0.3786,
+    0.4291
+   ],
+   "tau_z_Nm": -0.02452353927558818,
+   "within_setpoint_reach": true,
+   "steady_spin_rate_rad_s_from_rot_drag": 15.659993383008876
+  },
+  "lost3": {
+   "min_u_rp_inf_for_hover_wrench": 0.0008,
+   "u": [
+    -0.0005,
+    0.0008,
+    0.3786,
+    0.4291
+   ],
+   "tau_z_Nm": 0.024523542632770304,
+   "within_setpoint_reach": true,
+   "steady_spin_rate_rad_s_from_rot_drag": 15.659994454906522
+  },
+  "lost4": {
+   "min_u_rp_inf_for_hover_wrench": 0.001,
+   "u": [
+    -0.001,
+    0.0,
+    -0.3786,
+    0.4291
+   ],
+   "tau_z_Nm": -0.02452354096115692,
+   "within_setpoint_reach": true,
+   "steady_spin_rate_rad_s_from_rot_drag": 15.659993921185576
+  },
+  "lost5": {
+   "min_u_rp_inf_for_hover_wrench": 0.0008,
+   "u": [
+    -0.0005,
+    -0.0008,
+    0.3786,
+    0.4291
+   ],
+   "tau_z_Nm": 0.024523539274886975,
+   "within_setpoint_reach": true,
+   "steady_spin_rate_rad_s_from_rot_drag": 15.659993382784991
+  }
+ },
+ "c3_rate_setpoint_policy_steady_state": {
+  "lost0": {
+   "min_sq_violation": 0.027903596842799406,
+   "setpoint": [
+    2.3351,
+    -3.1416,
+    -3.1416,
+    0.6529
+   ],
+   "spin_rate": -4.194,
+   "u": [
+    0.0934,
+    -0.1257,
+    0.0842,
+    0.6529
+   ],
+   "Fz_over_W": 0.9492,
+   "tilt_resid_over_rotor_moment": 0.1553293651544936,
+   "feasible": false
+  },
+  "lost1": {
+   "min_sq_violation": 0.05208640944904594,
+   "setpoint": [
+    3.1416,
+    0.0,
+    3.1416,
+    0.6353
+   ],
+   "spin_rate": 4.003,
+   "u": [
+    0.1257,
+    0.0,
+    -0.0689,
+    0.6353
+   ],
+   "Fz_over_W": 0.922,
+   "tilt_resid_over_rotor_moment": 0.2097503051390798,
+   "feasible": false
+  },
+  "lost2": {
+   "min_sq_violation": 0.02790470792055672,
+   "setpoint": [
+    2.3351,
+    3.1416,
+    -3.1416,
+    0.6529
+   ],
+   "spin_rate": -4.194,
+   "u": [
+    0.0934,
+    0.1257,
+    0.0842,
+    0.6529
+   ],
+   "Fz_over_W": 0.9492,
+   "tilt_resid_over_rotor_moment": 0.1553322958409788,
+   "feasible": false
+  },
+  "lost3": {
+   "min_sq_violation": 0.027905122723300937,
+   "setpoint": [
+    -2.3352,
+    3.1416,
+    3.1416,
+    0.6529
+   ],
+   "spin_rate": 4.194,
+   "u": [
+    -0.0934,
+    0.1257,
+    -0.0842,
+    0.6529
+   ],
+   "Fz_over_W": 0.9492,
+   "tilt_resid_over_rotor_moment": 0.15533339043627428,
+   "feasible": false
+  },
+  "lost4": {
+   "min_sq_violation": 0.052088183778020276,
+   "setpoint": [
+    -3.1416,
+    0.0,
+    -3.1416,
+    0.6353
+   ],
+   "spin_rate": -4.003,
+   "u": [
+    -0.1257,
+    0.0,
+    0.0689,
+    0.6353
+   ],
+   "Fz_over_W": 0.922,
+   "tilt_resid_over_rotor_moment": 0.20975358578237685,
+   "feasible": false
+  },
+  "lost5": {
+   "min_sq_violation": 0.027904011639845985,
+   "setpoint": [
+    -2.3352,
+    -3.1416,
+    3.1416,
+    0.6529
+   ],
+   "spin_rate": 4.194,
+   "u": [
+    -0.0934,
+    -0.1257,
+    -0.0842,
+    0.6529
+   ],
+   "Fz_over_W": 0.9492,
+   "tilt_resid_over_rotor_moment": 0.15533045514585406,
+   "feasible": false
+  },
+  "note": "u_rp limited to kp*pi=0.126 by the +-pi action bound and the P-dominant rate loop; yaw command = 0.08*(sp_r - r) so a spinning vehicle drives u_yaw against the spin."
+ }
+}

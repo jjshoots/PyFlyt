@@ -1,0 +1,12 @@
+=== pass threshold 7 of 9 ===
+(i)  random 4-F labelling: max over 512 outcome patterns = 21/126 = 0.1667 (attained by 126 patterns, e.g. (0, 0, 0, 0, 0, 0, 0, 1, 1)); at outcomes = reachability labels: 21/126 = 0.1667
+(ii) outcome patterns (of 512) for which reachability passes: 34 = 0.0664
+     extra: predictor uniform over all 512 labellings: max over outcomes 46/512 = 0.0898
+     extra: with 'unclear' outcomes allowed (3^9 = 19683 patterns): max 21/126 = 0.1667; reachability passes on 127 patterns
+     extra: random 4-F predictor vs random coin-flip outcomes: 4599/64512 = 0.0713
+=== pass threshold 8 of 9 ===
+(i)  random 4-F labelling: max over 512 outcome patterns = 6/126 = 0.0476 (attained by 77 patterns, e.g. (0, 0, 0, 0, 0, 0, 1, 1, 1)); at outcomes = reachability labels: 1/126 = 0.0079
+(ii) outcome patterns (of 512) for which reachability passes: 10 = 0.0195
+     extra: predictor uniform over all 512 labellings: max over outcomes 10/512 = 0.0195
+     extra: with 'unclear' outcomes allowed (3^9 = 19683 patterns): max 6/126 = 0.0476; reachability passes on 19 patterns
+     extra: random 4-F predictor vs random coin-flip outcomes: 1218/64512 = 0.0189

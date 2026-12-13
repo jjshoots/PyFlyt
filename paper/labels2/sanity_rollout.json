@@ -1,0 +1,26 @@
+{
+ "R-bound": {
+  "model_spin": -7.325,
+  "sim_spin_last1s_mean": -7.333346332795514,
+  "sim_spin_std": 0.009621410284366404,
+  "vertical_accel_last1s": 2.532764629353709,
+  "tilt_rad_end": 0.839270672770861,
+  "tilt_rad_max": 0.9897507324839516
+ },
+ "R-noyaw+B(yaw gains 0)": {
+  "model_spin": -9.274,
+  "sim_spin_last1s_mean": -8.9525408311511,
+  "sim_spin_std": 0.1720282571743169,
+  "vertical_accel_last1s": 0.10991566948809171,
+  "tilt_rad_end": 0.10637299381064767,
+  "tilt_rad_max": 0.10666034169972756
+ },
+ "M-0.8": {
+  "model_spin": -1.901,
+  "sim_spin_last1s_mean": -0.8180177744899967,
+  "sim_spin_std": 0.09949180439373846,
+  "vertical_accel_last1s": -0.03274101739344104,
+  "tilt_rad_end": 2.932878300809193,
+  "tilt_rad_max": 2.932878300809193
+ }
+}
