@@ -239,7 +239,7 @@ class Boosters:
 
         # noise in the motor
         self.throttle += (
-            self.np_random.normal(*self.throttle.shape)
+            self.np_random.normal(size=self.throttle.shape)
             * self.throttle
             * self.noise_ratio
         )
