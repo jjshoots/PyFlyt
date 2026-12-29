@@ -56,7 +56,7 @@ class FlattenWaypointEnv(ObservationWrapper):
         ]  # pyright: ignore[reportGeneralTypeIssues]
 
         new_obs = np.concatenate(
-            [observation["attitude"], *targets]
+            [observation["attitude"], *targets], dtype=self.observation_space.dtype
         )  # pyright: ignore[reportGeneralTypeIssues]
 
         return new_obs
