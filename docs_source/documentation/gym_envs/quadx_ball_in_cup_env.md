@@ -1,4 +1,4 @@
-# `PyFlyt/QuadX-Ball-In-Cup-v2`
+# `PyFlyt/QuadX-Ball-In-Cup-v4`
 
 ```{figure} https://raw.githubusercontent.com/jjshoots/PyFlyt/master/readme_assets/quadx_ball_in_cup.gif
     :width: 50%
@@ -16,12 +16,13 @@ This environment was introduced and contributed by GitHub user [defrag-bambino](
 import gymnasium
 import PyFlyt.gym_envs
 
-env = gymnasium.make("PyFlyt/QuadX-Ball-In-Cup-v3", render_mode="human")
+env = gymnasium.make("PyFlyt/QuadX-Ball-In-Cup-v4", render_mode="human")
 
 term, trunc = False, False
 obs, _ = env.reset()
 while not (term or trunc):
     obs, rew, term, trunc, _ = env.step(env.action_space.sample())
+env.close()
 ```
 
 ## Environment Options
