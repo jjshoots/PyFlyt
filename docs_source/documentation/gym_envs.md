@@ -11,14 +11,13 @@ Usage is no different to how Gymnasium environments are initialized:
 import gymnasium
 import PyFlyt.gym_envs # noqa
 
-env = gymnasium.make("PyFlyt/QuadX-Hover-v2", render_mode="human")
-obs = env.reset()
+env = gymnasium.make("PyFlyt/QuadX-Hover-v4", render_mode="human")
 
-termination = False
-truncation = False
-
-while not termination or truncation:
-    observation, reward, termination, truncation, info = env.step(env.action_space.sample())
+term, trunc = False, False
+obs, _ = env.reset()
+while not (term or trunc):
+    obs, rew, term, trunc, _ = env.step(env.action_space.sample())
+env.close()
 ```
 
 ```{toctree}

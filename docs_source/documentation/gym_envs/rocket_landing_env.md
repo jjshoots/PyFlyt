@@ -1,4 +1,4 @@
-# `PyFlyt/Rocket-Landing-v3`
+# `PyFlyt/Rocket-Landing-v4`
 
 ```{figure} https://raw.githubusercontent.com/jjshoots/PyFlyt/master/readme_assets/rocket_landing_2.gif
     :width: 50%
@@ -20,6 +20,7 @@ term, trunc = False, False
 obs, _ = env.reset()
 while not (term or trunc):
     obs, rew, term, trunc, _ = env.step(env.action_space.sample())
+env.close()
 ```
 
 ## Environment Options

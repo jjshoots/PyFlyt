@@ -1,4 +1,4 @@
-# `PyFlyt/QuadX-Pole-Waypoints-v3`
+# `PyFlyt/QuadX-Pole-Waypoints-v4`
 
 ```{figure} https://raw.githubusercontent.com/jjshoots/PyFlyt/master/readme_assets/quadx_pole_waypoint.gif
     :width: 50%
@@ -14,12 +14,13 @@ The goal of this environment is to fly a quadrotor aircraft towards a set of way
 import gymnasium
 import PyFlyt.gym_envs
 
-env = gymnasium.make("PyFlyt/QuadX-Pole-Waypoints-v3", render_mode="human")
+env = gymnasium.make("PyFlyt/QuadX-Pole-Waypoints-v4", render_mode="human")
 
 term, trunc = False, False
 obs, _ = env.reset()
 while not (term or trunc):
     obs, rew, term, trunc, _ = env.step(env.action_space.sample())
+env.close()
 ```
 
 ## Flattening the Environment
@@ -34,13 +35,14 @@ import gymnasium
 import PyFlyt.gym_envs
 from PyFlyt.gym_envs import FlattenWaypointEnv
 
-env = gymnasium.make("PyFlyt/QuadX-Pole-Waypoints-v3", render_mode="human")
+env = gymnasium.make("PyFlyt/QuadX-Pole-Waypoints-v4", render_mode="human")
 env = FlattenWaypointEnv(env, context_length=2)
 
 term, trunc = False, False
 obs, _ = env.reset()
 while not (term or trunc):
     obs, rew, term, trunc, _ = env.step(env.action_space.sample())
+env.close()
 ```
 
 ## Environment Options
