@@ -140,6 +140,11 @@ def test_flatten_env(env_config, context_length):
     env = gym.make(env_config[0], **env_config[1])
     env = FlattenWaypointEnv(env=env, context_length=context_length)
 
+    obs, _ = env.reset(seed=42)
+    assert env.observation_space.contains(obs)
+    obs, *_ = env.step(env.action_space.sample())
+    assert env.observation_space.contains(obs)
+
     with warnings.catch_warnings(record=True) as caught_warnings:
         check_env(env.unwrapped)
 
